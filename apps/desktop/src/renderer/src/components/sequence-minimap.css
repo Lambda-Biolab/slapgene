@@ -1,0 +1,275 @@
+/**
+ * Dense Sequence overview, annotation list and label containment.
+ *
+ * Scoped to the overview section and the main Sequence OVE surface so the
+ * wizard/Product maps and the pinned fork stay untouched. The lane heights are
+ * supplied by SequenceMiniMap from the document's own overlapping intervals;
+ * the fixed rules in styles.css remain only as the historical fallback.
+ */
+
+/* OVE's SimpleCircularOrLinearView always renders an empty controls header
+ * above its LinearView (`display: flex; margin-bottom: 5px`) even when no
+ * download, preview-type, visibility or fullscreen control is requested. In
+ * the fixed-height overview that margin pushes the linear content and axis
+ * past the canvas, so the empty header takes no space in the strip. */
+.sequence-minimap__preview .static-map-preview__canvas div:has(+ .veLinearView) {
+  display: none !important;
+}
+
+/* Dynamic lanes: show the bounded collapsed lane set without silently
+ * clipping the bars themselves away from the inspection list. */
+.sequence-minimap .sequence-minimap__preview .veRowViewFeaturesContainer {
+  max-height: var(--sequence-minimap-feature-max-height, 28px);
+  overflow: hidden;
+  margin-top: 1px !important;
+}
+
+.sequence-minimap .sequence-minimap__preview .veRowViewPrimersContainer {
+  max-height: var(--sequence-minimap-primer-max-height, 16px);
+  overflow: hidden;
+  margin-top: 1px !important;
+}
+
+.sequence-minimap .sequence-minimap__preview .veRowViewAxis {
+  margin-top: 1px !important;
+}
+
+/* OVE's LinearView sizes its row wrapper from `height - 36` even though the
+ * overview hides that chrome, which clips the last lane and axis while the
+ * strip itself is still bounded by layout.height. Let the wrapper take its
+ * natural content height; keep overflow hidden so no nested scrollbar appears. */
+.sequence-minimap .sequence-minimap__preview .veLinearView .veRowItemWrapper {
+  height: auto !important;
+  overflow: hidden;
+}
+
+/* The overview draws its readable bar labels in an HTML overlay measured from
+ * the rendered OVE bars (see SequenceMiniMap). The fork's in-bar SVG text is
+ * hidden here so there is one identity per bar; the labels stay 10px and are
+ * ellipsized inside their own bar instead of shrinking indefinitely. */
+.sequence-minimap__map {
+  position: relative;
+}
+
+.sequence-minimap__preview .veRowViewFeaturesContainer text.veLabelText,
+.sequence-minimap__preview .veRowViewPrimersContainer text.veLabelText {
+  display: none;
+}
+
+.sequence-minimap__bar-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* Horizontal padding is set per label from its measured bar width (see
+ * overviewBarLabelPadding) so box-sizing never widens a narrow label past its
+ * bar onto a neighbor. */
+.sequence-minimap__bar-label {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--og-font-mono);
+  font-size: 10px;
+  font-weight: var(--og-font-weight-medium);
+}
+
+/* The viewport is context but must remain readable even on a long molecule:
+ * a translucent accent fill, a real edge outline and a minimum visible width,
+ * drawn under the annotation lanes because its z-index stays at the fork's
+ * selection-channel level. */
+.sequence-minimap__preview .sequence-minimap__viewport {
+  min-width: 2px;
+  background: color-mix(in srgb, var(--og-color-accent) 24%, transparent) !important;
+  opacity: 1 !important;
+  box-shadow: inset 0 0 0 1.5px var(--og-color-accent);
+}
+
+.sequence-minimap__preview .sequence-minimap__selection {
+  background: var(--og-color-ove-selection) !important;
+  opacity: 0.42 !important;
+  box-shadow: inset 0 0 0 1px var(--og-color-accent-strong);
+}
+
+.sequence-minimap__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--og-space-1) var(--og-space-4);
+  margin-bottom: var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.sequence-minimap__summary {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sequence-minimap__selected {
+  padding: 0 var(--og-space-2);
+  border-left: 2px solid var(--og-color-accent);
+  color: var(--og-color-text);
+  font-weight: var(--og-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.sequence-minimap__disclosure {
+  margin-top: var(--og-space-1);
+  font-size: var(--og-font-size-xs);
+}
+
+.sequence-minimap__disclosure-summary {
+  display: list-item;
+  min-height: 24px;
+  cursor: pointer;
+  color: var(--og-color-text);
+  line-height: 24px;
+}
+
+.sequence-minimap__list {
+  display: grid;
+  gap: var(--og-space-1);
+  max-height: 160px;
+  margin: var(--og-space-1) 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.sequence-minimap__list li {
+  min-width: 0;
+}
+
+.sequence-minimap__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--og-space-2);
+  width: 100%;
+  min-height: 24px;
+  padding: var(--og-space-1) var(--og-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--og-radius-sm);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.sequence-minimap__item:hover {
+  background: var(--og-color-surface-sunken);
+}
+
+.sequence-minimap__item[aria-current="true"],
+.sequence-minimap__item--selected {
+  border-color: var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+}
+
+.sequence-minimap__item-name {
+  color: var(--og-color-text);
+  font-weight: var(--og-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.sequence-minimap__item-meta {
+  color: var(--og-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Main Sequence row labels: keep every feature/primer label inside the usable
+ * row box; truncate with an ellipsis and expose the full OVE title/aria label
+ * on hover/focus. The arrow already carries internal feature text, so hiding
+ * that duplicate leaves one external identity per feature. */
+.ove-surface[data-panel="sequence"] .veRowViewFeaturesContainer text.veLabelText {
+  display: none;
+}
+
+.ove-surface[data-panel="sequence"] .veRowViewLabelsContainer .veLabelText:not(.veCutsiteLabel) {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap !important;
+  overflow-wrap: normal;
+  font-family: var(--og-font-mono);
+  font-size: 10px;
+  line-height: 15px;
+  height: 15px;
+  /* Match the linear map's surface casing: an inherited label colour can sit
+   * over an annotation fill below AA contrast, and the surface-coloured halo
+   * keeps the glyph legible without changing the annotation data colours. */
+  text-shadow:
+    0 0 2px var(--og-color-ove-surface),
+    0 0 2px var(--og-color-ove-surface),
+    0 0 2px var(--og-color-ove-surface);
+}
+
+.ove-surface[data-panel="sequence"]
+  .veRowViewLabelsContainer
+  .veLabelText:not(.veCutsiteLabel):focus {
+  height: auto;
+  overflow: visible;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  outline: var(--og-focus-width) solid var(--og-focus-color);
+  outline-offset: 1px;
+  z-index: 20;
+}
+
+/* Compact expanded overview: keep the whole pane readable in the single
+ * sequence panel. OVE's hidden 34 px tab strip still subtracts from RowView
+ * height; let the row view fill the measured host, fit the header on one line,
+ * and keep the expanded list's own scroll box inside the panel. */
+@media (max-width: 1099px) {
+  .ove-surface[data-panel="sequence"] .veVectorInteractionWrapper {
+    height: 100% !important;
+  }
+
+  .ove-surface[data-panel="sequence"] .veRowView {
+    height: 100% !important;
+  }
+
+  .view-panel--sequence:has(.sequence-minimap__disclosure[open]) .view-panel__body {
+    min-height: 150px;
+  }
+
+  .sequence-minimap__header {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .sequence-minimap__summary,
+  .sequence-minimap__selected {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .view-panel--sequence .sequence-minimap .sequence-minimap__list {
+    max-height: clamp(64px, 11vh, 160px);
+  }
+
+  /* Keep the sequence jump controls compact enough that the selection pill
+   * centred over the row does not truncate the Jump to end label. */
+  .ove-surface[data-panel="sequence"] [data-test="jumpToEndButton"],
+  .ove-surface[data-panel="sequence"] [data-test="jumpToStartButton"] {
+    min-width: 0 !important;
+    padding: 0 4px !important;
+    font-size: 11px !important;
+  }
+
+  .ove-surface[data-panel="sequence"] [data-test="jumpToEndButton"] .bp3-icon,
+  .ove-surface[data-panel="sequence"] [data-test="jumpToStartButton"] .bp3-icon {
+    display: none !important;
+  }
+}

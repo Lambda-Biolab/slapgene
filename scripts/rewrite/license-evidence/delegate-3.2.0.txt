@@ -1,0 +1,30 @@
+delegate@3.2.0 is distributed under MIT.
+
+Basis: The exact v3.2.0 tree has no LICENSE file; its readme.md License section declares the MIT License, linked to http://zenorocha.mit-license.org/, © Zeno Rocha.
+Evidence sources:
+- readme.md at v3.2.0 (License section): https://raw.githubusercontent.com/zenorocha/delegate/1fe374c9693576ebf95c42edeb59ebe146aef58f/readme.md (sha256 93b4b2ecd5ed0ade8cefff215bef19611da38da224205b404db3a499106bf24b)
+- package.json at v3.2.0 (MIT): https://raw.githubusercontent.com/zenorocha/delegate/1fe374c9693576ebf95c42edeb59ebe146aef58f/package.json (sha256 59afa3b0a530a4a3694fc95159885176c90f6bb05e9c6f966448fe4c34108204)
+Required notice location: THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt).
+
+Copyright © Zeno Rocha
+Upstream README License section: [MIT License](http://zenorocha.mit-license.org/) © Zeno Rocha
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

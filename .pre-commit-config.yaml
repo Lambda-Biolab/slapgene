@@ -1,0 +1,52 @@
+# Pre-commit gates — runs before every commit, blocks if any fail.
+# Install once per repo: `pre-commit install`
+# Run manually: `pre-commit run --all-files`
+#
+# What this enforces:
+#   - no committing giant files (>500KB)
+#   - no secrets in commits
+#   - commit messages follow Conventional Commits
+#   - Prettier formatting and TypeScript workspace typecheck
+#
+# The SlapGene Electron application and test gates are npm-only. No Python or
+# uv environment is required.
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: ['--maxkb=500']
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      # The TypeScript workspaces are the product. CI cannot be relied on as the
+      # only gate (the repo's billing outage leaves runs unexecuted), so the
+      # fast half of the TS gate runs on every commit that touches TS. Unit
+      # tests stay in `make check` / pre-push: 60s+ is too slow for a commit.
+      - id: prettier
+        name: prettier
+        entry: npx prettier --check
+        language: system
+        files: \.(ts|tsx|mts|js|mjs|cjs|css)$
+
+      - id: ts-typecheck
+        name: TypeScript workspace typecheck
+        entry: npm run typecheck
+        language: system
+        pass_filenames: false
+        files: \.(ts|tsx)$
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v3.6.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: []

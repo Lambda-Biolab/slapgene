@@ -1,0 +1,46 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "length": 33,
+        "product": "TTGCATGCGGATCCTAAAACCGGTTACGTACCA"
+      },
+      "id": "circular-template-across-origin",
+      "inputSha256": "acf8414dc4cfe50472894a8fe9a5cd2a42dac9bd3674b25be6155d6358dedddc",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AACCGGTTACGTACCATTGCATGCGGATCCTAA",
+          "strandedness": "double",
+          "topology": "circular"
+        }
+      ],
+      "parameters": {
+        "forwardPrimer": "TTGCATGCGGATCCTAA",
+        "reversePrimer": "TGGTACGTAACCGGTT"
+      }
+    }
+  ],
+  "description": "Inverse PCR on a circular template with outward-facing primers",
+  "operation": "pcr-inverse",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/pcr-inverse",
+    "notes": "Legacy inverse_pcr passes circular=True to the same pydna amplify() engine; the fixture spans the origin and returns the full rotated circle.",
+    "payloadSha256": "7c6aa77caa936ca9adf9550c018eb3c3a91acbc9fe01d8d8589cdf7eb4bdbfd2",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

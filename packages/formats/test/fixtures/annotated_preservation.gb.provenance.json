@@ -1,0 +1,9 @@
+{
+  "fixture": "annotated_preservation.gb",
+  "sha256": "37b7fa90e927c92537dbb4c0b202d7dd53e91d1d507672c5f02a7591c433e6f7",
+  "byteLength": 1228,
+  "authored": true,
+  "generator": "packages/formats/scripts/make-preservation-fixture.mjs",
+  "format": "genbank",
+  "purpose": "Authored GenBank record with a reverse join, forward and reverse origin wraps, repeated qualifiers and feature colors."
+}

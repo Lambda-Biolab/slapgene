@@ -1,0 +1,434 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "cuts": [
+          {
+            "cut": 1,
+            "enzyme": "EcoRI",
+            "position": 0,
+            "strand": 1
+          }
+        ],
+        "fragments": [
+          {
+            "end": 1,
+            "leftEnd": {
+              "kind": "5'",
+              "sequence": "AATT"
+            },
+            "length": 26,
+            "residues": "AATTCAAAAAAAAAAAAAAAAAAAAG",
+            "rightEnd": {
+              "kind": "5'",
+              "sequence": "AATT"
+            },
+            "start": 1
+          }
+        ],
+        "topology": "circular"
+      },
+      "id": "circular-single-ecori-site",
+      "inputSha256": "fcefd4364ee050b7fa5306b027a183918f65d1ecc441a778fe05ccd9a5b49c24",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GAATTCAAAAAAAAAAAAAAAAAAAA",
+          "strandedness": "double",
+          "topology": "circular"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "EcoRI",
+            "overhang": "5'",
+            "site": "GAATTC"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "cuts": [
+          {
+            "cut": 6,
+            "enzyme": "SmaI",
+            "position": 3,
+            "strand": 1
+          },
+          {
+            "cut": 15,
+            "enzyme": "SmaI",
+            "position": 12,
+            "strand": 1
+          }
+        ],
+        "fragments": [
+          {
+            "end": 6,
+            "leftEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "length": 6,
+            "residues": "AAACCC",
+            "rightEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "start": 0
+          },
+          {
+            "end": 15,
+            "leftEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "length": 9,
+            "residues": "GGGTTTCCC",
+            "rightEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "start": 6
+          },
+          {
+            "end": 21,
+            "leftEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "length": 6,
+            "residues": "GGGGGG",
+            "rightEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "start": 15
+          }
+        ],
+        "topology": "linear"
+      },
+      "id": "linear-blunt-smaI-sites",
+      "inputSha256": "99d00bf8c8b546ac500a16d137550870e05444094f07840beddd94f57573586f",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAACCCGGGTTTCCCGGGGGG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 3,
+            "cutRev": 3,
+            "name": "SmaI",
+            "overhang": "blunt",
+            "site": "CCCGGG"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "cuts": [
+          {
+            "cut": 4,
+            "enzyme": "EcoRI",
+            "position": 3,
+            "strand": 1
+          },
+          {
+            "cut": 18,
+            "enzyme": "PstI",
+            "position": 13,
+            "strand": 1
+          }
+        ],
+        "fragments": [
+          {
+            "end": 4,
+            "leftEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "length": 4,
+            "residues": "AAAG",
+            "rightEnd": {
+              "kind": "5'",
+              "sequence": "AATT"
+            },
+            "start": 0
+          },
+          {
+            "end": 18,
+            "leftEnd": {
+              "kind": "5'",
+              "sequence": "AATT"
+            },
+            "length": 14,
+            "residues": "AATTCTTTTCTGCA",
+            "rightEnd": {
+              "kind": "3'",
+              "sequence": "TGCA"
+            },
+            "start": 4
+          },
+          {
+            "end": 22,
+            "leftEnd": {
+              "kind": "3'",
+              "sequence": "TGCA"
+            },
+            "length": 4,
+            "residues": "GGGG",
+            "rightEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "start": 18
+          }
+        ],
+        "topology": "linear"
+      },
+      "id": "linear-five-prime-and-three-prime-ends",
+      "inputSha256": "57732c5d50392125dd5ac4f2d36928ea4c0b98a7933b0b3842457a6bfd3aaf40",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAGAATTCTTTTCTGCAGGGG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "EcoRI",
+            "overhang": "5'",
+            "site": "GAATTC"
+          },
+          {
+            "cutFwd": 5,
+            "cutRev": 1,
+            "name": "PstI",
+            "overhang": "3'",
+            "site": "CTGCAG"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "cuts": [
+          {
+            "cut": 1,
+            "enzyme": "BsaI",
+            "position": 6,
+            "strand": -1
+          }
+        ],
+        "fragments": [
+          {
+            "end": 1,
+            "leftEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "length": 1,
+            "residues": "A",
+            "rightEnd": {
+              "kind": "5'",
+              "sequence": "CGGT"
+            },
+            "start": 0
+          },
+          {
+            "end": 30,
+            "leftEnd": {
+              "kind": "5'",
+              "sequence": "ACCG"
+            },
+            "length": 29,
+            "residues": "ACCGGGAGACCTTTTCGTCTCGGGGAAAA",
+            "rightEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "start": 1
+          }
+        ],
+        "topology": "linear"
+      },
+      "id": "reverse-strand-bsaI-site",
+      "inputSha256": "b2fa0b13528e02301e4cfa70705bc8019cee6b5691f88cdf7ca8d57c18f66d4e",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AACCGGGAGACCTTTTCGTCTCGGGGAAAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 7,
+            "cutRev": 11,
+            "name": "BsaI",
+            "overhang": "5'",
+            "site": "GGTCTC"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "cuts": [
+          {
+            "cut": -3,
+            "enzyme": "BsaI",
+            "position": 2,
+            "strand": -1
+          }
+        ],
+        "fragments": [
+          {
+            "end": -3,
+            "leftEnd": {
+              "kind": "5'",
+              "sequence": "AAAA"
+            },
+            "length": 26,
+            "residues": "AAAAAGAGACCAAAAAAAAAAAAAAA",
+            "rightEnd": {
+              "kind": "5'",
+              "sequence": "TTTT"
+            },
+            "start": -3
+          }
+        ],
+        "topology": "circular"
+      },
+      "id": "circular-reverse-bsaI-across-origin",
+      "inputSha256": "7b81b387ebe66a05c31fedccc139f1e88e0f4ad4c0167e5032cba9b27fd40ede",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAGAGACCAAAAAAAAAAAAAAAAAA",
+          "strandedness": "double",
+          "topology": "circular"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 7,
+            "cutRev": 11,
+            "name": "BsaI",
+            "overhang": "5'",
+            "site": "GGTCTC"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "cuts": [
+          {
+            "cut": 4,
+            "enzyme": "AvaI",
+            "position": 3,
+            "strand": 1
+          }
+        ],
+        "fragments": [
+          {
+            "end": 4,
+            "leftEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "length": 4,
+            "residues": "AAAC",
+            "rightEnd": {
+              "kind": "5'",
+              "sequence": "CCGG"
+            },
+            "start": 0
+          },
+          {
+            "end": 12,
+            "leftEnd": {
+              "kind": "5'",
+              "sequence": "CCGG"
+            },
+            "length": 8,
+            "residues": "CCGGGTTT",
+            "rightEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "start": 4
+          }
+        ],
+        "topology": "linear"
+      },
+      "id": "linear-iupac-avai-site",
+      "inputSha256": "a5b58fbed8c721036390eae4c78a051660ce4bee12de96f08f756d13aede3bb4",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAACCCGGGTTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "AvaI",
+            "overhang": "5'",
+            "site": "CYCGRG"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "Restriction digest with explicit 5-prime, 3-prime or blunt fragment ends",
+  "operation": "cloning-digest",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/cloning-digest",
+    "notes": "Cut positions and fragment boundaries/residues come from the legacy restriction service. Cohesive ends are derived from the enzyme's top and bottom nicks; the generator cross-checks every non-empty legacy cloning.digest sticky value against the derived left-hand end and fails if they disagree.",
+    "payloadSha256": "b0f32e4fe599afa999e349b4dc6238a2267ec117a5f02dc7211cd9b81028f830",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

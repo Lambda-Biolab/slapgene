@@ -1,0 +1,34 @@
+{
+  "fixtures": [
+    {
+      "file": "blast-result.xml",
+      "bytes": 4432,
+      "sha256": "b044a16b5d579d95ab3f9119be8163b4fa6eabcbf184a0bdef4192524be6594e"
+    },
+    {
+      "file": "blast-result.json",
+      "bytes": 3403,
+      "sha256": "59a2de3f324bd81b13b886af47ec5e72bcc5c1da4963ebbeffb549ec4391234e"
+    },
+    {
+      "file": "ncbi-efetch-nuccore.gb",
+      "bytes": 937,
+      "sha256": "d41e72eabb116b157b5d7f245efa5801bfb20c9b45f50e4f496ed61a6fb7896c"
+    },
+    {
+      "file": "ncbi-efetch-nuccore.embl",
+      "bytes": 795,
+      "sha256": "c99babfcea76035b073d04851ff42aba3762d923e7723ce570663169f5723361"
+    },
+    {
+      "file": "ensembl-sequence.fasta",
+      "bytes": 273,
+      "sha256": "911ee460afb1a8c4ac0326aecc2030fc2b839cc5b7903aa5f7121a65bb3f07eb"
+    },
+    {
+      "file": "addgene-plasmid.gbk",
+      "bytes": 944,
+      "sha256": "9f412dcb89d724e5db742e9ed135b907c4e9c7970c1cb32e29c0d3cfe23492c3"
+    }
+  ]
+}

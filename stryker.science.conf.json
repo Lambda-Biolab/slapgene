@@ -1,0 +1,80 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "testRunner": "vitest",
+  "plugins": [
+    "@stryker-mutator/vitest-runner",
+    "@stryker-mutator/typescript-checker"
+  ],
+  "checkers": [
+    "typescript"
+  ],
+  "tsconfigFile": "packages/science/tsconfig.json",
+  "typescriptChecker": {
+    "prioritizePerformanceOverAccuracy": false
+  },
+  "vitest": {
+    "configFile": "vitest.mutation.config.ts"
+  },
+  "mutate": [
+    "packages/science/src/rna-fold.ts",
+    "packages/science/src/gibson.ts",
+    "packages/science/src/operations.ts",
+    "packages/science/src/operations/digest-contract.ts",
+    "packages/science/src/operations/dna-calculations-contract.ts",
+    "packages/science/src/operations/gel-contract.ts",
+    "packages/science/src/operations/oligo-contract.ts",
+    "packages/science/src/operations/pcr-contract.ts",
+    "packages/science/src/operations/overlapping-primer-contract.ts",
+    "packages/science/src/operations/gibson-contract.ts",
+    "packages/science/src/operations/golden-gate-contract.ts",
+    "packages/science/src/operations/crispr-contract.ts",
+    "packages/science/src/operations/protein-properties-contract.ts",
+    "packages/science/src/operations/silent-site-contract.ts",
+    "packages/science/src/operations/mutagenesis-contract.ts",
+    "packages/science/src/operations/alignment-contract.ts",
+    "packages/science/src/operations/primitives.ts"
+  ],
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "progress",
+    "html",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/mutation/science/mutation.json"
+  },
+  "htmlReporter": {
+    "fileName": "reports/mutation/science/index.html"
+  },
+  "incremental": true,
+  "incrementalFile": "reports/mutation/science/stryker-incremental.json",
+  "concurrency": 4,
+  "timeoutMS": 120000,
+  "thresholds": {
+    "high": 95,
+    "low": 92,
+    "break": 92
+  },
+  "tempDirName": ".stryker-tmp-science",
+  "cleanTempDir": true,
+  "ignorePatterns": [
+    ".venv",
+    "node_modules",
+    "web",
+    "evidence",
+    "dist",
+    "build",
+    "mutants",
+    "coverage",
+    "reports",
+    ".stryker-tmp",
+    "test-results",
+    ".opencode",
+    "tests/parity",
+    "docs",
+    "findings",
+    "packaging"
+  ]
+}

@@ -1,0 +1,224 @@
+/* Product preview presentation (CU09), scoped to this component and never in
+ * the global sheet. Two additions: the map legend's per-junction open action —
+ * one native button that must look like the legend text it replaces, keep an
+ * obvious keyboard focus ring and a 24 px target — and the single secondary
+ * details disclosure that keeps the explanatory prose and secondary
+ * diagnostics out of the compact caption. No fact is computed or re-labelled
+ * here; every value comes from the payload the preview already projects. */
+
+.gibson-preview__legend-open {
+  display: inline-flex;
+  align-items: center;
+  /* The 24 px minimum target the legend action owes a pointer and a keyboard
+     user alike; the text itself keeps its inline legend size. */
+  min-height: 24px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* The global `.shell :focus-visible` ring draws with the chrome-tuned negative
+ * offset; this small inline stop gets the same ring drawn just outside the
+ * text so it stays obvious on a 24 px target. The `!important` matches the
+ * documented cascade remedy the global sheet uses for the fork's own rules,
+ * and either way the global ring still guarantees a visible stop. */
+.gibson-preview__legend-open:focus-visible {
+  outline: var(--og-focus-width) var(--og-focus-style) var(--og-focus-color) !important;
+  outline-offset: 2px !important;
+  border-radius: var(--og-radius-sm);
+}
+
+/* The one disclosure under the compact caption: a native `<details>`, so it is
+ * keyboard accessible (Enter/Space on the summary) without any script here. */
+.gibson-preview__details {
+  min-width: 0;
+}
+
+/* The 24px minimum is the canonical clickable target (axe `target-size`, as
+ * surfaced by the CU09 light/dark runs on this summary): a plain min-height on
+ * the default `display: list-item`, the same floor and the same no-flex reason
+ * `primer-workbench.css` records — a flexed summary can drop the native marker,
+ * and the marker is the only open/closed affordance. The global
+ * `.shell :focus-visible` ring keeps the keyboard focus indication. */
+.gibson-preview__details > summary {
+  cursor: pointer;
+  min-height: var(--og-space-9);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.gibson-preview__details > summary:hover {
+  color: var(--og-color-text);
+}
+
+/* CU11 follow-up: the static Product map paints its feature and primer labels
+ * in the inherited 14 px text size. The fork spaces its label rows 15 px apart
+ * while a 14 px label line is 18 px tall, so adjacent rows overlap and two
+ * labels assigned the same row can collide horizontally. The compact map
+ * measured four overlaps among eight labels at 960x640 and the same four at
+ * 1280x800, where the Product map's own frame is 174 px tall. The preview's
+ * caption and axis already use the 11 px type token; the map labels now do
+ * too, so every label stays visible in its own layer and the 15 px row pitch
+ * clears both axes at either size. The map's shapes, colors, layers and the
+ * preview's one scroll surface are untouched. */
+.assembly-preview .static-map-preview .veLabelText,
+.assembly-preview .assembly-workspace .veLinearView .veLabelText {
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+/* The Product map's shared workspace fills the map frame at desktop and
+ * compact sizes: the strip holds only the shared toolbar and the measured
+ * canvas takes the rest of the box without a nested scroller. */
+.assembly-preview__stage > .assembly-workspace {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The embedded Product map keeps the shared workspace's Fit, rotation and zoom
+ * controls interactive while its map artwork stays out of the pointer path,
+ * as the old passive Product preview did: only identified map markers and the
+ * OVE controls receive pointer input, so a junction marker over a feature arc
+ * remains the hit target. The circular draggable wrapper is itself OVE's pinch
+ * target (its ref div becomes `.react-draggable`, holding the SVG): a trackpad
+ * pinch arrives as ctrl+wheel at the hit-tested element, and only that wrapper
+ * carries OVE's pinch listener, so leaving it pointer-events: none silently
+ * restricted the Product map to rotation. It stays interactive for that
+ * gesture; its SVG artwork and the linear view stay passive, and any drag
+ * selection it reports is ignored by the read-only preview. */
+.assembly-preview .assembly-workspace__host .veCircularView > .react-draggable {
+  pointer-events: auto;
+}
+
+.assembly-preview .assembly-workspace__host .circularViewSvg,
+.assembly-preview .assembly-workspace__host .circularViewSvg *,
+.assembly-preview .assembly-workspace__host .veLinearView,
+.assembly-preview .assembly-workspace__host .veLinearView * {
+  pointer-events: none;
+}
+
+.assembly-preview .assembly-workspace__host--markers .circularViewSvg [class*="og-map-marker--"],
+.assembly-preview .assembly-workspace__host--markers .circularViewSvg [class*="og-map-marker--"] *,
+.assembly-preview .assembly-workspace__host--markers .veLinearView [class*="og-map-marker--"],
+.assembly-preview .assembly-workspace__host--markers .veLinearView [class*="og-map-marker--"] * {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.assembly-preview .assembly-workspace__host .ove-slider,
+.assembly-preview .assembly-workspace__host .ove-slider *,
+.assembly-preview .assembly-workspace__host .veTopRightContainer,
+.assembly-preview .assembly-workspace__host .veTopRightContainer * {
+  pointer-events: auto;
+}
+
+/* The Product map stage's shared toolbar floats at the canvas edge so the map
+ * takes the full measured height instead of paying a second control row. The
+ * absolute placement is scoped to the stage: a plain preview (PartPreview or
+ * VectorPlanPreview) keeps its controls in normal flow, so they can never
+ * protrude over the dialog header boundary. */
+.assembly-preview__stage {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.assembly-preview__stage > .static-map-preview {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.assembly-preview__stage > .assembly-preview__controls {
+  position: absolute;
+  top: 30px;
+  right: var(--og-space-2);
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Selected/current junction legend state: non-colour weight/outline plus
+ * aria-current on the actionable entry. */
+.gibson-preview__legend-item--selected {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.gibson-preview__legend-item--selected .gibson-preview__swatch--junction {
+  box-shadow:
+    0 0 0 2px var(--og-color-surface-raised),
+    0 0 0 4px var(--og-color-accent);
+}
+
+.gibson-preview__legend-open[aria-current="true"] {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* The linear preview's measured height may grow inside the workflow body; the
+ * stage grows with its canvas instead of clipping the ruler or label rows. */
+.assembly-preview.assembly-preview:has(.static-map-preview--linear),
+.assembly-preview.assembly-preview:has(.assembly-workspace[data-display-style="horizontal"]) {
+  flex: 0 0 auto;
+}
+
+.assembly-preview:has(.static-map-preview--linear) .assembly-preview__stage,
+.assembly-preview:has(.assembly-workspace[data-display-style="horizontal"])
+  .assembly-preview__stage {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+.assembly-preview__map.static-map-preview--linear {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.assembly-preview__stage > .assembly-workspace[data-display-style="horizontal"] {
+  flex: 0 0 auto;
+}
+
+/* A linear Product map card owns its natural height: the measured linear
+ * canvas, the free-end facts, the junction legend and Details are all real
+ * content and must not be clipped by the map panel's desktop overflow lock.
+ * At the compact fold the panel takes its content height inside the one body
+ * scroll surface instead of hiding the caption below the fold. */
+.product-inspector__panel--map:has(.static-map-preview--linear),
+.product-inspector__panel--map:has(.assembly-workspace[data-display-style="horizontal"]) {
+  overflow: visible;
+}
+
+@media (max-width: 1099px) {
+  .assembly-modal .product-inspector:has(.static-map-preview--linear),
+  .assembly-modal .product-inspector:has(.assembly-workspace[data-display-style="horizontal"]) {
+    flex: 0 0 auto;
+    min-height: auto;
+  }
+
+  .assembly-modal .product-inspector__panel--map:has(.static-map-preview--linear),
+  .assembly-modal .product-inspector__map:has(.static-map-preview--linear),
+  .assembly-modal
+    .product-inspector__panel--map:has(.assembly-workspace[data-display-style="horizontal"]),
+  .assembly-modal
+    .product-inspector__map:has(.assembly-workspace[data-display-style="horizontal"]) {
+    flex: 0 0 auto;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .assembly-modal
+    .assembly-quad--product
+    > .assembly-quad__cell--dna:has(.static-map-preview--linear),
+  .assembly-modal
+    .assembly-quad--product
+    > .assembly-quad__cell--dna:has(.assembly-workspace[data-display-style="horizontal"]) {
+    min-height: 0;
+    overflow: visible;
+  }
+}

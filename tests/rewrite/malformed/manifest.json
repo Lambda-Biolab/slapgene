@@ -1,0 +1,416 @@
+{
+  "generator": "tests/rewrite/malformed/make-corpus.mjs",
+  "maxRssMegabytes": 1536,
+  "cases": [
+    {
+      "id": "dna-empty",
+      "codec": "dna",
+      "file": "dna/empty.dna",
+      "code": "codec.dna.empty-file",
+      "maxMilliseconds": 3000,
+      "description": "zero-byte file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "dna-truncated-tlv-header",
+      "codec": "dna",
+      "file": "dna/truncated-header.dna",
+      "code": "codec.dna.truncated-block",
+      "maxMilliseconds": 3000,
+      "description": "packet header declares 14 payload bytes with none present",
+      "bytes": 5,
+      "sha256": "6abe5de3889decea629125d51f3a57f9b25d7b2bcec8095d5da4cc8604631c79"
+    },
+    {
+      "id": "dna-declared-length-lie",
+      "codec": "dna",
+      "file": "dna/declared-length-lie.dna",
+      "code": "codec.dna.truncated-block",
+      "maxMilliseconds": 3000,
+      "description": "DNA packet declares 1,000,000 bytes over a 17-byte payload",
+      "bytes": 42,
+      "sha256": "7fd92a6d6f79ffb46a86bb7b049796a896dd564e3e86037657aa3d4fd3624c7b"
+    },
+    {
+      "id": "dna-duplicate-feature-packets",
+      "codec": "dna",
+      "file": "dna/duplicate-features.dna",
+      "code": "codec.dna.multiple-feature-packets",
+      "maxMilliseconds": 3000,
+      "description": "two 0x0A feature packets",
+      "bytes": 528,
+      "sha256": "e96982b50c6c43c8e742c0c273ce1229b94806f0e1cb2243ec790a9a6a742b3b"
+    },
+    {
+      "id": "dna-nul-in-xml",
+      "codec": "dna",
+      "file": "dna/nul-features.dna",
+      "code": "codec.xml.invalid",
+      "maxMilliseconds": 3000,
+      "description": "NUL byte inside the feature XML",
+      "bytes": 305,
+      "sha256": "3c8ceb0f12d3c33cae88c67c1c8f731160972c6ced93aebef955dddd8948be1a"
+    },
+    {
+      "id": "dna-non-utf8-xml",
+      "codec": "dna",
+      "file": "dna/non-utf8-features.dna",
+      "code": "codec.dna.features-xml-invalid",
+      "maxMilliseconds": 3000,
+      "description": "0xFF in the feature XML is invalid UTF-8",
+      "bytes": 304,
+      "sha256": "43a1193a946aa993c88e082cbd0ce32863c321a6a2e01a23520d541a9c9dbecc"
+    },
+    {
+      "id": "dna-oversized-residues",
+      "codec": "dna",
+      "file": "dna/oversized.dna",
+      "code": "codec.dna.residues-too-long",
+      "maxMilliseconds": 3000,
+      "description": "1,000,001 residues exceed the core 1,000,000 ceiling",
+      "bytes": 1000026,
+      "sha256": "d9cf80700f35810f182d3d591661db36ec8f6f5f5da81fc5b81c0796d564c820"
+    },
+    {
+      "id": "genbank-empty",
+      "codec": "genbank",
+      "file": "genbank/empty.gb",
+      "code": "codec.genbank.empty-file",
+      "maxMilliseconds": 3000,
+      "description": "zero-byte file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "genbank-truncated-header",
+      "codec": "genbank",
+      "file": "genbank/truncated-header.gb",
+      "code": "codec.genbank.sequence-missing",
+      "maxMilliseconds": 3000,
+      "description": "LOCUS line with no sequence or terminator",
+      "bytes": 19,
+      "sha256": "9242de0b2395d0692bd8a59cbb0f6ed9686dc16e1705b6a4ede62dd636352e1d"
+    },
+    {
+      "id": "genbank-declared-length-lie",
+      "codec": "genbank",
+      "file": "genbank/declared-length-lie.gb",
+      "code": "codec.genbank.length-mismatch",
+      "maxMilliseconds": 3000,
+      "description": "LOCUS declares 1,000 bp; ORIGIN carries 10",
+      "bytes": 118,
+      "sha256": "761b42e09765c913f4deee2fb3523211a036db8b8260288ae0ddcc3b31fa491f"
+    },
+    {
+      "id": "genbank-nul-byte",
+      "codec": "genbank",
+      "file": "genbank/nul.gb",
+      "code": "codec.genbank.invalid-residues",
+      "maxMilliseconds": 3000,
+      "description": "NUL byte in the sequence block",
+      "bytes": 113,
+      "sha256": "9b39029428f31512ae8d5de829b4409232f9635e17045f5021f1ead4b32fc0b9"
+    },
+    {
+      "id": "genbank-oversized-residues",
+      "codec": "genbank",
+      "file": "genbank/oversized.gb",
+      "code": "codec.genbank.residues-too-long",
+      "maxMilliseconds": 3000,
+      "description": "1,000,001 residues",
+      "bytes": 1316783,
+      "sha256": "69c49db57761e70b4b61547f8157d36c43da400e5b2576362eb230a919f9e3f3"
+    },
+    {
+      "id": "fasta-empty",
+      "codec": "fasta",
+      "file": "fasta/empty.fasta",
+      "code": "codec.fasta.empty-file",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "fasta-truncated-header",
+      "codec": "fasta",
+      "file": "fasta/truncated-header.fasta",
+      "code": "codec.fasta.missing-id",
+      "maxMilliseconds": 3000,
+      "description": "bare '>' with no identifier",
+      "bytes": 7,
+      "sha256": "5b6e5fae5dd3e2db259d0f57149992f23ac7cb68b7dfedb8bde2bbdaec2e3a2e"
+    },
+    {
+      "id": "fasta-nul-byte",
+      "codec": "fasta",
+      "file": "fasta/nul.fasta",
+      "code": "codec.fasta.invalid-residues",
+      "maxMilliseconds": 3000,
+      "description": "NUL byte inside residues",
+      "bytes": 19,
+      "sha256": "f426b78d5c0a95b310082496712eec358fb4879c7745408988d2d769d4b0dc10"
+    },
+    {
+      "id": "fasta-oversized-record",
+      "codec": "fasta",
+      "file": "fasta/oversized.fasta",
+      "code": "codec.fasta.residues-too-long",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 1000017,
+      "sha256": "51f60b0d729e16d72f030fec24338e20a35f3405df1a05b7d701b813491d6b4a"
+    },
+    {
+      "id": "fastq-empty",
+      "codec": "fastq",
+      "file": "fastq/empty.fastq",
+      "code": "codec.fastq.empty-file",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "fastq-truncated-record",
+      "codec": "fastq",
+      "file": "fastq/truncated.fastq",
+      "code": "codec.fastq.truncated",
+      "maxMilliseconds": 3000,
+      "description": "record ends after the '+' line",
+      "bytes": 13,
+      "sha256": "168d4eb9ebe120c97e34f6da34c1d97b7098ef9758721ae0025801730f4c4035"
+    },
+    {
+      "id": "fastq-quality-length-lie",
+      "codec": "fastq",
+      "file": "fastq/quality-length-lie.fastq",
+      "code": "codec.fastq.quality-length-mismatch",
+      "maxMilliseconds": 3000,
+      "description": "8 residues with a 4-character quality string",
+      "bytes": 30,
+      "sha256": "b6ea2e81d336de78b462b6b1eb14c2ef456d6af38cdabf7ea88ac9c4f613cace"
+    },
+    {
+      "id": "fastq-nul-quality",
+      "codec": "fastq",
+      "file": "fastq/nul.fastq",
+      "code": "codec.fastq.quality-out-of-range",
+      "maxMilliseconds": 3000,
+      "description": "NUL in the quality block",
+      "bytes": 18,
+      "sha256": "ed16203f9bc5f56718f47b970d1cd7ce3da14b9415810cceba96317f2a13fe73"
+    },
+    {
+      "id": "fastq-oversized-record",
+      "codec": "fastq",
+      "file": "fastq/oversized.fastq",
+      "code": "codec.fastq.residues-too-long",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 2000017,
+      "sha256": "fd0edc1c9493a641a91a3601875e4f32cea1d7f12828595e1fbef2aa99e34bb6"
+    },
+    {
+      "id": "embl-empty",
+      "codec": "embl",
+      "file": "embl/empty.embl",
+      "code": "codec.embl.empty-file",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "embl-truncated-header",
+      "codec": "embl",
+      "file": "embl/truncated-header.embl",
+      "code": "codec.embl.missing-terminator",
+      "maxMilliseconds": 3000,
+      "description": "ID line with no SQ block or '//' terminator",
+      "bytes": 60,
+      "sha256": "eaaf8681bda7cddab0e9159946421f15e51ae53bc666d8e17c0cd2f821932e3d"
+    },
+    {
+      "id": "embl-declared-length-lie",
+      "codec": "embl",
+      "file": "embl/declared-length-lie.embl",
+      "code": "codec.embl.length-mismatch",
+      "maxMilliseconds": 3000,
+      "description": "ID declares 1,000 BP; SQ carries 10",
+      "bytes": 164,
+      "sha256": "03445f2cb928d3802700aa4b949000f8f259b78c53b02a6a21ef40cec961752f"
+    },
+    {
+      "id": "embl-nul-byte",
+      "codec": "embl",
+      "file": "embl/nul.embl",
+      "code": "codec.embl.invalid-residues",
+      "maxMilliseconds": 3000,
+      "description": "NUL byte inside the sequence block",
+      "bytes": 99,
+      "sha256": "0a7467f8bb5dbf5ce8c72ddee14fadca5fc6c1502bb145158d2e054b35409cb1"
+    },
+    {
+      "id": "embl-oversized-record",
+      "codec": "embl",
+      "file": "embl/oversized.embl",
+      "code": "codec.embl.residues-too-long",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 1214922,
+      "sha256": "321eebf0b1a971575eda8539ebab5093154227f8209cdcb3e77a065e3a4e396f"
+    },
+    {
+      "id": "project-truncated",
+      "codec": "project",
+      "file": "project/truncated.opengene",
+      "code": "codec.project.unreadable",
+      "maxMilliseconds": 3000,
+      "description": "valid archive cut to 40 bytes",
+      "bytes": 40,
+      "sha256": "45160d59681fa2a389e08fe12a71156df68f22af640c8c32a6e127ea7402bb58"
+    },
+    {
+      "id": "project-duplicate-entry",
+      "codec": "project",
+      "file": "project/duplicate-entry.opengene",
+      "code": "codec.project.duplicate-entry",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 406,
+      "sha256": "4b8456da6fbff64665398cf0ad6bfeb4c44ece0e58f5904c96b68d6a96f3e712"
+    },
+    {
+      "id": "project-zip-bomb",
+      "codec": "project",
+      "file": "project/zip-bomb.opengene",
+      "code": "codec.project.compression-ratio",
+      "maxMilliseconds": 3000,
+      "description": "one 64 MiB zero entry at a >1000:1 expansion ratio",
+      "bytes": 65744,
+      "sha256": "609282bda34103922ca2015f4ae54f8fc4d6a775e773dc1c978f0592ceacd795"
+    },
+    {
+      "id": "project-path-traversal",
+      "codec": "project",
+      "file": "project/traversal.opengene",
+      "code": "codec.project.unsafe-entry",
+      "maxMilliseconds": 3000,
+      "description": "'../evil' entry name",
+      "bytes": 231,
+      "sha256": "685d25a965178e4fbd87b57159ac21b59e677656622c6a7cd2109bc2e5292384"
+    },
+    {
+      "id": "project-nul-entry-name",
+      "codec": "project",
+      "file": "project/nul-entry.opengene",
+      "code": "codec.project.unsafe-entry",
+      "maxMilliseconds": 3000,
+      "description": "entry name containing a NUL byte",
+      "bytes": 233,
+      "sha256": "4933d10b8f83a221007f1a42de399b6fa4e44e61a8c3ca620241c0a24974f79d"
+    },
+    {
+      "id": "project-oversized-entry",
+      "codec": "project",
+      "file": "project/oversized-entry.opengene",
+      "code": "codec.project.entry-too-large",
+      "maxMilliseconds": 3000,
+      "description": "central directory declares a 100 MiB uncompressed entry",
+      "bytes": 347,
+      "sha256": "815d35a075b509673eeabe5750bfe3d3055b284e3d87fa8fc28c66019313dce6"
+    },
+    {
+      "id": "project-missing-manifest",
+      "codec": "project",
+      "file": "project/missing-manifest.opengene",
+      "code": "codec.project.manifest-missing",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 134,
+      "sha256": "390a0bc868591b153792844b76268db2bdba76960c9f4cbad4f5bbcc57eaf719"
+    },
+    {
+      "id": "project-invalid-json",
+      "codec": "project",
+      "file": "project/invalid-json.opengene",
+      "code": "codec.project.invalid-json",
+      "maxMilliseconds": 3000,
+      "description": "manifest.json is '{'",
+      "bytes": 127,
+      "sha256": "5b9c96a88918f3e1313408faf5ac4866accdcdad7268f84ee4665a0db865fe72"
+    },
+    {
+      "id": "history-truncated-node",
+      "codec": "history",
+      "file": "history/truncated-node.bin",
+      "code": "codec.history.truncated-node",
+      "maxMilliseconds": 3000,
+      "description": "subrecord header declares 1,000 bytes past the payload",
+      "bytes": 9,
+      "sha256": "97d820c250fa72bacfb4b7cbce74084d9e88b87189cc89414536733e39f0e379"
+    },
+    {
+      "id": "history-duplicate-node-id",
+      "codec": "history",
+      "file": "history/duplicate-node-id.bin",
+      "code": "codec.history.duplicate-node-id",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 460,
+      "sha256": "1292e5a4bdd5142d2969f7614d9f8fd75c61ccdd96a5d783d1e7c939ef6cc23e"
+    },
+    {
+      "id": "history-xz-size-bomb",
+      "codec": "history",
+      "file": "history/xz-size-bomb.bin",
+      "code": "codec.history.snapshot-too-large",
+      "maxMilliseconds": 3000,
+      "description": "XZ snapshot declares 3 MiB against the 2 MiB snapshot limit",
+      "bytes": 674,
+      "sha256": "7633558fbef6c60ccfde24c98d2c45c8b614562b16c347b33498c9f50310c7ab"
+    },
+    {
+      "id": "history-xz-ratio-bomb",
+      "codec": "history",
+      "file": "history/xz-ratio-bomb.bin",
+      "code": "codec.history.snapshot-ratio-exceeded",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 434,
+      "sha256": "724f5cf883d1423d4a2952e84cac2ec0d341a2f1752084b9b8f8639084501253"
+    },
+    {
+      "id": "history-non-utf8-xml",
+      "codec": "history",
+      "file": "history/non-utf8-xml.bin",
+      "code": "codec.history.xml-not-utf8",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 266,
+      "sha256": "3a04f307d0a5ab2bd4b158bb7accf5e1e431510ce988e813bf219d18e869e47c"
+    },
+    {
+      "id": "history-dictionary-too-large",
+      "codec": "history",
+      "file": "history/dictionary-too-large.bin",
+      "code": "codec.history.xz-dictionary-too-large",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 230,
+      "sha256": "bea44df8fa58613a516f1233ee2db60b5cde6f4c8d438df787896065fbf86bc1"
+    },
+    {
+      "id": "history-invalid-xz",
+      "codec": "history",
+      "file": "history/invalid-xz.bin",
+      "code": "codec.history.xz-invalid",
+      "maxMilliseconds": 3000,
+      "description": "",
+      "bytes": 102,
+      "sha256": "dc68eb3ec52d1c281ec409519203351f4470aaa7d23b80304ac3674cf671be35"
+    }
+  ]
+}

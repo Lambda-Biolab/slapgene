@@ -1,0 +1,191 @@
+/*
+ * The primer insertion tools and the editable primer field they decorate.
+ *
+ * The tools are compact cards inside the Add Primer dialog: one field row, the
+ * recognition or feature DNA, a footer with the orientation toggle and the
+ * Insert action. Only the layout and the checkbox target size live here; the
+ * field, hint and error styling is the dialog's shared modal CSS.
+ *
+ * The field section at the end of this file is the only place the decoration
+ * layer is positioned and coloured.
+ */
+.primer-insertion {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+/* Fields keep their content height inside the stretched card; the footer's
+ * auto margin is the only thing that absorbs the extra card height. */
+.primer-insertion > .modal__field {
+  flex: 0 0 auto;
+}
+
+.primer-insertion select,
+.primer-insertion input[type="text"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* The codon pair sits side by side, SnapGene's two compact menus. */
+.primer-insertion__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--og-space-2);
+}
+
+/* One selected value under the field: a recognition sequence or feature DNA. */
+.primer-insertion__value {
+  overflow: hidden;
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A value that is a sentence, not a sequence, wraps rather than losing its end
+ * to an ellipsis: the flank summary explains the insertion and must be readable
+ * in every card width. */
+.primer-insertion__value--sentence {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.primer-insertion__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  cursor: pointer;
+}
+
+/* WCAG 2.2 target size: the native 13x13 checkbox is widened to the token box
+ * while the whole label row stays the clickable surface. */
+.primer-insertion__toggle input[type="checkbox"] {
+  flex: none;
+  width: var(--og-space-9);
+  height: var(--og-space-9);
+  margin: 0;
+}
+
+.primer-insertion__preview {
+  margin: 0;
+}
+
+/* The IUPAC ambiguity warning: information, not a refusal, so it is not an
+ * error message; it keeps the danger colour because the primer is not a
+ * definite A/C/G/T oligo. */
+.primer-insertion__warning {
+  margin: 0;
+  color: var(--og-color-danger);
+  font-size: var(--og-font-size-sm);
+}
+
+/* The toggle and Insert share the card's last row. */
+.primer-insertion__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--og-space-2);
+  margin-top: auto;
+}
+
+.primer-insertion__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.primer-insertion__actions .primary-button {
+  width: auto;
+  margin: 0;
+}
+
+/*
+ * The editable primer field.
+ *
+ * A native textarea keeps every editing behavior; one decoration layer behind it
+ * repeats the sequence with the inserted bases coloured. Both share the exact
+ * same font, padding and line-height, so a base lands on the same column in both,
+ * and the layer's track is translated by the field's own `scrollLeft`.
+ */
+.primer-sequence-field {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+/* The two layers must be measured from the same box: the textarea's border plus
+ * this padding is where its text starts, and the layer is inset by the border. */
+.primer-sequence-row .primer-sequence-field__input,
+.primer-sequence-field__decorations {
+  box-sizing: border-box;
+  padding: var(--og-space-2);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-xs);
+  font-kerning: none;
+  font-variant-ligatures: none;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+
+/* The field keeps the caret, selection and IME control; only its glyphs are
+ * transparent, because the layer behind it paints the coloured ones. */
+.primer-sequence-row .primer-sequence-field__input {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--og-color-text);
+}
+
+/* The decoration layer never takes a click or a hover: the textarea above it
+ * stays the only target. */
+.primer-sequence-field__decorations {
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  overflow: hidden;
+  color: var(--og-color-text);
+  pointer-events: none;
+  user-select: none;
+  white-space: pre;
+}
+
+.primer-sequence-field__track {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* Insertion red: the bases a tool added, and the flank it added with them. */
+.primer-sequence-field__segment--insertion,
+.primer-sequence-field__segment--flank {
+  color: var(--og-color-danger);
+}
+
+/* A recognition motif is a green underline as well as a colour, so the site is
+ * distinguishable from the bases the same tool typed around it. */
+.primer-sequence-field__segment--recognition {
+  color: var(--og-color-success);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* While an input method composes, the layer steps aside so the candidate string
+ * the textarea holds is visible instead of hidden behind the decoration. */
+.primer-sequence-field[data-composing="true"] .primer-sequence-field__decorations {
+  visibility: hidden;
+}
+
+.primer-sequence-field[data-composing="true"] .primer-sequence-field__input {
+  color: var(--og-color-text);
+  -webkit-text-fill-color: currentcolor;
+}

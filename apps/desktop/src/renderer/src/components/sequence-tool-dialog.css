@@ -1,0 +1,24 @@
+/**
+ * CU12c: shared-shell geometry for the non-cloning sequence-tool dialogs.
+ *
+ * PCR, Mutagenesis and Digest use the shared WizardShell chrome without the
+ * four-quadrant cloning workspace. These rules only restore the shell's pointer
+ * target floor and centered workflow tabs under the dialogs' own root classes;
+ * no quadrant grid, step strip or fabricated wizard is added.
+ */
+
+.pcr-dialog .assembly-modal__hint > summary,
+.mutagenesis-dialog .assembly-modal__hint > summary,
+.digest-dialog .assembly-modal__hint > summary {
+  /* Keep the native list-item display so the disclosure marker stays visible;
+   * the line height owns the 24 px vertical target instead of a flex override,
+   * which would remove the marker. */
+  display: list-item;
+  min-height: var(--og-space-9);
+  line-height: var(--og-space-9);
+}
+
+.pcr-dialog .assembly-wizard__tabs {
+  justify-content: center;
+  justify-content: safe center;
+}

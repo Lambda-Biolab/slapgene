@@ -1,0 +1,50 @@
+{
+  "name": "@slapgene/ove-adapter",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "Direct React projection adapter for the pinned SlapGene OVE adapter (R1c read-only mount proof).",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./primer-binding": {
+      "types": "./src/primer-binding.ts",
+      "default": "./src/primer-binding.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "node build.mjs",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "verify": "npm run typecheck && npm run test:unit && npm run build && npm run test:e2e",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@slapgene/core": "file:../core",
+    "zod": "4.6.7",
+    "@slapgene/science": "file:../science"
+  },
+  "peerDependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@types/node": "24.10.1",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "esbuild": "0.25.0",
+    "events": "3.3.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-redux": "8.1.3",
+    "redux": "4.2.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

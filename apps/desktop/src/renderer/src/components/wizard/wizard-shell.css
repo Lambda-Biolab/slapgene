@@ -1,0 +1,382 @@
+/**
+ * Shared cloning-shell geometry (CU03).
+ *
+ * Component-local so the global stylesheet keeps its single writer. Every rule
+ * targets the existing shell classes from the `.assembly-modal` root, so it
+ * outranks the global declarations by specificity and never depends on bundle
+ * order, and no new class is added for a caller to learn. The contract's shell
+ * geometry lives here: the centered workflow tabs and the common ~70/30 main
+ * grid. All metrics and colors come from the canonical tokens; the scoped
+ * module adds proportions only, never a second status or a new action.
+ */
+
+/* The contract centers the workflow tabs. `safe center` keeps the strip
+ * scroll-reachable when the labels overflow a narrow dialog: the safe
+ * alignment falls back to start instead of pushing the leading tabs out of the
+ * scroll area, so the strip still scrolls instead of clipping. The plain
+ * declaration first keeps older engines centered; Chromium honours `safe`. */
+.assembly-modal .assembly-wizard__tabs {
+  justify-content: center;
+  justify-content: safe center;
+}
+
+/* Contract: the left working region is 65-75% of the width, target 70%. The
+ * Product layout's wider config column left the map workspace at ~64%; the
+ * shared shell puts it back at ~70/30 like the Vector and Fragment layouts,
+ * which keeps the right inspector compact (roughly 320-440 px at 1280x800)
+ * with the dominant map upper-left.
+ *
+ * Reason: the guard matches the global compact breakpoint exactly. The global
+ * `@media (max-width: 1099px)` rule collapses every layout to one column, but
+ * an unguarded descendant selector here would outrank it and leave the Product
+ * tab two columns at 960x640. Above 1099 px the ordinary grid applies; at or
+ * below it the global single-column scroll surface wins untouched. */
+@media (min-width: 1100px) {
+  .assembly-modal .assembly-quad--product {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 0.8fr);
+  }
+
+  /* CU11 state closure: every desktop quadrant, including the lower-right
+   * readiness cell, exposes the same vertical scroll route when its content
+   * exceeds the approved row height. The readiness cell keeps its compact
+   * height when the facts fit, but no longer clips Products, Selected product
+   * or diagnostics behind hidden overflow. */
+  .assembly-modal .assembly-quad__cell--readiness {
+    overflow: auto;
+  }
+}
+
+/* Reason: axe `target-size` (serious) flags the "How this step works"
+ * disclosure: its summary inherits the 11 px hint type and boxes under the
+ * 24 px pointer-target floor. Keep the native `list-item` display so the
+ * disclosure marker remains visible; a flex display removes it. The line
+ * height owns the 24 px vertical target, matching the readiness diagnostic
+ * summary floor. The element remains a `<summary>`, so click and keyboard
+ * activation are unchanged and no status copy is added. */
+.assembly-modal .assembly-modal__hint > summary {
+  display: list-item;
+  min-height: var(--og-space-9);
+  line-height: var(--og-space-9);
+}
+
+/* CU11 compact/normal maps: the pinned OVE LinearView gives its row wrapper an
+ * inline `height: calc(height - 36px)` even when the name row is hidden, and
+ * its stylesheet makes that wrapper `overflow: auto`. With every feature and
+ * primer lane present, a Product map's row content (axis, label rows and the
+ * in-feature label) is taller than that reduced wrapper, so the map grew its
+ * own internal vertical scrollbar and clipped the bottom label rows. Let the
+ * wrapper take the row's natural height and stop owning scroll: the dialog's
+ * one scroll surface (the body at compact, the quadrant at desktop) owns it.
+ * The row content fits inside the existing preview canvas at both sizes, so
+ * no label or axis is hidden. `.veRowView` (the Sequence tab's multi-row
+ * scroller) is deliberately untouched. */
+.assembly-modal .static-map-preview__canvas .veLinearView .veRowItemWrapper {
+  height: auto !important;
+  overflow: visible;
+}
+
+/* The shared workspace canvas (the source Map view) hosts the same pinned
+ * LinearView under `.assembly-workspace__canvas`; it needs the same natural
+ * height and no nested scroll in the compact linear-map cell. */
+.assembly-modal .assembly-workspace__canvas .veLinearView .veRowItemWrapper {
+  height: auto !important;
+  overflow: visible;
+}
+
+/* CU11 label duplication on linear maps only: OVE's LinearView draws every
+ * feature twice — once inside its arrow (PointedAnnotation) and once as the
+ * full label above the row (Labels). The full outer labels carry every
+ * annotation identity and stay visible; only the redundant in-arrow copy in
+ * the map's `.veLinearView` is removed, covering both the Product preview and
+ * the source workspace. The Sequence view's `.veRowView` rows keep their
+ * in-feature annotation text; circular maps keep their own label renderer. */
+.assembly-modal .assembly-quad .veLinearView .veRowViewFeaturesContainer text.veLabelText {
+  display: none;
+}
+
+/* VF06C compact reveal: the contextual workbench action and its Back control
+ * exist only in the one-column body-scroll layout; desktop keeps the accepted
+ * VF05 quadrant with both primer rows already visible. */
+.assembly-modal .primer-workbench-reveal,
+.assembly-modal .primer-workbench-back {
+  display: none;
+}
+
+/* Compact: below 1100 px the modal body is the one scroll surface, and the
+ * selected multi-fragment editor revealing itself scrolls it. The workflow tab
+ * strip is the only route between the three workspaces, so it stays pinned to
+ * the top of that surface instead of scrolling out with the hint above it. The
+ * negative offset is the body's own top padding: sticky pins to the content
+ * edge, so without it the padding band would keep showing the content sliding
+ * underneath. The strip already owns a bottom border; the surface background
+ * keeps the moving content from showing through. Desktop keeps the static strip
+ * because there the quadrant grid, not the body, scrolls. */
+@media (max-width: 1099px) {
+  /* The compact sticky tab band is derived from the real tab boxes: the 28 px
+   * workflow tab box (24 px target + one 4 px spacing step) plus the strip's
+   * 1 px bottom border, and the 28 px Product inspector tab box. Both sticky
+   * offsets and the Sequence Focus scroll inset read these values so the band
+   * cannot drift into an overlap or an oversized scroll margin. */
+  .assembly-modal {
+    --assembly-compact-tab-height: calc(var(--og-space-9) + var(--og-space-2));
+    --assembly-compact-workflow-strip-height: calc(var(--assembly-compact-tab-height) + 1px);
+    --assembly-compact-inspector-strip-height: var(--assembly-compact-tab-height);
+    --assembly-compact-sticky-band: calc(
+      var(--assembly-compact-workflow-strip-height) + var(--assembly-compact-inspector-strip-height)
+    );
+  }
+
+  /* The compact wizard takes the full viewport height so the modal covers the
+   * background status bar completely instead of clipping its second row in the
+   * strip below the dialog. */
+  .modal-backdrop .assembly-modal {
+    height: 100vh;
+  }
+
+  /* CU11 state closure: the compact modal body is the one vertical scroll
+   * surface. Quadrant cells size to their content and never clip or own a
+   * nested vertical scrollbar; readiness keeps its natural height instead of
+   * its desktop max-height cap. */
+  .assembly-modal .assembly-quad__cell {
+    overflow: visible;
+    max-height: none;
+  }
+
+  .assembly-modal .modal__body > .assembly-wizard__tabs {
+    position: sticky;
+    top: calc(-1 * var(--og-space-3));
+    z-index: 2;
+    background: var(--og-color-surface);
+  }
+
+  .assembly-modal .assembly-wizard__tab,
+  .assembly-modal .product-inspector .og-tab {
+    height: var(--assembly-compact-tab-height);
+  }
+
+  /* The pinned OVE renderer carries an internal z-index stack of its own; in
+   * this one-scroll layout it must stay under the pinned strip instead of
+   * painting a map label in the strip's band. Isolation confines that stack to
+   * the panel without clipping it or changing any control's box. */
+  .assembly-modal .assembly-wizard__panel {
+    isolation: isolate;
+    /* Let the stacked quadrants take their natural content height inside the
+     * single body scroller; a flex-basis-zero panel would cap dense maps and
+     * clip their tracks behind the remaining body height. */
+    flex: 0 0 auto;
+  }
+
+  /* The Product inspector pins its own Map/Sequence/... strip in this fold.
+   * Sticky offsets are measured from the body's content box, whose padding top
+   * (`--og-space-3`) sits above the rendered workflow strip at the body edge.
+   * Subtract that padding from the real workflow strip height so the inspector
+   * strip starts exactly at the workflow strip's bottom without a shared band
+   * or a gap. */
+  .assembly-modal .product-inspector > .og-tabstrip,
+  .assembly-modal .product-inspector .assembly-workspace__strip {
+    top: calc(var(--assembly-compact-workflow-strip-height) - var(--og-space-3));
+  }
+
+  .assembly-modal .product-inspector .assembly-workspace__strip {
+    position: sticky;
+    z-index: 2;
+    background: var(--og-color-surface);
+  }
+
+  /* The Product map mounts its read-only OVE surface at a readable minimum
+   * canvas height. The compact 300 px DNA cell left that preview ~83 px to
+   * draw in, so the map overflowed its own frame and painted over its caption
+   * (measured at 960x640: preview frame 139 px, content 214 px). The Product
+   * DNA cell now carries the minimum canvas plus its label row, controls and
+   * compact caption. No label, caption or action is hidden, and the enlarged
+   * cell scrolls with the same single body surface. */
+  .assembly-modal .assembly-quad--product > .assembly-quad__cell--dna {
+    min-height: 340px;
+  }
+
+  /* The Product map panel owns a caption below the preview; a fixed DNA cell
+   * height plus the panel's hidden overflow clipped the linear free-end labels,
+   * junction legend and Details disclosure at 960x640. In the compact fold the
+   * cell takes its natural content height, the caption stays visible, and the
+   * one modal body scroller owns any remaining length. The preview stage keeps
+   * a 236 px box (212 px measured canvas plus its 24 px chrome) so the map
+   * remains readable rather than collapsing under natural sizing. */
+  .assembly-modal
+    .assembly-quad--product
+    > .assembly-quad__cell--dna:has(.product-inspector__panel--map) {
+    min-height: 0;
+  }
+
+  .assembly-modal .assembly-quad--product .product-inspector:has(.product-inspector__panel--map) {
+    flex: 0 0 auto;
+    height: auto;
+    max-height: none;
+  }
+
+  .assembly-modal .assembly-quad--product .product-inspector__panel--map {
+    overflow: visible;
+  }
+
+  .assembly-modal .assembly-quad--product .product-inspector__map,
+  .assembly-modal .assembly-quad--product .product-inspector__map > .assembly-preview,
+  .assembly-modal .assembly-quad--product .product-inspector__map > .gibson-preview {
+    flex: 0 0 auto;
+  }
+
+  .assembly-modal
+    .assembly-quad--product
+    .product-inspector__map
+    > .assembly-preview
+    .assembly-preview__stage {
+    flex: 0 0 236px;
+    height: 236px;
+  }
+
+  /* A linear product's measured canvas grows to its real label/ruler height;
+   * the compact stage must grow with it instead of clipping the site legend
+   * summary below the canvas. */
+  .assembly-modal
+    .assembly-quad--product
+    .product-inspector__map
+    > .assembly-preview:has(.static-map-preview--linear)
+    .assembly-preview__stage,
+  .assembly-modal
+    .assembly-quad--product
+    .product-inspector__map
+    > .assembly-preview:has(.assembly-workspace[data-display-style="horizontal"])
+    .assembly-preview__stage {
+    flex: 0 0 auto;
+    height: auto;
+  }
+
+  .assembly-modal
+    .assembly-quad--product
+    .product-inspector__map
+    > .assembly-preview:has(.static-map-preview--linear)
+    .static-map-preview__map-shell {
+    flex: 0 0 auto;
+  }
+
+  .assembly-modal
+    .assembly-quad--product
+    .product-inspector__map
+    > .assembly-preview:has(.assembly-workspace[data-display-style="horizontal"])
+    .assembly-preview__stage
+    > .assembly-workspace {
+    flex: 0 0 auto;
+  }
+
+  /* VF05 closure: the compact single-scroll layout trims non-content chrome
+   * and map height so the primers, preparation controls, readiness and
+   * junction inspection below the map are a short scroll away instead of
+   * several screens down. The map remains fully usable at this floor. */
+  .assembly-modal .assembly-quad {
+    gap: var(--og-space-1);
+  }
+
+  .assembly-modal .assembly-quad__cell {
+    gap: var(--og-space-1);
+    padding: 1px var(--og-space-2);
+  }
+
+  .assembly-modal .assembly-quad__cell--dna {
+    min-height: 192px;
+  }
+
+  .assembly-modal .assembly-quad__cell--dna > .assembly-workspace {
+    min-height: 176px !important;
+  }
+
+  /* VF06C compact linear sources: a linear map row needs the readable ~128 px
+   * canvas floor, not the full circular-map height. Trim only the excess empty
+   * height below a linear map in the Map view so the stacked editor and primer
+   * workbench stay closer without hiding the map, its controls or selection. */
+  .assembly-modal
+    .assembly-quad__cell--dna:has(
+      .assembly-workspace__canvas[data-workspace-view="map"][data-workspace-topology="linear"]
+    ) {
+    min-height: 168px;
+  }
+
+  .assembly-modal
+    .assembly-quad__cell--dna
+    > .assembly-workspace:has(
+      .assembly-workspace__canvas[data-workspace-view="map"][data-workspace-topology="linear"]
+    ) {
+    min-height: 152px !important;
+  }
+
+  /* VF06C compact reveal: the contextual workbench action exists only in the
+   * one-column body-scroll layout; desktop keeps the accepted VF05 quadrant
+   * with both primer rows already visible. */
+  .assembly-modal .primer-workbench-reveal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--og-space-2);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .assembly-modal .primer-workbench-reveal__context {
+    min-width: 0;
+    color: var(--og-color-text-muted);
+    font-size: var(--og-font-size-xs);
+    font-weight: var(--og-font-weight-semibold);
+  }
+
+  .assembly-modal .primer-workbench-reveal__button,
+  .assembly-modal .primer-workbench-back__button {
+    flex: 0 0 auto;
+    min-height: var(--og-space-9);
+    padding: 0 var(--og-space-2);
+    font-size: var(--og-font-size-sm);
+    white-space: normal;
+  }
+
+  .assembly-modal .primer-workbench-back {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .assembly-modal .cloning-config,
+  .assembly-modal .cloning-overview,
+  .assembly-modal .cloning-readiness,
+  .assembly-modal .assembly-quad__cell--readiness > .assembly-quad__cell-content {
+    gap: var(--og-space-1);
+  }
+
+  /* VR03 compact Product task route: the pinned creation footer carries one
+   * native action per off-fold surface. The group stays inline with the
+   * existing footer actions when they fit and wraps only when the row is
+   * genuinely overloaded, so the footer keeps its stable primary/cancel order
+   * and never overlays the body. */
+  .assembly-modal .modal__footer {
+    flex-wrap: wrap;
+  }
+
+  .assembly-modal .compact-workspace-reveal {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--og-space-1) var(--og-space-2);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .assembly-modal .compact-workspace-reveal__button {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    margin: 0;
+    padding: 0 var(--og-space-2);
+    min-height: var(--og-space-9);
+    font-size: var(--og-font-size-sm);
+    white-space: normal;
+  }
+}

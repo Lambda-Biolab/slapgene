@@ -1,0 +1,131 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "products": [
+          {
+            "circular": true,
+            "composition": [
+              {
+                "fragment": 0,
+                "orientation": 1
+              },
+              {
+                "fragment": 1,
+                "orientation": 1
+              }
+            ],
+            "junctions": [
+              {
+                "overhang": "TTGC",
+                "position": 0
+              },
+              {
+                "overhang": "AAGC",
+                "position": 28
+              }
+            ],
+            "residues": "TTGCTTTTGGGGGAAAACCCCGGGGTTTAAGCGGGGCCCC"
+          }
+        ]
+      },
+      "id": "bsai-forward-single-insert",
+      "inputSha256": "a95bbff461b759917604bafe22bdc9058d6e2055c9dc79e4dc06eba16cea8778",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAACCCCGGGGTTTAAGCAGAGACCCCCCCCCCCCCCCCGGTCTCTTTGCTTTTGGGGG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzyme": "BsaI",
+        "insert": {
+          "residues": "GGTCTCTAAGCGGGGCCCCTTGCAGAGACC",
+          "topology": "linear"
+        },
+        "insertOrientation": "forward",
+        "vector": {
+          "residues": "AAAACCCCGGGGTTTAAGCAGAGACCCCCCCCCCCCCCCCGGTCTCTTTGCTTTTGGGGG",
+          "topology": "circular"
+        }
+      }
+    },
+    {
+      "expected": {
+        "products": [
+          {
+            "circular": true,
+            "composition": [
+              {
+                "fragment": 0,
+                "orientation": 1
+              },
+              {
+                "fragment": 1,
+                "orientation": -1
+              }
+            ],
+            "junctions": [
+              {
+                "overhang": "GCTT",
+                "position": 0
+              },
+              {
+                "overhang": "GCAA",
+                "position": 28
+              }
+            ],
+            "residues": "GCTTTTTTGGGGGAAAACCCCGGGGTTTGCAAGGGGCCCC"
+          }
+        ]
+      },
+      "id": "bsai-reverse-single-insert",
+      "inputSha256": "99d2f58f2a3c6479cd84c964f8946e3ef5ac1d83a1f82b1b0737261b1814c3ab",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAACCCCGGGGTTTGCAAAGAGACCCCCCCCCCCCCCCCGGTCTCTGCTTTTTTGGGGG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzyme": "BsaI",
+        "insert": {
+          "residues": "GGTCTCTAAGCGGGGCCCCTTGCAGAGACC",
+          "topology": "linear"
+        },
+        "insertOrientation": "reverse",
+        "vector": {
+          "residues": "AAAACCCCGGGGTTTGCAAAGAGACCCCCCCCCCCCCCCCGGTCTCTGCTTTTTTGGGGG",
+          "topology": "circular"
+        }
+      }
+    }
+  ],
+  "description": "Golden Gate single-fragment assembly: a circular BsaI vector with two outward-facing sites and a linear BsaI insert with two inward-facing sites, forward and reverse insert orientation",
+  "operation": "golden-gate-assembly",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/golden-gate-assembly",
+    "notes": "Regression fixture, not a legacy parity claim. The vector uses a reverse site at 20 and a forward site at 40 (BsaI cuts 15 and 47); the insert uses a forward site at 0 and a reverse site at 24 (cuts 7 and 19). The forward product is the vector arc V[47..60)+V[0..15) followed by the insert piece I[7..19); the reverse case reverse-complements the whole insert molecule before the same cut geometry is applied.",
+    "payloadSha256": "1a9753f80c1da6c9157c21866eebeaee63f90e658530bbbf6a7a632c4da56727",
+    "runtime": {
+      "biopython": "not used",
+      "pydna": "not used",
+      "python": "not used"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

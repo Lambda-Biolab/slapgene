@@ -1,0 +1,41 @@
+name: Feature request
+description: Propose a new capability or a focused improvement.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem and the smallest useful change. Do not disclose security vulnerabilities or private data; see SECURITY.md for private reporting.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or workflow
+      description: What workflow is blocked or inefficient, and who encounters it?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What should SlapGene do, including inputs, outputs and refusal or error behavior?
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Project boundaries
+      description: Explain how this fits the existing Core, Formats, Science, OVE adapter or desktop boundaries, and whether it changes file formats or persistence.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing workarounds, other designs or reasons the feature may not be needed.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: This request does not include confidential or proprietary information.
+          required: true
+        - label: This request is not a vulnerability report; vulnerabilities belong in the private channel described in SECURITY.md.
+          required: true

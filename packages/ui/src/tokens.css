@@ -1,0 +1,198 @@
+/*
+ * SlapGene design tokens as CSS custom properties.
+ *
+ * Authored mirror of `src/tokens.ts`. Do not add a value here that does not
+ * exist in the typed token data: `ui-tokens.test.ts` parses this file, compares
+ * every value and fails on drift. Colour literals are only legal in this file
+ * and in `tokens.ts`.
+ */
+:root {
+  color-scheme: light;
+
+  --og-color-bg: #f4f4f4;
+  --og-color-surface: #fafafa;
+  --og-color-surface-raised: #ffffff;
+  --og-color-surface-hover: #fafafa;
+  --og-color-surface-sunken: #ebebeb;
+  --og-color-surface-grid: #ededed;
+  --og-color-border: #c9c9c9;
+  --og-color-border-subtle: #dedede;
+  --og-color-border-strong: #b0b0b0;
+  --og-color-text: #1f2328;
+  --og-color-text-muted: #62676d;
+  --og-color-text-disabled: #555b62;
+  --og-color-accent: #0a66d8;
+  --og-color-accent-strong: #0857b8;
+  --og-color-accent-soft: #e6f0ff;
+  --og-color-accent-border: #a9c8f4;
+  --og-color-focus: #0a66d8;
+  --og-color-status-bg: #5d6268;
+  --og-color-status-text: #ffffff;
+  --og-color-status-text-muted: #dfe0e1;
+  --og-color-status-text-subtle: rgb(255 255 255 / 45%);
+  --og-color-gel-backdrop: #242424;
+  --og-color-gel-band: #f4f4f4;
+  --og-color-gel-label: #d2d2d2;
+  --og-color-gel-well: #101010;
+  --og-color-status-border: rgb(255 255 255 / 35%);
+  --og-color-warning-bg: #fff7e2;
+  --og-color-warning-border: #e2c98f;
+  --og-color-warning-text: #7a5a13;
+  --og-color-danger: #a21b1b;
+  --og-color-success: #1a7f3c;
+  --og-color-shadow: rgb(15 23 42 / 18%);
+  --og-color-overlay: rgb(15 23 42 / 40%);
+  --og-color-on-accent: #ffffff;
+  --og-color-ove-surface: #ffffff;
+  --og-color-ove-text: #1f2328;
+  --og-color-ove-axis: #62676d;
+  --og-color-ove-grid: #dedede;
+  --og-color-ove-selection: #0095f5;
+  --og-color-ove-caret: #0a66d8;
+
+  --og-space-0: 0px;
+  --og-space-1: 2px;
+  --og-space-2: 4px;
+  --og-space-3: 6px;
+  --og-space-4: 8px;
+  --og-space-5: 10px;
+  --og-space-6: 12px;
+  --og-space-7: 16px;
+  --og-space-8: 20px;
+  --og-space-9: 24px;
+  --og-space-10: 32px;
+  --og-space-11: 40px;
+
+  --og-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+  --og-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --og-font-size-xs: 11px;
+  --og-font-size-sm: 12px;
+  --og-font-size-md: 13px;
+  --og-font-size-lg: 15px;
+  --og-font-size-xl: 18px;
+  --og-font-size-2xl: 22px;
+  --og-line-height-tight: 1.25;
+  --og-line-height-normal: 1.35;
+  --og-line-height-relaxed: 1.5;
+  --og-font-weight-regular: 400;
+  --og-font-weight-medium: 500;
+  --og-font-weight-semibold: 600;
+  --og-font-weight-bold: 700;
+  --og-letter-spacing-label: 0.04em;
+
+  --og-radius-sm: 3px;
+  --og-radius-md: 4px;
+  --og-radius-lg: 6px;
+  --og-radius-pill: 999px;
+
+  /* Document-tab close control: a 24px target inset far enough from the tab's
+   * right border and rounded corner to stay clear of the active indicator. The
+   * tab reserves size + two insets so a label or dirty marker never runs under
+   * it. `primitives.tsx` reads the inset to place the overlaid button. */
+  --og-tab-close-size: 24px;
+  --og-tab-close-inset: 8px;
+  --og-tab-close-reserve: 40px;
+
+  --og-shadow-none: none;
+  --og-shadow-raised: 0 1px 2px var(--og-color-shadow);
+  --og-shadow-overlay: 0 8px 24px var(--og-color-shadow);
+
+  --og-motion-fast: 90ms;
+  --og-motion-base: 140ms;
+  --og-motion-slow: 220ms;
+  --og-easing-standard: cubic-bezier(0.2, 0, 0.2, 1);
+
+  --og-z-base: 0;
+  --og-z-raised: 10;
+  --og-z-dropdown: 100;
+  --og-z-popover: 200;
+  --og-z-modal: 300;
+  --og-z-toast: 400;
+
+  --og-focus-width: 2px;
+  --og-focus-offset: 2px;
+  --og-focus-style: solid;
+  --og-focus-color: var(--og-color-focus);
+
+  --og-opacity-disabled: 0.6;
+  --og-opacity-disabled-icon: 0.75;
+
+  --og-rail-width: 272px;
+  --og-rail-min-width: 200px;
+  --og-rail-max-width: 420px;
+  --og-info-width: 282px;
+  --og-info-min-width: 220px;
+  --og-info-max-width: 460px;
+  --og-splitter-width: 6px;
+  --og-menubar-height: 28px;
+  --og-document-tabs-height: 34px;
+  --og-toolbar-height: 52px;
+  --og-view-tabs-height: 37px;
+  --og-toolstrip-width: 40px;
+  --og-statusbar-height: 26px;
+}
+
+/*
+ * Dark theme. `:root` above stays the light theme and keeps its values; the
+ * `data-theme` attribute on <html> is the only theme authority, so component
+ * stylesheets must never gate colour on the operating-system media query. Every colour token has a
+ * counterpart here (a unit test fails when one is missing), and every contrast
+ * pair is re-verified against these values.
+ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --og-color-bg: #17181a;
+  --og-color-surface: #1e1f22;
+  --og-color-surface-raised: #26282c;
+  --og-color-surface-hover: #32353a;
+  --og-color-surface-sunken: #131416;
+  --og-color-surface-grid: #34373d;
+  --og-color-border: #3d4046;
+  --og-color-border-subtle: #2e3036;
+  --og-color-border-strong: #6e7379;
+  --og-color-text: #e8e9ea;
+  --og-color-text-muted: #a3a7ad;
+  --og-color-text-disabled: #8f959c;
+  --og-color-accent: #6cb0ff;
+  --og-color-accent-strong: #9ccbff;
+  --og-color-accent-soft: #1b2b40;
+  --og-color-accent-border: #46617f;
+  --og-color-focus: #7cc2ff;
+  --og-color-status-bg: #26292e;
+  --og-color-status-text: #f5f6f7;
+  --og-color-status-text-muted: #c9cdd2;
+  --og-color-status-text-subtle: rgb(255 255 255 / 50%);
+  /* The gel tokens are identical to light: a fixed imaging canvas, not chrome. */
+  --og-color-gel-backdrop: #242424;
+  --og-color-gel-band: #f4f4f4;
+  --og-color-gel-label: #d2d2d2;
+  --og-color-gel-well: #101010;
+  --og-color-status-border: rgb(255 255 255 / 30%);
+  --og-color-warning-bg: #3a2f16;
+  --og-color-warning-border: #6e5624;
+  --og-color-warning-text: #f0cd7a;
+  --og-color-danger: #ff8f8f;
+  --og-color-success: #63d69a;
+  --og-color-shadow: rgb(0 0 0 / 55%);
+  --og-color-overlay: rgb(0 0 0 / 60%);
+  --og-color-on-accent: #0b1220;
+  --og-color-ove-surface: #26282c;
+  --og-color-ove-text: #e8e9ea;
+  --og-color-ove-axis: #a3a7ad;
+  --og-color-ove-grid: #34373d;
+  --og-color-ove-selection: #4f83c4;
+  --og-color-ove-caret: #7cc2ff;
+
+  /* Full strength: the text-disabled token is the signal on a dark surface. */
+  --og-opacity-disabled: 1;
+  --og-opacity-disabled-icon: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --og-motion-fast: 0ms;
+    --og-motion-base: 0ms;
+    --og-motion-slow: 0ms;
+  }
+}

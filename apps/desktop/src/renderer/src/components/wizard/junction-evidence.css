@@ -1,0 +1,195 @@
+/**
+ * Scoped presentation for the VF06D oriented Join evidence view and its
+ * in-place Product sequence / Join evidence toggle.
+ *
+ * Component-local so the global stylesheet keeps its single writer. Every
+ * rule is scoped under the junction panel container and every color, type and
+ * spacing value comes from canonical design tokens. The compact geometry wraps
+ * within the lower-left cell instead of opening a nested scroll surface.
+ */
+
+.assembly-junctions .assembly-junction__view-tabs {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  gap: 0;
+  min-width: 0;
+  height: var(--og-space-9);
+  margin: 0;
+  padding: 0;
+}
+
+.assembly-junctions .assembly-junction__view-tabs button {
+  box-sizing: border-box;
+  height: var(--og-space-9);
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-2);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--og-color-text-muted);
+  font: inherit;
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-medium);
+  line-height: var(--og-line-height-tight);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.assembly-junctions .assembly-junction__view-tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+  color: var(--og-color-text);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-junctions .assembly-junction__evidence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-junctions .assembly-junction__evidence-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-junctions .assembly-junction__evidence-summary {
+  margin: 0;
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.assembly-junctions .assembly-junction__evidence-compatible {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 0 var(--og-space-1);
+  border: 1px solid var(--og-color-success);
+  border-radius: var(--og-radius-pill);
+  background: var(--og-color-surface-raised);
+  color: var(--og-color-text);
+  white-space: nowrap;
+}
+
+.assembly-junctions .assembly-junction__evidence-compatible[data-compatible="false"] {
+  border-color: var(--og-color-danger);
+  color: var(--og-color-danger);
+}
+
+.assembly-junctions .assembly-junction__evidence-compatible[data-compatible="unknown"] {
+  border-style: dashed;
+  border-color: var(--og-color-border);
+  color: var(--og-color-text-muted);
+}
+
+.assembly-junctions .assembly-junction__evidence-reason,
+.assembly-junctions .assembly-junction__evidence-fact,
+.assembly-junctions .assembly-junction__evidence-pair-fact,
+.assembly-junctions .assembly-junction__evidence-closure,
+.assembly-junctions .assembly-junction__evidence-caption {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+.assembly-junctions .assembly-junction__evidence-sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.assembly-junctions .assembly-junction__evidence-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--og-space-1) var(--og-space-2);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+}
+
+.assembly-junctions .assembly-junction__evidence-side-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--og-space-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.assembly-junctions .assembly-junction__evidence-part {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-junctions .assembly-junction__evidence-end,
+.assembly-junctions .assembly-junction__evidence-meta,
+.assembly-junctions .assembly-junction__evidence-label {
+  color: var(--og-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.assembly-junctions .assembly-junction__evidence-sequence,
+.assembly-junctions .assembly-junction__evidence-shared {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.assembly-junctions .assembly-junction__evidence-shared {
+  padding: var(--og-space-1) var(--og-space-2);
+  border: 1px solid var(--og-color-success);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-raised);
+}
+
+.assembly-junctions .assembly-junction__evidence-sequence-text {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--og-color-text);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.assembly-junctions .assembly-junction__evidence-details {
+  min-width: 0;
+}
+
+.assembly-junctions .assembly-junction__evidence-details > summary {
+  cursor: pointer;
+  min-height: var(--og-space-9);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-space-9);
+}
+
+.assembly-junctions .assembly-junction__evidence-details > p {
+  margin: var(--og-space-1) 0 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,26 @@
+{
+  "fixture": "multi_record.fasta",
+  "sha256": "1377d81cec87421d8e8ab162bfe9ac995e2f2161682ddb14e88f6110e8b758c8",
+  "byteLength": 332,
+  "authored": true,
+  "generator": "packages/formats/scripts/make-sequence-format-fixtures.mjs",
+  "format": "fasta",
+  "purpose": "Three DNA records; the third uses every ambiguous IUPAC DNA symbol. Exercises multi-record mapping and round-trip equality.",
+  "records": [
+    {
+      "id": "fasta_record_1",
+      "length": 120,
+      "description": "dna primary record"
+    },
+    {
+      "id": "fasta_record_2",
+      "length": 90,
+      "description": "second dna record"
+    },
+    {
+      "id": "fasta_record_3",
+      "length": 15,
+      "description": "ambiguous residues"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+/* VF03: the graphical orientation control used by the Vector config and the
+ * Fragment row editor. Two accessible radio segments with the existing
+ * normalized "+" / "-" callback; only presentation lives here. */
+.orientation-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.orientation-buttons__label {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+  white-space: nowrap;
+}
+
+.orientation-buttons__group {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--og-color-border-strong);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+}
+
+.orientation-buttons__segment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-height: var(--og-space-9);
+  border-left: 1px solid var(--og-color-border-subtle);
+  color: var(--og-color-text-muted);
+  cursor: pointer;
+  font-size: var(--og-font-size-sm);
+  line-height: var(--og-line-height-tight);
+}
+
+.orientation-buttons__segment:first-child {
+  border-left: 0;
+}
+
+.orientation-buttons__segment input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.orientation-buttons__segment:hover {
+  color: var(--og-color-text);
+}
+
+.orientation-buttons__segment[data-selected="true"] {
+  background: var(--og-color-accent-soft);
+  color: var(--og-color-accent);
+}
+
+.orientation-buttons__segment:has(input:focus-visible) {
+  position: relative;
+  z-index: 1;
+  outline: var(--og-focus-width) var(--og-focus-style) var(--og-focus-color);
+  outline-offset: -2px;
+}

@@ -1,0 +1,566 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "pairs": [
+          {
+            "forward": "TGGGTAACGCCAGGGTGCTCCCAGTCACGACGTTG",
+            "gcPercent": 62.857142857142854,
+            "mutationOffset": 16,
+            "reverse": "CAACGTCGTGACTGGGAGCACCCTGGCGTTACCCA",
+            "tmCelsius": 73.51823383553591
+          }
+        ]
+      },
+      "id": "standard-substitution-site-directed",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 60
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "pairs": [
+          {
+            "forward": "AACGCCAGGGTGCTCCCAGTCACGA",
+            "gcPercent": 64.0,
+            "mutationOffset": 11,
+            "reverse": "TCGTGACTGGGAGCACCCTGGCGTT",
+            "tmCelsius": 69.12981721031952
+          }
+        ]
+      },
+      "id": "q5-default-length",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "kit": "q5",
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 60
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "pairs": [
+          {
+            "forward": "TGGGTAACGCCAGGGTGCTCCCAGTCACGACGTTG",
+            "gcPercent": 62.857142857142854,
+            "mutationOffset": 16,
+            "reverse": "CAACGTCGTGACTGGGAGCACCCTGGCGTTACCCA",
+            "tmCelsius": 73.51823383553591
+          }
+        ]
+      },
+      "id": "site-directed-default-length",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "kit": "site_directed",
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 60
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "pairs": [
+          {
+            "forward": "AAGTTGGGTAACGCCAGGGTGCTCCCAGTCACGACGTTGTAA",
+            "gcPercent": 54.761904761904766,
+            "mutationOffset": 20,
+            "reverse": "TTACAACGTCGTGACTGGGAGCACCCTGGCGTTACCCAACTT",
+            "tmCelsius": 73.28207977532958
+          }
+        ]
+      },
+      "id": "explicit-target-length-42",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 60
+          }
+        ],
+        "targetLength": 42
+      }
+    },
+    {
+      "expected": {
+        "pairs": [
+          {
+            "forward": "AACGCCAGGGTGCTCCCAGTCACGA",
+            "gcPercent": 64.0,
+            "mutationOffset": 11,
+            "reverse": "TCGTGACTGGGAGCACCCTGGCGTT",
+            "tmCelsius": 69.12981721031952
+          }
+        ]
+      },
+      "id": "explicit-target-length-clamped-low",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 60
+          }
+        ],
+        "targetLength": 18
+      }
+    },
+    {
+      "expected": {
+        "pairs": [
+          {
+            "forward": "TAAGTTGGGTAACGCCAGGGTGCTCCCAGTCACGACGTTGTAAAA",
+            "gcPercent": 51.11111111111111,
+            "mutationOffset": 21,
+            "reverse": "TTTTACAACGTCGTGACTGGGAGCACCCTGGCGTTACCCAACTTA",
+            "tmCelsius": 72.43466709475518
+          }
+        ]
+      },
+      "id": "explicit-target-length-clamped-high",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 60
+          }
+        ],
+        "targetLength": 60
+      }
+    },
+    {
+      "expected": {
+        "pairs": [
+          {
+            "forward": "CAGGGTTTTCCCAGTCNNKACGTTGTAAAACGACG",
+            "gcPercent": 45.714285714285715,
+            "mutationOffset": 16,
+            "reverse": "CGTCGTTTTACAACGTMNNGACTGGGAAAACCCTG",
+            "tmCelsius": 68.03114449101969
+          }
+        ]
+      },
+      "id": "degenerate-codon-nnk",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "NNK",
+            "position": 70
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "pairs": [
+          {
+            "forward": "GTGCTGCAAGGCGATTAAATTGGGTAACGCCAGGG",
+            "gcPercent": 54.285714285714285,
+            "mutationOffset": 16,
+            "reverse": "CCCTGGCGTTACCCAATTTAATCGCCTTGCAGCAC",
+            "tmCelsius": 69.84052683859306
+          },
+          {
+            "forward": "CTCGGTACCCGGGGATCGTCTAGAGTCGACCTGCA",
+            "gcPercent": 62.857142857142854,
+            "mutationOffset": 16,
+            "reverse": "TGCAGGTCGACTCTAGACGATCCCCGGGTACCGAG",
+            "tmCelsius": 71.81698775660328
+          }
+        ]
+      },
+      "id": "multi-row-pairs",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "AAA",
+            "position": 40
+          },
+          {
+            "bases": "CGT",
+            "position": 120
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "pairs": [
+          {
+            "forward": "TAGCTCAGCTGGCGAAAGGGGG",
+            "gcPercent": 63.63636363636363,
+            "mutationOffset": 2,
+            "reverse": "CCCCCTTTCGCCAGCTGAGCTA",
+            "tmCelsius": 64.38819954031271
+          }
+        ]
+      },
+      "id": "min-flank-relaxed-zero",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "minFlank": 0,
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 2
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-primer-design.flank-too-short",
+        "legacyDetail": "legacy design_mutagenic_primer raised 'Mutation at position 5 has only 5 bp of upstream template; need at least 10 bp'",
+        "reason": "failed"
+      },
+      "id": "min-flank-upstream-refusal",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 5
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-primer-design.flank-too-short",
+        "legacyDetail": "legacy design_mutagenic_primer raised 'Mutation at position 162 has only 5 bp of downstream template; need at least 10 bp'",
+        "reason": "failed"
+      },
+      "id": "min-flank-downstream-refusal",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 162
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-primer-design.mutation-out-of-range",
+        "legacyDetail": "legacy design_mutagenic_primer raised 'Mutation (position 168, length 3) exceeds sequence length 170'",
+        "reason": "failed"
+      },
+      "id": "mutation-exceeds-template-rejection",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 168
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-primer-design.ambiguous-tm",
+        "legacyDetail": "legacy design_mutagenic_primer returned tm=0.0 for the template-annealed span containing N; the 0.0 sentinel is recorded instead of a Tm",
+        "reason": "failed"
+      },
+      "id": "ambiguous-tm-rejection",
+      "inputSha256": "58070bfbcccb1550e8d35bd289562ac8b2487e31f19c093ee051505b371774e6",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTNAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "NNK",
+            "position": 70
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-primer-design.non-codon-row",
+        "legacyDetail": "legacy design_mutagenic_primer designed a 4-base insertion primer ('GGGTAACGCCAGGGTACGTCCAGTCACGACGTTGT'); the document splice that consumes it deletes three bases, so the row is refused",
+        "reason": "failed"
+      },
+      "id": "non-codon-row-rejection",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "ACGT",
+            "position": 60
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-primer-design.no-mutations",
+        "legacyDetail": "legacy design_mutagenic_primers_multi(seq, []) returned [] instead of rejecting",
+        "reason": "failed"
+      },
+      "id": "no-mutations-rejection",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": []
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-primer-design.empty-template",
+        "legacyDetail": "legacy design_mutagenic_primer('', 0, 'GCT') raised 'Mutation (position 0, length 3) exceeds sequence length 0'",
+        "reason": "failed"
+      },
+      "id": "empty-template-rejection",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 0
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-primer-design.unsupported-molecule",
+        "legacyDetail": "legacy design_mutagenic_primers_multi takes a bare residue string and has no molecule field; an RNA template is rejected before any design",
+        "reason": "failed"
+      },
+      "id": "rna-template-rejection",
+      "inputSha256": "f68dd4d3bf1f0f0f25ae6c8e739cc7e6a44a3e107498a1c7bc6c0162ec708424",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "ACGUACGUACGUACGUACGUACGUACGUACGUACGUACGUACGUACGU",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 20
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-primer-design.input-count",
+        "legacyDetail": "legacy design_mutagenic_primers_multi takes exactly one template string; a second sequence input has no meaning for a mutagenic pair",
+        "reason": "failed"
+      },
+      "id": "two-template-inputs-rejection",
+      "inputSha256": "d138cc8de5d0b5a3ef5f789eb9ed8d6ea4b5a5651f9feb4408aefa40821d928a",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 60
+          }
+        ]
+      }
+    }
+  ],
+  "description": "QuikChange-style mutagenic forward/reverse pair per codon row, with the kit primer-length default, the 25-45 bp clamp, and the annealed-duplex Tm",
+  "operation": "mutagenesis-primer-design",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/mutagenesis-primer-design",
+    "notes": "Each row executes legacy design_mutagenic_primers_multi against the original template, so pairs are independent and in request order. The golden tm is the legacy annealed-duplex Tm (the template-annealed span for a degenerate codon) and gcPercent is the legacy 0-1 gc_content fraction multiplied by 100. The 0.0 tm() sentinel for an ambiguous span is recorded as the ambiguous-tm rejection, not as a value. Non-codon rows are rejected by name even though the legacy design accepts them: the document splice that consumes the pair always deletes three bases.",
+    "payloadSha256": "eba3bd76f528a32bc08510ab6122e20316b297ebbacb4b720dd629a251975a01",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

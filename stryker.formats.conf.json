@@ -1,0 +1,51 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "testRunner": "vitest",
+  "plugins": ["@stryker-mutator/vitest-runner", "@stryker-mutator/typescript-checker"],
+  "checkers": ["typescript"],
+  "tsconfigFile": "packages/formats/tsconfig.json",
+  "typescriptChecker": {
+    "prioritizePerformanceOverAccuracy": false
+  },
+  "vitest": {
+    "configFile": "vitest.mutation.formats.config.ts"
+  },
+  "mutate": ["packages/formats/src/snapgene.ts", "packages/formats/src/project.ts"],
+  "coverageAnalysis": "perTest",
+  "reporters": ["clear-text", "progress", "html", "json"],
+  "jsonReporter": {
+    "fileName": "reports/mutation/formats/mutation.json"
+  },
+  "htmlReporter": {
+    "fileName": "reports/mutation/formats/index.html"
+  },
+  "incremental": true,
+  "incrementalFile": "reports/mutation/formats/stryker-incremental.json",
+  "concurrency": 4,
+  "timeoutMS": 120000,
+  "thresholds": {
+    "high": 85,
+    "low": 70,
+    "break": 0
+  },
+  "tempDirName": ".stryker-tmp-formats",
+  "cleanTempDir": true,
+  "ignorePatterns": [
+    ".venv",
+    "node_modules",
+    "evidence",
+    "dist",
+    "build",
+    "mutants",
+    "coverage",
+    "reports",
+    ".stryker-tmp",
+    "test-results",
+    ".opencode",
+    "tests/parity",
+    "docs",
+    "findings",
+    "packaging"
+  ]
+}

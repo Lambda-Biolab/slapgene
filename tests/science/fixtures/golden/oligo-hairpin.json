@@ -1,0 +1,298 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "dgKcal": -0.45678449781456404,
+        "structureFound": true,
+        "tmCelsius": null
+      },
+      "id": "three-base-loop-weak-hairpin",
+      "inputSha256": "3402626ce4567de64af6c096e98481a547ec2349bb6c499c57747dda4e97e48d",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGGAAACCC",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": -1.0413769956260257,
+        "structureFound": true,
+        "tmCelsius": null
+      },
+      "id": "four-base-loop-hairpin",
+      "inputSha256": "83a9aec9716d82fc02837f1a62b206c69d9dc87d76b14a42d0cf0aa4817a5dde",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGGGAAAACCCC",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": -1.823999495626027,
+        "structureFound": true,
+        "tmCelsius": null
+      },
+      "id": "six-base-loop-hairpin",
+      "inputSha256": "09d00b80ee5d69fcc360b5c188ea1d3def3e1466fe7e003be4c56f4c0193f0a4",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGGGAAAAAACCCC",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": -1.5231539956260276,
+        "structureFound": true,
+        "tmCelsius": null
+      },
+      "id": "eight-base-loop-hairpin",
+      "inputSha256": "71b30b246421b4389a4f24b9f4364232c4d38a82b248fa1144fcb878d66bd3d3",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGGGAAAAAAAACCCC",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": -10.885221986871882,
+        "structureFound": true,
+        "tmCelsius": null
+      },
+      "id": "strong-gc-hairpin",
+      "inputSha256": "9926d96bce947b61d9fa419125684fb6f7ebc215c4dd0c89683f1cb1ef7da4df",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCGCGCGCGCGCGCGCGCGC",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": -2.2242759956260234,
+        "structureFound": true,
+        "tmCelsius": null
+      },
+      "id": "gc-rich-mixed-hairpin",
+      "inputSha256": "858e36233fa0b1d36713204680b27edb23d83b16ab53b0513a936efec3de720d",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGGCGGGCCCGCGCCC",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": -0.19994599343748268,
+        "structureFound": true,
+        "tmCelsius": null
+      },
+      "id": "self-complementary-stem-hairpin",
+      "inputSha256": "f2f25b7fca2e4bad618134b7a842345237f8e908f49fce2c02a51ed958d007d0",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GAATTCAAAAGAATTC",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": null,
+        "structureFound": false,
+        "tmCelsius": null
+      },
+      "id": "poly-a-no-structure",
+      "inputSha256": "05578b3c0f55c64f6eb5d29d8a1ba72873efdc4976773de9197a01098b49379b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAAAAAAAAAAAAAAAAA",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": null,
+        "structureFound": false,
+        "tmCelsius": null
+      },
+      "id": "poly-t-no-structure",
+      "inputSha256": "65ddbfebe4592233f6d419a2d538dc2ac398ab14007d7eb4d91fdb1631f4fb99",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTTTTTTTTTTTTTTTTTTT",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.oligo-hairpin.empty-sequence",
+        "legacyDetail": "legacy primers.hairpin('') returned Structure(found=False, tm=0.0, dg=0.0) because _is_acgt refuses an empty string",
+        "reason": "failed"
+      },
+      "id": "empty-sequence-rejection",
+      "inputSha256": "ee09ec7b9443e5016febf5f32e9de84f5678e1777a5034e648a52b10f97f3569",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.oligo-hairpin.non-acgt-base",
+        "legacyDetail": "legacy primers.hairpin('GATTACN') returned Structure(found=False, tm=0.0, dg=0.0): an ambiguity code stands for several oligos, so the wrapper's _is_acgt gate reports the no-structure sentinel; the science contract names the offending base",
+        "reason": "failed"
+      },
+      "id": "degenerate-base-rejection",
+      "inputSha256": "0c89976e874344c174fa0cf79dec99113e54fdeeabfbb30622082ce6759905cb",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GATTACN",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.oligo-hairpin.sequence-too-short",
+        "legacyDetail": "legacy primers.hairpin('AAAAAAAA') returned Structure(found=False, tm=0.0, dg=0.0): 8 bases cannot close a three-pair stem around a three-base loop, so the contract rejects the request by name instead of publishing structureFound=false",
+        "reason": "failed"
+      },
+      "id": "sequence-too-short-rejection",
+      "inputSha256": "3ac147e0b16a3ece8ea6c98a852b3a1d9265cebbaa5b685891019aa818a2e9dd",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAAAAA",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.oligo-hairpin.sequence-too-long",
+        "legacyDetail": "legacy primers.hairpin takes a bare string and has no length cap; the contract caps an oligo at 200 bases and rejects 201",
+        "reason": "failed"
+      },
+      "id": "sequence-too-long-rejection",
+      "inputSha256": "7c740cf47e09c9a03f649a83c235dbe114822b256d0197271a29b359fc61063d",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.oligo-hairpin.input-count",
+        "legacyDetail": "the legacy functions take one bare sequence string, so an input count has no legacy equivalent; the contract requires exactly one DNA oligo",
+        "reason": "failed"
+      },
+      "id": "wrong-input-count-rejection",
+      "inputSha256": "ab2af2f3effac720919a2ce80e1184fee06e64cb5a1d49955b2971ed501f8084",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGTACGT",
+          "strandedness": "single",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGTACGT",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    }
+  ],
+  "description": "Most stable intramolecular DNA hairpin at 50 mM Na+, 37 °C: ΔG in kcal/mol; the two-state Tm is withheld (not validated)",
+  "operation": "oligo-hairpin",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/oligo-hairpin",
+    "notes": "Oracle: primer3-py 2.3.0 (sdist sha256 234fb6e3c9eb0ca537eb30befa03c9880bbb411a4066693ba59d8abcf7c813be) calc_hairpin at the science contract's conditions (50 mM monovalent Na+, no divalent or dNTP, 250 nM strand, 37 C). The legacy primers.hairpin wrapper is executed for every structure case and its structure_found must agree, but its primer3 defaults (1.5 mM divalent, 0.6 mM dNTP, 50 nM strand) would bake a parameter offset into every expected value, so the contract conditions are the recorded oracle. primer3's 0.0 dg/tm sentinel for structure_found=False is normalised to null. The contract publishes dG only for hairpins: the model's internal Eq 11 Tm diverges from primer3 by up to 12.50 C on the corpus, so tmCelsius is recorded as null and the oracle Tm is measured by an offline oligo differential as evidence. primer3 is a derivation-only oracle: the TypeScript model is published SantaLucia & Hicks (2004) stacks plus Table 4 loop initiation and imports no primer3 code.",
+    "payloadSha256": "b066ed163bb0c148a0fccb3dad9d25d855920fbcaa63b028c80d06328a5b3033",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

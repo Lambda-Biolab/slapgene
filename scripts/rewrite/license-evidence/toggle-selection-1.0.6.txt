@@ -1,0 +1,32 @@
+toggle-selection@1.0.6 is distributed under MIT.
+
+Basis: The v1.0.6 tree has no LICENSE file; package.json declares MIT with author sudodoki and contributor Aleksej Shvajka, and README credits @shvaikalesh. The repository gh-pages commit 888650b2 carries the MIT LICENSE with Copyright (c) 2017 sudodoki, reproduced below.
+Evidence sources:
+- package.json at v1.0.6 (MIT, author and contributors): https://raw.githubusercontent.com/sudodoki/toggle-selection/466460c75ca40630d8de940490718247fce79a3e/package.json (sha256 fbde858ede9465c03e5270332090684350327e360760d185b2ed4fc3aff73f15)
+- README.md at v1.0.6 (credit to @shvaikalesh): https://raw.githubusercontent.com/sudodoki/toggle-selection/466460c75ca40630d8de940490718247fce79a3e/README.md (sha256 7479eef62fd8fd10a629b4403172e9db730f0e94cb0e7e1f7a6507d0760f1083)
+- repository gh-pages LICENSE (MIT, Copyright (c) 2017 sudodoki): https://raw.githubusercontent.com/sudodoki/toggle-selection/888650b271ee4937e2baff6a43bee744635601e3/LICENSE (sha256 771e50e27b24269923639e8e0cc650e7187ffeab5726f6a6f47d9ea83865089d)
+Required notice location: THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt).
+
+Contributor credit: Aleksej Shvajka (https://github.com/shvaikalesh), from upstream package.json and README.
+
+MIT License
+
+Copyright (c) 2017 sudodoki <smd.deluzion@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,59 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "residues": "NBDHVKMWSRYACGT"
+      },
+      "id": "iupac-dna-all-ambiguity-codes",
+      "inputSha256": "eb6ea4cf5f41bb41b1f4462ee9933db3eab1b98b5e9b980d1bfeacde366c1318",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTRYSWKMBDHVN",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "residues": "CTGCAGNNNNGAATTC"
+      },
+      "id": "palindromic-site-with-n-run",
+      "inputSha256": "57baee60c522f81c9e6a94be273d75d0f6ec694c1e4d7bc9a65e1124eb1e8333",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GAATTCNNNNCTGCAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    }
+  ],
+  "description": "IUPAC-aware reverse complement of a DNA sequence input",
+  "operation": "reverse-complement",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/reverse-complement",
+    "notes": "Legacy reverse_complement maps U to A and emits DNA; the corpus only covers DNA inputs, matching the core science input contract.",
+    "payloadSha256": "d937cc0feefdf7b0c6d9f390504713015b98ca749601578551011d4ba07c8d49",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

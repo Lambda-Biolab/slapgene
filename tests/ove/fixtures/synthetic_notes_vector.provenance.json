@@ -1,0 +1,27 @@
+{
+  "fixture": "synthetic_notes_vector.dna",
+  "sha256": "5027902bff63fa3029bde7c4f96a0c367ca98caca157f36998fc5a13e1c20312",
+  "byteLength": 2092,
+  "authored": true,
+  "generator": "tests/ove/fixtures/generate_ove_public_fixtures.py",
+  "format": "snapgene-dna",
+  "purpose": "Authored 360 bp circular vector with rich notes metadata and a primer carrying two binding sites for notes rebuild and multi-site primer regressions.",
+  "topology": "circular",
+  "length": 360,
+  "notesUuid": "00000000-0000-4000-8000-000000000001",
+  "primer": "MULTI-F",
+  "bindingSites": [
+    "20-39",
+    "180-199"
+  ],
+  "feature": {
+    "name": "Synthetic marker",
+    "type": "misc_feature",
+    "segments": [
+      {
+        "start": 40,
+        "end": 100
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+ID   EMBLTEST; SV 2; circular; genomic DNA; STD; SYN; 240 BP.
+AC   X00001;
+SV   X00001.2
+DE   R6c-1 EMBL join and qualifier fixture
+OS   synthetic construct
+KW   join; complement.
+CC   Authored for the OpenGene formats tests.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..240
+FT                   /organism="synthetic construct"
+FT                   /mol_type="genomic DNA"
+FT   CDS             join(1..30,61..90)
+FT                   /note="alpha"
+FT                   /gene="g1"
+FT                   /note="beta"
+FT   CDS             complement(join(31..60,91..120))
+FT                   /label="reverse join"
+FT                   /product="p1"
+FT   misc_feature    complement(150..170)
+FT                   /note="reverse single"
+FT   misc_feature    join(230..240,1..10)
+FT                   /note="wrap forward"
+FT   misc_feature    complement(join(231..240,1..5))
+FT                   /note="wrap reverse"
+XX
+SQ   Sequence 240 BP;
+     atgcgtacgt tagcgatcat gcgtacgtta gcgatcatgc gtacgttagc gatcatgcgt        60
+     acgttagcga tcatgcgtac gttagcgatc atgcgtacgt tagcgatcat gcgtacgtta       120
+     gcgatcatgc gtacgttagc gatcatgcgt acgttagcga tcatgcgtac gttagcgatc       180
+     atgcgtacgt tagcgatcat gcgtacgtta gcgatcatgc gtacgttagc gatcatgcgt       240
+//
+ID   EMBLTEST2; SV 1; linear; genomic DNA; STD; PLN; 40 BP.
+AC   X00002;
+DE   Second EMBL record for multi-record mapping
+OS   synthetic construct
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   misc_feature    complement(1..10)
+FT                   /note="second record reverse"
+XX
+SQ   Sequence 40 BP;
+     atgcgtacgt tagcgatcat gcgtacgtta gcgatcatgc                              40
+//

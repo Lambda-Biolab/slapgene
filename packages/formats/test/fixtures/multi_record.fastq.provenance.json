@@ -1,0 +1,22 @@
+{
+  "fixture": "multi_record.fastq",
+  "sha256": "a9d0a864870c926c335dc2697a9de976446d469aba52cdbf7e16d83afc81f983",
+  "byteLength": 303,
+  "authored": true,
+  "generator": "packages/formats/scripts/make-sequence-format-fixtures.mjs",
+  "format": "fastq",
+  "purpose": "Two Phred+33 records; the first quality string spans the full 33..126 range (! to ~). The second has an explicit plus-line identifier.",
+  "phredOffset": 33,
+  "records": [
+    {
+      "id": "fastq_record_1",
+      "length": 60,
+      "quality": "! + 58 I + ~"
+    },
+    {
+      "id": "fastq_record_2",
+      "length": 45,
+      "quality": "45 x #"
+    }
+  ]
+}

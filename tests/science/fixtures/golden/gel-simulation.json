@@ -1,0 +1,1361 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.0,
+            "size": 8000,
+            "topology": "linear"
+          },
+          {
+            "position": 1.0,
+            "size": 500,
+            "topology": "linear"
+          }
+        ],
+        "ladder": null,
+        "topology": "linear"
+      },
+      "id": "linear-0.8-large-and-small",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [
+          8000,
+          500
+        ],
+        "topology": "linear"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.0,
+            "size": 3000,
+            "topology": "linear"
+          },
+          {
+            "position": 0.29289009293368634,
+            "size": 1500,
+            "topology": "linear"
+          },
+          {
+            "position": 0.5857801858673727,
+            "size": 750,
+            "topology": "linear"
+          },
+          {
+            "position": 1.0,
+            "size": 250,
+            "topology": "linear"
+          }
+        ],
+        "ladder": null,
+        "topology": "linear"
+      },
+      "id": "linear-1.0-four-fragments",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 1.0,
+        "fragmentSizes": [
+          3000,
+          1500,
+          750,
+          250
+        ],
+        "topology": "linear"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.0,
+            "size": 3000,
+            "topology": "linear"
+          },
+          {
+            "position": 0.1610895511135275,
+            "size": 1500,
+            "topology": "linear"
+          },
+          {
+            "position": 0.322179102227055,
+            "size": 750,
+            "topology": "linear"
+          },
+          {
+            "position": 0.5775000000000001,
+            "size": 250,
+            "topology": "linear"
+          }
+        ],
+        "ladder": null,
+        "topology": "linear"
+      },
+      "id": "linear-2.0-four-fragments",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 2.0,
+        "fragmentSizes": [
+          3000,
+          1500,
+          750,
+          250
+        ],
+        "topology": "linear"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.0,
+            "size": 8000,
+            "topology": "supercoiled"
+          },
+          {
+            "position": 1.0,
+            "size": 500,
+            "topology": "supercoiled"
+          }
+        ],
+        "ladder": null,
+        "topology": "supercoiled"
+      },
+      "id": "supercoiled-0.8-large-and-small",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [
+          8000,
+          500
+        ],
+        "topology": "supercoiled"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.0,
+            "size": 6000,
+            "topology": "supercoiled"
+          },
+          {
+            "position": 0.44398574012278785,
+            "size": 1000,
+            "topology": "supercoiled"
+          },
+          {
+            "position": 0.7875000000000001,
+            "size": 250,
+            "topology": "supercoiled"
+          }
+        ],
+        "ladder": null,
+        "topology": "supercoiled"
+      },
+      "id": "supercoiled-1.5-three-fragments",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 1.5,
+        "fragmentSizes": [
+          6000,
+          1000,
+          250
+        ],
+        "topology": "supercoiled"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.0,
+            "size": 1000,
+            "topology": "linear"
+          }
+        ],
+        "ladder": null,
+        "topology": "linear"
+      },
+      "id": "single-band",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [
+          1000
+        ],
+        "topology": "linear"
+      }
+    },
+    {
+      "expected": {
+        "bands": [],
+        "ladder": null,
+        "topology": "linear"
+      },
+      "id": "empty-fragments",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [],
+        "topology": "linear"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.2818186636285867,
+            "size": 5000,
+            "topology": "linear"
+          },
+          {
+            "position": 0.9361813363714131,
+            "size": 1000,
+            "topology": "linear"
+          }
+        ],
+        "ladder": {
+          "bands": [
+            {
+              "position": 0.0,
+              "size": 10000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.09072534548565313,
+              "size": 8000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.20769065888816735,
+              "size": 6000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.2818186636285867,
+              "size": 5000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.37254400911423985,
+              "size": 4000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.48950932251675405,
+              "size": 3000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.6543626727428266,
+              "size": 2000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.7713279861453408,
+              "size": 1500,
+              "topology": "linear"
+            },
+            {
+              "position": 0.9361813363714131,
+              "size": 1000,
+              "topology": "linear"
+            },
+            {
+              "position": 1.0,
+              "size": 500,
+              "topology": "linear"
+            }
+          ],
+          "name": "1 kb DNA Ladder"
+        },
+        "topology": "linear"
+      },
+      "id": "ladder-1kb",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [
+          5000,
+          1000
+        ],
+        "ladder": {
+          "name": "1 kb DNA Ladder",
+          "sizes": [
+            10000,
+            8000,
+            6000,
+            5000,
+            4000,
+            3000,
+            2000,
+            1500,
+            1000,
+            500
+          ]
+        },
+        "topology": "linear"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.24094932484023113,
+            "size": 4000,
+            "topology": "linear"
+          },
+          {
+            "position": 0.6232200145120756,
+            "size": 700,
+            "topology": "linear"
+          }
+        ],
+        "ladder": {
+          "bands": [
+            {
+              "position": 0.0,
+              "size": 12000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.019083468076337626,
+              "size": 11000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.03998704225908643,
+              "size": 10000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.0630948714490812,
+              "size": 9000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.08892722669557508,
+              "size": 8000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.11821353564161893,
+              "size": 7000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.15202209814465603,
+              "size": 6000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.19200914040374248,
+              "size": 5000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.24094932484023113,
+              "size": 4000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.30404419628931206,
+              "size": 3000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.3929714229848872,
+              "size": 2000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.4351627202512196,
+              "size": 1650,
+              "topology": "linear"
+            },
+            {
+              "position": 0.5449935211295432,
+              "size": 1000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.5806374209294622,
+              "size": 850,
+              "topology": "linear"
+            },
+            {
+              "position": 0.6394734881350276,
+              "size": 650,
+              "topology": "linear"
+            },
+            {
+              "position": 0.6970156192741993,
+              "size": 500,
+              "topology": "linear"
+            },
+            {
+              "position": 0.7459558037106879,
+              "size": 400,
+              "topology": "linear"
+            },
+            {
+              "position": 0.8090506751597689,
+              "size": 300,
+              "topology": "linear"
+            },
+            {
+              "position": 0.897977901855344,
+              "size": 200,
+              "topology": "linear"
+            },
+            {
+              "position": 1.0,
+              "size": 100,
+              "topology": "linear"
+            }
+          ],
+          "name": "1 kb Plus DNA Ladder"
+        },
+        "topology": "linear"
+      },
+      "id": "ladder-1kb-plus",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 1.0,
+        "fragmentSizes": [
+          4000,
+          700
+        ],
+        "ladder": {
+          "name": "1 kb Plus DNA Ladder",
+          "sizes": [
+            12000,
+            11000,
+            10000,
+            9000,
+            8000,
+            7000,
+            6000,
+            5000,
+            4000,
+            3000,
+            2000,
+            1650,
+            1000,
+            850,
+            650,
+            500,
+            400,
+            300,
+            200,
+            100
+          ]
+        },
+        "topology": "linear"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.19540180512235375,
+            "size": 600,
+            "topology": "linear"
+          },
+          {
+            "position": 0.4296842406723316,
+            "size": 200,
+            "topology": "linear"
+          }
+        ],
+        "ladder": {
+          "bands": [
+            {
+              "position": 0.0,
+              "size": 1500,
+              "topology": "linear"
+            },
+            {
+              "position": 0.08646667622230957,
+              "size": 1000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.10893512890004423,
+              "size": 900,
+              "topology": "linear"
+            },
+            {
+              "position": 0.13405272201699464,
+              "size": 800,
+              "topology": "linear"
+            },
+            {
+              "position": 0.16252870049378781,
+              "size": 700,
+              "topology": "linear"
+            },
+            {
+              "position": 0.19540180512235375,
+              "size": 600,
+              "topology": "linear"
+            },
+            {
+              "position": 0.23428243554997805,
+              "size": 500,
+              "topology": "linear"
+            },
+            {
+              "position": 0.28186848134466314,
+              "size": 400,
+              "topology": "linear"
+            },
+            {
+              "position": 0.34321756445002205,
+              "size": 300,
+              "topology": "linear"
+            },
+            {
+              "position": 0.4296842406723316,
+              "size": 200,
+              "topology": "linear"
+            },
+            {
+              "position": 0.5775000000000001,
+              "size": 100,
+              "topology": "linear"
+            }
+          ],
+          "name": "100 bp DNA Ladder"
+        },
+        "topology": "linear"
+      },
+      "id": "ladder-100bp",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 2.0,
+        "fragmentSizes": [
+          600,
+          200
+        ],
+        "ladder": {
+          "name": "100 bp DNA Ladder",
+          "sizes": [
+            1500,
+            1000,
+            900,
+            800,
+            700,
+            600,
+            500,
+            400,
+            300,
+            200,
+            100
+          ]
+        },
+        "topology": "linear"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.17470589032288047,
+            "size": 300,
+            "topology": "supercoiled"
+          }
+        ],
+        "ladder": {
+          "bands": [
+            {
+              "position": 0.0,
+              "size": 500,
+              "topology": "linear"
+            },
+            {
+              "position": 0.03603402381653175,
+              "size": 450,
+              "topology": "linear"
+            },
+            {
+              "position": 0.07631663524384429,
+              "size": 400,
+              "topology": "linear"
+            },
+            {
+              "position": 0.12198529348877268,
+              "size": 350,
+              "topology": "linear"
+            },
+            {
+              "position": 0.17470589032288047,
+              "size": 300,
+              "topology": "linear"
+            },
+            {
+              "position": 0.23706112158538525,
+              "size": 250,
+              "topology": "linear"
+            },
+            {
+              "position": 0.3133777568292295,
+              "size": 200,
+              "topology": "linear"
+            },
+            {
+              "position": 0.4117670119082657,
+              "size": 150,
+              "topology": "linear"
+            },
+            {
+              "position": 0.5504388784146148,
+              "size": 100,
+              "topology": "linear"
+            },
+            {
+              "position": 0.7875000000000001,
+              "size": 50,
+              "topology": "linear"
+            }
+          ],
+          "name": "50 bp DNA Ladder"
+        },
+        "topology": "supercoiled"
+      },
+      "id": "ladder-50bp-supercoiled",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 1.5,
+        "fragmentSizes": [
+          300
+        ],
+        "ladder": {
+          "name": "50 bp DNA Ladder",
+          "sizes": [
+            500,
+            450,
+            400,
+            350,
+            300,
+            250,
+            200,
+            150,
+            100,
+            50
+          ]
+        },
+        "topology": "supercoiled"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.3573557718033024,
+            "size": 5000,
+            "topology": "linear"
+          },
+          {
+            "position": 0.8945667581929578,
+            "size": 500,
+            "topology": "linear"
+          }
+        ],
+        "ladder": {
+          "bands": [
+            {
+              "position": 0.0,
+              "size": 23130,
+              "topology": "linear"
+            },
+            {
+              "position": 0.2096783811615813,
+              "size": 9416,
+              "topology": "linear"
+            },
+            {
+              "position": 0.29410713998240323,
+              "size": 6557,
+              "topology": "linear"
+            },
+            {
+              "position": 0.38925746478650564,
+              "size": 4361,
+              "topology": "linear"
+            },
+            {
+              "position": 0.5363049356703254,
+              "size": 2322,
+              "topology": "linear"
+            },
+            {
+              "position": 0.5680049322767021,
+              "size": 2027,
+              "topology": "linear"
+            },
+            {
+              "position": 0.8664657351742644,
+              "size": 564,
+              "topology": "linear"
+            },
+            {
+              "position": 1.0,
+              "size": 125,
+              "topology": "linear"
+            }
+          ],
+          "name": "Lambda DNA/HindIII"
+        },
+        "topology": "linear"
+      },
+      "id": "ladder-lambda-hindiii",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [
+          5000,
+          500
+        ],
+        "ladder": {
+          "name": "Lambda DNA/HindIII",
+          "sizes": [
+            23130,
+            9416,
+            6557,
+            4361,
+            2322,
+            2027,
+            564,
+            125
+          ]
+        },
+        "topology": "linear"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.2852851606123356,
+            "size": 2000,
+            "topology": "linear"
+          },
+          {
+            "position": 0.8759494124290532,
+            "size": 300,
+            "topology": "linear"
+          }
+        ],
+        "ladder": {
+          "bands": [
+            {
+              "position": 0.0,
+              "size": 5000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.5010950535374452,
+              "size": 1000,
+              "topology": "linear"
+            },
+            {
+              "position": 1.0,
+              "size": 100,
+              "topology": "linear"
+            }
+          ],
+          "name": "Custom demo ladder"
+        },
+        "topology": "linear"
+      },
+      "id": "caller-supplied-ladder",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [
+          2000,
+          300
+        ],
+        "ladder": {
+          "name": "Custom demo ladder",
+          "sizes": [
+            5000,
+            1000,
+            100
+          ]
+        },
+        "topology": "linear"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.0,
+            "size": 3000,
+            "topology": "linear"
+          },
+          {
+            "position": 0.2649957983685733,
+            "size": 1500,
+            "topology": "linear"
+          },
+          {
+            "position": 0.5299915967371466,
+            "size": 750,
+            "topology": "linear"
+          },
+          {
+            "position": 0.95,
+            "size": 250,
+            "topology": "linear"
+          }
+        ],
+        "ladder": null,
+        "topology": "linear"
+      },
+      "id": "tae-linear-1.0-four-fragments",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 1.0,
+        "buffer": "TAE",
+        "fragmentSizes": [
+          3000,
+          1500,
+          750,
+          250
+        ],
+        "topology": "linear"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.2549787909020546,
+            "size": 5000,
+            "topology": "linear"
+          },
+          {
+            "position": 0.8470212090979452,
+            "size": 1000,
+            "topology": "linear"
+          }
+        ],
+        "ladder": {
+          "bands": [
+            {
+              "position": 0.0,
+              "size": 10000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.0820848363917814,
+              "size": 8000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.1879105961369133,
+              "size": 6000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.2549787909020546,
+              "size": 5000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.33706362729383604,
+              "size": 4000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.44288938703896796,
+              "size": 3000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.5920424181958907,
+              "size": 2000,
+              "topology": "linear"
+            },
+            {
+              "position": 0.6978681779410225,
+              "size": 1500,
+              "topology": "linear"
+            },
+            {
+              "position": 0.8470212090979452,
+              "size": 1000,
+              "topology": "linear"
+            },
+            {
+              "position": 1.0,
+              "size": 500,
+              "topology": "linear"
+            }
+          ],
+          "name": "1 kb DNA Ladder"
+        },
+        "topology": "linear"
+      },
+      "id": "tae-ladder-1kb",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "buffer": "TAE",
+        "fragmentSizes": [
+          5000,
+          1000
+        ],
+        "ladder": {
+          "name": "1 kb DNA Ladder",
+          "sizes": [
+            10000,
+            8000,
+            6000,
+            5000,
+            4000,
+            3000,
+            2000,
+            1500,
+            1000,
+            500
+          ]
+        },
+        "topology": "linear"
+      }
+    },
+    {
+      "expected": {
+        "bands": [
+          {
+            "position": 0.0,
+            "size": 6000,
+            "topology": "supercoiled"
+          },
+          {
+            "position": 0.40170138392061755,
+            "size": 1000,
+            "topology": "supercoiled"
+          },
+          {
+            "position": 0.7124999999999999,
+            "size": 250,
+            "topology": "supercoiled"
+          }
+        ],
+        "ladder": null,
+        "topology": "supercoiled"
+      },
+      "id": "tae-supercoiled-1.5-three-fragments",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 1.5,
+        "buffer": "TAE",
+        "fragmentSizes": [
+          6000,
+          1000,
+          250
+        ],
+        "topology": "supercoiled"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gel.invalid-fragment-size",
+        "legacyDetail": "legacy band_positions([1000, 0]) returned [Band(size=1000, position=0.0, topology=<BandTopology.LINEAR: 'linear'>)]; the legacy model silently drops a non-positive size",
+        "reason": "failed"
+      },
+      "id": "invalid-fragment-nonpositive",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [
+          1000,
+          0
+        ],
+        "topology": "linear"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gel.invalid-fragment-size",
+        "legacyDetail": "legacy band_positions([1000.5]) returned [Band(size=1000.5, position=0.0, topology=<BandTopology.LINEAR: 'linear'>)]; the legacy model accepts a fractional base-pair size",
+        "reason": "failed"
+      },
+      "id": "invalid-fragment-noninteger",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [
+          1000.5
+        ],
+        "topology": "linear"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gel.invalid-ladder-size",
+        "legacyDetail": "legacy band_positions([500, 0, 100], (100, 500)) returned [Band(size=500, position=0.36665453471872916, topology=<BandTopology.LINEAR: 'linear'>), Band(size=100, position=1.0, topology=<BandTopology.LINEAR: 'linear'>)]; the zero ladder band is dropped",
+        "reason": "failed"
+      },
+      "id": "invalid-ladder-size",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [
+          1000
+        ],
+        "ladder": {
+          "name": "Broken ladder",
+          "sizes": [
+            500,
+            0,
+            100
+          ]
+        },
+        "topology": "linear"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gel.agarose-out-of-range",
+        "legacyDetail": "legacy band_positions([2000, 250], agarose_pct=2.5) returned [Band(size=2000, position=0.0, topology=<BandTopology.LINEAR: 'linear'>), Band(size=250, position=0.5775000000000001, topology=<BandTopology.LINEAR: 'linear'>)]; the legacy multiplier clamps at 0.55 above 2.0 %",
+        "reason": "failed"
+      },
+      "id": "agarose-out-of-range",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 2.5,
+        "fragmentSizes": [
+          2000,
+          250
+        ],
+        "topology": "linear"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gel.unknown-topology",
+        "legacyDetail": "legacy band_positions([2000, 250], topology=CIRCULAR) returned [Band(size=2000, position=0.0, topology=<BandTopology.CIRCULAR: 'circular'>), Band(size=250, position=1.0, topology=<BandTopology.CIRCULAR: 'circular'>)]; the contract declares only linear and supercoiled",
+        "reason": "failed"
+      },
+      "id": "unknown-topology",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [
+          2000,
+          250
+        ],
+        "topology": "circular"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gel.empty-ladder",
+        "legacyDetail": "legacy band_positions([], size_range=(1000, 1000)) returned []; an empty ladder lane renders no bands instead of being rejected",
+        "reason": "failed"
+      },
+      "id": "empty-ladder",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [
+          1000
+        ],
+        "ladder": {
+          "name": "Empty ladder",
+          "sizes": []
+        },
+        "topology": "linear"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gel.unknown-buffer",
+        "legacyDetail": "legacy band_positions([2000, 250], buffer='tbe') returned [Band(size=2000, position=0.0, topology=<BandTopology.LINEAR: 'linear'>), Band(size=250, position=1.0, topology=<BandTopology.LINEAR: 'linear'>)]; buffer.upper() folds any case into TBE, while the contract accepts only the exact uppercase TBE and TAE",
+        "reason": "failed"
+      },
+      "id": "unknown-buffer-lowercase",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "buffer": "tbe",
+        "fragmentSizes": [
+          2000,
+          250
+        ],
+        "topology": "linear"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gel.input-count",
+        "legacyDetail": "legacy band_positions has no sequence-input concept and reads fragment sizes only; the frozen science envelope supplies two placeholder sequences, which this operation rejects instead of ignoring the extra input",
+        "reason": "failed"
+      },
+      "id": "placeholder-input-count",
+      "inputSha256": "55aef4b732d9cb53ccb38e4152790446c7b8c36d25b64bddf278c764a7792ff1",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "agarosePercent": 0.8,
+        "fragmentSizes": [
+          1000
+        ],
+        "topology": "linear"
+      }
+    }
+  ],
+  "description": "Log-linear agarose-gel band positions for fragment sizes with an optional shared-scale ladder and an optional TBE or TAE buffer",
+  "operation": "gel-simulation",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/gel-simulation",
+    "notes": "Expected positions execute legacy band_positions with an explicit shared size_range computed like the shared gel range rule (union of fragment and ladder sizes), agarose_pct, the legacy topology enum and the case's buffer (TBE when the parameter is omitted, TAE where the fixture records it). Quirks are reproduced, not smoothed: hi <= lo returns 0.0 so a single band sits at the well, the buffer factor (TBE 1.05, TAE 0.95) is applied before the [0, 1] clamp, topology is only a label and does not change migration, and ladder bands are always linear. The legacy model silently drops non-positive sizes, accepts fractional sizes and clamps agarose outside 0.5-2.0; the contract rejects those by name instead. The legacy buffer comparison also folds any case and maps every non-TBE string to TAE (buffer.upper() == 'TBE' else 0.95), so 'tbe' and 'MOPS' silently become known buffers there; the contract accepts only the exact uppercase TBE and TAE and rejects anything else by name. The five shipped ladder definitions are the open-fact set in the public ladder table: factual band lengths, no vendor marker library or vendor file is imported. Gel simulation is size-based, so each case carries one empty linear DNA placeholder input because the frozen core envelope requires at least one sequence input; the handler never reads it.",
+    "payloadSha256": "3cdaf49c231fdd521d1614983d377d89d329ad96824f54befad553a0c0f652e9",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

@@ -1,0 +1,30 @@
+/*
+ * CU11 pointer opt-in for the static map preview.
+ *
+ * Scoped to `.static-map-preview--markers`, which the preview renders only when
+ * the host supplied its marker-open action and an identified marker actually
+ * resolved a token in the current mounted preview. Every other static preview
+ * keeps its shipped behavior: `.static-map-preview__canvas` (styles.css) is
+ * passive, and the fork's own `.veCircularView { pointer-events: initial }`
+ * applies exactly as it did before this file existed.
+ *
+ * In an opted-in preview the passiveness is made real for both map shapes and
+ * then re-enabled on exactly the nodes the adapter minted a token for. The
+ * adapter appends one opaque `og-map-marker--…` token class only to a marker
+ * layer the host explicitly identified (`StaticMapMarker.id` through
+ * `StaticMapPreview.onMarkerSelect`), scoped to the mounted preview, so the
+ * marker group / row block and the caret elements inside it are the only
+ * pointer targets; every other pixel of the canvas falls through untouched.
+ *
+ * The token prefix is owned by `packages/ove-adapter/src/marker-activation.ts`.
+ */
+.static-map-preview--markers .static-map-preview__canvas .veCircularView,
+.static-map-preview--markers .static-map-preview__canvas .veLinearView {
+  pointer-events: none;
+}
+
+.static-map-preview--markers .static-map-preview__canvas [class*="og-map-marker--"],
+.static-map-preview--markers .static-map-preview__canvas [class*="og-map-marker--"] * {
+  pointer-events: auto;
+  cursor: pointer;
+}

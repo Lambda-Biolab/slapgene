@@ -1,0 +1,29 @@
+change-emitter@0.1.6 is distributed under MIT.
+
+Basis: The exact 0.1.6 tree has no LICENSE file and the README has no license section. The only upstream license grant is package.json ("license": "MIT") with author Andrew Clark; MIT terms accompany that grant.
+Evidence sources:
+- package.json at 0.1.6 commit (MIT and author): https://raw.githubusercontent.com/acdlite/change-emitter/8b6198fc863929441c1210e95350700641d571b4/package.json (sha256 530fa6fdbdd373ef30e6a59ba84cc5f5986e5daa75af5618414af51e1924f5f1)
+- README.md at 0.1.6 commit (no license section): https://raw.githubusercontent.com/acdlite/change-emitter/8b6198fc863929441c1210e95350700641d571b4/README.md (sha256 10e20c53ae6a5a65b0e919df3848b8eddb10a1c81126127e3f36abc058b42149)
+Required notice location: THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt).
+
+Author: Andrew Clark <acdlite@me.com> (upstream package.json; no copyright line is published upstream).
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

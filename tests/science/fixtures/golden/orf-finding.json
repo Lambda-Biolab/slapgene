@@ -1,0 +1,294 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "orfs": [
+          {
+            "end": 12,
+            "start": 3,
+            "strand": 1
+          },
+          {
+            "end": 27,
+            "start": 15,
+            "strand": 1
+          },
+          {
+            "end": 17,
+            "start": 8,
+            "strand": -1
+          }
+        ]
+      },
+      "id": "two-forward-orfs",
+      "inputSha256": "fc5a7232e6dc62a81de3fcc8973d160f38f9d93d784404f5c231b833cc9aa114",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCCATGGCCTAAGCCATGAAACCCTGA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 1,
+        "minAminoAcids": 2,
+        "requireStart": true
+      }
+    },
+    {
+      "expected": {
+        "orfs": [
+          {
+            "end": 12,
+            "start": 0,
+            "strand": 1
+          },
+          {
+            "end": 30,
+            "start": 18,
+            "strand": -1
+          }
+        ]
+      },
+      "id": "forward-and-reverse-strand-orfs",
+      "inputSha256": "66f839465a9e3b9bcadb7aaeb939ed427d9c5033e25c37408911690c82274865",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGGCCGCCTAATTTTTTCTAAGCAGCCAT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 1,
+        "minAminoAcids": 2,
+        "requireStart": true
+      }
+    },
+    {
+      "expected": {
+        "orfs": [
+          {
+            "end": 24,
+            "start": 12,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "minimum-length-filters-short-orfs",
+      "inputSha256": "4f22e935a60110056cefbad323287a0312caa59fb9b10d8401c76db90a2c4fc0",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGAAATAGCCCATGAAACCCTAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 1,
+        "minAminoAcids": 3,
+        "requireStart": true
+      }
+    },
+    {
+      "expected": {
+        "orfs": [
+          {
+            "end": 12,
+            "start": 0,
+            "strand": 1
+          },
+          {
+            "end": 27,
+            "start": 18,
+            "strand": 1
+          },
+          {
+            "end": 25,
+            "start": 16,
+            "strand": -1
+          }
+        ]
+      },
+      "id": "vertebrate-mitochondrial-table-2-orfs",
+      "inputSha256": "0899d56933e0b245698a5230c134cbeb5ef790a42e90c536675b7e15490d30f7",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GTGAAACCCAGATTTTTTATGAAATAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 2,
+        "minAminoAcids": 2,
+        "requireStart": true
+      }
+    },
+    {
+      "expected": {
+        "orfs": [
+          {
+            "end": 12,
+            "start": 0,
+            "strand": 1
+          },
+          {
+            "end": 7,
+            "start": 1,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "stop-to-stop-without-start-codon",
+      "inputSha256": "ec42be29ef445396be571f68888ee05a3211b99ba537cc2a0f706043008582e1",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TAAATGAAATAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 1,
+        "minAminoAcids": 1,
+        "requireStart": false
+      }
+    },
+    {
+      "expected": {
+        "orfs": [
+          {
+            "end": 12,
+            "start": 0,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "mold-mitochondrial-table-4-orfs",
+      "inputSha256": "5843d242a509afa3bb51ac1816aa1fea6074987404a970b4cac21e3886dafdfa",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATATGAAAATAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 4,
+        "minAminoAcids": 2,
+        "requireStart": true
+      }
+    },
+    {
+      "expected": {
+        "orfs": [
+          {
+            "end": 9,
+            "start": 0,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "bacterial-table-11-orfs",
+      "inputSha256": "a8be819ee136ae4490f64189c1a663f363c9318e96c60a435a8ead31f5052c3e",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GTGAAATAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 11,
+        "minAminoAcids": 2,
+        "requireStart": true
+      }
+    },
+    {
+      "expected": {
+        "orfs": [
+          {
+            "end": 12,
+            "start": 0,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "cephalodiscid-table-33-orfs",
+      "inputSha256": "7a2ed974f7cca316ae8eca82d716be402a93934cf305364d04df3e9cda91bf6b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "CTGTAATGATAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 33,
+        "minAminoAcids": 2,
+        "requireStart": true
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.orf.unsupported-codon-table",
+        "legacyDetail": "NCBI leaves genetic code 7 unassigned (defined ids are 1-6, 9-16 and 21-33); the legacy find_orfs_stranded('ATGAAATAG', min_aa=1, codon_table=7, require_start=True) has no Biopython table, so the new engine must refuse the id by name",
+        "reason": "failed"
+      },
+      "id": "unassigned-codon-table-rejection",
+      "inputSha256": "b85e423008d8990daa931cbd545cc1b5d32582a2504eecf08095e0b52b0e4b82",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGAAATAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 7,
+        "minAminoAcids": 1,
+        "requireStart": true
+      }
+    }
+  ],
+  "description": "ORF finding on both strands with min length and start-codon policy",
+  "operation": "orf-finding",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/orf-finding",
+    "notes": "Legacy find_orfs_stranded returns forward-strand ORFs first, then reverse-strand ORFs in reverse-complement scan order. Order is part of the expected value. Start and stop sets for tables other than 1 come from Biopython CodonTable (table 1 keeps the legacy ATG-only start set); the table 4, 11 and 33 cases record additional codes, and the gap-id case records an id NCBI leaves unassigned that the new engine must reject by name.",
+    "payloadSha256": "99e67108d1da79d28da3c87f5e1045b0b826b57e96ac00a065e23a69d1ada8c0",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

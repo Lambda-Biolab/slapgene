@@ -1,0 +1,31 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+build/
+coverage/
+reports/
+.stryker-tmp/
+mutants/
+.venv/
+web/
+
+# Generated code: the enzyme catalogue is produced from its pinned source by
+# tests/rewrite/science/regenerate_enzyme_catalog.py, which compares bytes. A
+# formatter that rewrites it makes the generator report it stale.
+**/*.generated.ts
+
+# Generated artefacts: hashes and captured data, not code to format
+docs/rewrite/*.json
+docs/rewrite/inventory/
+tests/rewrite/science/fixtures/
+tests/parity/baselines/
+tests/parity/golden/
+findings/
+package-lock.json
+
+# Vendored shims stay byte-identical to upstream: reformatting them moves the
+# `@ts-expect-error` directives that pin their untyped JavaScript imports.
+**/vendor/
+
+# Qt translation files are XML despite the extension
+src/opengene/i18n/

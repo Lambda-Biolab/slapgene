@@ -1,0 +1,61 @@
+/**
+ * Golden Gate Settings dialog styles.
+ *
+ * Scoped to the dialog's own prefix so the shared modal shell and other
+ * dialogs keep their existing look. The enzyme grid wraps on narrow windows
+ * without stretching the modal beyond its content.
+ */
+.modal.golden-gate-settings-dialog {
+  width: min(92vw, 520px);
+}
+
+.golden-gate-settings-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.golden-gate-settings-dialog__body > .modal__field {
+  flex: 0 0 auto;
+}
+
+.golden-gate-settings-dialog__enzymes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--og-color-border);
+  border-radius: 6px;
+}
+
+.golden-gate-settings-dialog__enzymes legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.golden-gate-settings-dialog__enzyme {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.golden-gate-settings-dialog__choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.golden-gate-settings-dialog__default {
+  margin: 0;
+}
+
+.golden-gate-settings-dialog__default select {
+  max-width: 220px;
+}
+
+.golden-gate-settings-dialog__status {
+  margin: 0;
+  font-size: 0.85rem;
+}

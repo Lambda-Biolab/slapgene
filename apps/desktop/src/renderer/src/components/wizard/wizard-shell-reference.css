@@ -1,0 +1,114 @@
+/**
+ * Three-step reference shells: the restored 70/30 by 65/35 workspace grid and
+ * lower-right creation.
+ *
+ * Scoped to `.assembly-modal--reference`, which WizardShell derives from the
+ * explicit `lowerRightCreation` opt-in and a three-tab strip, so other
+ * consumers keep their external footer and existing layout. Every metric uses
+ * canonical tokens.
+ */
+
+.assembly-modal.assembly-modal--reference .assembly-quad__cell--readiness > .modal__footer {
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--og-space-1) var(--og-space-2);
+  min-width: 0;
+  padding: var(--og-space-2) 0 0;
+  background: var(--og-color-surface);
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+.assembly-modal.assembly-modal--reference
+  .assembly-quad__cell--readiness
+  > .modal__footer
+  > :not(button) {
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.assembly-modal.assembly-modal--reference
+  .assembly-quad__cell--readiness
+  > .modal__footer
+  > button {
+  flex: 0 0 auto;
+}
+
+@media (min-width: 1100px) {
+  /* The nominal grid stays 70/30 by 65/35. The lower row's minimum is its own
+   * content height, so a reaction overview, Golden Gate preparation or
+   * readiness/create block that needs more than 35% grows the lower row and
+   * shrinks the map row instead of clipping inside a nested cell scrollbar. */
+  .assembly-modal.assembly-modal--reference .assembly-quad {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    grid-template-rows: minmax(0, 65fr) minmax(min-content, 35fr);
+  }
+
+  /* D10: allow two copy confirmations and the scientific notice to remain
+   * visible together. Larger displays keep the normal 65% map allocation. */
+  .assembly-modal.assembly-modal--reference .assembly-quad--fragments:has(.primer-pair__status) {
+    grid-template-rows: minmax(0, 1fr) max(35%, 260px);
+  }
+
+  /* Pending/unassigned workbenches fit in the approved 30% lower region;
+   * keep the extra height for configured rows with feedback. The content-aware
+   * minimum keeps the restriction reaction overview inside the same shared
+   * row rule instead of clipping it to a fixed 30%. */
+  .assembly-modal.assembly-modal--reference .assembly-quad--fragments:not(:has(.primer-row__meta)) {
+    grid-template-rows: minmax(0, 7fr) minmax(min-content, 3fr);
+  }
+
+  .assembly-modal.assembly-modal--reference
+    .assembly-quad--product:has(.assembly-junction__detail) {
+    grid-template-rows: minmax(0, 1fr) max(35%, 248px);
+  }
+
+  /* The readiness cell keeps its own scroll route above the creation footer so
+   * long options or readiness facts never overlap it. */
+  .assembly-modal.assembly-modal--reference
+    .assembly-quad__cell--readiness
+    > .assembly-quad__cell-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--og-space-2);
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .assembly-modal.assembly-modal--reference .assembly-quad__cell--readiness {
+    align-self: stretch;
+    max-height: none;
+    overflow: hidden;
+  }
+}
+
+.assembly-modal--reference .gibson-readiness,
+.assembly-modal--reference .cloning-readiness {
+  padding: var(--og-space-2);
+  text-align: center;
+  border-radius: var(--og-radius-sm);
+  border: 1px solid var(--og-color-border-subtle);
+}
+
+.assembly-modal--reference .gibson-readiness[data-phase="blocked"],
+.assembly-modal--reference .cloning-readiness[data-state="pending"] {
+  background: var(--og-color-warning-bg);
+  border-color: var(--og-color-warning-border);
+}
+
+.assembly-modal--reference .gibson-readiness[data-phase="ready"],
+.assembly-modal--reference .cloning-readiness[data-state="ready"] {
+  background: color-mix(in srgb, var(--og-color-success) 10%, var(--og-color-surface));
+  border-color: var(--og-color-success);
+}
+
+.assembly-modal--reference .gibson-readiness__action {
+  justify-content: center;
+}
+
+.assembly-modal--reference .gibson-readiness__diagnostic[open] {
+  text-align: left;
+}

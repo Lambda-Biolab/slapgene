@@ -1,0 +1,35 @@
+app-id: io.github.lambda_biolab.SlapGene
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '25.08'
+command: slapgene
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --filesystem=home
+  - --filesystem=/tmp
+  - --talk-name=org.freedesktop.portal.Desktop
+modules:
+  - name: slapgene
+    buildsystem: simple
+    build-commands:
+      - install -d /app/opt/slapgene /app/bin /app/share/applications /app/share/mime/packages
+      - cp -a payload/. /app/opt/slapgene/
+      - chmod 0755 /app/opt/slapgene
+      - rm -f /app/opt/slapgene/chrome-sandbox
+      - install -Dm755 slapgene /app/bin/slapgene
+      - install -m 0644 desktop /app/share/applications/io.github.lambda_biolab.SlapGene.desktop
+      - install -m 0644 mime /app/share/mime/packages/io.github.lambda_biolab.SlapGene.xml
+      - for size in 16 32 48 64 128 256 512; do install -Dm0644 "icons/icon-${size}.png" "/app/share/icons/hicolor/${size}x${size}/apps/io.github.lambda_biolab.SlapGene.png"; done
+      - install -Dm0644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.lambda_biolab.SlapGene.svg
+    sources:
+      - type: dir
+        path: ../../dist/package/flatpak-source
+      - type: script
+        dest-filename: slapgene
+        commands:
+          - exec zypak-wrapper /app/opt/slapgene/slapgene "$@"

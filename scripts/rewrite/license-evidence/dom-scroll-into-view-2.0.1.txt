@@ -1,0 +1,30 @@
+dom-scroll-into-view@2.0.1 is distributed under MIT.
+
+Basis: The 2.0.1 tree has no LICENSE file; its README states the package is released under the MIT license and package.json declares MIT with author yiminghe@gmail.com.
+Evidence sources:
+- README.md at 2.0.1 (License section): https://raw.githubusercontent.com/yiminghe/dom-scroll-into-view/3bfbf509dfdc210fef24174a649584bc5cdf0617/README.md (sha256 c3effbe7f6e3508fe4ccbc69656aa986bbe299a4e7cf0aacb3ec6ede12bfb95f)
+- package.json at 2.0.1 (MIT and author): https://raw.githubusercontent.com/yiminghe/dom-scroll-into-view/3bfbf509dfdc210fef24174a649584bc5cdf0617/package.json (sha256 ba507aeec5d5feedbbacaf9f9d034417300ff604205be2aaf0b29c58919dcbd1)
+Required notice location: THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt).
+
+Author: yiminghe@gmail.com (upstream package.json; no copyright line is published upstream).
+Upstream README License section: dom-scroll-into-view is released under the MIT license.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,51 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expectedError": {
+        "code": "science.crispr.off-target-scan-unavailable",
+        "legacyDetail": "cas-offinder not on PATH. Install via Bioconda: `conda install -c bioconda cas-offinder`",
+        "reason": "failed"
+      },
+      "id": "off-target-scan-unavailable",
+      "inputSha256": "4bde7717d18ae2ee4b041deccd762b9f5ab4e7c82b15e86e14b302e570e5cb94",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "guideLength": 20,
+        "guides": [
+          "ACGTACGTACGTACGTACGT"
+        ],
+        "maxMismatches": 4,
+        "pam": "NGG"
+      }
+    }
+  ],
+  "description": "Reference-genome off-target search (explicitly unsupported: requires Cas-OFFinder)",
+  "operation": "crispr-off-target-scan",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/crispr-off-target-scan",
+    "notes": "Cas-OFFinder is not installed in this derivation environment. The golden records the legacy scan_off_targets FileNotFoundError verbatim where the binary is absent; no off-target count, genome scan or mismatch table is fabricated.",
+    "payloadSha256": "bebbc4ebc2360e868c179c24ca7b528f9b95126f1e4fd094e22d491819becef9",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

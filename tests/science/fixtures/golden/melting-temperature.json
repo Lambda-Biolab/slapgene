@@ -1,0 +1,125 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "celsius": 53.74168832803355
+      },
+      "id": "m13-forward-primer",
+      "inputSha256": "b1c6149eb42fc1220f695490169a6df473fec4d0c7544d242b9f92f68e81b190",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GTAAAACGACGGCCAGT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "naMillimolar": 50.0,
+        "oligoNanomolar": 250.0
+      }
+    },
+    {
+      "expected": {
+        "celsius": 48.1362518415105
+      },
+      "id": "m13-reverse-primer",
+      "inputSha256": "b52cf0182cfc563defe1b3dbd8c9b4176a10aad9dd7272ed82db54c855b3df49",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "CAGGAAACAGCTATGAC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "naMillimolar": 50.0,
+        "oligoNanomolar": 250.0
+      }
+    },
+    {
+      "expected": {
+        "celsius": 78.1785615260793
+      },
+      "id": "gc-rich-primer",
+      "inputSha256": "4243f1c8d4c31f7fddffe72671e73cca988458bd2d3e4eda47665d4f66b3a7d6",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCGCGCGCGCGCGCGCGC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "naMillimolar": 50.0,
+        "oligoNanomolar": 250.0
+      }
+    },
+    {
+      "expected": {
+        "celsius": 54.45452466813367
+      },
+      "id": "sodium-and-oligo-concentration-change",
+      "inputSha256": "b1c6149eb42fc1220f695490169a6df473fec4d0c7544d242b9f92f68e81b190",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GTAAAACGACGGCCAGT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "naMillimolar": 100.0,
+        "oligoNanomolar": 50.0
+      }
+    },
+    {
+      "expected": {
+        "celsius": -158.88260299761032
+      },
+      "id": "two-base-oligo",
+      "inputSha256": "2782ad2a2967cdeff76364c789157094797628143ff93193d7ff2a9bde98c96b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "naMillimolar": 50.0,
+        "oligoNanomolar": 250.0
+      }
+    }
+  ],
+  "description": "Nearest-neighbor primer melting temperature (SantaLucia 2004)",
+  "operation": "melting-temperature",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/melting-temperature",
+    "notes": "Biopython Tm_NN, DNA_NN4 table, Na=50 mM, oligo=250 nM, dnac2=0. The legacy 0.0 sentinel for non-ACGT input is deliberately not a golden; the new contract must reject it with a diagnostic instead.",
+    "payloadSha256": "1dc8626676df9d83d1d47864ed13c91a492d871578c3635b63e2a086301877fe",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

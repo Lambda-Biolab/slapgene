@@ -1,0 +1,81 @@
+{
+  "name": "slapgene",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "11.8.0",
+      "onFail": "error"
+    }
+  },
+  "engines": {
+    "node": ">=24.13.1",
+    "npm": ">=11.8.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "web/ove/packages/bio-parsers",
+    "web/ove/packages/file-utils",
+    "web/ove/packages/ove",
+    "web/ove/packages/range-utils",
+    "web/ove/packages/sequence-utils",
+    "web/ove/packages/ui"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "dev": "npm run start --workspace @slapgene/desktop",
+    "build": "npm run build --workspace @slapgene/desktop",
+    "package": "npm run package:all --workspace @slapgene/desktop",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test",
+    "check:core": "tsc -p packages/core/tsconfig.json --noEmit && vitest run --root packages/core",
+    "formats:check": "npm run check -w @slapgene/formats",
+    "formats:build": "npm run build -w @slapgene/formats",
+    "desktop:check": "npm run check -w @slapgene/desktop",
+    "desktop:build": "npm run build -w @slapgene/desktop",
+    "desktop:e2e": "npm run test:e2e -w @slapgene/desktop",
+    "desktop:package": "npm run package -w @slapgene/desktop",
+    "desktop:package:all": "npm run package:all -w @slapgene/desktop",
+    "desktop:package:deb": "npm run package:deb -w @slapgene/desktop",
+    "desktop:package:rpm": "npm run package:rpm -w @slapgene/desktop",
+    "desktop:package:appimage": "npm run package:appimage -w @slapgene/desktop",
+    "desktop:package:flatpak": "npm run package:flatpak -w @slapgene/desktop",
+    "desktop:package:dmg": "npm run package:dmg -w @slapgene/desktop",
+    "desktop:package:windows": "npm run package:windows -w @slapgene/desktop",
+    "science:check": "npm run check -w @slapgene/science",
+    "lint": "node scripts/lint.mjs",
+    "lint:fix": "node scripts/lint.mjs --fix",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "coverage:changed": "node scripts/coverage/changed-files.mjs",
+    "mutate": "stryker run",
+    "mutate:report": "stryker run --reporters html,json,clear-text",
+    "format:check": "prettier --check \"**/*.{ts,tsx,mts,js,mjs,cjs,css}\"",
+    "format:write": "prettier --write \"**/*.{ts,tsx,mts,js,mjs,cjs,css}\"",
+    "mutate:science": "stryker run stryker.science.conf.json",
+    "mutate:formats": "stryker run stryker.formats.conf.json",
+    "mutate:core": "stryker run stryker.core.conf.json",
+    "mutate:ops-a": "stryker run stryker.ops-a.conf.json",
+    "mutate:ops-b": "stryker run stryker.ops-b.conf.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/typescript-checker": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@types/node": "24.10.1",
+    "@vitest/coverage-v8": "4.1.12",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-sonarjs": "4.2.2",
+    "fast-check": "4.10.2",
+    "globals": "17.14.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.73.0",
+    "vitest": "4.1.12"
+  }
+}

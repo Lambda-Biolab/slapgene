@@ -1,0 +1,92 @@
+# Contributing
+
+## Development setup
+
+Use Node.js `24.13.1` and npm `11.8.0`. OVE's inherited Blueprint 3 peer range
+does not declare React 18 compatibility, so the reproducible npm install uses
+the documented legacy-peer setting. It does not change the locked versions.
+
+```sh
+npm ci --legacy-peer-deps
+make check
+make vendor-check
+make assets-check
+make build
+```
+
+`make e2e` builds the application and runs the full Electron suite. On a headless
+Linux host it uses Xvfb when available. A successful build is not proof of
+native installation or runtime behavior on another platform. See
+[`DEVELOPMENT.md`](./DEVELOPMENT.md) for the full command reference and packaging
+limits.
+
+## Making changes
+
+- Keep the application working through the existing Core, Formats, Science and
+  OVE adapter boundaries. Do not redesign persistence or introduce another
+  native format. See [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+- Add or update behavioral tests for changed save/open, recovery, History,
+  editor, identity, security or packaging behavior. Do not weaken assertions or
+  skip existing tests to make a change pass.
+- `.sdna` is the native project extension. Preserve the serialized
+  `opengene-project` wire identifier unless a separately reviewed compatibility
+  change is approved. Rejecting legacy `.opengene` paths is intentional.
+- Treat input files, project containers and renderer IPC payloads as untrusted
+  input. Keep privileged file and process operations in the Electron main
+  process behind named channels and the existing sender checks.
+- The OVE source is vendored under `web/ove/` at an exact recorded upstream
+  revision. Update its public upstream revision, source manifest and file hashes
+  together. Do not add a submodule, private source URL or dependency on Yarn.
+- Keep unrelated OpenGene history, private evidence and local files out of
+  SlapGene commits. Do not add proprietary code, assets or research data.
+- Avoid dependency upgrades unless required for a documented security or
+  compatibility fix. Review the lockfile diff and the resulting audit. Report
+  vulnerabilities privately as described in [`SECURITY.md`](./SECURITY.md).
+- Update [`CHANGELOG.md`](./CHANGELOG.md) for non-trivial user-visible changes.
+  Keep status and evidence records current where the change belongs to a
+  tracked programme.
+
+## Pull requests
+
+Use short-lived branches and focused pull requests against `main`. Include the
+tested revision, relevant commands and any platform gaps. Do not claim that
+queued CI, cross-platform compilation or artifact inspection is a native launch
+or installation test.
+
+Pull request checks use one required `validate` job: a docs-only change runs
+whitespace and local Markdown link checks without installing dependencies; code
+changes run affected workspace checks, or the full `make check` gate when the
+change is broad, plus mapped Electron smoke and Linux package verification when
+packaging inputs change. A pull request labelled `ci:comprehensive`, a push to
+`main`, or a manual dispatch runs the explicit comprehensive gate and the
+native OS package matrix. The matrix validates and builds installables on
+Ubuntu (portable archive, `.deb`, RPM and AppImage), Windows (portable ZIP and
+NSIS installer) and macOS (DMG) and uploads short-lived workflow artifacts. The
+Ubuntu job installs RPM tooling and verifies a SHA-256-pinned official AppImage
+tool before use. A hosted build, content check or checksum is not native install
+or launch qualification.
+
+Contributors may optionally install the local pre-commit hooks documented in
+[`.pre-commit-config.yaml`](./.pre-commit-config.yaml). They require Python
+`pre-commit`, but the product build and tests do not require Python or `uv`.
+
+## Community and security
+
+Read [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) for participation and
+confidential reporting expectations. Do not disclose vulnerability details in a
+public issue, pull request or discussion; use the private channel in
+[`SECURITY.md`](./SECURITY.md).
+
+## Releases and distribution
+
+Only maintainers with explicit owner authorization may create a release tag or
+publish a release. The [`Release`](./.github/workflows/release.yml) workflow is
+manual and nonpublishing by default: its preflight requires the comprehensive
+gate and all four platform package entries from `main` CI, then native Ubuntu,
+Windows and macOS jobs build and verify installables, including Debian `.deb`,
+RPM and AppImage packages from the Ubuntu job. A private candidate workflow
+artifact carries the eight packaged artifacts plus licence and notice files,
+SBOMs and a checksum-verified `SHA256SUMS`; it is not a release. Draft creation is a
+separate opt-in that requires an existing tag at the validated commit and the
+configured `release-draft` environment. Do not treat a successful workflow
+artifact or draft as a published release.

@@ -1,0 +1,435 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "cai": 1.0
+      },
+      "id": "uniform-single-codon",
+      "inputSha256": "d11ed660e11191869ae39de1d22f08de1dd7ae0af83ad1c1a07809b4462bffda",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "AAA": 0.5,
+            "AAC": 0.5,
+            "AAG": 0.5,
+            "AAT": 0.5,
+            "ACA": 0.25,
+            "ACC": 0.25,
+            "ACG": 0.25,
+            "ACT": 0.25,
+            "AGA": 0.16666666666666666,
+            "AGC": 0.16666666666666666,
+            "AGG": 0.16666666666666666,
+            "AGT": 0.16666666666666666,
+            "ATA": 0.3333333333333333,
+            "ATC": 0.3333333333333333,
+            "ATG": 1.0,
+            "ATT": 0.3333333333333333,
+            "CAA": 0.5,
+            "CAC": 0.5,
+            "CAG": 0.5,
+            "CAT": 0.5,
+            "CCA": 0.25,
+            "CCC": 0.25,
+            "CCG": 0.25,
+            "CCT": 0.25,
+            "CGA": 0.16666666666666666,
+            "CGC": 0.16666666666666666,
+            "CGG": 0.16666666666666666,
+            "CGT": 0.16666666666666666,
+            "CTA": 0.16666666666666666,
+            "CTC": 0.16666666666666666,
+            "CTG": 0.16666666666666666,
+            "CTT": 0.16666666666666666,
+            "GAA": 0.5,
+            "GAC": 0.5,
+            "GAG": 0.5,
+            "GAT": 0.5,
+            "GCA": 0.25,
+            "GCC": 0.25,
+            "GCG": 0.25,
+            "GCT": 0.25,
+            "GGA": 0.25,
+            "GGC": 0.25,
+            "GGG": 0.25,
+            "GGT": 0.25,
+            "GTA": 0.25,
+            "GTC": 0.25,
+            "GTG": 0.25,
+            "GTT": 0.25,
+            "TAA": 0.3333333333333333,
+            "TAC": 0.5,
+            "TAG": 0.3333333333333333,
+            "TAT": 0.5,
+            "TCA": 0.16666666666666666,
+            "TCC": 0.16666666666666666,
+            "TCG": 0.16666666666666666,
+            "TCT": 0.16666666666666666,
+            "TGA": 0.3333333333333333,
+            "TGC": 0.5,
+            "TGG": 1.0,
+            "TGT": 0.5,
+            "TTA": 0.16666666666666666,
+            "TTC": 0.5,
+            "TTG": 0.16666666666666666,
+            "TTT": 0.5
+          },
+          "name": "uniform"
+        }
+      }
+    },
+    {
+      "expected": {
+        "cai": 1.0
+      },
+      "id": "uniform-stop-stripped",
+      "inputSha256": "aa61b3a42a64d9672e5ff913160235f8a45f14267c2897120f3d57dec5d78cb4",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGGCTGGTTAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "AAA": 0.5,
+            "AAC": 0.5,
+            "AAG": 0.5,
+            "AAT": 0.5,
+            "ACA": 0.25,
+            "ACC": 0.25,
+            "ACG": 0.25,
+            "ACT": 0.25,
+            "AGA": 0.16666666666666666,
+            "AGC": 0.16666666666666666,
+            "AGG": 0.16666666666666666,
+            "AGT": 0.16666666666666666,
+            "ATA": 0.3333333333333333,
+            "ATC": 0.3333333333333333,
+            "ATG": 1.0,
+            "ATT": 0.3333333333333333,
+            "CAA": 0.5,
+            "CAC": 0.5,
+            "CAG": 0.5,
+            "CAT": 0.5,
+            "CCA": 0.25,
+            "CCC": 0.25,
+            "CCG": 0.25,
+            "CCT": 0.25,
+            "CGA": 0.16666666666666666,
+            "CGC": 0.16666666666666666,
+            "CGG": 0.16666666666666666,
+            "CGT": 0.16666666666666666,
+            "CTA": 0.16666666666666666,
+            "CTC": 0.16666666666666666,
+            "CTG": 0.16666666666666666,
+            "CTT": 0.16666666666666666,
+            "GAA": 0.5,
+            "GAC": 0.5,
+            "GAG": 0.5,
+            "GAT": 0.5,
+            "GCA": 0.25,
+            "GCC": 0.25,
+            "GCG": 0.25,
+            "GCT": 0.25,
+            "GGA": 0.25,
+            "GGC": 0.25,
+            "GGG": 0.25,
+            "GGT": 0.25,
+            "GTA": 0.25,
+            "GTC": 0.25,
+            "GTG": 0.25,
+            "GTT": 0.25,
+            "TAA": 0.3333333333333333,
+            "TAC": 0.5,
+            "TAG": 0.3333333333333333,
+            "TAT": 0.5,
+            "TCA": 0.16666666666666666,
+            "TCC": 0.16666666666666666,
+            "TCG": 0.16666666666666666,
+            "TCT": 0.16666666666666666,
+            "TGA": 0.3333333333333333,
+            "TGC": 0.5,
+            "TGG": 1.0,
+            "TGT": 0.5,
+            "TTA": 0.16666666666666666,
+            "TTC": 0.5,
+            "TTG": 0.16666666666666666,
+            "TTT": 0.5
+          },
+          "name": "uniform"
+        }
+      }
+    },
+    {
+      "expected": {
+        "cai": 1.0
+      },
+      "id": "synthetic-preferred-codons",
+      "inputSha256": "aa61b3a42a64d9672e5ff913160235f8a45f14267c2897120f3d57dec5d78cb4",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGGCTGGTTAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "ATG": 1.0,
+            "GCA": 0.1,
+            "GCC": 0.2,
+            "GCG": 0.0,
+            "GCT": 0.7,
+            "GGA": 0.2,
+            "GGC": 0.3,
+            "GGG": 0.1,
+            "GGT": 0.4,
+            "TAA": 0.6,
+            "TAG": 0.3,
+            "TGA": 0.1
+          },
+          "name": "synthetic"
+        }
+      }
+    },
+    {
+      "expected": {
+        "cai": 0.41491326668312173
+      },
+      "id": "synthetic-nonpreferred-codons",
+      "inputSha256": "b8206ebf87fda7e0fa83190157d21777a4d1e0f066f640dc5414cc391d84abe8",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGGCCGGGTAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "ATG": 1.0,
+            "GCA": 0.1,
+            "GCC": 0.2,
+            "GCG": 0.0,
+            "GCT": 0.7,
+            "GGA": 0.2,
+            "GGC": 0.3,
+            "GGG": 0.1,
+            "GGT": 0.4,
+            "TAA": 0.6,
+            "TAG": 0.3,
+            "TGA": 0.1
+          },
+          "name": "synthetic"
+        }
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.codon-usage.empty-table",
+        "legacyDetail": "legacy codon_adaptation_index('ATG', empty table) returned 0.0; the service does not validate an empty supplied table",
+        "reason": "failed"
+      },
+      "id": "empty-table",
+      "inputSha256": "d11ed660e11191869ae39de1d22f08de1dd7ae0af83ad1c1a07809b4462bffda",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {},
+          "name": "empty"
+        }
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.codon-usage.ambiguous-codon",
+        "legacyDetail": "legacy codon_adaptation_index('ATGGCNNNNAAA', uniform) returned 0.0; GCN and NNN are IUPAC-degenerate codons",
+        "reason": "failed"
+      },
+      "id": "ambiguous-codons",
+      "inputSha256": "fda0b4a36b1e86f9550fa07ee1b5fc131431cbd9e98cf2247cfce85e20c6f57f",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGGCNNNNAAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "AAA": 0.5,
+            "AAC": 0.5,
+            "AAG": 0.5,
+            "AAT": 0.5,
+            "ACA": 0.25,
+            "ACC": 0.25,
+            "ACG": 0.25,
+            "ACT": 0.25,
+            "AGA": 0.16666666666666666,
+            "AGC": 0.16666666666666666,
+            "AGG": 0.16666666666666666,
+            "AGT": 0.16666666666666666,
+            "ATA": 0.3333333333333333,
+            "ATC": 0.3333333333333333,
+            "ATG": 1.0,
+            "ATT": 0.3333333333333333,
+            "CAA": 0.5,
+            "CAC": 0.5,
+            "CAG": 0.5,
+            "CAT": 0.5,
+            "CCA": 0.25,
+            "CCC": 0.25,
+            "CCG": 0.25,
+            "CCT": 0.25,
+            "CGA": 0.16666666666666666,
+            "CGC": 0.16666666666666666,
+            "CGG": 0.16666666666666666,
+            "CGT": 0.16666666666666666,
+            "CTA": 0.16666666666666666,
+            "CTC": 0.16666666666666666,
+            "CTG": 0.16666666666666666,
+            "CTT": 0.16666666666666666,
+            "GAA": 0.5,
+            "GAC": 0.5,
+            "GAG": 0.5,
+            "GAT": 0.5,
+            "GCA": 0.25,
+            "GCC": 0.25,
+            "GCG": 0.25,
+            "GCT": 0.25,
+            "GGA": 0.25,
+            "GGC": 0.25,
+            "GGG": 0.25,
+            "GGT": 0.25,
+            "GTA": 0.25,
+            "GTC": 0.25,
+            "GTG": 0.25,
+            "GTT": 0.25,
+            "TAA": 0.3333333333333333,
+            "TAC": 0.5,
+            "TAG": 0.3333333333333333,
+            "TAT": 0.5,
+            "TCA": 0.16666666666666666,
+            "TCC": 0.16666666666666666,
+            "TCG": 0.16666666666666666,
+            "TCT": 0.16666666666666666,
+            "TGA": 0.3333333333333333,
+            "TGC": 0.5,
+            "TGG": 1.0,
+            "TGT": 0.5,
+            "TTA": 0.16666666666666666,
+            "TTC": 0.5,
+            "TTG": 0.16666666666666666,
+            "TTT": 0.5
+          },
+          "name": "uniform"
+        }
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.codon-usage.unknown-codon",
+        "legacyDetail": "legacy codon_adaptation_index('ATGGCTGGT', partial-MA) returned 0.0; GGT is absent from the supplied table",
+        "reason": "failed"
+      },
+      "id": "unknown-codon",
+      "inputSha256": "cd15fc08b70ca3d0f1d98b3cfe6a60abcd17719c31a95561862ad1b0c5de1919",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGGCTGGT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "ATG": 1.0,
+            "GCT": 1.0
+          },
+          "name": "partial-MA"
+        }
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.codon-usage.table-group-sum",
+        "legacyDetail": "legacy codon_adaptation_index('ATG', bad-group-sum) returned 1.0; the M group sums to 0.5, which legacy load_table rejects",
+        "reason": "failed"
+      },
+      "id": "table-group-sum",
+      "inputSha256": "d11ed660e11191869ae39de1d22f08de1dd7ae0af83ad1c1a07809b4462bffda",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "ATG": 0.5
+          },
+          "name": "bad-group-sum"
+        }
+      }
+    }
+  ],
+  "description": "Sharp and Li codon adaptation index against a caller-supplied table",
+  "operation": "codon-usage",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/codon-usage",
+    "notes": "Every expected CAI is the legacy codon_adaptation_index result. Tables are request parameters, never hidden module state: the uniform table and the hand-built synthetic table are recorded in each case. Canonical table hashes: uniform=3d4fa85a27c2ed6aa4dae3fc64cf3fa42ffad28c196fc4b25f65f9cfae3661f9, synthetic=59f1947e5c340464e3ac01f900d17e80f58889ac7ad503c0cdb68a92cca01a4e. No third-party codon-usage table is read or shipped; all tables are request parameters.",
+    "payloadSha256": "5414abba97f1eae538549e832371aa12d6fbb75abf670d7bdafb776e18dae9ac",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

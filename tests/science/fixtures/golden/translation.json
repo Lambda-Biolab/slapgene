@@ -1,0 +1,247 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "residues": "MA*A"
+      },
+      "id": "frame-0-with-internal-stop",
+      "inputSha256": "2c252d98a35bfcbc9b49ba8174560b57841bda3dcc7ac8068d2c575e24a5aad2",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGGCCTAAGCC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 1,
+        "frame": 0
+      }
+    },
+    {
+      "expected": {
+        "residues": "MA"
+      },
+      "id": "frame-1-offset",
+      "inputSha256": "fe80eb799354b462b08f7b3932f9f2ce8bc1bc675b2e3ab10a471757cd759c17",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GATGGCC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 1,
+        "frame": 1
+      }
+    },
+    {
+      "expected": {
+        "residues": "GLS"
+      },
+      "id": "frame-2-offset",
+      "inputSha256": "2c252d98a35bfcbc9b49ba8174560b57841bda3dcc7ac8068d2c575e24a5aad2",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGGCCTAAGCC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 1,
+        "frame": 2
+      }
+    },
+    {
+      "expected": {
+        "residues": "WM"
+      },
+      "id": "vertebrate-mitochondrial-table-2",
+      "inputSha256": "1380b56ef379781ff7b1be61b7a5e89f3b4398dab83666bde0ed69558ef6314d",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TGAATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 2,
+        "frame": 0
+      }
+    },
+    {
+      "expected": {
+        "residues": "WM"
+      },
+      "id": "vertebrate-mitochondrial-frame-1",
+      "inputSha256": "26d3f4bdb06a77e115372613301b1ac76b5e62b76930d58278df388b80de2c04",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGAATAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 2,
+        "frame": 1
+      }
+    },
+    {
+      "expected": {
+        "residues": "E*"
+      },
+      "id": "vertebrate-mitochondrial-frame-2",
+      "inputSha256": "26d3f4bdb06a77e115372613301b1ac76b5e62b76930d58278df388b80de2c04",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGAATAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 2,
+        "frame": 2
+      }
+    },
+    {
+      "expected": {
+        "residues": "MLIHRKRFARRTLVPHDGPHSK*GAKLCFT"
+      },
+      "id": "annotated-fixture-cds-1-90",
+      "inputSha256": "e424ebb4323856076af9a9032dcc6e9e50bdcf45bf2f6e45bb4777c46311263d",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCTTATACACAGGAAACGCTTCGCTCGCAGAACCTTGGTACCTCACGATGGCCCGCATAGTAAATAGGGAGCCAAGTTATGCTTTACA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 1,
+        "frame": 0
+      }
+    },
+    {
+      "expected": {
+        "residues": "MW*"
+      },
+      "id": "mold-mitochondrial-table-4",
+      "inputSha256": "ccd7a32b87bebe062fa35ad444baa44d518882a6af6f7c900189e1c3793b9860",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGTGATAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 4,
+        "frame": 0
+      }
+    },
+    {
+      "expected": {
+        "residues": "MK*"
+      },
+      "id": "bacterial-table-11",
+      "inputSha256": "91b6eff775caf3abe63da451d61b581bbcb8fbc54833ca25317d3e7f6161fca8",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGAAATGA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 11,
+        "frame": 0
+      }
+    },
+    {
+      "expected": {
+        "residues": "YWSK*"
+      },
+      "id": "cephalodiscid-table-33",
+      "inputSha256": "c690902254b749eb01a2ce27b8e1ce9116987bdac05fc7e326f8ef2808700a01",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TAATGAAGAAGGTAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 33,
+        "frame": 0
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.translation.unsupported-codon-table",
+        "legacyDetail": "NCBI leaves genetic code 7 unassigned (defined ids are 1-6, 9-16 and 21-33); the legacy translate('ATGTGA', frame=0, codon_table=7) has no Biopython table, so the new engine must refuse the id by name",
+        "reason": "failed"
+      },
+      "id": "unassigned-codon-table-rejection",
+      "inputSha256": "34b08b2a6b8e247a74dd96e6fff9d42ff6b93ecc53234b19cd73f37d3d5ec420",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGTGA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "codonTable": 7,
+        "frame": 0
+      }
+    }
+  ],
+  "description": "NCBI codon-table translation at a 0/1/2 reading frame",
+  "operation": "translation",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/translation",
+    "notes": "Table 1 uses the legacy local codon dictionary; every other table defers to Biopython CodonTable, which is also the generator for the table 4, 11 and 33 expectations. A partial trailing codon is dropped. The gap-id case records an id NCBI leaves unassigned, which the new engine must reject by name.",
+    "payloadSha256": "08dd257fddf7aa35bc4c849a107b4479fc9f95a1cfa68e5b45829158893844d2",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

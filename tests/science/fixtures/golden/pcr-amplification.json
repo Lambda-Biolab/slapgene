@@ -1,0 +1,91 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "length": 54,
+        "product": "GTAAAACGACGGCCAGTACGTACGTACGTACGTACGTCAGGAAACAGCTATGAC"
+      },
+      "id": "linear-template-flanked-amplicon",
+      "inputSha256": "f50988ac1b692a283d2cb208f2841f1bd13c98674df105486387a3c8df46f72c",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAGTAAAACGACGGCCAGTACGTACGTACGTACGTACGTCAGGAAACAGCTATGACTTTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": false,
+        "forwardPrimer": "GTAAAACGACGGCCAGT",
+        "reversePrimer": "GTCATAGCTGTTTCCTG"
+      }
+    },
+    {
+      "expected": {
+        "length": 46,
+        "product": "GTAAAACGACGGCCAGTACGTACGTCCCCCAGGAAACAGCTATGAC"
+      },
+      "id": "circular-template-spans-origin",
+      "inputSha256": "3bc63d901f983968ac2580c1741567f2f32704c0a7668b9e3a47d1cfaca3b932",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "CAGGAAACAGCTATGACGTAAAACGACGGCCAGTACGTACGTCCCC",
+          "strandedness": "double",
+          "topology": "circular"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "forwardPrimer": "GTAAAACGACGGCCAGT",
+        "reversePrimer": "GTCATAGCTGTTTCCTG"
+      }
+    },
+    {
+      "expected": {
+        "length": 35,
+        "product": "GTAAAACGACGGCCAGTGCAGGAAACAGCTATGAC"
+      },
+      "id": "single-base-template-gap",
+      "inputSha256": "51dfc615e513423d6db7373b854361e4325efa3eb85cb7cd9af88d4382c2e791",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GTAAAACGACGGCCAGTGCAGGAAACAGCTATGAC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": false,
+        "forwardPrimer": "GTAAAACGACGGCCAGT",
+        "reversePrimer": "GTCATAGCTGTTTCCTG"
+      }
+    }
+  ],
+  "description": "PCR product of a primer pair on a linear or circular template",
+  "operation": "pcr-amplification",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/pcr-amplification",
+    "notes": "Legacy amplification integrates pydna.amplify.pcr. Primer pairs that do not yield a unique product raise ValueError; no failure case is encoded as a golden because the new contract must return an error result.",
+    "payloadSha256": "c776a18ac1e1693741b3667e32d9aa21995f8c053dfc52e1dff0e3457f78045b",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

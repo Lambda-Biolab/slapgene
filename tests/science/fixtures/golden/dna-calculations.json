@@ -1,0 +1,243 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "baseCounts": {
+          "A": 14,
+          "C": 14,
+          "G": 15,
+          "T": 14,
+          "other": 0
+        },
+        "gcFraction": 0.5087719298245614,
+        "length": 57,
+        "molecularWeight": 35256.46549999999,
+        "pmolPerUg": 28.36359192046634,
+        "ugPerMlPerA260": 50.0,
+        "ugPerPmol": 0.035256465499999994
+      },
+      "id": "double-stranded-linear",
+      "inputSha256": "981f231554559fa7e6dd1b6a5f3171e39ce9bb0516592162194bceb3d6419dbb",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCGATCGATCGATCGTAGCTAGCTAGGCTAACCGGTTACGTAGCTAGCATCGATC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "baseCounts": {
+          "A": 5,
+          "C": 10,
+          "G": 10,
+          "T": 5,
+          "other": 0
+        },
+        "gcFraction": 0.6666666666666666,
+        "length": 30,
+        "molecularWeight": 18541.751,
+        "pmolPerUg": 53.93233896841782,
+        "ugPerMlPerA260": 50.0,
+        "ugPerPmol": 0.018541751
+      },
+      "id": "double-stranded-circular",
+      "inputSha256": "d98f42953de86e0b4b9bb4d81722f1344b8af7e24e2d5670f7f787d6ce72392c",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCGCGCGCGCGCGCGCGCGCATATATATAT",
+          "strandedness": "double",
+          "topology": "circular"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "baseCounts": {
+          "A": 17,
+          "C": 0,
+          "G": 0,
+          "T": 17,
+          "other": 0
+        },
+        "gcFraction": 0.0,
+        "length": 34,
+        "molecularWeight": 10513.8102,
+        "pmolPerUg": 95.11299718916364,
+        "ugPerMlPerA260": 33.0,
+        "ugPerPmol": 0.0105138102
+      },
+      "id": "single-stranded-linear",
+      "inputSha256": "239267616d689b4396ba56586dc6a301609c4a3e3d739d4cd92e01d7a29d0336",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATATTTAAATATTAAATTTATAAATTATTTAAAT",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "doubleStranded": false
+      }
+    },
+    {
+      "expected": {
+        "baseCounts": {
+          "A": 12,
+          "C": 5,
+          "G": 5,
+          "T": 4,
+          "other": 0
+        },
+        "gcFraction": 0.38461538461538464,
+        "length": 26,
+        "molecularWeight": 16062.2722,
+        "pmolPerUg": 62.25769228341181,
+        "ugPerMlPerA260": 50.0,
+        "ugPerPmol": 0.016062272199999998
+      },
+      "id": "circular-parameter-overrides-linear-topology",
+      "inputSha256": "5e898d7f87e5c2669967f0e87168208866c5c66083b4b799e7da8f6d75537879",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GAATTCAAAAGGATCCAAAACTCGAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true
+      }
+    },
+    {
+      "expected": {
+        "baseCounts": {
+          "A": 18,
+          "C": 18,
+          "G": 23,
+          "U": 17,
+          "other": 0
+        },
+        "gcFraction": 0.5394736842105263,
+        "length": 76,
+        "molecularWeight": 24581.527000000002,
+        "pmolPerUg": 40.680955255546166,
+        "ugPerMlPerA260": 40.0,
+        "ugPerPmol": 0.024581527000000002
+      },
+      "id": "rna-single-stranded-ignores-double-stranded",
+      "inputSha256": "cbcdf64ca9aef3c700ff948df622cdfb8ed62300078a1b57125186fb0b917b02",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "GCGGAUUUAGCUCAGUUGGGAGAGCGCCAGACUGAAGAUCUGGAGGUCCUGUGUUCGAUCCACAGAAUUCGCACCA",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "doubleStranded": true
+      }
+    },
+    {
+      "expected": {
+        "baseCounts": {
+          "A": 2,
+          "C": 2,
+          "G": 2,
+          "T": 2,
+          "other": 11
+        },
+        "gcFraction": 0.21052631578947367,
+        "length": 19,
+        "molecularWeight": 0.0,
+        "pmolPerUg": 0.0,
+        "ugPerMlPerA260": 50.0,
+        "ugPerPmol": 0.0
+      },
+      "id": "ambiguous-base-zero-molecular-weight",
+      "inputSha256": "fe58c6a6342ab3ea3423208283ae101c8c087e470532dcf0e2e341351cf81319",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGTRYSWKMBDHVN",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.dna-calculations.unsupported-molecule",
+        "legacyDetail": "legacy nucleic_acid_stats('MKVLA', molecule=PROTEIN) returned NucleicAcidStats(length=5, base_counts={'A': 1, 'C': 0, 'G': 0, 'T': 0, 'other': 4}, gc_fraction=0.0, molecular_weight=0.0, pmol_per_ug=0.0, ug_per_pmol=0.0, ug_per_ml_per_a260=50.0); proteins are not a DNA Calculations molecule",
+        "reason": "failed"
+      },
+      "id": "protein-input-rejection",
+      "inputSha256": "cfe99d8226be59e1afb659d004872e52daa056a5237bc1e82d1e05f7232ef51b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "protein",
+          "residues": "MKVLA",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.dna-calculations.empty-sequence",
+        "legacyDetail": "legacy nucleic_acid_stats('') returned NucleicAcidStats(length=0, base_counts={'A': 0, 'C': 0, 'G': 0, 'T': 0, 'other': 0}, gc_fraction=0.0, molecular_weight=0.0, pmol_per_ug=0.0, ug_per_pmol=0.0, ug_per_ml_per_a260=50.0); the legacy dialog answers a zero-filled row instead of refusing the request",
+        "reason": "failed"
+      },
+      "id": "empty-sequence-rejection",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    }
+  ],
+  "description": "Length, base counts, GC fraction, molecular weight and A260/mass conversions of one DNA or RNA molecule",
+  "operation": "dna-calculations",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/dna-calculations",
+    "notes": "Expected values execute the legacy nucleic_acid_stats, which delegates the molecular weight to Bio.SeqUtils.molecular_weight with the resolved double_stranded and circular flags. The contract resolves an omitted doubleStranded to true (and ignores it for RNA, matching the legacy `double_stranded and molecule is DNA`) and an omitted circular to the input topology; the four positive cases pin those resolutions. The new engine computes the weight from published nucleotide-5'-monophosphate masses and the 18.0153 Da water loss per bond instead of importing Biopython: linear is sum(residues) - (n-1)*water, circular subtracts one more water per strand, and a double-stranded molecule adds the complementary strand with its own ends. An ambiguity code has no mass in either implementation: Biopython raises ValueError, legacy maps it to 0.0, and the contract publishes that zero weight and the derived zero conversions while length, counts, GC and the A260 constant stay defined. The offline differential in an offline DNA calculation differential measures the weight over six strand/topology variants.",
+    "payloadSha256": "214cdba3e263fbc78b177ee81fd51c8a4355773b425412d70676dd58289e9e61",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

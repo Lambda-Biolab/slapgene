@@ -1,0 +1,11 @@
+{
+  "fixture": "testing_primers.gb",
+  "sha256": "7ca1aad74ebbf6dfd05df585fc8bfd47680791e7a889255279c565cee46aa534",
+  "byteLength": 495,
+  "authored": true,
+  "generator": "tests/ove/fixtures/generate_ove_public_fixtures.py",
+  "format": "genbank",
+  "purpose": "Authored 27 bp linear GenBank record with six-space feature indentation and misc_feature/primer_bind/primer features.",
+  "topology": "linear",
+  "length": 27
+}

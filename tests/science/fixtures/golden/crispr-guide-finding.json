@@ -1,0 +1,329 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "guideLength": 20,
+        "guides": [
+          {
+            "efficacy": {
+              "gcScore": 1.0,
+              "homopolymerPenalty": 0.0,
+              "pamProximalScore": 0.2,
+              "polyTPenalty": 0.0,
+              "seedScore": 0.2,
+              "selfComplementPenalty": -0.2,
+              "total": 1.0
+            },
+            "gcContent": 0.5,
+            "pam": "AGG",
+            "pamStart": 20,
+            "polyT": false,
+            "spacer": "ACGTACGTACGTACGTACGT",
+            "spacerStart": 0,
+            "strand": "+"
+          },
+          {
+            "efficacy": {
+              "gcScore": 0.0,
+              "homopolymerPenalty": 0.0,
+              "pamProximalScore": 0.0,
+              "polyTPenalty": 0.0,
+              "seedScore": 0.4,
+              "selfComplementPenalty": -0.2,
+              "total": 0.2
+            },
+            "gcContent": 1.0,
+            "pam": "AGG",
+            "pamStart": 33,
+            "polyT": false,
+            "spacer": "GCGCGCGCGCGCGCGCGCGC",
+            "spacerStart": 36,
+            "strand": "-"
+          }
+        ],
+        "pam": "NGG"
+      },
+      "id": "spcas9-default-parameters-both-strands",
+      "inputSha256": "bbd14e7676f142646fe09dce5d72a1e43b8e780dd8478e95bf9ffe14779542f5",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGTACGTACGTACGTAGGAAAAAAAAAACCTGCGCGCGCGCGCGCGCGCGCAAAAAAAAAA",
+          "strandedness": "double",
+          "topology": "circular"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "guideLength": 20,
+        "guides": [],
+        "pam": "NGG"
+      },
+      "id": "spcas9-pam-free-sequence",
+      "inputSha256": "4bde7717d18ae2ee4b041deccd762b9f5ab4e7c82b15e86e14b302e570e5cb94",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "guideLength": 20,
+        "pam": "NGG"
+      }
+    },
+    {
+      "expected": {
+        "guideLength": 20,
+        "guides": [
+          {
+            "efficacy": {
+              "gcScore": 0.8,
+              "homopolymerPenalty": -0.2,
+              "pamProximalScore": 0.2,
+              "polyTPenalty": -0.5,
+              "seedScore": 0.2,
+              "selfComplementPenalty": -0.2,
+              "total": 0.3
+            },
+            "gcContent": 0.4,
+            "pam": "AGG",
+            "pamStart": 20,
+            "polyT": true,
+            "spacer": "ACGTTTTTACGTACGTACGT",
+            "spacerStart": 0,
+            "strand": "+"
+          }
+        ],
+        "pam": "NGG"
+      },
+      "id": "spcas9-poly-t-guide",
+      "inputSha256": "4c7dc1965c86a3434c6ae60f4534c56b67836692218ed82dd17692ec52c3a72f",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTTTTTACGTACGTACGTAGG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "guideLength": 20,
+        "pam": "NGG"
+      }
+    },
+    {
+      "expected": {
+        "guideLength": 20,
+        "guides": [
+          {
+            "efficacy": {
+              "gcScore": 0.0,
+              "homopolymerPenalty": 0.0,
+              "pamProximalScore": 0.0,
+              "polyTPenalty": 0.0,
+              "seedScore": 0.4,
+              "selfComplementPenalty": -0.2,
+              "total": 0.2
+            },
+            "gcContent": 1.0,
+            "pam": "AGG",
+            "pamStart": 20,
+            "polyT": false,
+            "spacer": "GCGCGCGCGCGCGCGCGCGC",
+            "spacerStart": 0,
+            "strand": "+"
+          },
+          {
+            "efficacy": {
+              "gcScore": 0.0,
+              "homopolymerPenalty": 0.0,
+              "pamProximalScore": 0.4,
+              "polyTPenalty": 0.0,
+              "seedScore": 0.0,
+              "selfComplementPenalty": -0.2,
+              "total": 0.2
+            },
+            "gcContent": 0.0,
+            "pam": "AGG",
+            "pamStart": 53,
+            "polyT": false,
+            "spacer": "ATATATATATATATATATAT",
+            "spacerStart": 33,
+            "strand": "+"
+          }
+        ],
+        "pam": "NGG"
+      },
+      "id": "spcas9-gc-extremes",
+      "inputSha256": "944ba7c1794ae3503561d78f7bbe2f5adae95544d8b5d3a3a9bd567a9fbec52e",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCGCGCGCGCGCGCGCGCGCAGGAAAAAAAAAAATATATATATATATATATATAGG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "guideLength": 20,
+        "pam": "NGG"
+      }
+    },
+    {
+      "expected": {
+        "guideLength": 21,
+        "guides": [
+          {
+            "efficacy": {
+              "gcScore": 0.9524,
+              "homopolymerPenalty": 0.0,
+              "pamProximalScore": 0.2,
+              "polyTPenalty": 0.0,
+              "seedScore": 0.2,
+              "selfComplementPenalty": -0.2,
+              "total": 1.0
+            },
+            "gcContent": 0.47619047619047616,
+            "pam": "AAGAAT",
+            "pamStart": 21,
+            "polyT": false,
+            "spacer": "ACGTACGTACGTACGTACGTA",
+            "spacerStart": 0,
+            "strand": "+"
+          }
+        ],
+        "pam": "NNGRRT"
+      },
+      "id": "sacasc9-configurable-pam-and-length",
+      "inputSha256": "5cea3bed9ca842615fc1b2a2659db23a4d2e191a0236f8cb89d8b73ef60512df",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGTACGTACGTACGTAAAGAAT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "guideLength": 21,
+        "pam": "NNGRRT"
+      }
+    },
+    {
+      "expected": {
+        "guideLength": 18,
+        "guides": [
+          {
+            "efficacy": {
+              "gcScore": 1.0,
+              "homopolymerPenalty": 0.0,
+              "pamProximalScore": 0.2,
+              "polyTPenalty": 0.0,
+              "seedScore": 0.2,
+              "selfComplementPenalty": -0.2,
+              "total": 1.0
+            },
+            "gcContent": 0.5,
+            "pam": "TGG",
+            "pamStart": 18,
+            "polyT": false,
+            "spacer": "ACGTACGTACGTACGTAC",
+            "spacerStart": 0,
+            "strand": "+"
+          }
+        ],
+        "pam": "NGG"
+      },
+      "id": "spcas9-eighteen-base-guide",
+      "inputSha256": "0fbdcbd6e6d75f02b99357a7d1dc1e4971b1c6d331b179c73409827c763642f7",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGTACGTACGTACTGG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "guideLength": 18,
+        "pam": "NGG"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.crispr.sequence-too-short",
+        "legacyDetail": "legacy find_guides('ACGTACGT', nuclease='SpCas9') returned 0 guides; the legacy scanner returns an empty analysis instead of a diagnostic when the sequence cannot hold a guide",
+        "reason": "failed"
+      },
+      "id": "sequence-too-short",
+      "inputSha256": "9902dcea37e453d0012ec5faf4135c46593fcfce5bc4545ef237ff12e3698b44",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "guideLength": 20,
+        "pam": "NGG"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.crispr.invalid-pam",
+        "legacyDetail": "legacy find_guides has no configurable PAM: PAMS only accepts named nucleases, and its _match_iupac helper would treat X as a literal base",
+        "reason": "failed"
+      },
+      "id": "invalid-pam-pattern",
+      "inputSha256": "6d713735ae61760b78b6d8e98864ab904ecbf51543935cef72bb4aedbfc60a2d",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGTACGTACGTACGTACGTACGTACGTACGTACGT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "guideLength": 20,
+        "pam": "NGGX"
+      }
+    }
+  ],
+  "description": "CRISPR guide enumeration on both strands with configurable IUPAC PAM, GC content and the legacy efficacy breakdown",
+  "operation": "crispr-guide-finding",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/crispr-guide-finding",
+    "notes": "Guides come from the legacy find_guides path with its named nucleases: the default case uses SpCas9 NGG and 20 bases, and the SaCas9 case uses NNGRRT and 21 bases. The corpus keeps the legacy forward-then-reverse order and maps reverse-complement coordinates back onto the forward axis. GC content is computed from the legacy spacer; poly-T and every efficacy field come from on_target_score. The too-short case records the legacy empty analysis because the new contract rejects it by name, and the invalid-PAM case records that legacy PAMS only accepts named nucleases.",
+    "payloadSha256": "6ec29d649795618d456729b530e2a639ffa4924c2b7094b07eaa90c491d0b7ea",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

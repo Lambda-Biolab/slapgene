@@ -1,0 +1,28 @@
+LOCUS       annotated_preservation    240 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  annotated_preservation.
+ACCESSION   annotated_preservation
+VERSION     annotated_preservation
+FEATURES             Location/Qualifiers
+     CDS             complement(join(41..50,61..70))
+                     /label="rev join"
+                     /gene="g1"
+                     /note="alpha"
+                     /note="beta"
+                     /color="#445566"
+     misc_feature    join(201..240,1..10)
+                     /label="wrap fwd"
+                     /color="#778899"
+     misc_feature    complement(join(1..5,231..240))
+                     /label="wrap rev"
+                     /color="#99aabb"
+     misc_feature    201..210
+                     /label="color feature"
+                     /note="one"
+                     /note="two"
+                     /color="#112233"
+ORIGIN
+        1 atgcttatac acaggaaacg cttcgctcgc agaaccttgg tacctcacga tggcccgcat
+       61 agtaaatagg gagccaagtt atgctttaca ggactgcatt gttcctggac tcatatgtgg
+      121 agctgcccat tgaagccgtg cccgctgcac gttagaacgg tacatagaat tagcaatact
+      181 aattttcgct gtctccggag taagacgcaa cctttctggg ggcggggacc gcggacgtaa
+//

@@ -1,0 +1,320 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "blockedCuts": [
+          {
+            "cut": 2,
+            "enzyme": "MboI"
+          },
+          {
+            "cut": 8,
+            "enzyme": "MboI"
+          }
+        ],
+        "sites": [
+          {
+            "cut": 2,
+            "enzyme": "MboI",
+            "position": 2,
+            "strand": 1
+          },
+          {
+            "cut": 8,
+            "enzyme": "MboI",
+            "position": 8,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "linear-dam-blocked-mboi-sites",
+      "inputSha256": "8405657389945810701f5ef09047307e4926ea3536fc6973b440f1508f534d30",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAGATCAAGATCG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 0,
+            "cutRev": 4,
+            "name": "MboI",
+            "overhang": "5'",
+            "site": "GATC"
+          }
+        ],
+        "methylationSources": [
+          "dam"
+        ]
+      }
+    },
+    {
+      "expected": {
+        "blockedCuts": [
+          {
+            "cut": 1,
+            "enzyme": "EcoRII"
+          }
+        ],
+        "sites": [
+          {
+            "cut": 1,
+            "enzyme": "EcoRII",
+            "position": 1,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "linear-dcm-blocked-ecorii-site",
+      "inputSha256": "4122d715cbc011baee1287cc545ebf3cc22697dc08ffd7f3f3a40a895e005313",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACCAGGT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 0,
+            "cutRev": 5,
+            "name": "EcoRII",
+            "overhang": "5'",
+            "site": "CCWGG"
+          }
+        ],
+        "methylationSources": [
+          "dcm"
+        ]
+      }
+    },
+    {
+      "expected": {
+        "blockedCuts": [
+          {
+            "cut": 4,
+            "enzyme": "EcoRI"
+          },
+          {
+            "cut": 8,
+            "enzyme": "EcoRI"
+          }
+        ],
+        "sites": [
+          {
+            "cut": 4,
+            "enzyme": "EcoRI",
+            "position": 3,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "linear-ecoki-blocked-ecori-site",
+      "inputSha256": "9e81ac493e7e765dc764d77feba0d7916006e5a3832fa5e0142e08a0b819b11c",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AACGAATTCGTGC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "EcoRI",
+            "overhang": "5'",
+            "site": "GAATTC"
+          }
+        ],
+        "methylationSources": [
+          "ecoki"
+        ]
+      }
+    },
+    {
+      "expected": {
+        "blockedCuts": [],
+        "sites": [
+          {
+            "cut": 10,
+            "enzyme": "BsaI",
+            "position": 15,
+            "strand": -1
+          },
+          {
+            "cut": 11,
+            "enzyme": "BsaI",
+            "position": 4,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "linear-both-strand-bsaI-sites",
+      "inputSha256": "fb5a31bec707b7efd0c81d5454ad8b874df991e60cb8c589480279c14550c8ee",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAGGTCTCAAAAAGAGACCTTTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 7,
+            "cutRev": 11,
+            "name": "BsaI",
+            "overhang": "5'",
+            "site": "GGTCTC"
+          }
+        ],
+        "methylationSources": []
+      }
+    },
+    {
+      "expected": {
+        "blockedCuts": [
+          {
+            "cut": 2,
+            "enzyme": "MboI"
+          },
+          {
+            "cut": 22,
+            "enzyme": "MboI"
+          }
+        ],
+        "sites": [
+          {
+            "cut": 2,
+            "enzyme": "MboI",
+            "position": 2,
+            "strand": 1
+          },
+          {
+            "cut": 22,
+            "enzyme": "MboI",
+            "position": 22,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "circular-dam-blocked-mboi-sites",
+      "inputSha256": "bd38fbf775b33fd20117a7594812c4d962b258332dba5c667dd63c5d95d7ee24",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAGATCAAAAAAAAAAAAAAAAGATCCCCCCCCCCCCCCCCC",
+          "strandedness": "double",
+          "topology": "circular"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 0,
+            "cutRev": 4,
+            "name": "MboI",
+            "overhang": "5'",
+            "site": "GATC"
+          }
+        ],
+        "methylationSources": [
+          "dam"
+        ]
+      }
+    },
+    {
+      "expected": {
+        "blockedCuts": [
+          {
+            "cut": 3,
+            "enzyme": "MboI"
+          }
+        ],
+        "sites": [
+          {
+            "cut": 3,
+            "enzyme": "MboI",
+            "position": 3,
+            "strand": 1
+          },
+          {
+            "cut": 11,
+            "enzyme": "EcoRI",
+            "position": 10,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "linear-mixed-enzymes-only-dam-blocked-cuts",
+      "inputSha256": "dcadb4826c4e3291444470b1b5020eddc5121478e18821e0f92bcd88fb7c3281",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAGATCTTTGAATTCGGG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 0,
+            "cutRev": 4,
+            "name": "MboI",
+            "overhang": "5'",
+            "site": "GATC"
+          },
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "EcoRI",
+            "overhang": "5'",
+            "site": "GAATTC"
+          }
+        ],
+        "methylationSources": [
+          "dam",
+          "dcm"
+        ]
+      }
+    }
+  ],
+  "description": "Restriction sites on both strands with Dam, Dcm and EcoKI methylation-blocked cuts",
+  "operation": "enzyme-site-search",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/enzyme-site-search",
+    "notes": "Sites use the legacy restriction.find_sites convention on both strands. Blocked cuts are the legacy methylation_blocked_cutsites result, computed one enzyme at a time and concatenated in request order. The MboI, EcoRII and EcoRI control cases cover Dam GATC, Dcm CCWGG and EcoKI sites; the BsaI case keeps both-strand Type IIS sites in the same corpus. Circular topology is accepted but recognition remains the legacy linear scan.",
+    "payloadSha256": "c9841de994420b722a9d4bc08d1471511d0984a0efb00c2fe3e24faf8e6aeb77",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

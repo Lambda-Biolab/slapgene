@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-slapgene-project">
+    <comment>SlapGene project</comment>
+    <glob pattern="*.sdna"/>
+  </mime-type>
+  <mime-type type="application/x-snapgene-dna">
+    <comment>SnapGene DNA document</comment>
+    <glob pattern="*.dna"/>
+  </mime-type>
+  <mime-type type="chemical/x-genbank">
+    <comment>GenBank document</comment>
+    <glob pattern="*.gb"/>
+    <glob pattern="*.gbk"/>
+    <glob pattern="*.genbank"/>
+  </mime-type>
+  <mime-type type="text/x-fasta">
+    <comment>FASTA document</comment>
+    <glob pattern="*.fasta"/>
+    <glob pattern="*.fa"/>
+    <glob pattern="*.fas"/>
+    <glob pattern="*.fna"/>
+  </mime-type>
+  <mime-type type="text/x-fastq">
+    <comment>FASTQ document</comment>
+    <glob pattern="*.fastq"/>
+    <glob pattern="*.fq"/>
+  </mime-type>
+  <mime-type type="chemical/x-embl-dl-nucleotide">
+    <comment>EMBL document</comment>
+    <glob pattern="*.embl"/>
+    <glob pattern="*.emb"/>
+  </mime-type>
+  <mime-type type="application/x-slapgene-sequence">
+    <comment>Plain sequence document</comment>
+    <glob pattern="*.seq"/>
+  </mime-type>
+</mime-info>

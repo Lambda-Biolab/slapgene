@@ -1,0 +1,91 @@
+/* The shared map workspace toolbar (Fit, shape pill, Display menu).
+ * Component-local so the global stylesheet keeps its single writer. Every
+ * metric and colour uses canonical tokens. */
+
+.assembly-workspace__display {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-1);
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-workspace__tool-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--og-space-9);
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-3);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-raised);
+  color: var(--og-color-text);
+  font: inherit;
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-medium);
+  cursor: pointer;
+}
+
+.assembly-workspace__tool-button:hover {
+  border-color: var(--og-color-border-strong);
+  color: var(--og-color-accent-strong);
+}
+
+/* The graphical shape toggle matches the shared viewer's pill segmented
+ * control; the workspace keeps pressed-button semantics for its legacy
+ * `data-testid`s and aria-pressed state. */
+.assembly-workspace__shape {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--og-color-border-strong);
+  border-radius: var(--og-radius-pill);
+  background: var(--og-color-surface);
+}
+
+.assembly-workspace__shape-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--og-color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.assembly-workspace__shape-button:hover:not(:disabled) {
+  color: var(--og-color-text);
+}
+
+.assembly-workspace__shape-button:focus-visible {
+  outline: 2px solid var(--og-color-focus);
+  outline-offset: 2px;
+}
+
+.assembly-workspace__shape-button--active {
+  background: var(--og-color-accent-soft);
+  color: var(--og-color-accent-strong);
+}
+
+/* CU11: a linear source has no circular drawing, so the shape the surface
+ * cannot show is disabled rather than pressed. The cue uses the same text and
+ * cursor tokens as other disabled controls; the control keeps its title. */
+.assembly-workspace__shape-button:disabled {
+  color: var(--og-color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* The shared Display trigger sits in the compact workspace strip; its target
+ * height stays at the 24 px floor while the label follows the strip type. */
+.assembly-workspace__display .plasmid-view-controls__trigger {
+  min-height: var(--og-space-9);
+  padding: var(--og-space-1) var(--og-space-2);
+  font-size: var(--og-font-size-xs);
+}

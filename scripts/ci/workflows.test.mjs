@@ -1,0 +1,591 @@
+// Static checks for the change-aware workflow contract.
+//
+// The repository has no workflow parser dependency, so these assertions keep
+// the security and lifecycle invariants explicit: one required PR validate
+// job, an explicit comprehensive gate, native OS validation and installable
+// artifact builds, a private checksum-verified candidate, pinned actions,
+// least-privilege permissions, gated publication and no stale rewrite
+// workflows.
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const WORKFLOW_DIR = path.join(REPO_ROOT, ".github/workflows");
+const CI = path.join(WORKFLOW_DIR, "ci.yml");
+const MAINTENANCE = path.join(WORKFLOW_DIR, "maintenance.yml");
+const RELEASE = path.join(WORKFLOW_DIR, "release.yml");
+const SECURITY = path.join(WORKFLOW_DIR, "security.yml");
+const NODE_SETUP = path.join(REPO_ROOT, ".github/actions/node-setup/action.yml");
+
+function read(file) {
+  return readFileSync(file, "utf8");
+}
+
+test("workflow set retires stale rewrite workflows and keeps four focused workflows", () => {
+  const files = readdirSync(WORKFLOW_DIR).sort();
+  assert.deepEqual(files, ["ci.yml", "maintenance.yml", "release.yml", "security.yml"]);
+  for (const file of files) {
+    const text = read(path.join(WORKFLOW_DIR, file));
+    assert.doesNotMatch(text, /rewrite-(?:core|formats|ove|desktop)\.yml/, file);
+    assert.doesNotMatch(text, /run-e2e/, file);
+    assert.doesNotMatch(text, /PLATFORM_LEGS/, file);
+    assert.doesNotMatch(text, /continue-on-error/, file);
+  }
+});
+
+test("CI keeps one PR validate job, no path filters and an explicit comprehensive gate", () => {
+  const text = read(CI);
+  const onBlock = text.slice(text.indexOf("\non:"), text.indexOf("\npermissions:"));
+  assert.doesNotMatch(onBlock, /^\s+paths:/m);
+  assert.match(onBlock, /push:\s*\n {4}branches: \[main\]/);
+  assert.match(onBlock, /pull_request:\s*\n {4}branches: \[main\]/);
+  assert.match(
+    onBlock,
+    /pull_request:\s*\n {4}branches: \[main\]\n {4}types: \[[^\]]*\blabeled\b[^\]]*\]/,
+  );
+  assert.match(onBlock, /workflow_dispatch:/);
+  const jobsBlock = text.slice(text.indexOf("\njobs:"));
+  const jobs = [...jobsBlock.matchAll(/^ {2}([A-Za-z0-9_-]+):$/gm)].map((match) => match[1]);
+  assert.deepEqual(jobs, ["validate", "comprehensive", "platform-package"]);
+  assert.match(jobsBlock, /^ {2}validate:\n {4}name: validate$/m);
+  assert.match(jobsBlock, /^ {4}if: github\.event_name == 'pull_request'$/m);
+  assert.match(
+    text,
+    /if: github\.event_name != 'pull_request' \|\| contains\(github\.event\.pull_request\.labels\.\*\.name, 'ci:comprehensive'\)/,
+  );
+  assert.match(text, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
+});
+
+test("CI classifies before setup and docs-only runs explicit docs checks and skips", () => {
+  const text = read(CI);
+  const classifyIndex = text.indexOf("scripts/ci/classify.mjs");
+  const setupIndex = text.indexOf("uses: ./.github/actions/node-setup");
+  assert.ok(classifyIndex > 0 && setupIndex > classifyIndex, "classifier must precede setup");
+  assert.match(text, /git diff --check "\$BASE_SHA" HEAD/);
+  assert.match(text, /scripts\/ci\/check-docs\.mjs --base "\$BASE_SHA" --head HEAD/);
+  assert.match(text, /Record intentionally skipped gates for docs-only change/);
+  assert.match(
+    text,
+    /uses: \.\/\.github\/actions\/node-setup\n\s+if: github\.event_name != 'pull_request' \|\| steps\.scope\.outputs\.docs_only != 'true'/,
+  );
+  assert.match(
+    text,
+    /uses: \.\/\.github\/actions\/node-setup[\s\S]*?Run CI workflow and classifier tests[\s\S]*?node --test scripts\/ci\/classify\.test\.mjs scripts\/ci\/docs\.test\.mjs scripts\/ci\/workflows\.test\.mjs/,
+  );
+  for (const key of [
+    "docs_only",
+    "broad",
+    "workspaces",
+    "workspace_names",
+    "electron_smoke",
+    "electron_specs",
+    "package_verify",
+  ]) {
+    assert.match(text, new RegExp(`steps\\.scope\\.outputs\\.${key}`), key);
+  }
+});
+
+test("CI gates PR code with affected checks, broad validation and mapped Electron smoke", () => {
+  const text = read(CI);
+  const validate = text.slice(text.indexOf("  validate:"), text.indexOf("  comprehensive:"));
+  assert.match(validate, /Validate full product \(broad pull request\)/);
+  assert.match(validate, /run: make check/);
+  assert.match(validate, /Validate affected workspaces/);
+  assert.match(validate, /node_modules\/\.bin\/eslint/);
+  assert.match(validate, /node_modules\/\.bin\/prettier --check/);
+  assert.match(validate, /npm run typecheck --workspace "\$name" --if-present/);
+  assert.match(validate, /npm test --workspace "\$name" --if-present/);
+  assert.match(validate, /npm audit --omit=dev --audit-level=moderate/);
+  assert.match(validate, /npm audit --audit-level=high/);
+  assert.match(validate, /Run focused Electron smoke/);
+  assert.match(validate, /playwright test --config apps\/desktop\/playwright\.config\.ts/);
+  assert.match(validate, /Verify Linux package \(affected pull request\)/);
+  assert.match(validate, /Install AppArmor profile for the packaged Electron/);
+  assert.match(validate, /Run packaged Electron smoke \(affected pull request\)/);
+  assert.match(validate, /steps\.scope\.outputs\.package_verify == 'true'/);
+  assert.match(validate, /steps\.desktop_build\.outcome == 'success'/);
+  assert.match(validate, /Fresh desktop build output is missing; refusing --skip-build/);
+  assert.doesNotMatch(validate, /Run full Electron regression/);
+  assert.doesNotMatch(validate, /package:deb/);
+});
+
+test("CI comprehensive gate runs full Linux validation and packaged smoke", () => {
+  const text = read(CI);
+  const comprehensive = text.slice(
+    text.indexOf("  comprehensive:"),
+    text.indexOf("  platform-package:"),
+  );
+  assert.match(
+    comprehensive,
+    /if: github\.event_name != 'pull_request' \|\| contains\(github\.event\.pull_request\.labels\.\*\.name, 'ci:comprehensive'\)/,
+  );
+  for (const marker of [
+    "Run CI workflow and classifier tests",
+    "Validate full product (comprehensive gate)",
+    "make check",
+    "Audit dependencies and production runtime",
+    "Verify generated SBOMs, licence texts and notices",
+    "Install Electron runtime libraries and Xvfb",
+    "Install AppArmor profile for the checkout Electron",
+    "Install Electron binary",
+    "Build formats and desktop bundles",
+    "Run full Electron regression",
+    "Verify Linux package (comprehensive gate)",
+    "Run packaged Electron smoke (comprehensive gate)",
+  ]) {
+    assert.match(comprehensive, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), marker);
+  }
+  assert.match(
+    comprehensive,
+    /npm run package --workspace @slapgene\/desktop -- --target linux\/x64 --skip-build/,
+  );
+  assert.match(
+    comprehensive,
+    /npm run package:verify --workspace @slapgene\/desktop -- --platform linux --arch x64/,
+  );
+  assert.match(comprehensive, /Install AppArmor profile for the packaged Electron/);
+  assert.match(comprehensive, /apps\/desktop\/test\/e2e\/packaged\.spec\.ts/);
+  assert.match(comprehensive, /timeout-minutes: 30/);
+  assert.match(comprehensive, /name: ci-comprehensive-electron-failure/);
+});
+
+test("CI platform package matrix validates and builds installables on all three OSes", () => {
+  const text = read(CI);
+  const platform = text.slice(text.indexOf("  platform-package:"));
+  assert.match(
+    platform,
+    /if: github\.event_name != 'pull_request' \|\| contains\(github\.event\.pull_request\.labels\.\*\.name, 'ci:comprehensive'\)/,
+  );
+  for (const os of ["ubuntu-24.04", "windows-latest", "macos-latest"]) {
+    assert.match(platform, new RegExp(`os: ${os.replace(/\./g, "\\.")}`), os);
+  }
+  for (const platformTarget of ["linux", "win32", "darwin"]) {
+    assert.match(platform, new RegExp(`platform: ${platformTarget}`), platformTarget);
+  }
+  assert.match(platform, /arch: x64/);
+  assert.match(platform, /arch: arm64/);
+  assert.match(platform, /Use LF line endings for Windows checkouts/);
+  assert.match(platform, /git config --global core\.autocrlf false/);
+  assert.match(platform, /Run workspace checks[\s\S]*?npm run check/);
+  assert.match(platform, /npm run formats:build/);
+  assert.match(platform, /npm run desktop:build/);
+  assert.match(
+    platform,
+    /npm run package --workspace @slapgene\/desktop -- --target "\$\{\{ matrix\.platform \}\}\/\$\{\{ matrix\.arch \}\}" --skip-build/,
+  );
+  assert.match(
+    platform,
+    /npm run package:verify --workspace @slapgene\/desktop -- --platform "\$\{\{ matrix\.platform \}\}" --arch "\$\{\{ matrix\.arch \}\}"/,
+  );
+  assert.match(platform, /npm run package:deb --workspace @slapgene\/desktop/);
+  for (const marker of [
+    "apt-get install -y --no-install-recommends rpm",
+    "rpmbuild --version",
+    "npm run package:rpm --workspace @slapgene/desktop",
+    'tool="$RUNNER_TEMP/appimagetool-x86_64.AppImage"',
+    "11d54c9acc7f246df1398050a4b880314ac76862",
+    "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage",
+    "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03",
+    "sha256sum --check -",
+    "APPIMAGE_TOOL: ${{ steps.appimage_tool.outputs.tool }}",
+    "npm run package:appimage --workspace @slapgene/desktop",
+    "apps/desktop/dist/package/*.rpm",
+    "apps/desktop/dist/package/*.AppImage",
+    "Ensure NSIS installer tooling",
+    "choco install nsis --no-progress -y",
+  ]) {
+    assert.ok(platform.includes(marker), marker);
+  }
+  assert.match(platform, /npm run package:windows --workspace @slapgene\/desktop/);
+  assert.match(platform, /Verify Windows NSIS installer was produced/);
+  assert.match(
+    platform,
+    /npm run package:dmg --workspace @slapgene\/desktop -- --arch "\$\{\{ matrix\.arch \}\}"/,
+  );
+  assert.match(platform, /Install Linux Electron runtime libraries, Xvfb and AppArmor profile/);
+  assert.match(platform, /slapgene-appimage-ci/);
+  assert.match(platform, /Run packaged native smoke on matching runner architecture/);
+  assert.match(platform, /runner\.arch == 'X64'/);
+  assert.match(platform, /runner\.arch == 'ARM64'/);
+  assert.match(platform, /SLAPGENE_PACKAGED_BINARY=/);
+  assert.match(platform, /APPIMAGE_EXTRACT_AND_RUN=1/);
+  assert.match(platform, /export TMPDIR=\/tmp/);
+  assert.match(platform, /SlapGene-0\.1\.0-x86_64\.AppImage/);
+  assert.match(platform, /SlapGene-win32-x64\/slapgene\.exe/);
+  assert.match(
+    platform,
+    /SlapGene-darwin-\$\{\{ matrix\.arch \}\}\/SlapGene\.app\/Contents\/MacOS\/slapgene/,
+  );
+  assert.match(
+    platform,
+    /xvfb-run -a[\s\S]*?npm exec --workspace @slapgene\/desktop -- playwright test/,
+  );
+  assert.match(platform, /--config playwright\.config\.ts test\/e2e\/packaged\.spec\.ts/);
+  assert.doesNotMatch(platform, /--config apps\/desktop\/playwright\.config\.ts/);
+  assert.match(
+    platform,
+    /name: ci-installable-\$\{\{ matrix\.platform \}\}-\$\{\{ matrix\.arch \}\}/,
+  );
+  assert.match(platform, /if-no-files-found: error/);
+});
+
+test("maintenance uses one bounded Linux job plus one setup per OS matrix runner", () => {
+  const text = read(MAINTENANCE);
+  assert.match(text, /schedule:\s*\n\s+- cron:/);
+  assert.match(text, /workflow_dispatch:/);
+  assert.match(text, /name: Linux maintenance \(Electron, adapter, performance, mutation\)/);
+  assert.match(text, /Run full Electron suite/);
+  assert.match(text, /npm run verify --workspace @slapgene\/ove-adapter/);
+  assert.match(text, /os: \[ubuntu-24\.04, macos-latest, windows-latest\]/);
+  assert.match(text, /apps\/desktop\/test\/perf\/app-budget\.bench\.ts/);
+  assert.match(text, /apps\/desktop\/test\/perf\/history\.bench\.ts/);
+  assert.match(text, /Run selected Stryker core target/);
+  assert.match(text, /Run selected Stryker formats target/);
+  assert.match(text, /mutate:core/);
+  assert.match(text, /mutate:formats/);
+  assert.match(text, /timeout-minutes: 150/);
+  assert.match(text, /not required PR protection|scheduled signal/i);
+  assert.match(text, /Use LF line endings for Windows checkouts/);
+  assert.match(text, /git config --global core\.autocrlf false/);
+  assert.equal((text.match(/uses: \.\/\.github\/actions\/node-setup/g) ?? []).length, 2);
+  assert.equal((text.match(/- name: Run CI workflow and classifier tests/g) ?? []).length, 2);
+});
+
+const REQUIRED_COMPREHENSIVE_STEPS = [
+  "Run CI workflow and classifier tests",
+  "Validate full product (comprehensive gate)",
+  "Audit dependencies and production runtime",
+  "Verify generated SBOMs, licence texts and notices",
+  "Install Electron runtime libraries and Xvfb",
+  "Install AppArmor profile for the checkout Electron",
+  "Install Electron binary",
+  "Build formats and desktop bundles",
+  "Run full Electron regression",
+  "Verify Linux package (comprehensive gate)",
+  "Install AppArmor profile for the packaged Electron",
+  "Run packaged Electron smoke (comprehensive gate)",
+];
+
+const REQUIRED_PLATFORM_JOBS = [
+  "platform package (darwin/arm64)",
+  "platform package (darwin/x64)",
+  "platform package (linux/x64)",
+  "platform package (win32/x64)",
+];
+
+test("release preflight proves comprehensive gate and platform packages ran", () => {
+  const text = read(RELEASE);
+  const ciText = read(CI);
+  assert.match(text, /--workflow "\$REQUIRED_WORKFLOW"/);
+  assert.match(text, /REQUIRED_WORKFLOW: "ci\.yml"/);
+  assert.match(text, /--commit "\$GITHUB_SHA"/);
+  assert.match(text, /--event push/);
+  assert.match(text, /--branch main/);
+  assert.match(
+    text,
+    /select\(\.status == "completed" and \.conclusion == "success" and \.headSha == env\.GITHUB_SHA\)/,
+  );
+  assert.match(text, /select\(\.name == "comprehensive"\)/);
+  assert.match(text, /select\(\.name \| startswith\("platform package \("\)\)/);
+  for (const jobName of REQUIRED_PLATFORM_JOBS) {
+    assert.ok(text.includes(`"${jobName}"`), jobName);
+  }
+  assert.match(
+    text,
+    /all\(\$platforms\[\]; \.status == "completed" and \.conclusion == "success"\)/,
+  );
+  assert.match(
+    text,
+    /all\(\$required\[\]; \. as \$name \| any\(\$job\.steps\[\]\?; \.name == \$name and \.conclusion == "success"\)\)/,
+  );
+  for (const stepName of REQUIRED_COMPREHENSIVE_STEPS) {
+    assert.ok(text.includes(stepName), stepName);
+    assert.ok(ciText.includes(`- name: ${stepName}`), stepName);
+  }
+  assert.match(text, /THIRD-PARTY-LICENSE-TEXTS\.txt/);
+  assert.match(text, /THIRD-PARTY-NOTICES\.md/);
+  assert.match(text, /sbom-npm\.cdx\.json/);
+  assert.match(text, /sbom-ove\.cdx\.json/);
+  assert.match(text, /SHA256SUMS/);
+  assert.match(text, /workflow_dispatch:\s*\n\s*inputs:/);
+  assert.match(text, /create_draft:[\s\S]*?type: boolean[\s\S]*?default: false/);
+  assert.match(text, /release_tag:[\s\S]*?type: string[\s\S]*?default: ""/);
+  assert.match(
+    text,
+    /if: github\.event_name == 'workflow_dispatch' && inputs\.create_draft == true/,
+  );
+  assert.match(text, /environment: release-draft/);
+  assert.match(text, /draft: true/);
+  assert.match(text, /tag_name: \$\{\{ inputs\.release_tag \}\}/);
+  assert.match(text, /git rev-parse "refs\/tags\/\$RELEASE_TAG\^\{commit\}"/);
+  assert.match(text, /tagged_commit.*GITHUB_SHA/);
+  assert.doesNotMatch(text, /push:\s*\n\s*tags:/);
+  assert.match(text, /actions: read/);
+});
+
+test("release builds native installables and stages a checksum-verified candidate", () => {
+  const release = read(RELEASE);
+  const build = release.slice(release.indexOf("  build:"), release.indexOf("  candidate:"));
+  const candidate = release.slice(release.indexOf("  candidate:"), release.indexOf("  publish:"));
+  const publish = release.slice(release.indexOf("  publish:"));
+  for (const os of ["ubuntu-24.04", "windows-latest", "macos-latest"]) {
+    assert.match(build, new RegExp(`os: ${os.replace(/\./g, "\\.")}`), os);
+  }
+  for (const platformTarget of ["linux", "win32", "darwin"]) {
+    assert.match(build, new RegExp(`platform: ${platformTarget}`), platformTarget);
+  }
+  assert.match(build, /artifact: darwin-x64/);
+  assert.match(build, /artifact: darwin-arm64/);
+  assert.match(build, /Build Debian package from verified Linux artifact/);
+  assert.match(build, /npm run package:deb --workspace @slapgene\/desktop/);
+  for (const marker of [
+    "apt-get install -y --no-install-recommends rpm",
+    "rpmbuild --version",
+    "npm run package:rpm --workspace @slapgene/desktop",
+    'tool="$RUNNER_TEMP/appimagetool-x86_64.AppImage"',
+    "11d54c9acc7f246df1398050a4b880314ac76862",
+    "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage",
+    "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03",
+    "sha256sum --check -",
+    "APPIMAGE_TOOL: ${{ steps.appimage_tool.outputs.tool }}",
+    "npm run package:appimage --workspace @slapgene/desktop",
+    "rpms=(apps/desktop/dist/package/slapgene-*-1.x86_64.rpm)",
+    "appimages=(apps/desktop/dist/package/SlapGene-*-x86_64.AppImage)",
+    "expected one Linux .deb, one RPM and one AppImage",
+    "Ensure NSIS installer tooling",
+    "choco install nsis --no-progress -y",
+  ]) {
+    assert.ok(build.includes(marker), marker);
+  }
+  assert.match(build, /Build Windows portable archive and NSIS installer/);
+  assert.match(build, /npm run package:windows --workspace @slapgene\/desktop/);
+  assert.match(build, /Build macOS DMG from verified macOS artifact/);
+  assert.match(
+    build,
+    /npm run package:dmg --workspace @slapgene\/desktop -- --arch "\$\{\{ matrix\.arch \}\}"/,
+  );
+  assert.match(build, /for debs in|debs=\(apps\/desktop\/dist\/package\/slapgene_\*_amd64\.deb\)/);
+  assert.match(build, /SlapGene-\*-win32-x64-portable\.zip/);
+  assert.match(build, /SlapGene-\*-win32-x64-setup\.exe/);
+  assert.match(build, /SlapGene-\*-\$\{\{ matrix\.arch \}\}\.dmg/);
+  assert.match(build, /name: candidate-\$\{\{ matrix\.artifact \}\}/);
+  assert.match(build, /if-no-files-found: error/);
+  assert.match(build, /Use LF line endings for Windows checkouts/);
+  assert.match(build, /git config --global core\.autocrlf false/);
+
+  assert.match(candidate, /needs: build/);
+  assert.match(candidate, /uses: actions\/download-artifact@[0-9a-f]{40}/);
+  assert.match(candidate, /pattern: candidate-\*/);
+  assert.match(candidate, /merge-multiple: true/);
+  assert.match(candidate, /SlapGene-\*-x64\.dmg/);
+  assert.match(candidate, /SlapGene-\*-arm64\.dmg/);
+  for (const marker of [
+    'linux_tar=("$downloaded"/SlapGene-linux-x64.tar.gz)',
+    'debs=("$downloaded"/slapgene_*_amd64.deb)',
+    'rpms=("$downloaded"/slapgene-*-1.x86_64.rpm)',
+    'appimages=("$downloaded"/SlapGene-*-x86_64.AppImage)',
+    'win_portable=("$downloaded"/SlapGene-*-win32-x64-portable.zip)',
+    'win_setup=("$downloaded"/SlapGene-*-win32-x64-setup.exe)',
+    'dmg_x64=("$downloaded"/SlapGene-*-x64.dmg)',
+    'dmg_arm64=("$downloaded"/SlapGene-*-arm64.dmg)',
+    'downloaded_files=("$downloaded"/*)',
+    'if [ "${#downloaded_files[@]}" -ne 8 ]; then',
+    "candidate allowlist expected exactly 8 packaged artifacts",
+    '"${rpms[0]}"',
+    '"${appimages[0]}"',
+  ]) {
+    assert.ok(candidate.includes(marker), marker);
+  }
+  assert.match(candidate, /THIRD-PARTY-LICENSE-TEXTS\.txt/);
+  assert.match(candidate, /THIRD-PARTY-NOTICES\.md/);
+  assert.match(candidate, /docs\/sbom-npm\.cdx\.json/);
+  assert.match(candidate, /docs\/sbom-ove\.cdx\.json/);
+  assert.ok(candidate.includes(`'"bomFormat": "CycloneDX"'`));
+  assert.match(candidate, /sha256sum -- \* > SHA256SUMS/);
+  assert.match(candidate, /sha256sum --check SHA256SUMS/);
+  assert.match(candidate, /name: slapgene-rc-candidate/);
+  assert.match(candidate, /path: \$\{\{ steps\.stage_candidate\.outputs\.stage \}\}\/\*/);
+  assert.match(publish, /needs: candidate/);
+  assert.match(publish, /name: slapgene-rc-candidate/);
+});
+
+test("release builds Linux package formats only after verified Linux packaging", () => {
+  const release = read(RELEASE);
+  const ci = read(CI);
+  const maintenance = read(MAINTENANCE);
+  const build = release.slice(release.indexOf("  build:"), release.indexOf("  candidate:"));
+  const packageIndex = build.indexOf(
+    'npm run package --workspace @slapgene/desktop -- --target "${{ matrix.platform }}/${{ matrix.arch }}"',
+  );
+  const debIndex = build.indexOf("npm run package:deb --workspace @slapgene/desktop");
+  const rpmIndex = build.indexOf("npm run package:rpm --workspace @slapgene/desktop");
+  const appImageIndex = build.indexOf("npm run package:appimage --workspace @slapgene/desktop");
+  assert.ok(
+    packageIndex > 0 && debIndex > packageIndex && rpmIndex > debIndex && appImageIndex > rpmIndex,
+    "Linux package formats must follow verified packaging in deb, rpm, appimage order",
+  );
+  assert.match(
+    build,
+    /Package and verify target artifact[\s\S]*?npm run package --workspace @slapgene\/desktop[\s\S]*?npm run package:verify --workspace @slapgene\/desktop[\s\S]*?Build Debian package from verified Linux artifact/,
+  );
+  assert.doesNotMatch(maintenance, /package:deb/);
+  const validate = ci.slice(ci.indexOf("  validate:"), ci.indexOf("  comprehensive:"));
+  assert.doesNotMatch(validate, /package:deb/);
+  const ciPlatform = ci.slice(ci.indexOf("  platform-package:"));
+  for (const command of [
+    "npm run package:deb --workspace @slapgene/desktop",
+    "npm run package:rpm --workspace @slapgene/desktop",
+    "npm run package:appimage --workspace @slapgene/desktop",
+  ]) {
+    assert.ok(ciPlatform.includes(command), command);
+  }
+  const desktopScripts = JSON.parse(
+    read(path.join(REPO_ROOT, "apps/desktop/package.json")),
+  ).scripts;
+  assert.equal(
+    desktopScripts["package:deb"],
+    "node scripts/package-deb.mjs",
+    "existing Debian packager script is preserved",
+  );
+  assert.ok(existsSync(path.join(REPO_ROOT, "apps/desktop/scripts/package-deb.mjs")));
+  assert.ok(
+    read(path.join(REPO_ROOT, "apps/desktop/scripts/package-rpm.mjs")).includes(
+      "slapgene-${version}-1.x86_64.rpm",
+    ),
+    "RPM output name must match the release candidate glob",
+  );
+  assert.equal(desktopScripts["package:rpm"], "node scripts/package-rpm.mjs");
+  assert.equal(desktopScripts["package:appimage"], "node scripts/package-appimage.mjs");
+  assert.equal(desktopScripts["package:windows"], "node scripts/package-windows.mjs");
+  assert.equal(desktopScripts["package:dmg"], "node scripts/package-dmg.mjs");
+});
+
+test("release installs deps per build job and stages without destructive cleanup", () => {
+  const text = read(RELEASE);
+  assert.equal((text.match(/uses: \.\/\.github\/actions\/node-setup/g) ?? []).length, 1);
+  assert.doesNotMatch(text, /rm -rf/);
+  assert.match(
+    text,
+    /stage="\.opencode\/work\/slapgene-release-\$\{GITHUB_RUN_ID\}-\$\{GITHUB_RUN_ATTEMPT\}-\$\{\{ matrix\.artifact \}\}"/,
+  );
+  assert.match(text, /if \[ -e "\$stage" \]; then/);
+  assert.match(text, /echo "stage=\$stage" >> "\$GITHUB_OUTPUT"/);
+  assert.match(text, /path: \$\{\{ steps\.stage_platform\.outputs\.stage \}\}\/\*/);
+  assert.match(
+    text,
+    /stage="\$RUNNER_TEMP\/slapgene-rc-candidate-\$\{GITHUB_RUN_ID\}-\$\{GITHUB_RUN_ATTEMPT\}"/,
+  );
+  assert.match(text, /path: \$\{\{ steps\.stage_candidate\.outputs\.stage \}\}\/\*/);
+  const preflight = text.slice(text.indexOf("  preflight:"), text.indexOf("  build:"));
+  assert.doesNotMatch(preflight, /node-setup|make check|npm audit|generate-sbom/);
+  const build = text.slice(text.indexOf("  build:"), text.indexOf("  candidate:"));
+  for (const marker of [
+    "npm run check",
+    "npm audit --omit=dev",
+    "generate-sbom.mjs --check",
+    "Run CI workflow and classifier tests",
+  ]) {
+    assert.match(build, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), marker);
+  }
+  assert.doesNotMatch(build, /make check/, "release build must not require make on Windows");
+});
+
+test("workflows remain credential-free, least privilege and publication is gated", () => {
+  for (const file of [CI, MAINTENANCE, RELEASE, SECURITY, NODE_SETUP]) {
+    const text = read(file);
+    assert.doesNotMatch(text, /secrets\./, path.basename(file));
+    assert.doesNotMatch(text, /--no-sandbox/, path.basename(file));
+    assert.doesNotMatch(text, /package:flatpak/, path.basename(file));
+  }
+  for (const file of [CI, MAINTENANCE, RELEASE, SECURITY]) {
+    const text = read(file);
+    assert.match(text, /permissions:\s*\n\s+contents: read/, path.basename(file));
+    assert.doesNotMatch(
+      text,
+      /pull-requests: write|packages: write|id-token: write|attestations: write|security-events: write/,
+      path.basename(file),
+    );
+  }
+  const release = read(RELEASE);
+  assert.equal((release.match(/contents: write/g) ?? []).length, 1);
+  assert.match(
+    release,
+    /publish:[\s\S]*?environment: release-draft[\s\S]*?permissions:\s*\n\s+contents: write/,
+  );
+  assert.match(
+    release,
+    /if: github\.event_name == 'workflow_dispatch' && inputs\.create_draft == true/,
+  );
+  assert.match(release, /draft: true/);
+  assert.doesNotMatch(release, /draft: false/);
+  assert.doesNotMatch(release, /gh release create|gh release upload/);
+  assert.doesNotMatch(read(CI), /contents: write/);
+  assert.doesNotMatch(read(MAINTENANCE), /contents: write/);
+  assert.doesNotMatch(read(SECURITY), /contents: write/);
+});
+
+test("every workflow node-setup has a CI script test step", () => {
+  for (const [file, text] of [
+    ["ci.yml", read(CI)],
+    ["maintenance.yml", read(MAINTENANCE)],
+    ["release.yml", read(RELEASE)],
+  ]) {
+    const setups = (text.match(/uses: \.\/\.github\/actions\/node-setup/g) ?? []).length;
+    const testRuns = (text.match(/- name: Run CI workflow and classifier tests/g) ?? []).length;
+    assert.equal(testRuns, setups, file);
+  }
+});
+
+test("dependency review runs only for public repositories and does not request write permissions", () => {
+  const text = read(SECURITY);
+  assert.match(text, /on:\s*\n\s+pull_request:\s*\n\s+branches: \[main\]/);
+  assert.match(text, /if: github\.event\.repository\.private == false/);
+  assert.match(text, /uses: actions\/dependency-review-action@[0-9a-f]{40}/);
+  assert.match(text, /fail-on-severity: high/);
+  assert.match(text, /comment-summary-in-pr: never/);
+  assert.doesNotMatch(text, /permissions:\s*\n\s+contents: write/);
+  assert.doesNotMatch(text, /pull-requests: write/);
+});
+
+test("workflows keep SHA-pinned actions and reference existing command paths", () => {
+  const workflowFiles = [CI, MAINTENANCE, RELEASE, SECURITY, NODE_SETUP];
+  for (const file of workflowFiles) {
+    const text = read(file);
+    const uses = [...text.matchAll(/^\s*-?\s*uses:\s*(.+)$/gm)].map((match) => match[1].trim());
+    for (const use of uses) {
+      if (use.startsWith("./")) continue;
+      assert.match(
+        use,
+        /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+@[0-9a-f]{40}(\s+#.*)?$/,
+        `${path.relative(REPO_ROOT, file)} has an unpinned action: ${use}`,
+      );
+    }
+  }
+  for (const file of [CI, MAINTENANCE, RELEASE]) {
+    const text = read(file);
+    for (const match of text.matchAll(
+      /(?:^|[\s"'`])((?:scripts|apps\/desktop\/test|apps\/desktop\/packaging)\/[A-Za-z0-9_./-]+\.(?:mjs|js|py|sh|ts|apparmor))/gm,
+    )) {
+      const relative = match[1];
+      assert.ok(existsSync(path.join(REPO_ROOT, relative)), `${relative} referenced by ${file}`);
+    }
+  }
+  const rootScripts = JSON.parse(read(path.join(REPO_ROOT, "package.json"))).scripts;
+  for (const script of [
+    "check",
+    "formats:build",
+    "desktop:build",
+    "package",
+    "mutate:core",
+    "mutate:formats",
+  ]) {
+    assert.equal(typeof rootScripts[script], "string", `root script ${script}`);
+  }
+  const adapterScripts = JSON.parse(
+    read(path.join(REPO_ROOT, "packages/ove-adapter/package.json")),
+  ).scripts;
+  assert.equal(typeof adapterScripts.verify, "string");
+});

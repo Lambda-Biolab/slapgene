@@ -1,0 +1,22 @@
+LOCUS       pOpenGene-Reporter 120 bp    DNA     circular UNK 12-NOV-2026
+DEFINITION  Representative Addgene-style plasmid record for OpenGene offline fixtures.
+ACCESSION   representative_addgene
+VERSION     representative_addgene.1
+KEYWORDS    .
+SOURCE      synthetic construct
+  ORGANISM  synthetic construct
+            other sequences; artificial sequences.
+COMMENT     Representative sample, not a captured network response. See
+            PROVENANCE.md.
+FEATURES             Location/Qualifiers
+     source          1..120
+                     /organism="synthetic construct"
+                     /mol_type="other DNA"
+     CDS             1..90
+                     /label="reporter"
+                     /note="representative feature"
+                     /transl_table=11
+ORIGIN
+        1 ATGGTGAGCA AGGGCGAGGA GCTGTTCACC GGGGTGGTGC CCATCCTGGT CGAGCTGGAC
+       61 GGCGACGTAA ACGGCCACAA GTTCAGCGTG TCCGGCGAGG GCGAGGGCGA TGCCACCTAC
+//

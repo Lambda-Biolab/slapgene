@@ -1,0 +1,35 @@
+#include <tunables/global>
+
+# OpenGene compatibility profile for Ubuntu 24.04 and newer.
+#
+# Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor
+# (kernel.apparmor_restrict_unprivileged_userns=1). Electron's Chromium sandbox
+# needs unprivileged user namespaces, so the application cannot start its
+# sandbox without a profile that grants `userns`.
+#
+# This profile is scoped to the shipped binary and is deliberately permissive:
+# the application already runs unconfined, and the only behavioural change is
+# the `userns` grant. It is a compatibility shim, not a confinement boundary.
+# A hardened profile that narrows file, network, and capability access is
+# separate work.
+profile slapgene /opt/slapgene/slapgene flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+  #include <abstractions/nameservice>
+  #include <abstractions/audio>
+  #include <abstractions/fonts>
+  #include <abstractions/X>
+
+  userns,
+
+  capability,
+  network,
+  signal,
+  ptrace,
+  unix,
+  dbus,
+  mount,
+  umount,
+  pivot_root,
+
+  /** rwklmix,
+}

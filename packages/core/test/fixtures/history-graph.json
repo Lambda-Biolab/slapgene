@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 2,
+  "documentId": "doc-annotated-linear",
+  "states": [
+    {
+      "kind": "snapshot",
+      "availability": "available",
+      "stateId": "state-root",
+      "sourceId": "source-main",
+      "documentId": "doc-annotated-linear",
+      "revision": 5,
+      "document": {
+        "schemaVersion": 1,
+        "documentId": "doc-annotated-linear",
+        "revision": 5,
+        "name": "annotated_linear",
+        "molecule": "dna",
+        "topology": "linear",
+        "strandedness": "double",
+        "residues": "ATGCTTATACACAGGAAACGCTTCGCTCGCAGAACCTTGGTACCTCACGATGGCCCGCATAGTAAATAGGGAGCCAAGTTATGCTTTACAGGACTGCATTGTTCCTGGACTCATATGTGGAGCTGCCCATTGAAGCCGTGCCCGCTGCACGTTAGAACGGTACATAGAATTAGCAATACTAATTTTCGCTGTCTCCGGAGTAAGACGCAACCTTTCTGGGGGCGGGGACCGCGGACGTAA",
+        "features": [
+          {
+            "id": "feat-cds-test",
+            "name": "test CDS",
+            "type": "CDS",
+            "strand": "forward",
+            "location": {
+              "kind": "single",
+              "segments": [
+                {
+                  "start": 0,
+                  "end": 90
+                }
+              ]
+            },
+            "color": "#FF0000",
+            "qualifiers": [
+              {
+                "key": "label",
+                "value": "test CDS"
+              },
+              {
+                "key": "note",
+                "value": "first note"
+              },
+              {
+                "key": "note",
+                "value": "second note"
+              }
+            ],
+            "originNodeId": null,
+            "metadata": {
+              "publicFixture": "tests/ove/fixtures/annotated_linear.gb",
+              "codonStart": 1
+            }
+          },
+          {
+            "id": "feat-rev-promoter",
+            "name": "rev promoter",
+            "type": "promoter",
+            "strand": "reverse",
+            "location": {
+              "kind": "single",
+              "segments": [
+                {
+                  "start": 120,
+                  "end": 180
+                }
+              ]
+            },
+            "color": "#00AA88",
+            "qualifiers": [
+              {
+                "key": "label",
+                "value": "rev promoter"
+              }
+            ],
+            "originNodeId": null,
+            "metadata": {
+              "publicFixture": "tests/ove/fixtures/annotated_linear.gb"
+            }
+          },
+          {
+            "id": "feat-misc-marker",
+            "name": "misc marker",
+            "type": "misc_feature",
+            "strand": "forward",
+            "location": {
+              "kind": "single",
+              "segments": [
+                {
+                  "start": 200,
+                  "end": 240
+                }
+              ]
+            },
+            "color": "#3366FF",
+            "qualifiers": [
+              {
+                "key": "label",
+                "value": "misc marker"
+              }
+            ],
+            "originNodeId": null,
+            "metadata": {
+              "publicFixture": "tests/ove/fixtures/annotated_linear.gb",
+              "unknownKey": {
+                "nested": [1, true, null]
+              }
+            }
+          }
+        ],
+        "primers": [],
+        "translations": [
+          {
+            "id": "trans-cds-test",
+            "residues": "MLIHRKRFARRTLVPHDGPHSK*GAKLCFT",
+            "source": {
+              "kind": "range",
+              "start": 0,
+              "end": 90
+            },
+            "frame": 1,
+            "codonTable": 1,
+            "sourceStrand": "forward",
+            "notes": "Standard table translation of the public linear fixture CDS",
+            "metadata": {
+              "publicFixture": "tests/ove/fixtures/annotated_linear.gb"
+            }
+          }
+        ],
+        "editMarkers": [],
+        "methylation": {
+          "dam": true,
+          "dcm": false,
+          "ecoki": false
+        },
+        "metadata": {
+          "project": "ove-e2e-fixture",
+          "importedFrom": "tests/ove/fixtures/annotated_linear.gb",
+          "settings": {
+            "showLabels": true
+          }
+        },
+        "provenance": [
+          {
+            "id": "prov-import-linear",
+            "source": "tests/ove/fixtures/annotated_linear.gb",
+            "timestamp": "2026-01-01T00:00:00Z",
+            "detail": {
+              "format": "genbank",
+              "publicFixture": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "transform",
+      "stateId": "state-alt-transform",
+      "sourceId": "source-main",
+      "documentId": "doc-annotated-linear",
+      "revision": 6,
+      "baseStateId": "state-root",
+      "baseRevision": 5,
+      "operation": {
+        "kind": "insert",
+        "at": {
+          "kind": "caret",
+          "start": 240,
+          "end": 240
+        },
+        "residues": "GG"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "hist-root",
+      "branchId": "branch-main",
+      "parents": [],
+      "children": ["hist-alt-insert"],
+      "operation": {
+        "operationId": "op-root",
+        "label": "Imported annotated_linear",
+        "parameters": {
+          "source": "genbank",
+          "publicFixture": "tests/ove/fixtures/annotated_linear.gb"
+        },
+        "execution": {
+          "kind": "root"
+        }
+      },
+      "author": "OpenGene Agent",
+      "timestamp": "2026-01-01T00:00:00Z",
+      "revision": 5,
+      "inputs": [],
+      "outputStateIds": ["state-root"],
+      "legacyBlocks": [
+        {
+          "blockType": "snapgene:history_tree",
+          "payload": {
+            "raw": "unknown-legacy-block"
+          },
+          "diagnostic": {
+            "code": "history.legacy-block-preserved",
+            "path": "$.legacyBlocks[0]",
+            "message": "Unknown legacy history block preserved verbatim",
+            "severity": "warning"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hist-alt-insert",
+      "branchId": "branch-alt",
+      "parents": ["hist-root"],
+      "children": [],
+      "operation": {
+        "operationId": "op-alt-insert",
+        "label": "Insert GG at the 3' end",
+        "parameters": {
+          "inserted": "GG",
+          "position": 240
+        },
+        "execution": {
+          "kind": "mutation",
+          "operation": {
+            "kind": "insert",
+            "at": {
+              "kind": "caret",
+              "start": 240,
+              "end": 240
+            },
+            "residues": "GG"
+          }
+        }
+      },
+      "author": "OpenGene Agent",
+      "timestamp": "2026-01-02T00:00:00Z",
+      "revision": 6,
+      "inputs": [
+        {
+          "occurrenceId": "occ-alt-root",
+          "stateId": "state-root",
+          "sourceId": "source-main",
+          "revision": 5,
+          "role": null,
+          "contribution": null
+        }
+      ],
+      "outputStateIds": ["state-alt-transform"],
+      "legacyBlocks": []
+    }
+  ],
+  "branches": [
+    {
+      "id": "branch-main",
+      "name": "main",
+      "headEventId": "hist-root",
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "branch-alt",
+      "name": "alternative insert",
+      "headEventId": "hist-alt-insert",
+      "createdAt": "2026-01-02T00:00:00Z"
+    }
+  ],
+  "currentBranchId": "branch-main",
+  "currentEventId": "hist-root",
+  "currentStateId": "state-root"
+}

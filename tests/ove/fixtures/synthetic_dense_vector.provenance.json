@@ -1,0 +1,111 @@
+{
+  "fixture": "synthetic_dense_vector.dna",
+  "sha256": "373ea974c5bc61ed3554356cc9d7b0181f8234e13983a4b3c45784c2d0e345ca",
+  "byteLength": 10463,
+  "authored": true,
+  "generator": "tests/ove/fixtures/generate_ove_public_fixtures.py",
+  "format": "snapgene-dna",
+  "purpose": "Authored 7,235 bp circular vector with 8 features and 4 primers for OVE and desktop density, overflow, minimap and property regressions.",
+  "topology": "circular",
+  "length": 7235,
+  "features": [
+    {
+      "name": "SEC13",
+      "type": "CDS",
+      "strand": "forward",
+      "segments": [
+        {
+          "start": 100,
+          "end": 500
+        },
+        {
+          "start": 600,
+          "end": 1000
+        }
+      ]
+    },
+    {
+      "name": "mEGFP",
+      "type": "CDS",
+      "strand": "forward",
+      "segments": [
+        {
+          "start": 1200,
+          "end": 1920
+        }
+      ]
+    },
+    {
+      "name": "AmpR",
+      "type": "CDS",
+      "strand": "reverse",
+      "segments": [
+        {
+          "start": 2099,
+          "end": 2960
+        }
+      ]
+    },
+    {
+      "name": "ori",
+      "type": "rep_origin",
+      "strand": "forward",
+      "segments": [
+        {
+          "start": 3199,
+          "end": 3800
+        }
+      ]
+    },
+    {
+      "name": "MCS",
+      "type": "misc_feature",
+      "strand": "forward",
+      "segments": [
+        {
+          "start": 3999,
+          "end": 4060
+        }
+      ]
+    },
+    {
+      "name": "LongFeatureLabelWithoutSpaces",
+      "type": "misc_feature",
+      "strand": "forward",
+      "segments": [
+        {
+          "start": 4299,
+          "end": 4500
+        }
+      ]
+    },
+    {
+      "name": "SyntheticTerminator",
+      "type": "terminator",
+      "strand": "forward",
+      "segments": [
+        {
+          "start": 5199,
+          "end": 5400
+        }
+      ]
+    },
+    {
+      "name": "SyntheticPromoter",
+      "type": "promoter",
+      "strand": "forward",
+      "segments": [
+        {
+          "start": 5999,
+          "end": 6290
+        }
+      ]
+    }
+  ],
+  "primers": [
+    "SEC13.FOR",
+    "SEC13.REV",
+    "mEGFP.FOR",
+    "mEGFP.REV"
+  ]
+}

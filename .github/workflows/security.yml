@@ -1,0 +1,33 @@
+name: Dependency review
+
+# Dependency review requires the repository dependency graph and a public
+# repository, or GitHub Advanced Security on a private repository. The job is
+# gated to public repositories so it never becomes a private-only mandatory
+# gate; local audit checks in ci.yml and maintenance.yml remain available in
+# every visibility state.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependency-review:
+    name: dependency review (public repositories)
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4.9.0
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: never

@@ -1,0 +1,71 @@
+/* Readable badge overlay for identified map markers; pointer-transparent so
+ * the adapter's existing marker layer and the legend stay the only controls. */
+.map-marker-callouts {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.map-marker-callout {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--og-space-9);
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-1);
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--og-color-warning-text);
+  border-radius: var(--og-radius-pill);
+  background: var(--og-color-surface-raised);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: var(--og-shadow-raised);
+}
+
+.map-marker-callouts__leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.map-marker-callouts__leaders line {
+  stroke: var(--og-color-warning-text);
+  stroke-width: 1;
+}
+
+/* The selected/current marker owns its free slot first and stays readable on
+ * top of any crowded neighbours. A crowded badge is a disclosed least-overlap
+ * fallback (never a dropped identity): the full label remains in the badge
+ * text and its title, and the accessible legend keeps the same identity. */
+.map-marker-callout--priority {
+  z-index: 1;
+  border-width: 2px;
+  border-color: var(--og-color-accent);
+}
+
+.map-marker-callout--crowded {
+  border-style: dashed;
+}
+
+.map-marker-callout--selected {
+  border-width: 2px;
+  font-weight: var(--og-font-weight-bold);
+}
+
+.map-marker-callout--site {
+  border-color: var(--og-color-warning-text);
+  border-radius: var(--og-radius-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.map-marker-callouts__leaders line.map-marker-callouts__leader--priority {
+  stroke-width: 1.5;
+}

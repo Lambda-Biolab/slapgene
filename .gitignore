@@ -1,0 +1,79 @@
+# Swift / SPM
+.build/
+*.xcworkspace
+DerivedData/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+.complexipy_cache/
+
+# Build artifacts
+*.dmg
+*.app/
+*.pkg
+*.log
+build/
+dist/
+
+# Vendored OVE source: ignore build outputs and dependencies under ``web/ove/``.
+web/ove/node_modules/
+web/ove/dist/
+web/ove/demo-dist/
+web/ove/.nx/cache/
+web/ove/packages/*/node_modules/
+web/ove/packages/*/dist/
+
+# Agent session notes (local working state, not source)
+.opencode/
+
+# Engagement artifacts — raw binaries and extracted trees stay local, never committed.
+# Reference them from findings/ by path + SHA-256 (see evidence/README.md, SCOPE.md §6).
+*.deb
+*.rpm
+evidence/*
+!evidence/README.md
+!evidence/.gitkeep
+# Mutation testing artifacts
+mutants/
+.mutmut-cache/
+
+# Node workspace dependencies
+node_modules/
+
+# R1a desktop test outputs (screenshots and conditions live under .opencode/work)
+apps/desktop/test-results/
+apps/desktop/playwright-report/
+
+# Playwright output when the suite is launched from the repo root
+/test-results/
+
+# Unit coverage output. The root rule is anchored so the tracked gate sources
+# under scripts/coverage/ are not ignored; per-package reports stay ignored.
+/coverage/
+/packages/*/coverage/
+/apps/*/coverage/
+
+# Stryker work files
+.stryker-tmp*/
+reports/
+
+# Stryker work files
+.stryker-tmp/
+reports/

@@ -1,0 +1,274 @@
+{
+  "fixtures": [
+    {
+      "baseCalls": "CCGCACAGATGCGTAAGGAGAAAATACCGCATCAGGCGCCATTCGCCATTCAGGCTGCGCAACTGTTGGGAAGGGCGATCGGTGCGGGCCTCTTCGCTATTACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATAGCTGTTTCCTGTGTGAAATTGTTATCCGCTCACAATTCCACACAACATACGAGCCGGAAGCATAAAGTGTAAAGCCTGGGGTGCCTAATGAGTGAGCTAACTCACATTAATTGCGTTGCGCTCACTGCCCGCTTTCCAGTCGGGAAACCTGTCGTGCCAGCTGCATTAATGAATCGGCCAACGCGCGGGGAGAGGCGGTTTGCGTATTGGGCGCTCTTCCGCTTCCTCGCTCACTGACTCGCTGCGCTCGGTCGTTCGGCTGCGGCGAGCGGTATCAGCTCACTCAAAGGCGGTAATACGGTTATCCACAGAATCAGGGGATAACGCAGGAAAGAACATGTGAGCAAAAGGCCAGCAAAAGGCCAGGAACCGTAAAAAGGCCGCGTTGCTGGCGTTTTTCCATAGGCTCCGCCCCCCTGACGAGCATCACAAAAATCGACGCTCAAGTCAGAGGTGGCGAAACCCGACAGGACTATAAAGATACCAGGCGTTTCCCCCTGGAAGCTCCCTCGTGCGCTCTCCTGTTCCGACCCTGCCGCTTACCGGATACCTGTCCGCCTTTCTCCCTTCGGGAAGCGTGGCGCTTTCTCATAGCTCACGCTGTAGGTATCTCAGTTCGGTGTAGGTCGTTCGCTCCAAGCTGGGCTGTGTGCACGAACCCCCCGTTCAGCCCGACCGCTGCGCCTTATCCGGTAACTATCGTCTTGAGTCCAACCCGGTAAGACACGACTTATCGCCACTGGCAGCAGCCACTGGTAACAGGATTAGCAGAGCGAGGTATGTAGGCGGTGCTACAGAGTTCTTGAAGTGGTGGCCTAACTACGGCTACACTAGAAGAACAGTATTTGGTATCTGCGCTCTGCTGAAGCCAGTTACCTTCGGAAAAAGAGTTGGTAGCTCTTGATCCGGCAAACAAACCACCGCTGGTAGCGGTGGTTTTTTTGTTTGCAAGCAGCAGATTACGCGCAGAAAAAAAGGATGTCAAGAAGATCGTTTGATCTTTTGTACGGGGTCTGCCGCTCAGTGGACCGAAAACTCACTTTAAGGGATTTAGGTCATGAGATAATCAAACAGG",
+      "channels": {
+        "A": {
+          "head": [
+            5,
+            12,
+            19,
+            26,
+            33,
+            40,
+            47,
+            54
+          ],
+          "length": 15920,
+          "max": 1599,
+          "min": 0,
+          "sha256": "fc2f754c2dd82a72da107ac922a963c444cd85ab2b396dff1ece4ce18908139c"
+        },
+        "C": {
+          "head": [
+            1,
+            18,
+            35,
+            52,
+            69,
+            86,
+            103,
+            120
+          ],
+          "length": 15920,
+          "max": 999,
+          "min": 0,
+          "sha256": "707a76dc946ae9dddb6f035248d430a2e8ec34cbbb7d349ea1ef36fee1f73b0e"
+        },
+        "G": {
+          "head": [
+            3,
+            16,
+            29,
+            42,
+            55,
+            68,
+            81,
+            94
+          ],
+          "length": 15920,
+          "max": 1499,
+          "min": 0,
+          "sha256": "406972ef561405c4629f455f7f38d90bf5672a43ee5c8c31ca395c9e25666ac6"
+        },
+        "T": {
+          "head": [
+            9,
+            20,
+            31,
+            42,
+            53,
+            64,
+            75,
+            86
+          ],
+          "length": 15920,
+          "max": 1199,
+          "min": 0,
+          "sha256": "1e57ca1ff2c7faa5b8bd3f339a1fafa935bb560589ce40b3b075f84fa4a33222"
+        }
+      },
+      "file": "synthetic-ab1.ab1",
+      "format": "abi",
+      "metadata": {
+        "baseOrder": "GATC",
+        "comment": "synthetic ABIF trace",
+        "dyeSet": "synthetic-dye-set",
+        "machineModel": "synthetic-model",
+        "sampleName": "synthetic-ab1",
+        "version": "101"
+      },
+      "name": "synthetic-ab1-display",
+      "positions": {
+        "head": [
+          46,
+          57,
+          69,
+          81,
+          93,
+          105,
+          116,
+          128
+        ],
+        "length": 1345,
+        "max": 15918,
+        "min": 46,
+        "sha256": "5f950c9fbbab7fcbf1044aa6584068ea1f7b48922a662ceb195729bc7ed1c02f",
+        "tail": [
+          15835,
+          15847,
+          15858,
+          15870,
+          15882,
+          15894,
+          15906,
+          15918
+        ]
+      },
+      "quality": {
+        "head": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "length": 1345,
+        "max": 1,
+        "min": 0,
+        "sha256": "b275ff235aa52096d85b974715a728b728734a6620e3823d68877b1d1bf72094"
+      },
+      "sampleCount": 15920,
+      "sha256": "25662c7e513e2379c7df074ff543e4b05cae4b8d2393cc6a661d8b4546907427"
+    },
+    {
+      "baseCalls": "TGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCAT",
+      "channels": {
+        "A": {
+          "head": [
+            1,
+            6,
+            11,
+            16,
+            21,
+            26,
+            31,
+            36
+          ],
+          "length": 15920,
+          "max": 1196,
+          "min": 1,
+          "sha256": "126a3e6db501ab23263a2a22fb1636b5a9c703479cb51de02050dc468c5323c3"
+        },
+        "C": {
+          "head": [
+            2,
+            9,
+            16,
+            23,
+            30,
+            37,
+            44,
+            51
+          ],
+          "length": 15920,
+          "max": 1099,
+          "min": 0,
+          "sha256": "c1497c7b5e1585d3792112ba89c39a9e99664769bebd5b8303a4c7f5632f6a42"
+        },
+        "G": {
+          "head": [
+            3,
+            14,
+            25,
+            36,
+            47,
+            58,
+            69,
+            80
+          ],
+          "length": 15920,
+          "max": 1299,
+          "min": 0,
+          "sha256": "b5e2065a130c4f0bc9ed56543db033d57624c13a6a0ba0c39762284a3989d26d"
+        },
+        "T": {
+          "head": [
+            4,
+            17,
+            30,
+            43,
+            56,
+            69,
+            82,
+            95
+          ],
+          "length": 15920,
+          "max": 999,
+          "min": 0,
+          "sha256": "84b07907405edc1f4e473a47efd7cb15ed30d48661a320a97342c4219be5b209"
+        }
+      },
+      "file": "synthetic-scf.scf",
+      "format": "scf",
+      "metadata": {
+        "baseOrder": "ACGT",
+        "comment": "NAME=synthetic-scf\nDYEP=synthetic-dye-set\nMODL=synthetic-model",
+        "dyeSet": "synthetic-dye-set",
+        "machineModel": "synthetic-model",
+        "sampleName": "synthetic-scf",
+        "version": "3.00"
+      },
+      "name": "synthetic-scf",
+      "positions": {
+        "head": [
+          270,
+          281,
+          293,
+          305,
+          317,
+          329,
+          341,
+          353
+        ],
+        "length": 1309,
+        "max": 15918,
+        "min": 270,
+        "sha256": "3d7efe7b9be598064b8d7a166b1336d2cbd9429825221efde49acb22e2dbe683",
+        "tail": [
+          15834,
+          15846,
+          15858,
+          15870,
+          15882,
+          15894,
+          15906,
+          15918
+        ]
+      },
+      "quality": {
+        "head": [
+          5,
+          10,
+          15,
+          20,
+          5,
+          10,
+          15,
+          20
+        ],
+        "length": 1309,
+        "max": 20,
+        "min": 5,
+        "sha256": "8861ac41fab7fc5f9f4f7cc85f41d647b3cfb2df46e17151354c21a5c87c0d68"
+      },
+      "sampleCount": 15920,
+      "sha256": "0c76db7ea246eef5432340671d48ed076c18e93d637111aba91c3caf2d1751b0"
+    }
+  ],
+  "provenance": {
+    "derivationCommand": "python3 tests/science/fixtures/generate_trace_fixtures.py --write",
+    "notes": "Deterministic synthetic ABIF and SCF traces generated by the public standard-library script. The AB1 read bases are derived from the public-domain pUC19 fixture tests/data/pUC19.gb with deterministic substitutions; all other values come from formulas. No third-party, vendor, lab, or private trace bytes are included.",
+    "runtime": {
+      "biopython": "not used",
+      "pydna": "not used",
+      "python": "standard-library"
+    },
+    "sources": [
+      {
+        "file": "synthetic-ab1.ab1",
+        "path": "tests/science/fixtures/generate_trace_fixtures.py",
+        "sha256": "1ca54cc577d6070ec7dd93e65f8d47301491f66225114faf655cb1d3cda0bb4b"
+      },
+      {
+        "file": "synthetic-scf.scf",
+        "path": "tests/science/fixtures/generate_trace_fixtures.py",
+        "sha256": "1ca54cc577d6070ec7dd93e65f8d47301491f66225114faf655cb1d3cda0bb4b"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

@@ -1,0 +1,1150 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "products": [
+          {
+            "circular": true,
+            "composition": [
+              {
+                "fragment": 0,
+                "orientation": 1
+              },
+              {
+                "fragment": 1,
+                "orientation": 1
+              }
+            ],
+            "contributions": [
+              {
+                "fragment": 0,
+                "orientation": 1,
+                "productEnd": 46,
+                "productStart": 0,
+                "sourceEnd": 46,
+                "sourceStart": 0
+              },
+              {
+                "fragment": 1,
+                "orientation": 1,
+                "productEnd": 52,
+                "productStart": 46,
+                "sourceEnd": 26,
+                "sourceStart": 20
+              }
+            ],
+            "residues": "TTGGCCAATTGGCCGTAACCGGGGGGAACCGGTTAACCAAGGCCTTCCCCCC",
+            "terminalJunctions": [
+              {
+                "closure": false,
+                "left": {
+                  "end": 46,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 26
+                },
+                "length": 20,
+                "productWindows": [
+                  {
+                    "end": 46,
+                    "start": 26
+                  }
+                ],
+                "right": {
+                  "end": 20,
+                  "fragment": 1,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "AACCGGTTAACCAAGGCCTT"
+              },
+              {
+                "closure": true,
+                "left": {
+                  "end": 46,
+                  "fragment": 1,
+                  "orientation": 1,
+                  "start": 26
+                },
+                "length": 20,
+                "productWindows": [
+                  {
+                    "end": 20,
+                    "start": 0
+                  }
+                ],
+                "right": {
+                  "end": 20,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "TTGGCCAATTGGCCGTAACC"
+              }
+            ]
+          }
+        ]
+      },
+      "id": "two-fragment-circular-default-overlap",
+      "inputSha256": "a2bf1a9722c23df4a4d098e54204d054b89d5f41544fa096cbd919e4cb0cc590",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGGCCAATTGGCCGTAACCGGGGGGAACCGGTTAACCAAGGCCTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "fragments": [
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCGGGGGGAACCGGTTAACCAAGGCCTT"
+          },
+          {
+            "residues": "AACCGGTTAACCAAGGCCTTCCCCCCTTGGCCAATTGGCCGTAACC"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "products": [
+          {
+            "circular": true,
+            "composition": [
+              {
+                "fragment": 0,
+                "orientation": 1
+              },
+              {
+                "fragment": 1,
+                "orientation": 1
+              },
+              {
+                "fragment": 2,
+                "orientation": 1
+              }
+            ],
+            "contributions": [
+              {
+                "fragment": 0,
+                "orientation": 1,
+                "productEnd": 44,
+                "productStart": 0,
+                "sourceEnd": 44,
+                "sourceStart": 0
+              },
+              {
+                "fragment": 1,
+                "orientation": 1,
+                "productEnd": 68,
+                "productStart": 44,
+                "sourceEnd": 44,
+                "sourceStart": 20
+              },
+              {
+                "fragment": 2,
+                "orientation": 1,
+                "productEnd": 72,
+                "productStart": 68,
+                "sourceEnd": 24,
+                "sourceStart": 20
+              }
+            ],
+            "residues": "TTGGCCAATTGGCCGTAACCAAAAAACCGGTTAACCAAGGCCTTTTTTGCTTAGCGATCCGTAAGGCAGGGG",
+            "terminalJunctions": [
+              {
+                "closure": false,
+                "left": {
+                  "end": 44,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 24
+                },
+                "length": 20,
+                "productWindows": [
+                  {
+                    "end": 44,
+                    "start": 24
+                  }
+                ],
+                "right": {
+                  "end": 20,
+                  "fragment": 1,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "AACCGGTTAACCAAGGCCTT"
+              },
+              {
+                "closure": false,
+                "left": {
+                  "end": 44,
+                  "fragment": 1,
+                  "orientation": 1,
+                  "start": 24
+                },
+                "length": 20,
+                "productWindows": [
+                  {
+                    "end": 68,
+                    "start": 48
+                  }
+                ],
+                "right": {
+                  "end": 20,
+                  "fragment": 2,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "GCTTAGCGATCCGTAAGGCA"
+              },
+              {
+                "closure": true,
+                "left": {
+                  "end": 44,
+                  "fragment": 2,
+                  "orientation": 1,
+                  "start": 24
+                },
+                "length": 20,
+                "productWindows": [
+                  {
+                    "end": 20,
+                    "start": 0
+                  }
+                ],
+                "right": {
+                  "end": 20,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "TTGGCCAATTGGCCGTAACC"
+              }
+            ]
+          }
+        ]
+      },
+      "id": "three-fragment-circular",
+      "inputSha256": "dfde5d0b202b8e3a61be3e481cd1068039a2b110edd9ac96b1e90032103f7351",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGGCCAATTGGCCGTAACCAAAAAACCGGTTAACCAAGGCCTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCAAAAAACCGGTTAACCAAGGCCTT"
+          },
+          {
+            "residues": "AACCGGTTAACCAAGGCCTTTTTTGCTTAGCGATCCGTAAGGCA"
+          },
+          {
+            "residues": "GCTTAGCGATCCGTAAGGCAGGGGTTGGCCAATTGGCCGTAACC"
+          }
+        ],
+        "overlap": 20
+      }
+    },
+    {
+      "expected": {
+        "products": [
+          {
+            "circular": false,
+            "composition": [
+              {
+                "fragment": 0,
+                "orientation": 1
+              },
+              {
+                "fragment": 1,
+                "orientation": 1
+              }
+            ],
+            "contributions": [
+              {
+                "fragment": 0,
+                "orientation": 1,
+                "productEnd": 41,
+                "productStart": 0,
+                "sourceEnd": 41,
+                "sourceStart": 0
+              },
+              {
+                "fragment": 1,
+                "orientation": 1,
+                "productEnd": 62,
+                "productStart": 41,
+                "sourceEnd": 41,
+                "sourceStart": 20
+              }
+            ],
+            "residues": "GCACTGACCTAGGCTAACCGTTTGGCCAATTGGCCGTAACCTTGCAGCTAGGCATTCGACCA",
+            "terminalJunctions": [
+              {
+                "closure": false,
+                "left": {
+                  "end": 41,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 21
+                },
+                "length": 20,
+                "productWindows": [
+                  {
+                    "end": 41,
+                    "start": 21
+                  }
+                ],
+                "right": {
+                  "end": 20,
+                  "fragment": 1,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "TTGGCCAATTGGCCGTAACC"
+              }
+            ]
+          }
+        ]
+      },
+      "id": "linear-two-fragment",
+      "inputSha256": "93d366cf1d3664836ed1c5ab3d40a38a6a0cffcc4b141b9eb0facde6a5a05b4a",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCACTGACCTAGGCTAACCGTTTGGCCAATTGGCCGTAACC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": false,
+        "fragments": [
+          {
+            "residues": "GCACTGACCTAGGCTAACCGTTTGGCCAATTGGCCGTAACC"
+          },
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCTTGCAGCTAGGCATTCGACCA"
+          }
+        ],
+        "overlap": 20
+      }
+    },
+    {
+      "expected": {
+        "products": [
+          {
+            "circular": true,
+            "composition": [
+              {
+                "fragment": 0,
+                "orientation": 1
+              },
+              {
+                "fragment": 1,
+                "orientation": -1
+              }
+            ],
+            "contributions": [
+              {
+                "fragment": 0,
+                "orientation": 1,
+                "productEnd": 46,
+                "productStart": 0,
+                "sourceEnd": 46,
+                "sourceStart": 0
+              },
+              {
+                "fragment": 1,
+                "orientation": -1,
+                "productEnd": 52,
+                "productStart": 46,
+                "sourceEnd": 26,
+                "sourceStart": 20
+              }
+            ],
+            "residues": "TTGGCCAATTGGCCGTAACCGGGGGGAACCGGTTAACCAAGGCCTTCCCCCC",
+            "terminalJunctions": [
+              {
+                "closure": false,
+                "left": {
+                  "end": 46,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 26
+                },
+                "length": 20,
+                "productWindows": [
+                  {
+                    "end": 46,
+                    "start": 26
+                  }
+                ],
+                "right": {
+                  "end": 20,
+                  "fragment": 1,
+                  "orientation": -1,
+                  "start": 0
+                },
+                "sequence": "AACCGGTTAACCAAGGCCTT"
+              },
+              {
+                "closure": true,
+                "left": {
+                  "end": 46,
+                  "fragment": 1,
+                  "orientation": -1,
+                  "start": 26
+                },
+                "length": 20,
+                "productWindows": [
+                  {
+                    "end": 20,
+                    "start": 0
+                  }
+                ],
+                "right": {
+                  "end": 20,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "TTGGCCAATTGGCCGTAACC"
+              }
+            ]
+          }
+        ]
+      },
+      "id": "reverse-complement-orientation",
+      "inputSha256": "a2bf1a9722c23df4a4d098e54204d054b89d5f41544fa096cbd919e4cb0cc590",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGGCCAATTGGCCGTAACCGGGGGGAACCGGTTAACCAAGGCCTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCGGGGGGAACCGGTTAACCAAGGCCTT"
+          },
+          {
+            "residues": "GGTTACGGCCAATTGGCCAAGGGGGGAAGGCCTTGGTTAACCGGTT"
+          }
+        ],
+        "overlap": 20
+      }
+    },
+    {
+      "expected": {
+        "products": [
+          {
+            "circular": true,
+            "composition": [
+              {
+                "fragment": 0,
+                "orientation": 1
+              },
+              {
+                "fragment": 1,
+                "orientation": 1
+              }
+            ],
+            "contributions": [
+              {
+                "fragment": 0,
+                "orientation": 1,
+                "productEnd": 46,
+                "productStart": 0,
+                "sourceEnd": 46,
+                "sourceStart": 0
+              },
+              {
+                "fragment": 1,
+                "orientation": 1,
+                "productEnd": 52,
+                "productStart": 46,
+                "sourceEnd": 26,
+                "sourceStart": 20
+              }
+            ],
+            "residues": "AAGGCCTTGGTTAACCGGTTCCCCCCGGTTACGGCCAATTGGCCAAGGGGGG",
+            "terminalJunctions": [
+              {
+                "closure": false,
+                "left": {
+                  "end": 46,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 26
+                },
+                "length": 20,
+                "productWindows": [
+                  {
+                    "end": 46,
+                    "start": 26
+                  }
+                ],
+                "right": {
+                  "end": 20,
+                  "fragment": 1,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "GGTTACGGCCAATTGGCCAA"
+              },
+              {
+                "closure": true,
+                "left": {
+                  "end": 46,
+                  "fragment": 1,
+                  "orientation": 1,
+                  "start": 26
+                },
+                "length": 20,
+                "productWindows": [
+                  {
+                    "end": 20,
+                    "start": 0
+                  }
+                ],
+                "right": {
+                  "end": 20,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "AAGGCCTTGGTTAACCGGTT"
+              }
+            ]
+          }
+        ]
+      },
+      "id": "both-fragments-reversed",
+      "inputSha256": "2023a4c0dda3a3f5b93cbd8a0b28094464d06f5ab95990cdcec802a7bdf43d11",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAGGCCTTGGTTAACCGGTTCCCCCCGGTTACGGCCAATTGGCCAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "residues": "AAGGCCTTGGTTAACCGGTTCCCCCCGGTTACGGCCAATTGGCCAA"
+          },
+          {
+            "residues": "GGTTACGGCCAATTGGCCAAGGGGGGAAGGCCTTGGTTAACCGGTT"
+          }
+        ],
+        "overlap": 20
+      }
+    },
+    {
+      "expected": {
+        "products": [
+          {
+            "circular": false,
+            "composition": [
+              {
+                "fragment": 0,
+                "orientation": 1
+              },
+              {
+                "fragment": 1,
+                "orientation": 1
+              }
+            ],
+            "contributions": [
+              {
+                "fragment": 0,
+                "orientation": 1,
+                "productEnd": 48,
+                "productStart": 0,
+                "sourceEnd": 48,
+                "sourceStart": 0
+              },
+              {
+                "fragment": 1,
+                "orientation": 1,
+                "productEnd": 48,
+                "productStart": 48,
+                "sourceEnd": 48,
+                "sourceStart": 48
+              }
+            ],
+            "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT",
+            "terminalJunctions": [
+              {
+                "closure": false,
+                "left": {
+                  "end": 48,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "length": 48,
+                "productWindows": [
+                  {
+                    "end": 48,
+                    "start": 0
+                  }
+                ],
+                "right": {
+                  "end": 48,
+                  "fragment": 1,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT"
+              }
+            ]
+          },
+          {
+            "circular": false,
+            "composition": [
+              {
+                "fragment": 1,
+                "orientation": 1
+              },
+              {
+                "fragment": 0,
+                "orientation": 1
+              }
+            ],
+            "contributions": [
+              {
+                "fragment": 1,
+                "orientation": 1,
+                "productEnd": 48,
+                "productStart": 0,
+                "sourceEnd": 48,
+                "sourceStart": 0
+              },
+              {
+                "fragment": 0,
+                "orientation": 1,
+                "productEnd": 48,
+                "productStart": 48,
+                "sourceEnd": 48,
+                "sourceStart": 48
+              }
+            ],
+            "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT",
+            "terminalJunctions": [
+              {
+                "closure": false,
+                "left": {
+                  "end": 48,
+                  "fragment": 1,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "length": 48,
+                "productWindows": [
+                  {
+                    "end": 48,
+                    "start": 0
+                  }
+                ],
+                "right": {
+                  "end": 48,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT"
+              }
+            ]
+          }
+        ]
+      },
+      "id": "duplicated-identical-fragments",
+      "inputSha256": "4c6fc0d2be7c1fc55c2de55396acfa3f26fd1dc6f42c919c29d335ccdb072af6",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": false,
+        "fragments": [
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT"
+          },
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT"
+          }
+        ],
+        "overlap": 20
+      }
+    },
+    {
+      "expected": {
+        "products": [
+          {
+            "circular": true,
+            "composition": [
+              {
+                "fragment": 0,
+                "orientation": 1
+              },
+              {
+                "fragment": 1,
+                "orientation": 1
+              }
+            ],
+            "contributions": [
+              {
+                "fragment": 0,
+                "orientation": 1,
+                "productEnd": 52,
+                "productStart": 0,
+                "sourceEnd": 52,
+                "sourceStart": 0
+              },
+              {
+                "fragment": 1,
+                "orientation": 1,
+                "productEnd": 64,
+                "productStart": 52,
+                "sourceEnd": 32,
+                "sourceStart": 20
+              }
+            ],
+            "residues": "TTGGCCAATTGGCCGTAACCCCGCGGATCCGCAACCGGTTAACCAAGGCCTTTTACGTACGTAA",
+            "terminalJunctions": [
+              {
+                "closure": false,
+                "left": {
+                  "end": 52,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 32
+                },
+                "length": 20,
+                "productWindows": [
+                  {
+                    "end": 52,
+                    "start": 32
+                  }
+                ],
+                "right": {
+                  "end": 20,
+                  "fragment": 1,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "AACCGGTTAACCAAGGCCTT"
+              },
+              {
+                "closure": true,
+                "left": {
+                  "end": 52,
+                  "fragment": 1,
+                  "orientation": 1,
+                  "start": 32
+                },
+                "length": 20,
+                "productWindows": [
+                  {
+                    "end": 20,
+                    "start": 0
+                  }
+                ],
+                "right": {
+                  "end": 20,
+                  "fragment": 0,
+                  "orientation": 1,
+                  "start": 0
+                },
+                "sequence": "TTGGCCAATTGGCCGTAACC"
+              }
+            ]
+          }
+        ]
+      },
+      "id": "circular-backbone-with-insert",
+      "inputSha256": "8f154464db3dc971b41e4be836359ae2938fc2892a3859d9a9ed7466789d3ecf",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGGCCAATTGGCCGTAACCCCGCGGATCCGCAACCGGTTAACCAAGGCCTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "circular": true,
+            "residues": "TTGGCCAATTGGCCGTAACCCCGCGGATCCGCAACCGGTTAACCAAGGCCTT"
+          },
+          {
+            "circular": false,
+            "residues": "AACCGGTTAACCAAGGCCTTTTACGTACGTAATTGGCCAATTGGCCGTAACC"
+          }
+        ],
+        "overlap": 20
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gibson-assembly.no-circular-product",
+        "legacyDetail": "Gibson: no valid circular assembly (terminal homology < 21 bp?)",
+        "reason": "failed"
+      },
+      "id": "one-base-short-overlap-rejection",
+      "inputSha256": "dfde5d0b202b8e3a61be3e481cd1068039a2b110edd9ac96b1e90032103f7351",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGGCCAATTGGCCGTAACCAAAAAACCGGTTAACCAAGGCCTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCAAAAAACCGGTTAACCAAGGCCTT"
+          },
+          {
+            "residues": "AACCGGTTAACCAAGGCCTTTTTTGCTTAGCGATCCGTAAGGCA"
+          },
+          {
+            "residues": "GCTTAGCGATCCGTAAGGCAGGGGTTGGCCAATTGGCCGTAACC"
+          }
+        ],
+        "overlap": 21
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gibson-assembly.no-circular-product",
+        "legacyDetail": "Gibson: no valid circular assembly (terminal homology < 20 bp?)",
+        "reason": "failed"
+      },
+      "id": "duplicated-identical-fragments-circular-rejection",
+      "inputSha256": "4c6fc0d2be7c1fc55c2de55396acfa3f26fd1dc6f42c919c29d335ccdb072af6",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT"
+          },
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT"
+          }
+        ],
+        "overlap": 20
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gibson-assembly.no-circular-product",
+        "legacyDetail": "Gibson: no valid circular assembly (terminal homology < 20 bp?)",
+        "reason": "failed"
+      },
+      "id": "no-terminal-homology-rejection",
+      "inputSha256": "1d9505522e9bbafb1be22e5b654695d876114bf45e381b4e37b09852e7abec52",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCACTGACCTAGGCTAACCGT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "residues": "GCACTGACCTAGGCTAACCGT"
+          },
+          {
+            "residues": "TTACGTACGTAAGGCCATTAG"
+          }
+        ],
+        "overlap": 20
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gibson-assembly.too-many-assemblies",
+        "legacyDetail": "Gibson assembly failed: Too many assemblies (246 pre-validation) to assemble",
+        "reason": "failed"
+      },
+      "id": "too-many-assemblies-rejection",
+      "inputSha256": "91f1dfc37861a3a24479d20bb9cbe5d92b9c1935cf335261ce4226385f3d7e9c",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AACCGGTTAACCGGTTGGGGCCAACCGGTTAACCGGTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "residues": "AACCGGTTAACCGGTTGGGGCCAACCGGTTAACCGGTT"
+          },
+          {
+            "residues": "AACCGGTTAACCGGTTGGGGCCAACCGGTTAACCGGTT"
+          },
+          {
+            "residues": "AACCGGTTAACCGGTTGGGGCCAACCGGTTAACCGGTT"
+          },
+          {
+            "residues": "AACCGGTTAACCGGTTGGGGCCAACCGGTTAACCGGTT"
+          }
+        ],
+        "overlap": 16
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gibson-assembly.too-few-fragments",
+        "legacyDetail": "legacy assembly_gibson([fragment]) returned success with the fragment unchanged (48 bp); pydna's single-fragment path can also circularise an inverted repeat, which this slice refuses by name instead of choosing one of those behaviours",
+        "reason": "failed"
+      },
+      "id": "single-fragment-rejection",
+      "inputSha256": "4c6fc0d2be7c1fc55c2de55396acfa3f26fd1dc6f42c919c29d335ccdb072af6",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT"
+          }
+        ],
+        "overlap": 20
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gibson-assembly.empty-fragment",
+        "legacyDetail": "legacy assembly_gibson dropped the empty fragment and returned success with the remaining fragment unchanged (48 bp)",
+        "reason": "failed"
+      },
+      "id": "empty-fragment-rejection",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "residues": ""
+          },
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT"
+          }
+        ],
+        "overlap": 20
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gibson-assembly.non-acgt-residue",
+        "legacyDetail": "legacy assembly_gibson failed on the N-containing fragment: Gibson: no valid circular assembly (terminal homology < 20 bp?)",
+        "reason": "failed"
+      },
+      "id": "non-acgt-residue-rejection",
+      "inputSha256": "4c6fc0d2be7c1fc55c2de55396acfa3f26fd1dc6f42c919c29d335ccdb072af6",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT"
+          },
+          {
+            "residues": "NTGGCCAATTGGCCGTAACCACGTTGCAAACCGGTTAACCAAGGCCTT"
+          }
+        ],
+        "overlap": 20
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gibson-assembly.non-positive-overlap",
+        "legacyDetail": "legacy assembly_gibson(overlap=0) clamped the limit to 1 and returned success with a 62 bp product",
+        "reason": "failed"
+      },
+      "id": "non-positive-overlap-rejection",
+      "inputSha256": "93d366cf1d3664836ed1c5ab3d40a38a6a0cffcc4b141b9eb0facde6a5a05b4a",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCACTGACCTAGGCTAACCGTTTGGCCAATTGGCCGTAACC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": false,
+        "fragments": [
+          {
+            "residues": "GCACTGACCTAGGCTAACCGTTTGGCCAATTGGCCGTAACC"
+          },
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCTTGCAGCTAGGCATTCGACCA"
+          }
+        ],
+        "overlap": 0
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gibson-assembly.unsupported-molecule",
+        "legacyDetail": "legacy assembly_gibson takes bare residue strings and has no molecule field; an RNA source input is rejected before any assembly",
+        "reason": "failed"
+      },
+      "id": "non-dna-source-rejection",
+      "inputSha256": "ed1faf04591e4cae4cee52ca033bf4eb98a3889f0dbaca680850c487bbaf474e",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "ACGUACGUACGUACGUACGU",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCGGGGGGAACCGGTTAACCAAGGCCTT"
+          },
+          {
+            "residues": "AACCGGTTAACCAAGGCCTTCCCCCCTTGGCCAATTGGCCGTAACC"
+          }
+        ],
+        "overlap": 20
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.gibson-assembly.input-count",
+        "legacyDetail": "legacy assembly_gibson takes one list of fragment strings; a second sequence input has no meaning for the assembly definition",
+        "reason": "failed"
+      },
+      "id": "source-input-count-rejection",
+      "inputSha256": "fb2422580b73f08eb0f96155e97c379092b7bfbfc0e530aec4dadb86089b7dd3",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGGCCAATTGGCCGTAACCGGGGGGAACCGGTTAACCAAGGCCTT",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AACCGGTTAACCAAGGCCTTCCCCCCTTGGCCAATTGGCCGTAACC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "residues": "TTGGCCAATTGGCCGTAACCGGGGGGAACCGGTTAACCAAGGCCTT"
+          },
+          {
+            "residues": "AACCGGTTAACCAAGGCCTTCCCCCCTTGGCCAATTGGCCGTAACC"
+          }
+        ],
+        "overlap": 20
+      }
+    }
+  ],
+  "description": "Gibson/NEBuilder HiFi assembly as the whole pydna product set, with each product's source composition",
+  "operation": "gibson-assembly",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/gibson-assembly",
+    "notes": "Expected products are pydna.assembly2.assemble over the same assemblies gibson_assembly consumes, including each product's oriented node list as its composition; the generator asserts the product multiset equals gibson_assembly's own output. Order is the port's canonical key (residues, linear before circular, composition), not pydna's search order and not the legacy products[0] pick. The legacy wrapper's defaults are used: overlap 20 (pydna's own is 25) and circular true. Rejection cases record the legacy diagnostic verbatim, including the pydna Too-many-assemblies guard.",
+    "payloadSha256": "701d99ebb6de9499ca5dc202633bf37e9e6027465c5006a9bbd4cb4bad2bae68",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

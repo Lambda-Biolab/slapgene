@@ -1,0 +1,18 @@
+title = "SlapGene secret scan configuration"
+
+[extend]
+useDefault = true
+
+# These two generated inventory values are SHA-256 source hashes. Their path
+# basenames contain "Keys", which makes the generic-api-key rule match the
+# digest field. Keep the exception scoped to these two exact inventory lines.
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "Upstream source SHA-256 values for OVE helper files named with Keys are inventory hashes, not credentials."
+condition = "AND"
+paths = ['''web/ove/VENDORED-SOURCE\.json$''']
+regexTarget = "line"
+regexes = [
+  '''packages/ove/src/utils/combineReducersDontIgnoreKeys\.js''',
+  '''packages/ove/src/utils/onlyUpdateForKeysDeep\.js''',
+]

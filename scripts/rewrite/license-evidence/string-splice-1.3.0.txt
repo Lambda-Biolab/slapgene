@@ -1,0 +1,26 @@
+string-splice@1.3.0 is distributed under ISC.
+
+Basis: The published 1.3.0 npm tarball has no LICENSE file; its package.json declares ISC and author tnrich; the tarball README records the Stack Overflow attribution. The npm gitHead 871fbac is not present in the GitHub repository (master is 1.2.0, also ISC). Tarball integrity is verified by package-lock.json.
+Evidence sources:
+- GitHub master package.json (version 1.2.0, ISC) corroboration: https://raw.githubusercontent.com/tnrich/string-splice/dc193b8cd92b61861c87520ff2c45351bccd8c53/package.json (sha256 65ad7c3a25882a294bbeeb56970b794971f3e0c2b7e2d21710d735adfe1449f1)
+- published npm 1.3.0 tarball (package.json license ISC, author tnrich; README attribution; no LICENSE file): https://registry.npmjs.org/string-splice/-/string-splice-1.3.0.tgz (sha256 dc4ce8b7c130916764e3030baa4229c7d3dbf2d320805846d7fa3fe8cf50e9da)
+- package.json inside published 1.3.0 tarball: https://registry.npmjs.org/string-splice/-/string-splice-1.3.0.tgz (sha256 2c4932ca8804969deb61bcb0854c6f6932dcfc94ac6b39c33d23a70a78c1eee9)
+- README.md inside published 1.3.0 tarball (Stack Overflow attribution): https://registry.npmjs.org/string-splice/-/string-splice-1.3.0.tgz (sha256 54eb99fd7cab219e96aa5d9acfe0fee7e62d8df2659e021e2fa7d6011db35efe)
+Required notice location: THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt).
+
+Author: tnrich (published 1.3.0 package.json; no copyright line is published upstream).
+Upstream README attribution: Taken from the answer to this Stack Overflow question: http://stackoverflow.com/questions/20817618/is-there-a-splice-method-for-strings
+
+ISC License
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.

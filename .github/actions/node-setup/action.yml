@@ -1,0 +1,55 @@
+name: Node setup
+description: Install the pinned Node and npm, verify them, and install the root npm workspace lockfile.
+
+inputs:
+  node-version:
+    description: Node version pinned by devEngines.
+    required: false
+    default: "24.13.1"
+  npm-version:
+    description: npm version pinned by devEngines.
+    required: false
+    default: "11.8.0"
+  cache-dependency-path:
+    description: Lockfile used for the npm cache key.
+    required: false
+    default: "package-lock.json"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: npm
+        cache-dependency-path: ${{ inputs.cache-dependency-path }}
+    - name: Install pinned npm
+      # The root `devEngines.packageManager` pin is enforced on install/run;
+      # install that exact npm instead of trusting the runner's bundled one.
+      shell: bash
+      run: npm install --global npm@${{ inputs.npm-version }}
+    - name: Verify npm input matches devEngines pin
+      # The root manifest is the source of truth. Fail when a caller's
+      # npm-version input drifts from devEngines.packageManager.version so a
+      # workflow cannot silently install a different npm than the repo pins.
+      shell: bash
+      env:
+        INPUT_NPM_VERSION: ${{ inputs.npm-version }}
+      run: |
+        pinned=$(node -p "JSON.parse(require('node:fs').readFileSync('package.json', 'utf8')).devEngines.packageManager.version")
+        if [ "$pinned" != "$INPUT_NPM_VERSION" ]; then
+          echo "npm pin drift: devEngines=$pinned, node-setup input=$INPUT_NPM_VERSION"
+          exit 1
+        fi
+        echo "npm pin verified: $pinned"
+    - name: Verify pinned toolchain
+      shell: bash
+      run: |
+        node --version
+        npm --version
+        node -e "const assert = require('node:assert'); assert.strictEqual(process.version, 'v${{ inputs.node-version }}'); assert.strictEqual(require('node:child_process').execSync('npm --version', {encoding: 'utf8'}).trim(), '${{ inputs.npm-version }}')"
+    - name: Install locked dependencies
+      shell: bash
+      # The pinned OVE Blueprint peer range predates React 18; the root lock
+      # remains the integrity authority and the flag changes no locked version.
+      run: npm ci --legacy-peer-deps

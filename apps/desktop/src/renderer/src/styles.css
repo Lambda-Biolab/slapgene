@@ -1,0 +1,7960 @@
+/*
+ * Desktop renderer composition styles.
+ *
+ * Every colour, space, radius, type size, shadow, motion and z-order value comes
+ * from `@slapgene/ui` tokens. There are no colour literals in this file; a unit
+ * test reads it and fails if a literal reappears.
+ */
+:root {
+  /* `color-scheme` is owned by `@slapgene/ui/tokens.css`, which sets light here
+   * and dark under `html[data-theme="dark"]`. Setting it again in this
+   * stylesheet would re-assert the light value for native controls. */
+  font-family: var(--og-font-sans);
+  font-size: var(--og-font-size-md);
+  line-height: var(--og-line-height-normal);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Native scrollbars. Chromium paints them from the OS/GTK theme, not from
+ * `color-scheme`, so a dark window on a light desktop keeps a pale thumb: the
+ * scrollable dialogs measured a light grey thumb on the dark modal. The thumb
+ * and track are theme tokens, and `scrollbar-color` inherits, so every scroll
+ * container (dialog bodies, tables, rails, panels) follows this one rule.
+ * Light is left alone: its native scrollbar already matches its palette. */
+html[data-theme="dark"] {
+  scrollbar-color: var(--og-color-border-strong) var(--og-color-surface-sunken);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--og-color-bg);
+  color: var(--og-color-text);
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--og-focus-width) var(--og-focus-style) var(--og-focus-color);
+  outline-offset: calc(var(--og-focus-offset) * -1);
+}
+
+.shell {
+  display: grid;
+  grid-template-rows:
+    var(--og-menubar-height)
+    minmax(0, 1fr)
+    var(--og-statusbar-height);
+  height: 100%;
+}
+
+/* Menu bar */
+.menubar {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-1);
+  padding: 0 var(--og-space-4);
+  background: var(--og-color-surface);
+  border-bottom: 1px solid var(--og-color-border);
+  user-select: none;
+}
+
+.menubar__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--og-space-8);
+  padding: 0 var(--og-space-2);
+  margin-right: var(--og-space-3);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-accent);
+  color: var(--og-color-on-accent);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-bold);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.menubar__menu {
+  position: relative;
+}
+
+.menubar__item {
+  padding: var(--og-space-1) var(--og-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--og-radius-sm);
+  background: transparent;
+  color: var(--og-color-text);
+  cursor: pointer;
+}
+
+.menubar__item:hover,
+.menubar__item[aria-expanded="true"] {
+  border-color: var(--og-color-accent-border);
+  background: var(--og-color-accent-soft);
+}
+
+/* Workspace */
+.workspace {
+  display: grid;
+  grid-template-columns:
+    var(--og-rail-width)
+    var(--og-splitter-width)
+    minmax(0, 1fr);
+  min-height: 0;
+  /* Confine the pinned OVE renderer's internal z-index stack (up to 100000)
+   * so its popovers can never paint above modal dialogs. */
+  isolation: isolate;
+}
+
+/* A collapsed project rail leaves the whole working column to the document
+ * area instead of reserving an empty rail track; the width state stays with the
+ * shell so reopening restores the user's resize. */
+.workspace--rail-closed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.project-rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--og-space-5) var(--og-space-6);
+  background: var(--og-color-surface);
+  border-right: 1px solid var(--og-color-border-subtle);
+  overflow-y: auto;
+}
+
+.project-rail__empty {
+  margin-top: var(--og-space-7);
+}
+
+.project-rail__empty-title {
+  margin: 0 0 var(--og-space-2);
+  font-size: var(--og-font-size-lg);
+}
+
+.project-rail__empty-text {
+  margin: 0 0 var(--og-space-6);
+  color: var(--og-color-text-muted);
+}
+
+.project-rail__recent {
+  padding-top: var(--og-space-7);
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+.project-rail__empty + .project-rail__recent {
+  margin-top: auto;
+}
+
+.project-rail__subtitle {
+  margin: 0 0 var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-bold);
+  letter-spacing: var(--og-letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.primary-button,
+.link-button {
+  display: block;
+  width: 100%;
+  margin-top: var(--og-space-4);
+  padding: var(--og-space-3) var(--og-space-5);
+  border-radius: var(--og-radius-md);
+}
+
+.primary-button {
+  border: 1px solid var(--og-color-accent-strong);
+  background: var(--og-color-accent);
+  color: var(--og-color-on-accent);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.link-button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--og-color-accent);
+}
+
+.primary-button:disabled,
+.link-button:disabled {
+  cursor: default;
+  opacity: var(--og-opacity-disabled);
+}
+
+/* CU11 (B6): the dark theme keeps `--og-opacity-disabled` at 1 on purpose — a
+ * disabled label on charcoal is signalled by its colour token, not a gentle
+ * grey-out — so the base opacity step alone left a disabled footer Assemble
+ * looking identical to the enabled accent button. Scoped to the assembly
+ * modal's footer (so no other modal workflow's disabled controls change), to
+ * its primary action and to the dark theme only, the disabled state now drops
+ * the accent fill for the neutral raised surface, the resting border and the
+ * disabled text token, so blocked and ready Assembles are visually distinct.
+ * Light keeps its existing opacity dim; no scientific or annotation colour is
+ * touched. */
+html[data-theme="dark"] .assembly-modal .modal__footer .primary-button:disabled {
+  background: var(--og-color-surface-raised);
+  border-color: var(--og-color-border);
+  color: var(--og-color-text-disabled);
+}
+
+/* The pinned OVE stylesheet ships a global `.link-button` whose hover colour is
+ * a pale blue (1.83:1 on the modal surface). Keep our hover state at AA. */
+.link-button:hover:not(:disabled) {
+  color: var(--og-color-accent-strong);
+}
+
+/* Document area */
+.document-area {
+  display: grid;
+  grid-template-rows:
+    var(--og-document-tabs-height)
+    var(--og-toolbar-height)
+    minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.document-tabs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  /* As a grid item this row would otherwise take its min-content width from
+   * the tabs and widen the whole document area past the window. */
+  min-width: 0;
+  background: var(--og-color-surface-sunken);
+  border-bottom: 1px solid var(--og-color-border);
+}
+
+.document-tabs__list {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  /* A zero basis takes exactly the space the actions leave, whatever the tabs'
+   * natural width; the overflow scrolls instead of widening the row. */
+  flex: 1 1 0;
+  min-width: 0;
+  /* The first tab is flush with the document area's left edge, like the menu
+   * and toolbar above it. */
+  position: relative;
+  /* Tabs never run past the window: the strip takes the space the actions
+   * leave and scrolls once the open documents outgrow it. The scrollbar is
+   * hidden because the strip is only one row tall; a cut-off tab at the edge
+   * and the active tab scrolled into view are the affordance. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.document-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+
+/* The strip is one measured box (tabs plus their overlaid close controls). It
+ * takes the whole row so the tabs inside can share that width; when they reach
+ * their minimum the strip's own overflow scrolls instead of widening the row. */
+.document-tabs__list > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.document-tabs__actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--og-space-1);
+  padding: 0 var(--og-space-4) var(--og-space-1) 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-4);
+  padding: 0 var(--og-space-4);
+  background: var(--og-color-surface-raised);
+  border-bottom: 1px solid var(--og-color-border);
+  min-width: 0;
+}
+
+.toolbar__group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--og-space-1);
+}
+
+.toolbar__separator {
+  flex: 0 0 auto;
+  width: 1px;
+  height: var(--og-space-10);
+  background: var(--og-color-border-subtle);
+}
+
+.toolbar__spacer {
+  flex: 1;
+}
+
+.toolbar__document {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--og-color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.document-body {
+  display: grid;
+  grid-template-columns: var(--og-toolstrip-width) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.document-body--info {
+  grid-template-columns:
+    var(--og-toolstrip-width)
+    minmax(0, 1fr)
+    var(--og-splitter-width)
+    var(--og-info-width);
+}
+
+/* SnapGene's floating tool palette: inset from the edge, starting below the
+ * view tabs instead of running the full height of the document body. */
+.tool-strip {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--og-space-1);
+  width: calc(var(--og-toolstrip-width) - var(--og-space-1));
+  margin: var(--og-space-4) 0 0 var(--og-space-1);
+  padding: var(--og-space-1);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-lg);
+  background: var(--og-color-surface-raised);
+  box-shadow: var(--og-shadow-overlay);
+  box-sizing: border-box;
+}
+
+.tool-strip .og-icon-button {
+  width: calc(var(--og-toolstrip-width) - var(--og-space-5));
+  height: calc(var(--og-toolstrip-width) - var(--og-space-5));
+}
+
+/* A live display layer reads as pressed, like SnapGene's blue tool buttons. */
+.tool-strip .og-icon-button[aria-pressed="true"] {
+  border-color: var(--og-color-accent-border);
+  background: var(--og-color-accent-soft);
+  color: var(--og-color-accent);
+}
+
+.document-view {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  background: var(--og-color-surface-raised);
+}
+
+.workspace-panes {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The ratio tracks only exist when a second pane is present. Applying them to
+ * a single pane reserved half of the document area as an empty column, which
+ * shrank the map and wrapped the view tabs even on a wide window. */
+.workspace-panes[data-pane-count="2"][data-orientation="side-by-side"] {
+  grid-template-columns:
+    minmax(0, var(--pane-ratio, 50%))
+    var(--og-splitter-width)
+    minmax(0, 1fr);
+}
+
+.workspace-panes[data-pane-count="2"][data-orientation="top-and-bottom"] {
+  grid-template-rows:
+    minmax(0, var(--pane-ratio, 50%))
+    var(--og-splitter-width)
+    minmax(0, 1fr);
+}
+
+.workspace-pane {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* At the 960x640 minimum window a narrow pane cannot hold six view tabs and
+ * the pane actions on one line. Both rows wrap instead of letting the actions
+ * cover the last tabs; the bar keeps its normal height when they fit. */
+/* SnapsGene floats the view tabs and the pane actions as inset cards with a
+ * shadow, rather than drawing one full-width bar across the pane. */
+.workspace-pane__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--og-space-2);
+  margin: var(--og-space-3) var(--og-space-4) 0;
+  padding: 0;
+  background: transparent;
+  border-bottom: none;
+  min-width: 0;
+}
+
+.workspace-pane__bar > .og-tabstrip {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: var(--og-space-1);
+  min-width: 0;
+  min-height: var(--og-view-tabs-height);
+  padding: 0 var(--og-space-4);
+  background: var(--og-color-surface-raised);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-lg);
+  box-shadow: var(--og-shadow-overlay);
+}
+
+/* The pane that owns shell gestures keeps a subtle accent edge on its card. */
+.workspace-pane--active .workspace-pane__bar > .og-tabstrip {
+  border-color: var(--og-color-accent-border);
+}
+
+.workspace-pane__bar > .og-tabstrip .og-tab {
+  min-height: var(--og-space-9);
+}
+
+.workspace-pane__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--og-space-1);
+  padding: var(--og-space-1);
+  background: var(--og-color-surface-raised);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-lg);
+  box-shadow: var(--og-shadow-overlay);
+}
+
+.multifile-map {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--og-color-surface-raised);
+}
+
+.multifile-map__header {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-3);
+  padding: var(--og-space-3) var(--og-space-5);
+  border-bottom: 1px solid var(--og-color-border);
+}
+
+.multifile-map__title {
+  margin: 0;
+  font-size: var(--og-font-size-lg);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.multifile-map__hint {
+  flex: 1;
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.multifile-map__empty {
+  margin: var(--og-space-6) var(--og-space-5);
+  color: var(--og-color-text-muted);
+}
+
+.multifile-map__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--og-space-4);
+  align-content: start;
+  padding: var(--og-space-4) var(--og-space-5);
+}
+
+.multifile-map__tile {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  overflow: hidden;
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface);
+}
+
+/* The tile's own circular/linear and Display controls, matching the map tab. */
+.multifile-map__controls {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--og-space-1) var(--og-space-3);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+}
+
+.multifile-map__tile--active {
+  border-color: var(--og-color-accent);
+  box-shadow: 0 0 0 1px var(--og-color-accent);
+}
+
+.multifile-map__tile-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 0;
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.multifile-map__name {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.multifile-map__facts {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.multifile-map__viewport {
+  position: relative;
+  min-height: 300px;
+  /* The fork sizes the circular map from the pane width, so reserve a square. */
+  aspect-ratio: 1 / 1;
+}
+
+/* A summary map needs the whole circle, not the editor's tool chrome. The
+ * fork sets the toolbar's display inline, so this one override is important. */
+.multifile-map__viewport .veToolbar-outer,
+.multifile-map__viewport .veToolbar,
+.multifile-map__viewport .veStatusBar {
+  display: none !important;
+}
+
+/* Only the active tile owns the edit target; a click selects the tile first. */
+.multifile-map__viewport[data-active="false"] {
+  pointer-events: none;
+}
+
+.view-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  outline-offset: -3px;
+}
+
+/* The docked Find bar takes its own row; the view body keeps the scroll and
+ * the absolute surface layer. */
+.view-panel__body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.view-panel__surface {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: var(--og-space-9) var(--og-space-10);
+  background-color: var(--og-color-surface-raised);
+  background-image:
+    linear-gradient(to right, var(--og-color-surface-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--og-color-surface-grid) 1px, transparent 1px);
+  background-size: var(--og-space-10) var(--og-space-10);
+}
+
+.view-panel__badge {
+  align-self: flex-start;
+  padding: var(--og-space-1) var(--og-space-4);
+  border: 1px solid var(--og-color-warning-border);
+  border-radius: var(--og-radius-pill);
+  background: var(--og-color-warning-bg);
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The shell's tab strip already names the active view; OVE's own one-panel tab
+ * bar would repeat it ("Map", "Sequence") directly underneath. A surface that
+ * holds an extra OVE tab (the trace alignment) keeps the bar, because that tab
+ * carries the only control that closes it. */
+.document-surfaces .ve-draggable-tabs:not(:has(> div:nth-of-type(2))) {
+  display: none;
+}
+
+.view-panel__heading {
+  margin: var(--og-space-7) 0 var(--og-space-2);
+  font-size: var(--og-font-size-xl);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.view-panel__summary {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--og-color-text);
+}
+
+.view-panel__next {
+  max-width: 68ch;
+  margin: var(--og-space-5) 0 0;
+  color: var(--og-color-text-muted);
+}
+
+/* Info panel */
+.info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-4);
+  width: var(--og-info-width);
+  min-height: 0;
+  padding: var(--og-space-5) var(--og-space-6);
+  background: var(--og-color-surface);
+  border-left: 1px solid var(--og-color-border-subtle);
+  overflow-y: auto;
+}
+
+.info-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.info-panel__facts {
+  display: grid;
+  grid-template-columns: calc(var(--og-space-10) * 2.25) minmax(0, 1fr);
+  gap: var(--og-space-1) var(--og-space-4);
+  margin: 0;
+}
+
+.info-panel__facts dt {
+  color: var(--og-color-text-muted);
+}
+
+.info-panel__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.info-panel__subtitle {
+  margin: var(--og-space-3) 0 0;
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-bold);
+  letter-spacing: var(--og-letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--og-color-text-muted);
+}
+
+.info-panel__security {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.info-panel__security li {
+  display: flex;
+  gap: var(--og-space-3);
+  padding: var(--og-space-1) 0;
+}
+
+.info-panel__check {
+  color: var(--og-color-success);
+  font-weight: var(--og-font-weight-bold);
+}
+
+.info-panel__muted {
+  margin: 0;
+  color: var(--og-color-text-muted);
+}
+
+.info-panel__error {
+  margin: 0;
+  color: var(--og-color-danger);
+}
+
+/* Info panel: editable document properties. A single column keeps every field
+ * readable at the panel's 282 px default and while the splitter narrows it. */
+.info-properties {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-3);
+  min-width: 0;
+}
+
+.info-properties__fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.info-properties__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--og-space-3);
+}
+
+.info-properties__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.info-properties__label {
+  color: var(--og-color-text-muted);
+}
+
+.info-properties__field input[type="text"],
+.info-properties__field textarea {
+  min-width: 0;
+  padding: var(--og-space-2);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+  font: inherit;
+}
+
+.info-properties__field textarea {
+  resize: vertical;
+}
+
+.info-properties__field--check {
+  gap: var(--og-space-1);
+}
+
+.info-properties__check {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  color: var(--og-color-text);
+}
+
+.info-properties__hint {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.info-properties__references {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.info-properties__reference {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-sunken);
+}
+
+.info-properties__reference legend {
+  padding: 0 var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  letter-spacing: var(--og-letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.info-properties__reference .link-button {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  align-self: flex-start;
+}
+
+.info-properties__actions {
+  display: flex;
+  gap: var(--og-space-2);
+}
+
+.info-properties__actions button {
+  width: auto;
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-4);
+}
+
+.info-properties__note,
+.info-properties__error {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.info-properties__note {
+  color: var(--og-color-text-muted);
+}
+
+.info-properties__error {
+  color: var(--og-color-danger);
+}
+
+/* The System facts keep their full content behind one collapsed disclosure. */
+.info-panel__system {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.info-panel__system > summary {
+  margin-top: 0;
+  cursor: pointer;
+}
+
+/* Native History save refusal: an accessible, dismissible explanation anchored
+ * above the status bar without changing the workspace layout or stealing a tab
+ * stop. The heading takes programmatic focus when the refusal appears. */
+.save-refusal {
+  position: fixed;
+  right: var(--og-space-5);
+  bottom: calc(var(--og-statusbar-height) + var(--og-space-4));
+  z-index: var(--og-z-popover);
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--og-space-4);
+  width: min(680px, calc(100vw - 2 * var(--og-space-5)));
+  max-height: min(50vh, calc(var(--og-space-11) * 8));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--og-space-4);
+  border: 1px solid var(--og-color-warning-border);
+  border-left: var(--og-space-1) solid var(--og-color-danger);
+  border-radius: var(--og-radius-lg);
+  background: var(--og-color-warning-bg);
+  box-shadow: var(--og-shadow-overlay);
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-sm);
+  line-height: var(--og-line-height-normal);
+  user-select: text;
+}
+
+.save-refusal__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.save-refusal__title {
+  margin: 0;
+  font-size: var(--og-font-size-md);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.save-refusal__title:focus-visible {
+  outline: var(--og-focus-width) var(--og-focus-style) var(--og-focus-color);
+  outline-offset: var(--og-focus-offset);
+}
+
+.save-refusal__summary,
+.save-refusal__detail,
+.save-refusal__preservation,
+.save-refusal__reason {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.save-refusal__reason {
+  font-size: var(--og-font-size-xs);
+}
+
+.save-refusal__reason code {
+  font-family: var(--og-font-mono);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.save-refusal__dismiss {
+  flex: none;
+  min-height: var(--og-space-9);
+  min-width: var(--og-space-9);
+  padding: 0 var(--og-space-3);
+  border: 1px solid var(--og-color-warning-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+  cursor: pointer;
+}
+
+.save-refusal__dismiss:hover {
+  border-color: var(--og-color-border-strong);
+  background: var(--og-color-surface-hover);
+}
+
+/* Status bar */
+.status-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--og-space-4);
+  min-width: 0;
+  padding: 0 var(--og-space-5);
+  overflow: hidden;
+  background: var(--og-color-status-bg);
+  color: var(--og-color-status-text);
+  font-size: var(--og-font-size-sm);
+  user-select: none;
+}
+
+/* The full-details panel is out of flow and anchored above the bar, so opening
+ * it never changes the status row height or resizes the workspace. */
+.status-bar[data-details-open="true"] {
+  overflow: visible;
+}
+
+.status-bar__details {
+  position: absolute;
+  bottom: calc(100% + var(--og-space-2));
+  left: var(--og-space-5);
+  z-index: var(--og-z-popover);
+  box-sizing: border-box;
+  width: min(640px, calc(100vw - 2 * var(--og-space-5)));
+  max-height: min(50vh, calc(var(--og-space-11) * 8));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--og-space-4) var(--og-space-4);
+  border: 1px solid var(--og-color-border-strong);
+  border-radius: var(--og-radius-lg);
+  background: var(--og-color-surface-raised);
+  box-shadow: var(--og-shadow-overlay);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+  line-height: var(--og-line-height-normal);
+  user-select: text;
+}
+
+.status-bar__details-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--og-space-4);
+  padding: var(--og-space-4) 0 var(--og-space-3);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  background: var(--og-color-surface-raised);
+}
+
+.status-bar__details-title {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+  letter-spacing: var(--og-letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.status-bar__details-close {
+  flex: none;
+  min-height: var(--og-space-9);
+  min-width: var(--og-space-9);
+  padding: 0 var(--og-space-3);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+  cursor: pointer;
+}
+
+.status-bar__details-close:hover {
+  border-color: var(--og-color-border-strong);
+  background: var(--og-color-surface-hover);
+}
+
+.status-bar__details-body {
+  margin: var(--og-space-3) 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.status-bar__left,
+.status-bar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-4);
+  min-width: 0;
+}
+
+/* The selection text changes on every drag. It may ellipsize but must never
+ * widen the bar or push the fixed document facts, which would resize the
+ * workspace pane above it and make the viewer jump. */
+.status-bar__left {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.status-bar__right {
+  flex: 0 0 auto;
+}
+
+.status-bar__brand,
+.status-bar__badge {
+  flex: none;
+}
+
+.status-bar__note-group {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.status-bar__note {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-bar__note-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--og-space-9);
+  min-width: var(--og-space-9);
+  padding: 0;
+  border: 1px solid var(--og-color-status-border);
+  border-radius: var(--og-radius-pill);
+  background: transparent;
+  color: var(--og-color-status-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.status-bar__note-button:hover,
+.status-bar__note-button[aria-expanded="true"] {
+  border-color: var(--og-color-status-text);
+  color: var(--og-color-status-text);
+}
+
+.status-bar__brand {
+  font-weight: var(--og-font-weight-bold);
+}
+
+.status-bar__badge {
+  padding: 0 var(--og-space-3);
+  border: 1px solid var(--og-color-status-border);
+  border-radius: var(--og-radius-pill);
+  font-size: var(--og-font-size-xs);
+}
+
+.status-bar__note {
+  color: var(--og-color-status-text-muted);
+}
+
+.status-bar__selection {
+  flex: 0 1 auto;
+  overflow: hidden;
+  min-width: 0;
+  max-width: 42vw;
+  color: var(--og-color-status-text);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-bar__divider {
+  color: var(--og-color-status-text-subtle);
+}
+
+/* Compact desktop keeps the whole status bar readable: the left identity and
+ * note take the first line, then all document/enzyme/build facts wrap to the
+ * next line. The build id keeps its full value (wrapping to its own line if
+ * the facts row cannot fit it) instead of clipping or ellipsizing. */
+@media (max-width: 1099px) {
+  .shell {
+    grid-template-rows: var(--og-menubar-height) minmax(0, 1fr) auto;
+  }
+
+  .status-bar {
+    flex-wrap: wrap;
+    gap: 2px var(--og-space-2);
+    min-height: var(--og-statusbar-height);
+    padding: 1px var(--og-space-2);
+    overflow: visible;
+  }
+
+  .status-bar__left {
+    flex: 1 1 100%;
+    gap: var(--og-space-2);
+  }
+
+  /* The compact rows keep the baseline line height: a 24 px tall toggle here
+   * grows the two-row bar and shrinks the rail below it. The control keeps its
+   * 24 px width and clear spacing for WCAG 2.2 target-size. */
+  .status-bar__note-button {
+    min-height: var(--og-space-7);
+    height: var(--og-space-7);
+  }
+
+  .status-bar__right {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 0 var(--og-space-2);
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .status-bar__right .og-status-item {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .status-bar__right .og-status-item__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .status-bar__right .og-status-item[data-testid="status-build"] {
+    flex: 0 0 auto;
+  }
+
+  .status-bar__right .og-status-item[data-testid="status-build"] .og-status-item__value {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+}
+
+/* Third-party OVE/Blueprint styles load before this sheet and can win the
+ * cascade for focusable elements. The desktop chrome keeps one visible focus
+ * ring for every keyboard stop, and none for pointer focus: `:focus` draws on a
+ * mouse click too, which left a persistent box on every clicked pane, toolbar
+ * button and annotation. `:focus-visible` draws it only when the focus came
+ * from the keyboard. The `!important` still beats the pinned fork's own rules. */
+.shell :focus-visible {
+  outline: var(--og-focus-width) var(--og-focus-style) var(--og-focus-color) !important;
+  outline-offset: calc(var(--og-focus-offset) * -1) !important;
+}
+
+/* Blueprint's reset paints its own `:focus` outline (blueprint.css), so the
+ * pinned fork's tabindex stops (the sequence surface, annotation hit areas) and
+ * any Blueprint control would still show its blue box after a click, because
+ * `:focus-visible` above deliberately no longer matches pointer focus. Suppress
+ * the pointer-only ring here rather than in the fork: `:focus:not(:focus-visible)`
+ * cannot match keyboard focus, so no keyboard indication is lost, and text
+ * fields always match `:focus-visible` and keep their ring. */
+.shell :focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+/* OVE/Blueprint animate button properties, which delays the focus ring between
+ * the keypress and its visible colour. Chrome focus indicators must be instant. */
+.shell button,
+.shell .og-splitter {
+  transition: none !important;
+}
+
+/* Document workspace ------------------------------------------------------ */
+.document-tabs__empty {
+  align-self: center;
+  margin: 0;
+  padding: 0 var(--og-space-4);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.project-rail__files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-rail__files li {
+  padding: var(--og-space-1) 0;
+  overflow-wrap: anywhere;
+}
+
+.view-panel {
+  position: relative;
+}
+
+.view-panel__surface--canvas {
+  min-height: 0;
+  background-image: none;
+}
+
+.view-panel__caption {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-4);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.document-surfaces {
+  position: absolute;
+  inset: 0;
+  background: var(--og-color-surface-raised);
+}
+
+/* The surfaces stay mounted to keep OVE view state, but must not paint over a
+ * History or explicit Unavailable view or intercept its pointer events. */
+.document-surfaces--hidden,
+.document-surfaces--hidden .document-surfaces__document,
+.document-surfaces--hidden .ove-surface {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.document-surfaces__document {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.document-surfaces__document--active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ove-surface {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--og-color-ove-surface);
+  overflow: hidden;
+}
+
+.ove-surface--visible {
+  visibility: visible;
+}
+
+.ove-surface--active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ove-surface__host {
+  position: absolute;
+  inset: 0;
+}
+
+/* Pointer and selection pills over an OVE surface. They are view chrome: no
+ * pointer events, no document state, and they inherit the surface's tokens. */
+.sequence-overlay-host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sequence-overlay-pill {
+  position: absolute;
+  z-index: var(--og-z-popover);
+  padding: var(--og-space-1) var(--og-space-2);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-raised);
+  box-shadow: var(--og-shadow-overlay);
+  color: var(--og-color-text);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-xs);
+  line-height: 1.2;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.sequence-overlay-pill--selection {
+  transform: translateX(-50%);
+}
+
+/* The named refusal that replaces an OVE surface the pinned adapter cannot
+ * project (a non-DNA document today). It sits in the same host slot so the
+ * tab strip, caption and tables stay usable; text only, no dead controls. */
+.ove-surface__refusal {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: var(--og-space-7);
+  background: var(--og-color-surface-raised);
+}
+
+.ove-surface__refusal-heading {
+  margin: 0 0 var(--og-space-2);
+  font-size: var(--og-font-size-xl);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.ove-surface__refusal-reason,
+.ove-surface__refusal-usable {
+  max-width: 68ch;
+  margin: 0 0 var(--og-space-2);
+}
+
+/* The workspace owns the chrome; the mounted OVE editor contributes only its
+ * map/sequence panel. The editor is mounted with an empty tool list and no
+ * status bar, and these selectors also hold the last line: the fork sets the
+ * toolbar wrapper's display inline, so the override has to win. `.veToolbar-outer`
+ * is the wrapper that also owns the vertical right-hand group, so hiding both it
+ * and `.veToolbar` removes the row and any rail the fork wraps into a column. */
+.ove-surface .veToolbar-outer,
+.ove-surface .veToolbar,
+.ove-surface .veStatusBar {
+  display: none !important;
+}
+
+.ove-surface .veEditor {
+  height: 100% !important;
+}
+
+/* Accessibility remediation for the pinned OVE renderer (R8d).
+ *
+ * OVE paints the 5'/3' strand markers in `lightgrey` (1.49:1 on white) and cut
+ * site labels in `salmon` (2.5:1 on white); axe reports both as serious
+ * contrast failures. The values below reuse existing tokens at AA contrast.
+ * The darker shade is an unavoidable appearance change recorded by the
+ * accessibility tests.
+ */
+.ove-surface .tg-prime-direction {
+  color: var(--og-color-text-muted) !important;
+}
+
+.ove-surface .veCutsiteLabel {
+  color: var(--og-color-danger) !important;
+}
+
+/* WCAG 2.2 target size (2.5.8): OVE's toolbar dropdown carets are 13px wide
+ * and its icon buttons sit at the 28px row height. A 24x24 minimum keeps every
+ * pointer target reachable without moving the toolbar. */
+.ove-surface .veToolbarDropdown,
+.ove-surface .veToolbarIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.ove-surface .veToolbarItemOuter .bp3-button {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.info-panel__segments {
+  margin: 0;
+  padding-left: var(--og-space-6);
+  font-variant-numeric: tabular-nums;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  max-width: 72ch;
+  margin: var(--og-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-list__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--og-space-5);
+  padding: var(--og-space-2) var(--og-space-4);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface);
+}
+
+.history-list__meta {
+  color: var(--og-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* File operation dialogs */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--og-z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--og-space-6);
+  background: var(--og-color-overlay);
+}
+
+/* A dialog parked behind a stacked dialog keeps its state but leaves no
+ * painted backdrop or hit target; the top dialog owns the screen. */
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal {
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-lg);
+  background: var(--og-color-surface);
+  box-shadow: var(--og-shadow-overlay);
+}
+
+/* A viewport-fitted modal keeps its header and footer pinned and scrolls only
+ * the body. The primer dialog opts in with .modal--fitted; other dialogs keep
+ * the original whole-shell scroll. */
+.modal--fitted {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2 * var(--og-space-6));
+  overflow: hidden;
+}
+
+.modal--wide {
+  width: min(860px, 100%);
+}
+
+.modal__header,
+.modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--og-space-4);
+  padding: var(--og-space-4) var(--og-space-6);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+}
+
+.modal__footer {
+  border-top: 1px solid var(--og-color-border-subtle);
+  border-bottom: 0;
+  justify-content: flex-end;
+}
+
+/* Document tab preview (documented SnapGene 9 behaviour) ------------------ */
+.document-tabs__preview {
+  /* The tab strip scrolls, so the preview is positioned against the viewport;
+   * an absolute child of the scrolling strip would be clipped by it. */
+  position: fixed;
+  top: var(--preview-top, 0);
+  left: var(--preview-left, 0);
+  z-index: var(--og-z-popover);
+  width: min(300px, calc(100vw - var(--og-space-8)));
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface);
+  box-shadow: var(--og-shadow-overlay);
+  color: var(--og-color-text);
+  pointer-events: none;
+}
+
+.document-tabs__preview-name {
+  display: block;
+  margin-bottom: var(--og-space-2);
+  font-size: var(--og-font-size-md);
+}
+
+.document-tabs__preview dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--og-space-1) var(--og-space-3);
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.document-tabs__preview dt {
+  color: var(--og-color-text-muted);
+}
+
+.document-tabs__preview dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Sequence mini map ----------------------------------------------------- */
+.sequence-minimap {
+  flex: none;
+  padding: var(--og-space-2) var(--og-space-4) var(--og-space-3);
+  background: var(--og-color-surface);
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+.sequence-minimap__preview {
+  flex: none;
+}
+
+.sequence-minimap__preview .static-map-preview__canvas {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+/* The overview is a strip, not a scroll region: the fork's LinearView sets
+ * overflow:auto on its wrapper, which draws a scrollbar even when every feature
+ * row already fits. */
+.sequence-minimap__preview .veLinearView,
+.sequence-minimap__preview .veLinearView .veRowItemWrapper {
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+.sequence-minimap__preview .veLinearView::-webkit-scrollbar {
+  display: none;
+}
+
+/* Dense overview lanes are bounded within the 82 px row wrapper (118 px strip
+ * less the fork's 36 px chrome allowance): two feature lanes, one forward and
+ * one reverse primer lane, and the 15 px axis all fit, with any further
+ * overlapping lane clipped instead of pushing the map and axis out of view.
+ * External label rows are suppressed by SequenceMiniMap's label visibility. */
+.sequence-minimap__preview .veRowViewFeaturesContainer {
+  max-height: 28px;
+  overflow: hidden;
+  margin-top: 1px !important;
+}
+
+.sequence-minimap__preview .veRowViewPrimersContainer {
+  max-height: 16px;
+  overflow: hidden;
+  margin-top: 1px !important;
+}
+
+.sequence-minimap__preview .veRowViewAxis {
+  margin-top: 1px !important;
+}
+
+/* Inline Find bar -------------------------------------------------------- */
+.find-bar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  padding: var(--og-space-3) var(--og-space-4);
+  background: var(--og-color-surface);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+}
+
+.find-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-3);
+}
+
+.find-bar__field {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-width: 180px;
+}
+
+.find-bar__label {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  white-space: nowrap;
+}
+
+.find-bar__field input,
+.find-bar__option select {
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-3);
+  background: var(--og-color-surface-raised);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  color: var(--og-color-text);
+  font: inherit;
+}
+
+.find-bar__field input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.find-bar__field input:focus-visible,
+.find-bar__option select:focus-visible {
+  border-color: var(--og-color-focus);
+  outline: var(--og-focus-width) solid var(--og-color-focus);
+  outline-offset: 1px;
+}
+
+.find-bar__option {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  white-space: nowrap;
+}
+
+.find-bar__count {
+  min-width: 5.5em;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.find-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-1);
+}
+
+.find-bar__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--og-space-9);
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-2);
+  background: var(--og-color-surface-raised);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  color: var(--og-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.find-bar__button:hover:not(:disabled) {
+  background: var(--og-color-surface-hover);
+  border-color: var(--og-color-border-strong);
+}
+
+.find-bar__button:disabled {
+  color: var(--og-color-text-disabled);
+  cursor: default;
+}
+
+.find-bar__status,
+.find-bar__hint,
+.find-bar__notes {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.find-bar__notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  padding-left: var(--og-space-5);
+}
+
+.find-bar__status--refused {
+  color: var(--og-color-danger);
+}
+
+/* Global search --------------------------------------------------------- */
+.search-dialog {
+  width: min(720px, 100%);
+}
+
+.search-dialog__body {
+  min-height: 320px;
+}
+
+.search-dialog__option {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  font-size: var(--og-font-size-sm);
+}
+
+.search-dialog__summary {
+  margin: 0;
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.search-dialog__results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-4);
+  max-height: 48vh;
+  overflow-y: auto;
+}
+
+.search-dialog__document {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.search-dialog__document h3,
+.search-dialog__document h4 {
+  margin: 0;
+}
+
+.search-dialog__document h3 {
+  font-size: var(--og-font-size-md);
+}
+
+.search-dialog__document h4 {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.search-dialog__hits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-dialog__hit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--og-space-1) var(--og-space-3);
+  width: 100%;
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-raised);
+  color: var(--og-color-text);
+  font: inherit;
+  text-align: left;
+}
+
+.search-dialog__hit:hover,
+.search-dialog__hit:focus-visible {
+  border-color: var(--og-color-accent);
+}
+
+.search-dialog__hit-title {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.search-dialog__hit-detail,
+.search-dialog__hit-location {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.search-dialog__hit-location {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.search-dialog__notes {
+  margin: 0;
+  padding-left: var(--og-space-5);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.search-dialog__unsupported {
+  padding: var(--og-space-3);
+  border: 1px dashed var(--og-color-border);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-sunken);
+  font-size: var(--og-font-size-sm);
+}
+
+.search-dialog__unsupported p {
+  margin: var(--og-space-1) 0 0;
+}
+
+/* Preferences ----------------------------------------------------------- */
+.preferences-dialog {
+  width: min(760px, 100%);
+}
+
+.preferences-dialog__body {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.3fr) minmax(0, 1fr);
+  min-height: 340px;
+}
+
+.preferences-dialog__sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  padding: var(--og-space-4);
+  border-right: 1px solid var(--og-color-border-subtle);
+  background: var(--og-color-surface-sunken);
+}
+
+.preferences-dialog__section {
+  width: 100%;
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 0;
+  border-radius: var(--og-radius-sm);
+  background: transparent;
+  color: var(--og-color-text);
+  font: inherit;
+  text-align: left;
+}
+
+.preferences-dialog__section--active {
+  background: var(--og-color-surface);
+  box-shadow: inset var(--og-focus-width) 0 0 var(--og-color-accent);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.preferences-dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-3);
+  max-height: 54vh;
+  padding: var(--og-space-5);
+  overflow-y: auto;
+}
+
+.preference-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+}
+
+.preference-row--control {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--og-space-3);
+}
+
+.preference-row--control > span {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+}
+
+.preference-row__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--og-space-2);
+}
+
+.preference-row__label {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.preference-row__badge {
+  padding: 0 var(--og-space-2);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-pill, 999px);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  text-transform: uppercase;
+}
+
+.preference-row__reason {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.preference-row__owner {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.modal__header h2 {
+  margin: 0;
+  font-size: var(--og-font-size-lg);
+}
+
+/* Document tables --------------------------------------------------------- */
+.view-panel__surface--table {
+  gap: var(--og-space-4);
+  min-height: 0;
+  padding: var(--og-space-6);
+  background-image: none;
+}
+
+.view-panel__table-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.view-panel__heading--inline {
+  margin: 0;
+  font-size: var(--og-font-size-lg);
+}
+
+/* Compact presentation toggle beside a table heading, matching the site
+ * overview's pressed buttons; the shared link button would span the row. */
+.history-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: var(--og-space-9);
+  min-height: var(--og-space-9);
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+  color: var(--og-color-accent);
+  cursor: pointer;
+}
+
+.history-toggle:hover:not(:disabled) {
+  color: var(--og-color-accent-strong);
+}
+
+.history-toggle[aria-pressed="true"] {
+  border-color: var(--og-color-accent-border);
+  background: var(--og-color-accent-soft);
+}
+
+/* History graphical mode -------------------------------------------------- */
+.view-panel__history-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-3);
+  padding: var(--og-space-6) var(--og-space-6) 0;
+  flex-wrap: wrap;
+}
+
+/* History source legend --------------------------------------------------- */
+.view-panel__source-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-3);
+  flex-wrap: wrap;
+  padding: var(--og-space-6) var(--og-space-6) 0;
+}
+
+.view-panel__source-legend-title {
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+  color: var(--og-color-text-muted);
+}
+
+.view-panel__source-legend-regions {
+  display: flex;
+  gap: var(--og-space-2);
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.view-panel__source-legend-region {
+  padding: var(--og-space-1) var(--og-space-3);
+  border: 1px solid var(--og-color-border-strong);
+  border-radius: var(--og-radius-pill);
+  background: var(--og-color-surface);
+  font-size: var(--og-font-size-sm);
+}
+
+.view-panel__source-legend-name {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.view-panel__source-legend-span {
+  font-variant-numeric: tabular-nums;
+  color: var(--og-color-text-muted);
+}
+
+.view-panel__mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--og-space-9);
+  min-height: var(--og-space-9);
+  padding: var(--og-space-1) var(--og-space-4);
+  border: 1px solid var(--og-color-border-strong);
+  border-radius: var(--og-radius-pill);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+  font: inherit;
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+  cursor: pointer;
+}
+
+.view-panel__mode-toggle[aria-pressed="true"] {
+  border-color: var(--og-color-accent-border);
+  background: var(--og-color-accent-soft);
+  color: var(--og-color-accent-strong);
+}
+
+.view-panel__mode-toggle:focus-visible {
+  outline: 2px solid var(--og-color-focus);
+  outline-offset: 2px;
+}
+
+.view-panel__mode-hint {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+/* History actions, text and print controls -------------------------------- */
+/* History highlight regions use the full-strength theme tokens in every
+ * surface (including static previews where OVE's default 0.3 opacity is not
+ * raised by the viewer-map rule). The legend names both colours. */
+.history-color--replaced path.selectionLayer,
+.history-color--replaced.veRowViewSelectionLayer {
+  fill: var(--og-color-danger) !important;
+  background: var(--og-color-danger) !important;
+  opacity: 1 !important;
+}
+
+.history-color--inserted path.selectionLayer,
+.history-color--inserted.veRowViewSelectionLayer {
+  fill: var(--og-color-accent) !important;
+  background: var(--og-color-accent) !important;
+  opacity: 1 !important;
+}
+
+.history-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+}
+
+.history-actions button {
+  display: flex;
+  align-items: center;
+  min-width: var(--og-space-9);
+  min-height: var(--og-space-9);
+  padding: var(--og-space-1) var(--og-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--og-radius-sm);
+  background: transparent;
+  color: var(--og-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.history-actions button:hover:not(:disabled),
+.history-actions button:focus-visible {
+  border-color: var(--og-color-accent-border);
+  background: var(--og-color-accent-soft);
+}
+
+.history-actions button:disabled {
+  color: var(--og-color-text-disabled);
+  cursor: not-allowed;
+  opacity: var(--og-opacity-disabled);
+}
+
+.history-text-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-3);
+}
+
+.history-text-view__toolbar,
+.history-print-view__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-3);
+}
+
+.history-text-view__toolbar button,
+.history-print-view__toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--og-space-9);
+  min-height: var(--og-space-9);
+  padding: var(--og-space-1) var(--og-space-3);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+  color: var(--og-color-text);
+  font: inherit;
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+  cursor: pointer;
+}
+
+.history-text-view__toolbar button:hover:not(:disabled),
+.history-print-view__toolbar button:hover:not(:disabled) {
+  border-color: var(--og-color-border-strong);
+  background: var(--og-color-surface-hover);
+}
+
+.history-text-view__toolbar button:disabled,
+.history-print-view__toolbar button:disabled {
+  color: var(--og-color-text-disabled);
+  cursor: not-allowed;
+  opacity: var(--og-opacity-disabled);
+}
+
+.history-print-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-4);
+  padding: var(--og-space-6);
+}
+
+.history-print-view:focus {
+  outline: var(--og-focus-width) var(--og-focus-style) var(--og-focus-color);
+  outline-offset: calc(var(--og-focus-offset) * -1);
+}
+
+.history-print-view__pages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-4);
+}
+
+.history-print-view__page {
+  padding: var(--og-space-5);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+}
+
+.history-print-view__page-header {
+  margin-bottom: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.history-trim-dialog .modal__field input {
+  min-height: var(--og-space-9);
+}
+
+/* Shared map view controls ------------------------------------------------ */
+/* Every map tab, multifile tile and dialog preview carries the same
+ * circular/linear switch and Display menu, so the controls sit above the OVE
+ * canvas without taking part in its layout. */
+.view-panel__viewer-toolbar {
+  position: sticky;
+  top: var(--og-space-3);
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--og-space-3) var(--og-space-6) 0;
+  pointer-events: none;
+}
+
+.view-panel__viewer-toolbar > * {
+  pointer-events: auto;
+}
+
+.plasmid-view-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  font-size: var(--og-font-size-sm);
+}
+
+.plasmid-view-controls--compact {
+  gap: var(--og-space-1);
+  font-size: var(--og-font-size-xs);
+}
+
+.plasmid-view-controls__orientation {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--og-color-border-strong);
+  border-radius: var(--og-radius-pill);
+  background: var(--og-color-surface);
+}
+
+.plasmid-view-controls__segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* At least 24x24 px so the segmented control meets the target-size rule. */
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--og-color-text-muted);
+  cursor: pointer;
+}
+
+.plasmid-view-controls__segment:hover {
+  color: var(--og-color-text);
+}
+
+/* CU11: the compact preview control spells out the same Circular/Linear words
+ * as the wizard strip instead of showing glyphs only. The label is visual; the
+ * reviewed "Circular map"/"Linear map" accessible names stay on the buttons. */
+.plasmid-view-controls__segment-label {
+  font-size: var(--og-font-size-xs);
+}
+
+.plasmid-view-controls--compact .plasmid-view-controls__segment {
+  width: auto;
+  gap: var(--og-space-1);
+  padding: 0 var(--og-space-2);
+}
+
+.plasmid-view-controls__segment[aria-checked="true"] {
+  background: var(--og-color-accent-soft);
+  color: var(--og-color-accent-strong);
+}
+
+.plasmid-view-controls__segment:focus-visible,
+.plasmid-view-controls__trigger:focus-visible,
+.plasmid-view-controls__item:focus-visible {
+  outline: 2px solid var(--og-color-focus);
+  outline-offset: 2px;
+}
+
+.plasmid-view-controls__display {
+  position: relative;
+}
+
+.plasmid-view-controls__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-1);
+  padding: var(--og-space-1) var(--og-space-3);
+  border: 1px solid var(--og-color-border-strong);
+  border-radius: var(--og-radius-pill);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+  font: inherit;
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+  cursor: pointer;
+}
+
+.plasmid-view-controls__caret {
+  color: var(--og-color-text-muted);
+}
+
+.plasmid-view-controls__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--og-space-1));
+  z-index: 5;
+  min-width: calc(var(--og-space-10) * 7);
+  max-width: calc(var(--og-space-10) * 9);
+  margin: 0;
+  padding: var(--og-space-1);
+  list-style: none;
+  border: 1px solid var(--og-color-border-strong);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+  box-shadow: var(--og-shadow-overlay);
+}
+
+.plasmid-view-controls__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--og-space-1) var(--og-space-2);
+  width: 100%;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 0;
+  border-radius: var(--og-radius-sm);
+  background: transparent;
+  color: var(--og-color-text);
+  font: inherit;
+  font-size: var(--og-font-size-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.plasmid-view-controls__item:hover:not([disabled]) {
+  background: var(--og-color-accent-soft);
+}
+
+.plasmid-view-controls__item[disabled] {
+  color: var(--og-color-text-muted);
+  cursor: not-allowed;
+}
+
+.plasmid-view-controls__check {
+  width: 1em;
+  color: var(--og-color-accent-strong);
+}
+
+.plasmid-view-controls__reason {
+  grid-column: 2;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+/* Dialog previews keep the controls above the static map. */
+.assembly-preview__controls,
+.pcr-result__map {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.assembly-preview__controls {
+  align-items: flex-end;
+}
+
+.pcr-result__map {
+  padding-top: var(--og-space-2);
+}
+
+.pcr-result__map > .plasmid-view-controls {
+  align-self: flex-end;
+}
+
+.history-graph {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-6);
+  padding: var(--og-space-6);
+  background-image: none;
+}
+
+.history-graph__product {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.history-graph__heading {
+  margin: 0;
+  font-size: var(--og-font-size-lg);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.history-graph__chain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-graph__node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  padding: var(--og-space-4);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+}
+
+/* Connector from the previous event down into this one. */
+.history-graph__node + .history-graph__node::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--og-space-5));
+  left: var(--og-space-6);
+  width: 2px;
+  height: var(--og-space-5);
+  background: var(--og-color-border-strong);
+}
+
+.history-graph__node[aria-selected="true"] {
+  border-color: var(--og-color-accent-border);
+  box-shadow: 0 0 0 1px var(--og-color-accent-border);
+}
+
+.history-graph__node:focus-visible {
+  outline: 2px solid var(--og-color-focus);
+  outline-offset: 2px;
+}
+
+.history-graph__node--current {
+  border-style: dashed;
+}
+
+.history-graph__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--og-space-1) var(--og-space-3);
+}
+
+.history-graph__operation {
+  padding: 0 var(--og-space-2);
+  border-radius: var(--og-radius-pill);
+  background: var(--og-color-accent-soft);
+  color: var(--og-color-accent-strong);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+  letter-spacing: 0.04em;
+}
+
+.history-graph__label {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.history-graph__meta {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.history-graph__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-3);
+}
+
+.history-graph__preview {
+  max-width: 640px;
+}
+
+/* History previews are passive: the fork's circular view sets
+ * `pointer-events: initial`, and its annotation click handlers stop
+ * propagation, so a click on an embedded map would not reach the enclosing
+ * event node (the only way to select that event). Keep every pixel of the
+ * preview transparent to pointer events so the node itself receives the click. */
+.history-graph__preview .static-map-preview__canvas,
+.history-graph__preview .static-map-preview__canvas * {
+  pointer-events: none;
+}
+
+.history-graph__caption {
+  margin-left: auto;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-regular);
+}
+
+.history-graph__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-1) var(--og-space-4);
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+  font-size: var(--og-font-size-sm);
+}
+
+.history-graph__legend-title {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.history-graph__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-1);
+}
+
+.history-graph__swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--og-color-border-strong);
+}
+
+.history-graph__legend-count,
+.history-graph__legend-note {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.history-graph__legend-note {
+  flex-basis: 100%;
+}
+
+.history-graph__colors-note {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px dashed var(--og-color-border-strong);
+  border-radius: var(--og-radius-md);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.history-graph__current,
+.history-graph__deferred,
+.history-graph__warning {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.history-graph__refusal {
+  margin: 0;
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.modal__header .link-button,
+.modal__footer .link-button,
+.modal__footer .primary-button,
+.modal__footer .secondary-button {
+  width: auto;
+  margin: 0;
+}
+
+.modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-4);
+  padding: var(--og-space-5) var(--og-space-6);
+}
+
+.modal--fitted .modal__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+.modal--fitted .modal__header,
+.modal--fitted .modal__footer {
+  flex: 0 0 auto;
+}
+
+/* A direct field in the column body (the description) must not flex-grow and
+ * leave a dead band above the preview; fields inside a .modal__row still share
+ * that row's width. */
+.modal--fitted .modal__body > .modal__field {
+  flex: 0 0 auto;
+}
+
+.modal__row {
+  display: flex;
+  gap: var(--og-space-4);
+  flex-wrap: wrap;
+}
+
+.modal__field {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.modal__field select {
+  padding: var(--og-space-2);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+}
+
+.modal__field input,
+.modal__field textarea {
+  padding: var(--og-space-2);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+  font: inherit;
+}
+
+.modal__field textarea {
+  resize: vertical;
+}
+
+/* A typed or pasted sequence is read character by character. */
+.modal__field textarea.new-document__sequence {
+  font-family: var(--og-font-mono);
+  line-height: 1.4;
+}
+
+/* Primer database */
+.primer-database__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr);
+  gap: var(--og-space-4);
+  align-items: start;
+}
+
+.primer-database__list,
+.primer-database__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-3);
+  min-width: 0;
+}
+
+.primer-database__heading {
+  margin: 0;
+  font-size: var(--og-font-size-md);
+}
+
+.primer-database__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-2);
+}
+
+.primer-database__actions button {
+  width: auto;
+  margin: 0;
+}
+
+.primer-database__footer-left {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-2);
+}
+
+.modal__hint {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.modal__error {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-danger);
+  border-radius: var(--og-radius-sm);
+  color: var(--og-color-danger);
+}
+
+.modal__report {
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-sunken);
+  font-size: var(--og-font-size-sm);
+}
+
+.modal__report p {
+  margin: 0 0 var(--og-space-2);
+}
+
+.modal__success {
+  color: var(--og-color-success);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.modal__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  margin: var(--og-space-2) 0 0;
+}
+
+.data-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-3);
+  min-height: 0;
+}
+
+.data-table__toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--og-space-4);
+}
+
+.data-table__filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: calc(var(--og-space-10) * 6);
+}
+
+.data-table__filter-label {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-bold);
+  letter-spacing: var(--og-letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.data-table__filter-input,
+.info-detail__input {
+  min-height: var(--og-space-8);
+  padding: var(--og-space-1) var(--og-space-3);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-raised);
+  color: var(--og-color-text);
+  font: inherit;
+}
+
+.data-table__count {
+  color: var(--og-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table__scroll {
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+}
+
+.data-table__grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--og-font-size-sm);
+}
+
+.data-table__grid:focus-visible {
+  outline-offset: calc(var(--og-focus-offset) * -1);
+}
+
+.data-table__grid th,
+.data-table__grid td {
+  padding: var(--og-space-2) var(--og-space-3);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table__grid thead th {
+  position: sticky;
+  top: 0;
+  background: var(--og-color-surface-sunken);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-bold);
+  letter-spacing: var(--og-letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.data-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-1);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.data-table__sort-marker {
+  color: var(--og-color-text-disabled);
+  font-size: var(--og-font-size-xs);
+}
+
+.data-table__row {
+  cursor: default;
+}
+
+.data-table__row:hover {
+  background: var(--og-color-surface-hover);
+}
+
+.data-table__row--active {
+  background: var(--og-color-accent-soft);
+}
+
+.data-table__row[aria-selected="true"] {
+  background: var(--og-color-accent-soft);
+}
+
+.data-table__row[aria-selected="true"] .data-table__cell--name {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.data-table__cell {
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table__cell-hint {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.data-table__colour {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-2);
+}
+
+.color-swatch {
+  display: inline-block;
+  width: var(--og-space-4);
+  height: var(--og-space-4);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-sunken);
+}
+
+.color-swatch[data-color="none"] {
+  background: var(--og-color-surface-sunken);
+}
+
+/* The palette trigger and popover. The text field beside it stays available
+ * for exact hex values, but a colour is normally one click. */
+.color-picker {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.color-picker__trigger {
+  width: auto;
+  margin: 0;
+  padding: var(--og-space-1);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  cursor: pointer;
+}
+
+.color-picker__trigger .color-swatch {
+  width: var(--og-space-7);
+  height: var(--og-space-7);
+}
+
+.color-picker__popover {
+  position: fixed;
+  /* The palette sits inside a modal; it must paint above the modal backdrop. */
+  z-index: calc(var(--og-z-modal) + 1);
+  width: min(280px, calc(100vw - var(--og-space-8)));
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+  box-shadow: var(--og-shadow-overlay);
+}
+
+.color-picker__title {
+  margin: 0 0 var(--og-space-2);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.color-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--og-space-2);
+}
+
+.color-picker__option {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--og-space-1);
+  padding: var(--og-space-1);
+  border: 1px solid transparent;
+  border-radius: var(--og-radius-sm);
+  background: transparent;
+  color: var(--og-color-text);
+  cursor: pointer;
+}
+
+.color-picker__option[aria-pressed="true"] {
+  border-color: var(--og-color-accent-border);
+}
+
+.color-picker__option .color-swatch {
+  width: var(--og-space-8);
+  height: var(--og-space-8);
+}
+
+.color-picker__option-name {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: var(--og-font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.color-picker__hint {
+  margin: var(--og-space-2) 0 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.data-table__mono,
+.info-detail__json {
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-xs);
+}
+
+.data-table__mono {
+  overflow-wrap: anywhere;
+}
+
+.data-table__empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  padding: var(--og-space-5);
+  border: 1px dashed var(--og-color-border);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface);
+}
+
+.data-table__empty-title {
+  margin: 0;
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.data-table__empty-hint {
+  margin: 0;
+  color: var(--og-color-text-muted);
+}
+
+.data-table__selection {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.data-table__menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--og-z-dropdown);
+}
+
+/* Inspector detail panes -------------------------------------------------- */
+.info-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-3);
+  padding-top: var(--og-space-4);
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+.info-detail > .og-tabstrip {
+  gap: var(--og-space-1);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+}
+
+.info-detail .og-tab {
+  height: calc(var(--og-space-10) - var(--og-space-1));
+  padding: 0 var(--og-space-2);
+}
+
+.info-detail__panes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.info-detail__pane[hidden] {
+  display: none;
+}
+
+.info-detail__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.info-detail__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+}
+
+.info-detail__label {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-bold);
+  letter-spacing: var(--og-letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.info-detail__textarea {
+  min-height: calc(var(--og-space-10) * 1.6);
+  resize: vertical;
+}
+
+.info-detail__colour {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+}
+
+.info-detail__colour .info-detail__input {
+  flex: 1;
+}
+
+.info-detail__qualifiers,
+.info-detail__states {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modal__list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-1) var(--og-space-2);
+  padding: var(--og-space-1) 0;
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+.modal__badge {
+  padding: 0 var(--og-space-1);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-border-subtle);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  text-transform: uppercase;
+}
+
+.modal__diag {
+  flex-basis: 100%;
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-xs);
+}
+
+.topology-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-2) var(--og-space-4);
+  margin: 0 0 var(--og-space-3);
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.topology-choice legend {
+  padding: 0 var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.topology-choice__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-1);
+  font-size: var(--og-font-size-sm);
+}
+
+.topology-warning {
+  margin: 0 0 var(--og-space-2);
+  padding: var(--og-space-2) var(--og-space-3);
+  border-radius: var(--og-radius-md);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.topology-warning--caution {
+  border: 1px solid var(--og-color-warning-border);
+  background: var(--og-color-warning-bg);
+  color: var(--og-color-warning-text);
+}
+
+.secondary-button {
+  padding: var(--og-space-3) var(--og-space-5);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+}
+
+.secondary-button:disabled {
+  cursor: default;
+  opacity: var(--og-opacity-disabled);
+}
+
+.link-button--muted {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+/* WCAG 2.2 target size: the compact rail links keep their text-only padding
+ * but still need the 24 px clickable box in both axes (axe `target-size`). */
+.project-rail__files li .link-button {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-width: var(--og-space-9);
+  min-height: var(--og-space-9);
+  margin: 0;
+  padding: 0;
+}
+
+.info-detail__qualifier {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-1);
+}
+
+.info-detail__input--key {
+  max-width: calc(var(--og-space-10) * 2.5);
+}
+
+.info-detail__remove {
+  width: auto;
+  margin: 0;
+  padding: 0 var(--og-space-1);
+  font-size: var(--og-font-size-xs);
+}
+
+.info-detail__json {
+  max-height: calc(var(--og-space-10) * 5);
+  margin: 0;
+  padding: var(--og-space-2);
+  overflow: auto;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-sunken);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.info-detail__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+}
+
+.info-detail__apply,
+.info-detail__reset {
+  margin-top: var(--og-space-1);
+}
+
+.info-detail__check {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+}
+
+/* Agarose gel tool (R6d): plain geometry, no gradient or photographic layer */
+.gel-enzymes {
+  margin: 0;
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.gel-enzymes legend {
+  padding: 0 var(--og-space-2);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.gel-enzymes__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--og-space-1) var(--og-space-3);
+}
+
+.gel-enzymes__choice {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+}
+
+/* WCAG 2.2 target size: the native checkbox is 13x13 and the grid rows are
+ * closer than the 24px exception allows. Give the control itself a 24x24 box. */
+.gel-enzymes__choice input[type="checkbox"] {
+  flex: none;
+  width: var(--og-space-9);
+  height: var(--og-space-9);
+  margin: 0;
+}
+
+.gel-backdrop {
+  fill: var(--og-color-gel-backdrop);
+}
+
+.gel-kb {
+  fill: var(--og-color-gel-label);
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: end;
+}
+
+.gel-figure {
+  width: 100%;
+  max-height: 380px;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-gel-backdrop);
+}
+
+.gel-lane {
+  fill: transparent;
+  stroke: none;
+}
+
+.gel-well {
+  fill: var(--og-color-gel-well);
+}
+
+.gel-band {
+  fill: var(--og-color-gel-band);
+}
+
+.gel-band-label {
+  fill: var(--og-color-gel-label);
+  font-family: var(--og-font-mono);
+  font-size: 11px;
+}
+
+.gel-lane-number {
+  fill: var(--og-color-gel-label);
+  font-family: var(--og-font-sans);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gel-unavailable {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.gel-unavailable h3 {
+  margin: 0 0 var(--og-space-1);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.gel-unavailable ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* Sanger chromatogram tool (R6e): the trace is read-only and geometry is plain
+ * SVG. Channel colours follow the conventional Sanger assignment. */
+.chromatogram-import {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-2) var(--og-space-3);
+}
+
+.chromatogram-window {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-2) var(--og-space-3);
+}
+
+.chromatogram-window__span {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+}
+
+.chromatogram-window__readout {
+  color: var(--og-color-text-muted);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.chromatogram-plot {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+  touch-action: none;
+}
+
+.chromatogram-plot:focus-visible {
+  outline: 2px solid var(--og-color-accent);
+  outline-offset: 1px;
+}
+
+.chromatogram-channel {
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chromatogram-channel--a {
+  stroke: var(--og-color-success);
+}
+
+.chromatogram-channel--c {
+  stroke: var(--og-color-accent);
+}
+
+.chromatogram-channel--g {
+  stroke: var(--og-color-text);
+}
+
+.chromatogram-channel--t {
+  stroke: var(--og-color-danger);
+}
+
+.chromatogram-quality {
+  fill: var(--og-color-text-muted);
+}
+
+.chromatogram-base {
+  font-family: var(--og-font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  fill: var(--og-color-text);
+}
+
+.chromatogram-base--a {
+  fill: var(--og-color-success);
+}
+
+.chromatogram-base--c {
+  fill: var(--og-color-accent);
+}
+
+.chromatogram-base--g {
+  fill: var(--og-color-text);
+}
+
+.chromatogram-base--t {
+  fill: var(--og-color-danger);
+}
+
+.chromatogram-cursor {
+  stroke: var(--og-color-text-muted);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2;
+}
+
+.chromatogram-axis {
+  fill: var(--og-color-text-muted);
+  font-family: var(--og-font-mono);
+  font-size: 9px;
+}
+
+.chromatogram-readout {
+  margin: 0;
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.chromatogram-alignment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.chromatogram-alignment__choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-2);
+}
+
+.chromatogram-warning {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-warning-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-warning-bg);
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.chromatogram-alignment__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--og-space-2);
+  margin: 0;
+}
+
+.chromatogram-alignment__summary dt {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.chromatogram-alignment__summary dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.chromatogram-mismatch-track {
+  width: 100%;
+  height: 18px;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-sunken);
+}
+
+.chromatogram-mismatch {
+  fill: var(--og-color-danger);
+}
+
+.chromatogram-unavailable {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.chromatogram-unavailable h3 {
+  margin: 0 0 var(--og-space-1);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.chromatogram-unavailable ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* RNA secondary-structure tool (R6h): one base line, one arc per pair. */
+.rna-fold-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--og-space-2);
+  margin: 0;
+}
+
+.rna-fold-summary dt {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.rna-fold-summary dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.rna-fold-figure-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-sunken);
+}
+
+.rna-fold-figure {
+  display: block;
+  height: auto;
+  min-width: 100%;
+}
+
+.rna-fold-baseline {
+  stroke: var(--og-color-border);
+  stroke-width: 1;
+}
+
+.rna-fold-base {
+  fill: var(--og-color-text);
+  font-family: var(--og-font-mono);
+  font-size: 10px;
+}
+
+.rna-fold-arc {
+  fill: none;
+  stroke: var(--og-color-accent);
+  stroke-width: 1.5;
+}
+
+.rna-fold-structure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+}
+
+.rna-fold-structure__label {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.rna-fold-dot-bracket {
+  padding: var(--og-space-2);
+  overflow-x: auto;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-sunken);
+}
+
+.rna-fold-dot-bracket code {
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+  white-space: pre;
+}
+
+.rna-fold-pairs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--og-font-size-sm);
+}
+
+.rna-fold-pairs caption {
+  caption-side: top;
+  padding-bottom: var(--og-space-1);
+  color: var(--og-color-text-muted);
+  text-align: left;
+}
+
+.rna-fold-pairs th,
+.rna-fold-pairs td {
+  padding: var(--og-space-1) var(--og-space-2);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  text-align: left;
+}
+
+.rna-fold-pairs td {
+  font-variant-numeric: tabular-nums;
+}
+
+.rna-fold-unavailable {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.rna-fold-unavailable h3 {
+  margin: 0 0 var(--og-space-1);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.rna-fold-unavailable ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* CRISPR guide-design tool (R7d): a read-only enumeration table. */
+.crispr-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  font-size: var(--og-font-size-sm);
+}
+
+.crispr-toggle input[type="checkbox"] {
+  flex: none;
+  width: var(--og-space-9);
+  height: var(--og-space-9);
+  margin: 0;
+}
+
+.crispr-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.crispr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--og-font-size-sm);
+  white-space: nowrap;
+}
+
+.crispr-table caption {
+  caption-side: top;
+  padding: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  text-align: left;
+  white-space: normal;
+}
+
+.crispr-table th,
+.crispr-table td {
+  padding: var(--og-space-1) var(--og-space-2);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  text-align: left;
+}
+
+.crispr-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.crispr-table__row:hover {
+  background: var(--og-color-surface-hover);
+}
+
+.crispr-table__row--selected {
+  background: var(--og-color-accent-soft);
+}
+
+.crispr-table__sort {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.crispr-table__sort:hover {
+  color: var(--og-color-accent);
+}
+
+.crispr-table__choose {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--og-space-9);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--og-color-accent);
+  font-family: var(--og-font-mono);
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.crispr-convention,
+.crispr-selected {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.crispr-selected code {
+  color: var(--og-color-text);
+  font-family: var(--og-font-mono);
+}
+
+.crispr-unavailable {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.crispr-unavailable h3 {
+  margin: 0 0 var(--og-space-1);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.crispr-unavailable ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* Open-reading-frame finder --------------------------------------------- */
+.orf-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-1);
+  align-self: end;
+  padding-bottom: var(--og-space-1);
+  font-size: var(--og-font-size-sm);
+}
+
+.orf-toggle input[type="checkbox"] {
+  flex: none;
+  width: var(--og-space-9);
+  height: var(--og-space-9);
+  margin: 0;
+}
+
+/* WCAG 2.2 target size: the native 13x13 checkbox is widened to the token box
+ * while the whole label row stays the clickable surface. */
+.primer-edit-phosphorylated input[type="checkbox"] {
+  flex: none;
+  width: var(--og-space-9);
+  height: var(--og-space-9);
+  margin: 0;
+}
+
+.orf-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.orf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--og-font-size-sm);
+  white-space: nowrap;
+}
+
+.orf-table caption {
+  caption-side: top;
+  padding: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  text-align: left;
+  white-space: normal;
+}
+
+.orf-table th,
+.orf-table td {
+  padding: var(--og-space-1) var(--og-space-2);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  text-align: left;
+}
+
+.orf-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.orf-table__row:hover {
+  background: var(--og-color-surface-hover);
+}
+
+.orf-table__row--selected {
+  background: var(--og-color-accent-soft);
+}
+
+.orf-table__sort {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.orf-table__sort:hover {
+  color: var(--og-color-accent);
+}
+
+.orf-table__choose {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--og-space-9);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--og-color-accent);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.orf-convention,
+.orf-selected {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.orf-selected code {
+  color: var(--og-color-text);
+  font-family: var(--og-font-mono);
+}
+
+.orf-unavailable {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.orf-unavailable h3 {
+  margin: 0 0 var(--og-space-1);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.orf-unavailable ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* About and third-party licences ---------------------------------------- */
+.about-dialog {
+  width: min(980px, 100%);
+}
+
+.about-dialog__tabs {
+  display: flex;
+  gap: var(--og-space-1);
+  padding: 0 var(--og-space-6);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  background: var(--og-color-surface-sunken);
+}
+
+.about-dialog__tab {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 0;
+  border-bottom: var(--og-focus-width) solid transparent;
+  background: transparent;
+  color: var(--og-color-text);
+  font: inherit;
+  white-space: nowrap;
+}
+
+.about-dialog__tab--active {
+  border-bottom-color: var(--og-color-accent);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.about-dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-3);
+  max-height: 62vh;
+  padding: var(--og-space-5) var(--og-space-6);
+  overflow-y: auto;
+}
+
+.about-dialog__content h3,
+.about-dialog__content h4 {
+  margin: 0;
+}
+
+.about-dialog__content h4 {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.about-dialog__product {
+  font-size: var(--og-font-size-lg);
+}
+
+.about-dialog__logo {
+  display: block;
+  width: min(340px, 100%);
+  height: auto;
+  margin-inline: auto;
+}
+
+.about-dialog__logo--dark {
+  display: none;
+}
+
+html[data-theme="dark"] .about-dialog__logo--light {
+  display: none;
+}
+
+html[data-theme="dark"] .about-dialog__logo--dark {
+  display: block;
+}
+
+.about-dialog__tagline,
+.about-dialog__publisher {
+  margin: 0;
+  text-align: center;
+}
+
+.about-dialog__publisher {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.about-dialog__note {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.about-dialog__facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--og-space-1) var(--og-space-4);
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.about-dialog__facts dt {
+  color: var(--og-color-text-muted);
+}
+
+.about-dialog__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-dialog__licence-text {
+  margin: 0;
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-sunken);
+  font-size: var(--og-font-size-xs);
+  white-space: pre-wrap;
+}
+
+.about-dialog__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.about-dialog__group h3 {
+  font-size: var(--og-font-size-md);
+}
+
+.about-dialog__group h3 span {
+  color: var(--og-color-text-muted);
+  font-weight: normal;
+}
+
+.about-dialog__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--og-font-size-sm);
+}
+
+.about-dialog__table caption {
+  padding-bottom: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  text-align: left;
+}
+
+.about-dialog__table th,
+.about-dialog__table td {
+  padding: var(--og-space-1) var(--og-space-2);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.about-dialog__table th {
+  position: sticky;
+  top: 0;
+  background: var(--og-color-surface);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.about-dialog__verdict {
+  display: inline-block;
+  padding: 0 var(--og-space-2);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  font-size: var(--og-font-size-xs);
+  white-space: nowrap;
+}
+
+.about-dialog__verdict--allowed-with-attribution {
+  background: var(--og-color-accent-soft);
+}
+
+.about-dialog__verdict--needs-owner-decision {
+  background: var(--og-color-warning-bg);
+  border-color: var(--og-color-warning-border);
+  color: var(--og-color-warning-text);
+}
+
+.about-dialog__verdict--blocked {
+  border-color: var(--og-color-danger);
+  color: var(--og-color-danger);
+}
+
+.about-dialog__duty {
+  display: block;
+  margin-top: var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.about-dialog__sha {
+  font-size: var(--og-font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+.about-dialog__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  margin: 0;
+  padding-left: var(--og-space-5);
+  font-size: var(--og-font-size-sm);
+}
+
+/* Reference-guided contig view (R6f): reads, coverage and a consensus strip.
+ * The dialog is read-only; these classes only lay the tool surface out. */
+.contig-import {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-3);
+}
+
+.contig-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--og-space-2);
+  margin: 0;
+}
+
+.contig-summary dt {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.contig-summary dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.contig-reads,
+.contig-disagreement-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--og-font-size-sm);
+}
+
+.contig-reads th,
+.contig-reads td,
+.contig-disagreement-table th,
+.contig-disagreement-table td {
+  padding: var(--og-space-1) var(--og-space-2);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.contig-reads__row:hover {
+  background: var(--og-color-accent-soft);
+}
+
+.contig-reads__failure {
+  color: var(--og-color-danger);
+}
+
+.contig-code {
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-xs);
+}
+
+.contig-assembly {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.contig-track {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-sunken);
+  cursor: crosshair;
+}
+
+.contig-track:focus-visible {
+  outline: 2px solid var(--og-color-focus);
+  outline-offset: 2px;
+}
+
+.contig-track-baseline {
+  stroke: var(--og-color-border-strong);
+  stroke-width: 1;
+}
+
+.contig-coverage-line {
+  stroke: var(--og-color-accent);
+  stroke-width: 1.5;
+}
+
+.contig-consensus-bucket {
+  fill: var(--og-color-border-subtle);
+}
+
+.contig-consensus-bucket--covered {
+  fill: var(--og-color-success);
+}
+
+.contig-consensus-bucket--flagged {
+  fill: var(--og-color-danger);
+}
+
+/* Chart furniture on the dark canvas. A one-pixel baseline or an "uncovered"
+ * band drawn at `border`/`border-subtle` sits between 1.1 and 1.8:1 against the
+ * dark track, well under the 3:1 a non-text indicator needs, while the same
+ * values are the long-standing light appearance. Only the dark theme is raised,
+ * so light mode stays exactly as it was and the uncovered band still reads as
+ * absence next to the success and danger bands. */
+html[data-theme="dark"] .contig-consensus-bucket {
+  fill: var(--og-color-border-strong);
+}
+
+html[data-theme="dark"] .rna-fold-baseline {
+  stroke: var(--og-color-border-strong);
+}
+
+.contig-cursor {
+  stroke: var(--og-color-text);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.contig-track-axis {
+  fill: var(--og-color-text-muted);
+  font-size: 10px;
+}
+
+.contig-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-3);
+}
+
+.contig-navigation__position {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-1);
+}
+
+.contig-navigation__position input {
+  width: 7ch;
+  padding: var(--og-space-1);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-raised);
+  color: var(--og-color-text);
+  font-family: var(--og-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.contig-readout {
+  margin: 0;
+  padding: var(--og-space-1) var(--og-space-2);
+  border-left: 3px solid var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+  font-size: var(--og-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.contig-disagreements {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+}
+
+.contig-disagreements h3,
+.contig-unavailable h3 {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.contig-unavailable ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* PCR primer pair (R7e): a read-only two-row table plus the operation's named
+ * refusals and the legacy model's limits. No sequence is editable here. */
+.primer-pair {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--og-font-size-sm);
+}
+
+/* Manual primer editing: the 5' tail group. Each radio choice is a full
+ * target-size label so the WCAG 2.2 target-size sweep passes. */
+.primer-tail {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.primer-tail legend {
+  padding-bottom: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.primer-tail__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-2);
+  cursor: pointer;
+}
+
+.primer-tail__choice input[type="radio"] {
+  flex: none;
+  width: var(--og-space-7);
+  height: var(--og-space-7);
+  margin: 0;
+}
+
+/* Manual primer editing: the binding-site choice is a fieldset so its legend
+ * names the group for screen readers; the table inside reuses .primer-pair. */
+.primer-pair__sites {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.primer-pair__sites legend {
+  padding-bottom: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.primer-pair caption {
+  padding-bottom: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  text-align: left;
+}
+
+.primer-pair th,
+.primer-pair td {
+  padding: var(--og-space-2) var(--og-space-3);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.primer-pair thead th {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.primer-pair code {
+  display: block;
+  overflow-wrap: anywhere;
+  font-family: var(--og-font-mono);
+}
+
+.primer-pair__strand {
+  display: block;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: normal;
+}
+
+.primer-pair__warning {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-warning-border);
+  border-left-width: 3px;
+  background: var(--og-color-warning-bg);
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.primer-pair__added {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border-left: 3px solid var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+  font-size: var(--og-font-size-sm);
+}
+
+.primer-pair__actions {
+  align-items: center;
+}
+
+.primer-pair__limits {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.primer-pair__limits h3 {
+  margin: 0 0 var(--og-space-1);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.primer-pair__limits ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* Manual primer binding preview: OVE's sequence rows rendered as one static
+ * image inside the dialog. The width comes from the measured panel, so the
+ * view fills it; `pointer-events: none` neutralises the bare view's click,
+ * drag, wheel and context-menu handlers, and `noInteractions` leaves no tab
+ * stop. The row labels are off; a single candidate label sits above the view. */
+.primer-binding-preview {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: var(--og-space-1);
+}
+
+.primer-binding-preview__rows {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.primer-binding-preview__canvas {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The binding-site table is bounded rather than stretching the dialog; it is
+ * its own labelled, keyboard-reachable scroll region. */
+.primer-pair__scroll {
+  max-height: min(200px, 28vh);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+/* Add/Edit Primer: the compact SnapGene-shaped workflow. One identity row, one
+ * sequence row, three always-visible insertion cards, one options row, one
+ * metrics row and the preview. The dialog is wider than the other modals so the
+ * three cards and the preview fit; `position: relative` anchors the strand
+ * prompt's scrim to the dialog. */
+.primer-edit-dialog {
+  width: min(1120px, 100%);
+  position: relative;
+}
+
+.primer-edit-body {
+  gap: var(--og-space-3);
+}
+
+.primer-edit-footer__history {
+  display: flex;
+  gap: var(--og-space-2);
+  margin-right: auto;
+}
+
+.primer-edit-sequence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+/* Name, description and colour on one line. */
+.primer-identity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-3);
+  align-items: flex-start;
+}
+
+.primer-identity__name {
+  flex: 1 1 200px;
+}
+
+.primer-identity__description {
+  flex: 2 1 320px;
+}
+
+.primer-identity__colour {
+  flex: 0 0 170px;
+}
+
+.primer-identity__colour-field {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+}
+
+/* The sequence is one line framed by its 5' and 3' ends. */
+.primer-sequence-row {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+}
+
+.primer-sequence-row__end {
+  color: var(--og-color-text-muted);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+}
+
+.primer-sequence-row__field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.primer-sequence-row textarea {
+  height: 2.4rem;
+  overflow-x: auto;
+  resize: none;
+  white-space: pre;
+}
+
+/* The three insertion cards are always visible and equal; below 900px they
+ * stack so the fields keep a usable width. */
+.primer-insertion-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--og-space-3);
+}
+
+.primer-insertion-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-sunken);
+}
+
+.primer-insertion-card__title {
+  margin: 0;
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+@media (max-width: 900px) {
+  .primer-insertion-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 5' phosphorylation on the left, reverse complement on the right. */
+.primer-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--og-space-3);
+}
+
+.primer-options-row__phosphorylated {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.primer-options-row .link-button {
+  width: auto;
+  margin: 0;
+  padding: var(--og-space-1) 0;
+}
+
+/* The hybridization policy row: three compact controls and the default reset. */
+.primer-hybridization-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--og-space-2) var(--og-space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.primer-hybridization-settings legend {
+  padding: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.primer-hybridization-settings__field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.primer-hybridization-settings__field select,
+.primer-hybridization-settings__field input {
+  width: auto;
+  min-width: 9rem;
+  padding: var(--og-space-1) var(--og-space-2);
+  font-size: var(--og-font-size-sm);
+}
+
+.primer-hybridization-settings__field input {
+  min-width: 5.5rem;
+}
+
+.primer-hybridization-settings .link-button {
+  width: auto;
+  margin: 0;
+  padding: var(--og-space-1) 0;
+}
+
+.primer-hybridization-settings .modal__error {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* An unpaired base is named under the site; it never reads as an exact match. */
+.primer-pair__mismatch,
+.primer-science-summary__mismatch {
+  display: block;
+  color: var(--og-color-warning-text);
+  font-family: var(--og-font-sans);
+  font-size: var(--og-font-size-xs);
+  font-weight: normal;
+}
+
+/* The decorated field paints its glyphs in the layer behind it, so only the
+ * text fill is transparent. The semantic colour stays the normal text token:
+ * screen readers, selection and a contrast audit all read the real foreground
+ * instead of a transparent one. */
+.primer-sequence-row .primer-sequence-field__input[data-testid="primer-sequence-input"] {
+  color: var(--og-color-text);
+}
+
+/* The compact metrics row: primer totals left, binding right. */
+.primer-science {
+  min-width: 0;
+}
+
+.primer-science-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--og-space-2) var(--og-space-4);
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.primer-science-summary__totals,
+.primer-science-summary__binding {
+  min-width: 0;
+}
+
+.primer-science-summary__binding {
+  font-family: var(--og-font-mono);
+  text-align: right;
+}
+
+/* The preview is the visual evidence, so it keeps the remaining body height. */
+.primer-edit-preview {
+  display: flex;
+  min-height: 220px;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.primer-edit-preview .primer-hybridization-preview {
+  flex: 1 1 auto;
+}
+
+/* The strand prompt: a scrim and a centred alertdialog over the Add Primer
+ * form, so the form opens immediately and the question never replaces it. */
+.primer-strand-prompt {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--og-space-6);
+  background: var(--og-color-overlay);
+}
+
+.primer-strand-prompt__card {
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--og-space-5) var(--og-space-6);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-lg);
+  background: var(--og-color-surface);
+  box-shadow: var(--og-shadow-overlay);
+}
+
+.primer-strand-prompt__card h2 {
+  margin: 0 0 var(--og-space-3);
+  font-size: var(--og-font-size-lg);
+}
+
+.primer-strand-prompt__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--og-space-2);
+  margin-top: var(--og-space-4);
+}
+
+.primer-strand-prompt__footer .primary-button,
+.primer-strand-prompt__footer .secondary-button {
+  width: auto;
+  margin: 0;
+}
+
+/* The engine's warning list is compact and quiet; it only appears when the
+ * analysis published a warning the summary does not already state. */
+.primer-edit-warnings {
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.primer-edit-warnings ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* PCR dialog (amplify, inverse, overlap extension). The mode strip mirrors the
+ * About dialog's tabs; the result and product panels reuse the modal tokens. */
+.pcr-modes {
+  display: flex;
+  gap: var(--og-space-1);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+}
+
+.pcr-mode {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 0;
+  border-bottom: var(--og-focus-width) solid transparent;
+  background: transparent;
+  color: var(--og-color-text);
+  font: inherit;
+  white-space: nowrap;
+}
+
+.pcr-mode--active {
+  border-bottom-color: var(--og-color-accent);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.pcr-primer {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: var(--og-space-1);
+}
+
+.pcr-primer__warning {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-warning-border);
+  border-left-width: 3px;
+  background: var(--og-color-warning-bg);
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.pcr-fragment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-3);
+  margin: 0;
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.pcr-fragment legend {
+  padding: 0 var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.pcr-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.pcr-result__length {
+  margin: 0;
+  font-size: var(--og-font-size-lg);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.pcr-result__sequence {
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-sunken);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.pcr-result__created {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border-left: 3px solid var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+  font-size: var(--og-font-size-sm);
+}
+
+.pcr-product {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  padding-top: var(--og-space-3);
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+.pcr-product h3,
+.pcr-limits h3 {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.pcr-limits {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.pcr-limits ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* Assembly dialog (Gibson / In-Fusion): fragment rows, the options line, the
+ * whole product list with its composition column, and the selected-product
+ * block. The products table scrolls sideways instead of squeezing the
+ * composition column at the minimum window size. */
+.assembly-fragment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-3);
+  margin: 0;
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.assembly-fragment legend {
+  padding: 0 var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-fragment textarea {
+  min-width: 260px;
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+}
+
+.assembly-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  font-size: var(--og-font-size-sm);
+}
+
+.assembly-toggle input[type="checkbox"],
+.assembly-toggle input[type="radio"] {
+  flex: none;
+  width: var(--og-space-9);
+  height: var(--og-space-9);
+  margin: 0;
+}
+
+.assembly-homology-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-topology {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.assembly-topology > legend {
+  padding: 0;
+  margin-bottom: var(--og-space-1);
+  font-size: var(--og-font-size-sm);
+  font-weight: 600;
+}
+
+.assembly-topology__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-topology__option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--og-space-2);
+  align-items: start;
+  padding: var(--og-space-2);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-sunken);
+  cursor: pointer;
+}
+
+.assembly-topology__option[data-checked="true"] {
+  border-color: var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+}
+
+.assembly-topology__option:focus-within {
+  outline: 2px solid var(--og-color-focus);
+  outline-offset: 1px;
+}
+
+.assembly-topology__option input[type="radio"] {
+  grid-row: 1 / span 2;
+  width: var(--og-space-9);
+  height: var(--og-space-9);
+  margin: 0;
+}
+
+.assembly-topology__label {
+  font-size: var(--og-font-size-sm);
+  font-weight: 600;
+}
+
+.assembly-topology__description,
+.assembly-topology__summary,
+.assembly-topology__change-hint {
+  font-size: var(--og-font-size-xs);
+  line-height: 1.4;
+}
+
+.assembly-junction-ends {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-2);
+}
+
+.assembly-junction-end {
+  padding: 2px var(--og-space-2);
+  border: 1px dashed var(--og-color-border-strong);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-sunken);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-products {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  padding-top: var(--og-space-3);
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+.assembly-products h3 {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.assembly-products-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--og-font-size-sm);
+}
+
+.assembly-products-table caption {
+  margin-bottom: var(--og-space-1);
+  color: var(--og-color-text-muted);
+  text-align: left;
+}
+
+.assembly-products-table th,
+.assembly-products-table td {
+  padding: var(--og-space-1) var(--og-space-2);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.assembly-composition {
+  overflow-wrap: anywhere;
+}
+
+.assembly-product {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  padding-top: var(--og-space-3);
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+.assembly-product h3 {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.assembly-product__length {
+  margin: 0;
+  font-size: var(--og-font-size-lg);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-product__sequence {
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-sunken);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.assembly-product__created {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border-left: 3px solid var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+  font-size: var(--og-font-size-sm);
+}
+
+.assembly-limits {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.assembly-limits h3 {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.assembly-limits ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* Assembly wizard (Vector, Fragments, Product): the step tab strip, each
+ * step's panel, the fragment row list and the OVE map preview. The preview is
+ * measured by the component and never given a fixed width; its wrapper blocks
+ * pointer interaction so the static map cannot be edited from the dialog. */
+.assembly-wizard__tabs {
+  display: flex;
+  gap: var(--og-space-1);
+  min-width: 0;
+  /* Reason: at a narrow viewport the three labels exceed the strip. Scrolling
+   * the strip keeps every tab reachable and its active underline visible
+   * instead of clipping the last label at the dialog edge. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--og-space-2);
+  scrollbar-gutter: stable;
+  border-bottom: 1px solid var(--og-color-border-subtle);
+}
+
+.assembly-wizard__tab {
+  margin: 0;
+  flex: 0 0 auto;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 0;
+  border-bottom: var(--og-focus-width) solid transparent;
+  background: transparent;
+  color: var(--og-color-text);
+  font: inherit;
+  white-space: nowrap;
+}
+
+.assembly-wizard__tab--active {
+  border-bottom-color: var(--og-color-accent);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-wizard__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-4);
+  min-width: 0;
+}
+
+.assembly-wizard__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-3);
+  margin: 0;
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.assembly-wizard__group legend {
+  padding: 0 var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-wizard__choice {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: var(--og-space-2) var(--og-space-4);
+  margin: 0;
+  padding: var(--og-space-2) 0 0;
+  border: 0;
+}
+
+.assembly-wizard__choice legend {
+  padding: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-wizard__facts {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.assembly-wizard__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One reading-order block inside a configuration column: source, method, range,
+ * summary, options. A full-width flex item keeps the existing field layout while
+ * giving the reading order a stable, testable seam. */
+.assembly-config__section {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--og-space-2) var(--og-space-3);
+  min-width: 0;
+}
+
+.assembly-config__section + .assembly-config__section {
+  padding-top: var(--og-space-2);
+  border-top: 1px dashed var(--og-color-border-subtle);
+}
+
+/* The multi-insert list: one compact focusable line per fragment in product
+ * order. The selected inspector below it owns the full editor. */
+.assembly-fragment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assembly-fragment-list__row {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--og-space-2);
+  width: 100%;
+  padding: 2px var(--og-space-2);
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--og-font-size-sm);
+  text-align: left;
+}
+
+.assembly-fragment-list__row:hover {
+  background: var(--og-color-accent-soft);
+}
+
+.assembly-fragment-list__row--active {
+  border-left-color: var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-fragment-list__order {
+  color: var(--og-color-text-muted);
+  text-align: right;
+}
+
+.assembly-fragment-list__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.assembly-fragment-list__detail {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  white-space: nowrap;
+}
+
+.assembly-fragment-inspector {
+  min-width: 0;
+}
+
+.assembly-preview {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--og-space-1);
+}
+
+/* A product's annotation notice sits beside its map, never instead of it: the
+ * clipped spans are still drawn, so the sentence explains what the map shows. */
+.assembly-preview__annotation-notice {
+  margin: 0;
+  padding: var(--og-space-1) var(--og-space-2);
+  border-left: 3px solid var(--og-color-warning-border);
+  background: var(--og-color-warning-bg);
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+/* A static preview is a thumbnail: the circular ruler's axis numbers sit on top
+ * of the feature arcs and cannot keep WCAG contrast over an arbitrary feature
+ * fill in either theme. Only the shared workspace maps (Vector, Fragment,
+ * Product) keep the main viewer's rulers; the static thumbnail hides them. */
+.assembly-preview .static-map-preview .veCircularViewAxisNumber,
+.assembly-preview .static-map-preview .veAxisNumber {
+  display: none;
+}
+
+/* Shared static-map preview used by the assembly dialog and the History graph. */
+.static-map-preview {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--og-space-1);
+}
+
+.static-map-preview__label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.static-map-preview__length {
+  font-weight: var(--og-font-weight-regular);
+}
+
+.static-map-preview__map-shell {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.static-map-preview__canvas {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  pointer-events: none;
+  user-select: none;
+}
+
+.static-map-preview__refusal {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+/* Shared static-sequence preview used by the product inspector and the junction
+ * window: the row counterpart of `.static-map-preview`. The width comes from
+ * the measured panel. The mounted rows live in a fixed-height viewport the fork
+ * scrolls (`.veRowView` owns `overflow-y: auto` and react-list virtualizes
+ * inside it), so a long product reaches every row by scrolling or the fork's
+ * jump buttons instead of growing the box to fit them; the passive mount keeps
+ * the viewport read-only. */
+.static-sequence-preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--og-space-1);
+}
+
+.static-sequence-preview__label {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.static-sequence-preview__canvas {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  user-select: none;
+}
+
+.static-sequence-preview__refusal {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+/* Gibson previews: the source molecule with its resolved preparation layered on
+ * top. Each swatch is the legend for one OVE selection pass and always sits
+ * beside a written label, so the colour is never the only carrier. */
+.gibson-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.gibson-preview__sentence {
+  margin: 0;
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.gibson-preview__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-1) var(--og-space-3);
+  margin: 0;
+}
+
+.gibson-preview__fact {
+  display: flex;
+  gap: var(--og-space-1);
+  min-width: 0;
+  font-size: var(--og-font-size-xs);
+}
+
+.gibson-preview__fact dt {
+  color: var(--og-color-text-muted);
+}
+
+.gibson-preview__fact dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.gibson-preview__free-ends {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-2);
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-xs);
+}
+
+.gibson-preview__primer-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-1) var(--og-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.gibson-preview__primer {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.gibson-preview__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-1) var(--og-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.gibson-preview__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-1);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.gibson-preview__legend-open {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.gibson-preview__swatch {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: 2px;
+}
+
+.gibson-preview__swatch--kept {
+  background: var(--og-color-accent);
+}
+
+.gibson-preview__swatch--removed {
+  background: var(--og-color-danger);
+}
+
+.gibson-preview__swatch--junction {
+  background: var(--og-color-warning-text);
+}
+
+.gibson-preview__swatch--primer {
+  background: var(--og-color-success);
+}
+
+.assembly-preview__label {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-preview__canvas {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Mutagenesis dialog: one row per codon substitution, the operation's primer
+ * preview and status line, and the product block. The row keeps the position,
+ * the source codon and the new bases on one line at every window size, so the
+ * dialog is usable at the minimum window as well as the large one. */
+.mutagenesis-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.mutagenesis-rows legend {
+  padding: 0 var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.mutagenesis-row-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mutagenesis-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--og-space-2) var(--og-space-3);
+}
+
+.modal__field--compact input {
+  width: 6rem;
+}
+
+.mutagenesis-row__current {
+  align-self: center;
+  min-width: 3.5rem;
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+  color: var(--og-color-text-muted);
+}
+
+.mutagenesis-preview ul,
+.mutagenesis-invalid ul {
+  margin: 0;
+  padding-left: var(--og-space-4);
+}
+
+.mutagenesis-preview p {
+  margin: 0;
+}
+
+.mutagenesis-preview code {
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.mutagenesis-warning {
+  margin: 0;
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.mutagenesis-validation {
+  margin: 0;
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.mutagenesis-validation--ok {
+  color: var(--og-color-success);
+}
+
+.mutagenesis-invalid {
+  margin: 0;
+  color: var(--og-color-danger);
+  font-size: var(--og-font-size-sm);
+}
+
+.mutagenesis-product {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  padding-top: var(--og-space-3);
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+.mutagenesis-product h3,
+.mutagenesis-preview h3,
+.mutagenesis-limits h3 {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.mutagenesis-product__length {
+  margin: 0;
+  font-size: var(--og-font-size-lg);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.mutagenesis-product__sequence {
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-sunken);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.mutagenesis-product__created {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border-left: 3px solid var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+  font-size: var(--og-font-size-sm);
+}
+
+.mutagenesis-limits {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.mutagenesis-limits ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* DNA calculations (R6j): a compact two-column table of the operation's
+ * published values. Unavailable rows are italic and muted so a zero weight is
+ * never mistaken for a measured mass. */
+.dna-calculations-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-2) var(--og-space-4);
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.dna-calculations-scope legend {
+  padding: 0 var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.dna-calculations-scope__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-1);
+  font-size: var(--og-font-size-sm);
+}
+
+.dna-calculations-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.dna-calculations-table caption {
+  padding-bottom: var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  text-align: left;
+}
+
+.dna-calculations-table th,
+.dna-calculations-table td {
+  padding: var(--og-space-1) var(--og-space-2);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  text-align: left;
+}
+
+.dna-calculations-table th {
+  width: 40%;
+  color: var(--og-color-text-muted);
+  font-weight: 500;
+}
+
+.dna-calculations-table td {
+  font-size: var(--og-font-size-sm);
+}
+
+.dna-calculations-table__unavailable td {
+  color: var(--og-color-text-muted);
+  font-style: italic;
+}
+
+.dna-calculations-unavailable {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.dna-calculations-unavailable h3 {
+  margin: 0 0 var(--og-space-1);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.dna-calculations-unavailable ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* Align Two Sequences tool: a read-only gapped block with per-column marks. */
+.align-two-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-3);
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.align-two-mode legend {
+  padding: 0 var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.align-two-mode__option {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  font-size: var(--og-font-size-sm);
+}
+
+.align-two-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--og-space-2);
+  margin: 0;
+}
+
+.align-two-summary dt {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.align-two-summary dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.align-two-block-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-sunken);
+}
+
+.align-two-block {
+  display: inline-block;
+  min-width: 100%;
+  padding: var(--og-space-2) var(--og-space-3);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+  line-height: 1.4;
+}
+
+.align-two-row {
+  white-space: pre;
+}
+
+.align-two-row--marker {
+  color: var(--og-color-text-muted);
+}
+
+.align-two-column--mismatch {
+  background: var(--og-color-warning-bg);
+  color: var(--og-color-warning-text);
+  border-radius: 2px;
+}
+
+.align-two-column--indel {
+  background: var(--og-color-surface-grid);
+  color: var(--og-color-text-muted);
+}
+
+.align-two-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-3);
+}
+
+.align-two-actions [role="status"] {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.align-two-limits {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.align-two-limits h3 {
+  margin: 0 0 var(--og-space-1);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.align-two-limits ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* Reduced motion is honoured across the whole renderer, including the pinned
+ * OVE surface and Blueprint transitions that do not read our motion tokens.
+ * Spinners keep one static frame instead of animating forever. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Gel analysis document (G1, redesigned G16h). The tab is a single-screen gel
+ * workspace: a left column (gel image, lane list and gestures) and a right
+ * column (lane controls over a preview that fills the remaining height).
+ * Above 1100 px the tab never scrolls; the lane list scrolls inside its own
+ * column. Below that the columns stack and the page scrolls normally. */
+.gel-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  height: 100%;
+  min-height: 0;
+  padding: var(--og-space-3);
+  overflow: hidden;
+}
+
+.gel-view__header {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--og-space-4);
+}
+
+.gel-view__title {
+  margin: 0;
+  font-size: var(--og-font-size-lg);
+}
+
+.gel-view__subtitle {
+  margin: var(--og-space-1) 0 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.gel-view__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-3);
+}
+
+.gel-view__workspace {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(300px, 34%) minmax(0, 1fr);
+  gap: var(--og-space-3);
+  align-items: stretch;
+  min-height: 0;
+}
+
+.gel-view__gel-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gel-view__lane-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--og-space-3);
+  overflow: hidden;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+}
+
+.gel-view__lane-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--og-space-2);
+  align-items: end;
+}
+
+.gel-view__figure {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-height: 0;
+}
+
+.gel-figure--document {
+  width: 100%;
+  height: auto;
+  max-height: clamp(190px, 33vh, 310px);
+  margin: 0 auto;
+}
+
+.gel-lane-group {
+  cursor: pointer;
+}
+
+.gel-lane-group--selected .gel-lane {
+  stroke: var(--og-color-accent-border);
+  stroke-width: 2;
+}
+
+/* The thin band is decoration; the 24 px transparent row is the button. */
+.gel-band {
+  pointer-events: none;
+}
+
+.gel-band-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.gel-band-hit:focus-visible {
+  outline: none;
+  stroke: var(--og-color-accent-strong);
+  stroke-width: 2;
+}
+
+.gel-view__gel-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.gel-view__lane-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.gel-view__agarose {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-1);
+}
+
+.gel-view__agarose input {
+  width: 4.5rem;
+  padding: var(--og-space-1);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+  font: inherit;
+}
+
+.gel-view__buffer {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  color: var(--og-color-accent);
+  text-decoration: underline;
+}
+
+.gel-view__heading {
+  flex: none;
+  margin: 0;
+  font-size: var(--og-font-size-md);
+}
+
+.gel-view__lanes {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-height: 96px;
+  margin: 0;
+  padding: 0 var(--og-space-1) 0 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.gel-lane-row {
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  cursor: pointer;
+}
+
+.gel-lane-row[aria-current="true"] {
+  border-color: var(--og-color-accent-border);
+  background: var(--og-color-accent-soft);
+}
+
+.gel-lane-row__head {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+}
+
+.gel-lane-row__number {
+  width: 1.9rem;
+  min-width: 1.9rem;
+  margin: 0;
+  padding: 0 var(--og-space-1);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.gel-lane-row__number[aria-pressed="true"] {
+  border-color: var(--og-color-accent-strong);
+  background: var(--og-color-accent);
+  color: var(--og-color-on-accent);
+}
+
+.gel-lane-row__ladder {
+  flex: 1;
+  min-width: 0;
+}
+
+.gel-lane-row__label {
+  flex: 1;
+  min-width: 0;
+  padding: var(--og-space-1) var(--og-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--og-radius-sm);
+  background: transparent;
+  color: var(--og-color-text);
+  font: inherit;
+}
+
+.gel-lane-row__label:hover,
+.gel-lane-row__label:focus {
+  border-color: var(--og-color-border);
+  background: var(--og-color-surface);
+}
+
+.gel-lane-row__topology {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  text-transform: uppercase;
+}
+
+.gel-lane-row__result {
+  margin: var(--og-space-1) 0 0 calc(1.9rem + var(--og-space-2));
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.gel-fragment-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: var(--og-space-1) 0 0 calc(1.9rem + var(--og-space-2));
+  padding: 0;
+  list-style: none;
+}
+
+.gel-fragment-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 24px;
+  margin: 0;
+  padding: 0 var(--og-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--og-radius-sm);
+  background: transparent;
+  color: var(--og-color-text);
+  font: inherit;
+  font-size: var(--og-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.gel-fragment-row:hover,
+.gel-fragment-row:focus {
+  border-color: var(--og-color-border);
+  background: var(--og-color-surface);
+}
+
+.gel-fragment-row[aria-pressed="true"] {
+  border-color: var(--og-color-accent-border);
+  background: var(--og-color-accent-soft);
+}
+
+.gel-view__lane-actions {
+  flex: none;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--og-space-2);
+  padding: 0;
+  border: 0;
+}
+
+.gel-view__lane-actions .link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: var(--og-space-1) var(--og-space-2);
+}
+
+.gel-view__notices {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-height: 0;
+  max-height: 4.5rem;
+  overflow-y: auto;
+}
+
+.gel-lane-panel__label {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+/* `.modal__field` is built for a wrapping row and grows on its main axis.
+ * Inside this column panel that would stretch every field to its 180 px
+ * basis, pushing the preview far below the fold; keep fields at content
+ * height instead. The rule also covers the PCR fieldset's fields. */
+.gel-view__lane-panel .modal__field {
+  flex: 0 0 auto;
+}
+
+.gel-lane-panel__enzyme-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--og-space-2);
+}
+
+.gel-view__lane-panel select {
+  min-width: 0;
+  min-height: 2rem;
+  padding: var(--og-space-1) var(--og-space-2);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+  font: inherit;
+}
+
+.gel-lane-panel__cut {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.gel-lane-panel__pcr {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  margin: 0;
+  padding: var(--og-space-2);
+  border: 1px dashed var(--og-color-border);
+  border-radius: var(--og-radius-md);
+}
+
+.gel-lane-panel__pcr-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--og-space-2);
+}
+
+.gel-lane-panel__pcr legend {
+  padding: 0 var(--og-space-1);
+  color: var(--og-color-text-muted);
+}
+
+.gel-lane-preview {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gel-lane-preview__controls {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+}
+
+.gel-lane-preview__map {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gel-preview__tabs {
+  display: flex;
+  flex: none;
+  gap: var(--og-space-1);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+}
+
+.gel-preview__tab {
+  padding: var(--og-space-1) var(--og-space-3);
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--og-radius-sm) var(--og-radius-sm) 0 0;
+  background: transparent;
+  color: var(--og-color-text-muted);
+  font: inherit;
+}
+
+.gel-preview__tab[aria-selected="true"] {
+  border-color: var(--og-color-border);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+}
+
+.gel-preview__tab:disabled {
+  cursor: default;
+  opacity: var(--og-opacity-disabled);
+}
+
+/* Searchable select fields (gel lane source, enzymes, ladders and primers). */
+.search-select {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.search-select__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2rem;
+  padding: var(--og-space-1) var(--og-space-2);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.search-select__input:focus-visible {
+  border-color: var(--og-color-accent-border);
+  outline: var(--og-focus-width) solid var(--og-focus-color);
+  outline-offset: 0;
+}
+
+.search-select__input:disabled {
+  opacity: var(--og-opacity-disabled);
+}
+
+.search-select__popover {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  left: 0;
+  z-index: var(--og-z-popover);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  box-shadow: var(--og-shadow-overlay);
+}
+
+.search-select__list {
+  max-height: 16rem;
+  margin: 0;
+  padding: var(--og-space-1);
+  overflow-y: auto;
+  list-style: none;
+}
+
+.search-select__option {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  box-sizing: border-box;
+  min-height: 2rem;
+  padding: var(--og-space-1) var(--og-space-2);
+  border-radius: var(--og-radius-sm);
+  color: var(--og-color-text);
+  cursor: pointer;
+}
+
+.search-select__option--active {
+  background: var(--og-color-accent-soft);
+}
+
+.search-select__option[aria-selected="true"] .search-select__option-label {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.search-select__option[aria-disabled="true"] {
+  color: var(--og-color-text-muted);
+  cursor: default;
+}
+
+.search-select__option-label,
+.search-select__option-description {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.search-select__option-description {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.search-select__empty {
+  margin: 0;
+  padding: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+/* A narrow desktop window cannot carry the two columns side by side. Stack
+ * them and let the gel tab itself scroll; the lane list stops scrolling in its
+ * own box so the whole lane list is reachable. These rules follow the base gel
+ * rules on purpose: at this width they replace the single-screen sizing. */
+@media (max-width: 1100px) {
+  .gel-view {
+    overflow-y: auto;
+  }
+
+  .gel-view__workspace {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gel-view__gel-column,
+  .gel-view__lane-panel {
+    overflow: visible;
+  }
+
+  .gel-view__lanes {
+    flex: none;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .gel-view__lane-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gel-figure--document {
+    max-height: 420px;
+  }
+
+  .gel-lane-preview {
+    flex: none;
+    min-height: 460px;
+    overflow: visible;
+  }
+
+  .gel-lane-preview__map {
+    flex: none;
+    min-height: 360px;
+  }
+}
+
+/* Simulate Agarose Gel creation dialog (SnapGene layout) */
+.gel-create__choose-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gel-create__chooser {
+  position: relative;
+}
+
+.gel-create__choose {
+  width: auto;
+  margin: 0;
+}
+
+.gel-create__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 260px;
+  padding: var(--og-space-1);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+  box-shadow: var(--og-shadow-overlay);
+}
+
+.gel-create__menu-item {
+  width: 100%;
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 0;
+  border-radius: var(--og-radius-sm);
+  background: transparent;
+  color: var(--og-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gel-create__menu-item:hover:not(:disabled),
+.gel-create__menu-item:focus-visible {
+  background: var(--og-color-accent-soft);
+}
+
+.gel-create__menu-item:disabled {
+  color: var(--og-color-text-muted);
+  cursor: default;
+}
+
+.gel-create__menu-empty {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.gel-create__list-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.gel-create__total {
+  color: var(--og-color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.gel-create__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 220px;
+  margin: 0;
+  padding: var(--og-space-1);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  list-style: none;
+  overflow-y: auto;
+}
+
+.gel-create__row {
+  display: flex;
+  width: 100%;
+  gap: var(--og-space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 0;
+  border-radius: var(--og-radius-sm);
+  background: transparent;
+  color: var(--og-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gel-create__row[aria-pressed="true"] {
+  background: var(--og-color-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--og-color-accent-border);
+}
+
+.gel-create__row-bp {
+  color: var(--og-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gel-create__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-3);
+}
+
+.gel-create__tools .link-button {
+  width: auto;
+  margin: 0;
+  padding: var(--og-space-1) var(--og-space-3);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-raised);
+  color: var(--og-color-text);
+}
+
+.gel-create__tools .link-button:hover:not(:disabled) {
+  border-color: var(--og-color-accent-border);
+  background: var(--og-color-accent-soft);
+  color: var(--og-color-text);
+}
+
+.gel-create__move {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-1);
+}
+
+.gel-create__move-label {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.gel-create__arrow {
+  width: 2rem;
+  min-width: 2rem;
+  padding: var(--og-space-1) 0;
+  text-align: center;
+}
+
+.gel-create__footer {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.gel-create__filename {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: center;
+  gap: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.gel-create__filename input {
+  flex: 1;
+  padding: var(--og-space-2);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+  font: inherit;
+}
+
+.gel-create__footer-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-3);
+}
+
+/* Enzyme site overview, noncutters and persistent per-site highlighting */
+.enzyme-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-3);
+}
+
+.enzyme-banner .link-button,
+.enzyme-highlight-toolbar .link-button,
+.enzyme-overview .link-button {
+  width: auto;
+  margin-top: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-raised);
+}
+
+.enzyme-banner .link-button[aria-expanded="true"],
+.enzyme-overview .link-button[aria-pressed="true"] {
+  border-color: var(--og-color-accent-border);
+  background: var(--og-color-accent-soft);
+}
+
+/* The pinned OVE stylesheet zeroes `.link-button` padding with `!important`,
+ * so these chips cannot grow by padding alone. Give the site-overview group
+ * the WCAG 2.2 minimum target box (axe `target-size`) instead, centring the
+ * glyph and label without touching the border, colour or focus ring. */
+.enzyme-overview .link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--og-space-9);
+  min-height: var(--og-space-9);
+}
+
+.enzyme-overview {
+  display: flex;
+  gap: var(--og-space-2);
+}
+
+.enzyme-overview__track {
+  position: relative;
+  min-width: 14rem;
+  height: 14px;
+  border-bottom: 1px solid var(--og-color-border-subtle);
+}
+
+.enzyme-overview__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--og-color-accent);
+}
+
+.enzyme-overview__line[data-wraps="true"] {
+  width: 2px;
+  background: var(--og-color-warning-text);
+}
+
+.enzyme-noncutters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  padding: var(--og-space-4);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface);
+}
+
+.enzyme-noncutters__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.enzyme-noncutters__list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--og-space-2);
+  padding: var(--og-space-1) var(--og-space-3);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-pill);
+  background: var(--og-color-surface-raised);
+}
+
+.enzyme-highlight-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-2);
+  padding: var(--og-space-2);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface);
+}
+
+.enzyme-highlight__count {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.enzyme-highlight__notice {
+  max-width: 68ch;
+  margin: 0;
+  padding: var(--og-space-3) var(--og-space-4);
+  border: 1px solid var(--og-color-warning-border);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-warning-bg);
+  color: var(--og-color-warning-text);
+}
+
+.enzyme-site-highlight__swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: var(--og-space-2);
+  border: 1px solid var(--og-color-border-strong);
+  border-radius: var(--og-radius-pill);
+}
+
+.codon-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.codon-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--og-font-size-sm);
+  white-space: nowrap;
+}
+
+.codon-table caption {
+  caption-side: top;
+  padding: var(--og-space-2);
+  color: var(--og-color-text-muted);
+  text-align: left;
+  white-space: normal;
+}
+
+.codon-table th,
+.codon-table td {
+  padding: var(--og-space-1) var(--og-space-2);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  text-align: left;
+}
+
+.codon-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.codon-table__group th {
+  background: var(--og-color-surface);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.codon-table__codon {
+  font-family: var(--og-font-mono);
+  letter-spacing: 0.05em;
+}
+
+/* Protein properties (G13d): the guide's two-column table plus the 20-residue
+ * composition table. Numeric cells are tabular so the two columns line up. */
+.protein-properties-table,
+.protein-properties-composition {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.protein-properties-table caption,
+.protein-properties-composition caption {
+  padding-bottom: var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  text-align: left;
+}
+
+.protein-properties-table th,
+.protein-properties-table td,
+.protein-properties-composition th,
+.protein-properties-composition td {
+  padding: var(--og-space-1) var(--og-space-2);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  text-align: left;
+}
+
+.protein-properties-table tbody th,
+.protein-properties-composition tbody th {
+  color: var(--og-color-text-muted);
+  font-weight: 500;
+}
+
+.protein-properties-table thead th,
+.protein-properties-composition thead th {
+  font-size: var(--og-font-size-xs);
+  font-weight: 600;
+}
+
+.protein-properties-composition thead tr:last-child th {
+  color: var(--og-color-text-muted);
+  font-weight: 500;
+}
+
+.protein-properties-table td,
+.protein-properties-composition td {
+  font-size: var(--og-font-size-sm);
+}
+
+.protein-properties-composition {
+  margin-top: var(--og-space-3);
+}
+
+.protein-properties-limits {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+.protein-properties-limits h3 {
+  margin: 0 0 var(--og-space-1);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.protein-properties-limits ul {
+  margin: 0;
+  padding-left: var(--og-space-5);
+}
+
+/* Assembly wizard four-quadrant workspace (G10 PR A).
+ *
+ * SnapGene's information architecture: the DNA workspace upper-left, the step's
+ * configuration upper-right, the primer rows / junction schematic lower-left and
+ * the validation, product list and limits lower-right. The dialog takes the
+ * viewport width at 1100 px and above and keeps its header and footer pinned;
+ * only the quadrant grid scrolls. Below 1100 px the quadrants stack in reading
+ * order (DNA, configuration, schematic, validation), so the same DOM serves both
+ * window sizes. */
+.assembly-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(1280px, 100%);
+  /* Reason: a definite height is what makes the body's height definite, which is
+   * what lets the quadrant grid divide it. A `max-height` alone left the body
+   * content-sized, so the grid's zero flex basis collapsed it. */
+  height: calc(100vh - 2 * var(--og-space-4));
+  max-height: none;
+  overflow: hidden;
+}
+
+.assembly-modal .modal__header {
+  flex: 0 0 auto;
+  padding: var(--og-space-2) var(--og-space-5);
+}
+
+.assembly-modal .modal__body {
+  flex: 1 1 auto;
+  gap: var(--og-space-2);
+  min-height: 0;
+  padding: var(--og-space-3) var(--og-space-4);
+  /* Reason: the quadrant grid owns scrolling at the desktop width. The body is
+   * not a second scroller around already-scrolling panes, so the source,
+   * method, range and remedy never sit behind a nested scrollbar. */
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.assembly-modal .modal__footer {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: var(--og-space-3);
+  padding: var(--og-space-2) var(--og-space-4);
+}
+
+.assembly-modal .assembly-wizard__tabs {
+  flex: 0 0 auto;
+}
+
+.assembly-modal .assembly-wizard__panel {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.assembly-modal__hint {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-modal__hint summary {
+  cursor: pointer;
+}
+
+/* CU11: the name field claimed a fixed 240px and clipped the default name
+ * while the footer's left side stayed empty. It now grows into that spare
+ * width and still shrinks when the row is tight, so the full name reads at
+ * every desktop size; the field's `title` carries the whole value when a long
+ * name outlives even the grown field. */
+.assembly-footer__name {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+/* CU11: a nowrap line with an ellipsis clipped the blocked footer text
+ * mid-sentence ("...is cle" at 1280x800) once the grown name field and Cancel
+ * shared the row, and an ellipsis on a container of block children never
+ * renders. The area now wraps normally: the footer may grow a line instead of
+ * hiding content it exists to show. The readiness quadrant remains the one
+ * status authority; this block carries the diagnostic disclosure only. */
+.assembly-footer__reason {
+  flex: 1 1 0;
+  order: 0;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+}
+
+/* Developer codes stay available to tests and to copy-paste debugging, but as
+ * secondary detail after the sentence that names the limitation. The vendored
+ * OVE stylesheet makes every `code` a block, so the inline reset is explicit. */
+.assembly-code {
+  display: inline;
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-xs);
+  color: var(--og-color-text-muted);
+  font-weight: var(--og-font-weight-regular);
+  white-space: nowrap;
+}
+
+.assembly-quad {
+  display: grid;
+  /* Reason: a zero flex basis makes the grid take the body's own height, so the
+   * `fr` rows are definite and each quadrant scrolls its content. With an auto
+   * basis the grid grew to its content and the DNA pane became a tall column
+   * instead of a quadrant. */
+  flex: 1 1 0;
+  /* The map is the workspace: it takes the wide column, the operative controls
+   * stay in a narrow column beside it, and the bottom row is the primer /
+   * junction area plus the compact status. */
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 0.85fr);
+  grid-template-rows: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--og-space-2);
+  min-height: 0;
+}
+
+/* Per-tab proportions. Product needs the most configuration room for the
+ * overlap action and the part list, so its config column is slightly wider. */
+.assembly-quad--vector {
+  grid-template-columns: minmax(0, 1.95fr) minmax(0, 0.8fr);
+}
+
+.assembly-quad--fragments {
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 0.85fr);
+}
+
+.assembly-quad--product {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.95fr);
+}
+
+.assembly-quad__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--og-space-2);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface);
+  overflow: auto;
+}
+
+/* The DNA cell owns its height: its map is measured, never scrolled away. */
+.assembly-quad__cell--dna {
+  overflow: hidden;
+}
+
+/* The lower-left cell stacks the primer rows and the junction/plan schematic;
+ * it scrolls rather than squeezing either out of view. */
+.assembly-quad__cell--schematic {
+  gap: var(--og-space-2);
+  min-height: 0;
+}
+
+/* The lower-right status is compact: it takes the height its own facts need
+ * and does not stretch into an empty equal-height quadrant. */
+.assembly-quad__cell--readiness {
+  align-self: start;
+  gap: var(--og-space-1);
+  max-height: 100%;
+  padding: var(--og-space-2) var(--og-space-3);
+  /* Reason: the status cell stays compact when its facts fit. The desktop shell
+   * override in wizard-shell.css adds the same vertical scroll route as the
+   * other quadrants when content exceeds the row, so facts below the fold stay
+   * reachable instead of clipped; compact cells do not scroll at all. */
+  overflow: hidden;
+}
+
+/* A details summary is a pointer target: keep the readiness diagnostic at the
+ * 24 px target-size floor even in the compact status cell. */
+.gibson-readiness__diagnostic > summary {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.assembly-quad__cell--readiness .modal__hint {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-quad__cell--dna > .assembly-preview {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Configuration panes: the operative controls have to fit before the
+ * diagnostic prose. Spacing and typography only, so no target drops below its
+ * 24 px box (the 24x24 checkbox boxes are untouched; axe target-size is live). */
+.assembly-quad__cell--config .assembly-wizard__group,
+.assembly-quad__cell--config .assembly-fragment {
+  gap: var(--og-space-2) var(--og-space-3);
+  padding: var(--og-space-2) var(--og-space-3);
+}
+
+.assembly-quad__cell--config .assembly-wizard__choice {
+  gap: var(--og-space-2) var(--og-space-3);
+}
+
+.assembly-quad__cell--config .modal__field {
+  gap: 2px;
+}
+
+.assembly-quad__cell--config .modal__field > span,
+.assembly-quad__cell--config .assembly-wizard__group > legend,
+.assembly-quad__cell--config .assembly-wizard__choice > legend,
+.assembly-quad__cell--config .assembly-fragment > legend {
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad__cell--config .modal__field select,
+.assembly-quad__cell--config .modal__field input {
+  padding: 3px var(--og-space-2);
+}
+
+.assembly-quad__cell--config .assembly-toggle {
+  font-size: var(--og-font-size-xs);
+}
+
+@media (max-width: 1099px) {
+  .assembly-modal .modal__body {
+    overflow-y: auto;
+  }
+
+  .assembly-quad {
+    flex: 0 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .assembly-quad__cell--dna {
+    overflow: visible;
+    min-height: 300px;
+  }
+
+  /* Keep the inspector tabs a whole, reachable 28 px target while the
+   * single-column body scrolls past the map. */
+  .product-inspector > .og-tabstrip {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--og-color-surface);
+  }
+}
+
+/* The selectable DNA surface: view tabs, the science site/annotation lists and
+ * the pinned OVE view. The map is measured from its box, so it fills whatever
+ * height the quadrant gives it (and keeps its 260 px floor). */
+.assembly-workspace {
+  display: flex;
+  /* Reason: a zero flex basis stops the measured OVE canvas from feeding its
+   * own height back into the layout; with `auto` the map grew a few pixels on
+   * every measure, which left every control in the dialog "not stable". */
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  min-height: 300px;
+}
+
+.assembly-workspace__strip {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--og-space-2);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+}
+
+.assembly-workspace__views {
+  display: flex;
+  gap: var(--og-space-1);
+}
+
+.assembly-workspace__view {
+  margin: 0;
+  padding: 2px var(--og-space-2);
+  border: 0;
+  border-bottom: var(--og-focus-width) solid transparent;
+  background: transparent;
+  color: var(--og-color-text);
+  font: inherit;
+  font-size: var(--og-font-size-xs);
+  white-space: nowrap;
+}
+
+.assembly-workspace__view--active {
+  border-bottom-color: var(--og-color-accent);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-workspace__view[disabled] {
+  color: var(--og-color-text-muted);
+  cursor: not-allowed;
+}
+
+.assembly-workspace__title,
+.assembly-workspace__selection {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  white-space: nowrap;
+}
+
+.assembly-workspace__title {
+  min-width: 0;
+  margin-right: auto;
+  overflow: hidden;
+  color: var(--og-color-text);
+  font-weight: var(--og-font-weight-medium);
+  text-overflow: ellipsis;
+}
+
+.assembly-workspace__selection {
+  padding-left: var(--og-space-2);
+  border-left: 1px solid var(--og-color-border-subtle);
+}
+
+.assembly-workspace__reason,
+.assembly-workspace__notice,
+.assembly-workspace__refusal {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-workspace__reason,
+.assembly-workspace__refusal {
+  color: var(--og-color-text-muted);
+}
+
+.assembly-workspace__notice {
+  color: var(--og-color-warning-text);
+}
+
+.assembly-workspace__canvas {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  /* The strip's own bottom border is the one rule under the view tabs; a
+   * second border here drew a doubled line 2px below it. */
+  border: 1px solid var(--og-color-border-subtle);
+  border-top: 0;
+  border-radius: 0 0 var(--og-radius-sm) var(--og-radius-sm);
+  background: var(--og-color-surface-sunken);
+  overflow: hidden;
+}
+
+.assembly-workspace__host {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.assembly-workspace__rows {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+
+.assembly-workspace__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--og-space-2);
+  width: 100%;
+  padding: 2px var(--og-space-2);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--og-font-size-xs);
+  text-align: left;
+}
+
+.assembly-workspace__row:hover {
+  background: var(--og-color-accent-soft);
+}
+
+.assembly-workspace__row-detail {
+  color: var(--og-color-text-muted);
+}
+
+/* Primer rows and the junction schematic. */
+.assembly-primers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.assembly-primer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: var(--og-space-2);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+}
+
+.assembly-primer legend {
+  padding: 0 var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+/* The primer card is a column container, so `.modal__field`'s 180px basis
+ * (line 1596) becomes a height here; both fields grew and pushed the Sequence
+ * input below the pane. A field inside this card is content-sized. CU05: the
+ * label sits inline beside its input instead of stacked above it, so each
+ * field is one input-height row and both rows plus the pair status fit the
+ * schematic quadrant without scrolling at 1280x800. */
+.assembly-primer .modal__field {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--og-space-2);
+}
+
+.assembly-primer .modal__field > span {
+  flex: 0 0 auto;
+}
+
+.assembly-primer .modal__field > input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* The vector pair panel and the compact 5'->3' footprint bar shared with the
+ * row editor. The bar is decoration: every segment it draws is also named in
+ * the facts line beside it, so nothing is carried by colour or width alone. */
+.gibson-primers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.gibson-primers__title {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.gibson-primers__amplified {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.gibson-primers__error {
+  margin: 0;
+  color: var(--og-color-danger);
+  font-size: var(--og-font-size-sm);
+}
+
+/* The pair's explicit non-silent state. Both lines are text, so a stale design
+ * or a nearest-candidate fallback is never carried by colour alone. */
+.gibson-primers__flags {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+}
+
+.gibson-primers__stale,
+.gibson-primers__best-effort {
+  margin: 0;
+  padding: 2px var(--og-space-2);
+  border-left: 2px solid var(--og-color-warning-text);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.gibson-primers__best-effort {
+  border-left-color: var(--og-color-accent);
+}
+
+.gibson-primer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+  padding: var(--og-space-2);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+}
+
+/* The two editable fields and the Reverse Complement action fit one compact
+ * row at the desktop size so both primer pairs stay reachable without an
+ * inner scroll; a narrow dialog wraps them instead of clipping the sequence. */
+.gibson-primer__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: var(--og-space-1) var(--og-space-2);
+  min-width: 0;
+}
+
+/* `.modal__field` carries a 180px flex basis; inside this column card that
+ * would become a height. The workbench fields are content-sized. CU05: the
+ * label sits inline beside its input, one input-height row per field. */
+.gibson-primer .modal__field {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--og-space-2);
+}
+
+.gibson-primer .modal__field > span {
+  flex: 0 0 auto;
+}
+
+.gibson-primer .modal__field > input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 1099px) {
+  .gibson-primer__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.gibson-primer__line {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--og-font-size-sm);
+}
+
+.gibson-primer__facts {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.gibson-primer__footprint {
+  display: flex;
+  gap: 1px;
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+}
+
+.gibson-primer__segment {
+  display: block;
+  flex: 1 1 0;
+  min-width: 1px;
+}
+
+.gibson-primer__segment--binding {
+  background: var(--og-color-success);
+}
+
+.gibson-primer__segment--tail {
+  background: var(--og-color-accent);
+}
+
+.gibson-primer__segment--extension {
+  background: var(--og-color-warning-text);
+}
+
+/* The primer's 5'->3' split: annealed template vs synthetic 5' part. The bases
+ * are always printed beside the allocation bar, so colour is never the only
+ * carrier of the distinction. A reverse row orders the bar and the list in the
+ * template's top-strand frame: its 3' footprint is on the left and its 5'
+ * additions extend to the right. */
+.gibson-primer__frame {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.gibson-primer__split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-1) var(--og-space-3);
+  margin: 0;
+  min-width: 0;
+}
+
+.gibson-primer__region {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gibson-primer__region dt {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.gibson-primer__region dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-xs);
+}
+
+.gibson-primer__span {
+  display: block;
+  color: var(--og-color-text-muted);
+  font-family: inherit;
+  font-size: var(--og-font-size-xs);
+}
+
+/* The base-level binding window in the Fragment tab's schematic quadrant. It
+ * is the Add/Edit Primer dialog's OVE preview reused in place, so it inherits
+ * that component's own layout and only needs the quadrant's width to fit. */
+.assembly-primer-context {
+  min-width: 0;
+}
+
+.assembly-primer-context > summary {
+  cursor: pointer;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.assembly-primer-context__sides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-2);
+  margin: var(--og-space-1) 0;
+}
+
+.assembly-primer-context__side--active {
+  color: var(--og-color-accent);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-primer-context__preview {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+/* The Vector tab's preparation summary: the authoritative facts in reading
+ * order, not a second set of controls. */
+.gibson-preparation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.gibson-preparation__title,
+.gibson-readiness__title {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.gibson-preparation__facts,
+.gibson-readiness__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+.gibson-preparation__fact,
+.gibson-readiness__fact {
+  display: grid;
+  grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.gibson-preparation__fact dt,
+.gibson-readiness__fact dt {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.gibson-preparation__fact dd,
+.gibson-readiness__fact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--og-font-size-xs);
+}
+
+/* The compact readiness status: phase, reason, next action and the three
+ * preparation facts the user can act on. */
+.gibson-readiness {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+  padding-left: var(--og-space-2);
+  border-left: 3px solid var(--og-color-border-strong);
+}
+
+.gibson-readiness[data-phase="blocked"] {
+  border-left-color: var(--og-color-warning-text);
+}
+
+.gibson-readiness[data-phase="calculating"] {
+  border-left-color: var(--og-color-accent);
+}
+
+.gibson-readiness[data-phase="ready"] {
+  border-left-color: var(--og-color-success);
+}
+
+.gibson-readiness[data-phase="error"] {
+  border-left-color: var(--og-color-danger);
+}
+
+.gibson-readiness__headline {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.gibson-readiness__product {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: var(--og-space-1) 0 0;
+  line-height: var(--og-line-height-tight);
+}
+
+.gibson-readiness__product > strong {
+  font-size: var(--og-font-size-lg);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.gibson-readiness__product > span {
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.gibson-readiness__code,
+.gibson-readiness__next {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+}
+
+.gibson-readiness__next {
+  color: var(--og-color-text-muted);
+  /* Reason: the remedy sentence changes length with the blocker; reserving two
+   * lines keeps the footer and the preparation facts from jumping. */
+  min-height: 2.6em;
+}
+
+.gibson-readiness__action {
+  display: flex;
+  align-items: center;
+  min-height: 1.9rem;
+  margin: 0;
+}
+
+.gibson-readiness__diagnostic {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.gibson-readiness__diagnostic > summary {
+  cursor: pointer;
+}
+
+.gibson-readiness__diagnostic .modal__hint {
+  margin: var(--og-space-1) 0 0;
+}
+
+/* The atomic typed range: two fields, Apply/Cancel and one inline reason. The
+ * actions keep a stable row height so an error line does not move the footer. */
+.assembly-range-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-range-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-height: 1.9rem;
+}
+
+.assembly-range-editor__error {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.gibson-readiness__overlaps {
+  margin: 0;
+  padding-left: var(--og-space-4);
+  font-size: var(--og-font-size-xs);
+}
+
+.gibson-readiness__overlaps li[data-valid="false"] {
+  color: var(--og-color-danger);
+}
+
+/* The Fragment tab's single insert and its secondary import controls. */
+.assembly-insert,
+.assembly-secondary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-insert__title,
+.assembly-secondary__title {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* The one-insert slot's source block: a first-class panel inside the slot, so
+ * the open/recent/paste ports are visible beside the empty insert instead of
+ * below a secondary "more fragments" heading. */
+.assembly-insert__source {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px solid var(--og-color-border-subtle);
+  border-left: 3px solid var(--og-color-accent);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-accent-soft);
+}
+
+.assembly-insert__source-title {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.assembly-insert__empty {
+  margin: 0;
+  padding: var(--og-space-2) var(--og-space-3);
+  border: 1px dashed var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+}
+
+.assembly-secondary {
+  padding-top: var(--og-space-2);
+  border-top: 1px dashed var(--og-color-border-subtle);
+}
+
+.assembly-secondary__title {
+  color: var(--og-color-text-muted);
+  font-weight: var(--og-font-weight-regular);
+}
+
+.assembly-wizard__rows--single {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The named source ports the dialog cannot reach: one compact row under the
+ * selector, with its reason beside the disabled controls. */
+.assembly-source-ports {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--og-space-2);
+}
+
+.assembly-source-ports .modal__hint {
+  flex: 1 1 240px;
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+}
+
+/* A quadrant is a column of content, not a dialog footer: its buttons keep
+ * their text width instead of stretching across the pane. */
+.assembly-quad__cell .link-button,
+.assembly-quad__cell .primary-button,
+.assembly-quad__cell .secondary-button {
+  align-self: flex-start;
+  width: auto;
+  margin: 0;
+}
+
+.assembly-junctions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+}
+
+.assembly-junctions h3 {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.assembly-junction {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--og-space-2);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+}
+
+.assembly-junction__title {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.assembly-junction__items {
+  margin-top: var(--og-space-2);
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-junction__items ul {
+  margin: var(--og-space-1) 0 0;
+  padding-left: var(--og-space-4);
+}
+
+/* GP8: the junction panel is a compact selectable summary, not one tall card
+ * per junction. Every row keeps the shipped test ids. CU08: opening a row (or
+ * a schematic marker) replaces the overview with that junction's annotated
+ * window in place; the list and the detail are never on screen together. Each
+ * row is one native button inside the fact-keeping wrapper, so the grid has a
+ * single column. */
+.assembly-junction-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assembly-junction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--og-space-2);
+  align-items: start;
+  padding: var(--og-space-2);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+}
+
+.assembly-junction[data-selected="true"] {
+  border-color: var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+}
+
+/* The row's one native button: it lays its facts out like the label it
+ * replaced and takes the shell's single `:focus-visible` ring. */
+.assembly-junction__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.assembly-junction__detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+  margin-top: var(--og-space-2);
+  padding-top: var(--og-space-2);
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+/* CU08: the detail view opens in place of the overview. Its header names the
+ * inspected junction — the focus target when the detail opens — and carries the
+ * bounded Back / Previous / Next controls. Every control takes the shell's
+ * single `:focus-visible` ring, so no focus rule lives here. */
+.assembly-junction__detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--og-space-2);
+}
+
+.assembly-junction__detail-heading {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.assembly-junction__detail-nav {
+  display: flex;
+  gap: var(--og-space-1);
+}
+
+.assembly-junction__detail-nav button {
+  padding: 2px var(--og-space-2);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-raised);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-xs);
+  cursor: pointer;
+}
+
+.assembly-junction__detail-nav button:disabled {
+  color: var(--og-color-text-muted);
+  cursor: default;
+}
+
+.assembly-junction__item {
+  width: 100%;
+  padding: 2px var(--og-space-1);
+  border: 1px solid transparent;
+  border-radius: var(--og-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.assembly-junction__item[aria-pressed="true"] {
+  border-color: var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+}
+
+/* GP8: Product inspector tabs inside the product DNA quadrant. The map keeps
+ * its measured fill; the Sequence, Enzymes and Primers panels scroll instead
+ * of shrinking the quadrant's controls out of the viewport. */
+.product-inspector {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+  min-height: 0;
+}
+
+.product-inspector > .og-tabstrip {
+  flex: 0 0 auto;
+}
+
+/* The inspector strip is a compact control row, not the document tab bar:
+ * keep every tab a 28 px pointer target without the document padding. */
+.product-inspector .og-tab {
+  min-height: 28px;
+  padding: 0 var(--og-space-3);
+  font-size: var(--og-font-size-sm);
+}
+
+.product-inspector__panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.product-inspector__panel--map {
+  overflow: hidden;
+}
+
+.product-inspector__map {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+  min-height: 0;
+}
+
+.product-inspector__map > .assembly-preview {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.product-inspector__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.product-inspector__group h4 {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+}
+
+.product-inspector__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: var(--og-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-inspector__row {
+  width: 100%;
+  padding: 2px var(--og-space-2);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: inherit;
+  font: inherit;
+  font-size: var(--og-font-size-xs);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.product-inspector__row[aria-pressed="true"] {
+  border-color: var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+}
+
+.product-inspector__row:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.product-inspector__selection {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+}
+
+/* CU11 density: each tab's permanent "how to read this view" prose rides the
+ * same keyboard-accessible Details pattern the Map caption already uses. The
+ * summary keeps the 24 px pointer-target floor so axe `target-size` stays
+ * green; state and counts stay outside the disclosure. */
+.product-inspector__notes > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--og-space-9);
+  font-size: var(--og-font-size-xs);
+  cursor: pointer;
+}
+
+.product-inspector__notes > p {
+  margin: var(--og-space-1) 0 0;
+}
+
+.product-inspector__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--og-font-size-xs);
+}
+
+.product-inspector__table th,
+.product-inspector__table td {
+  padding: 2px var(--og-space-2);
+  border-bottom: 1px solid var(--og-color-border-subtle);
+  text-align: left;
+}
+
+/* VR03 compact main desktop: the document toolbar wraps instead of painting
+ * its controls over the sequence, and the floating view tabs keep one readable
+ * row before wrapping the pane actions. The sidebar toggles own collapse and
+ * restore; no panel state is hidden or dropped by the breakpoint. */
+@media (max-width: 1099px) {
+  .document-area {
+    grid-template-rows:
+      var(--og-document-tabs-height)
+      minmax(var(--og-toolbar-height), auto)
+      minmax(0, 1fr);
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+    gap: var(--og-space-1) var(--og-space-2);
+    padding: var(--og-space-1) var(--og-space-3);
+    min-height: var(--og-toolbar-height);
+  }
+
+  .toolbar .og-toolbar-button {
+    height: calc(var(--og-toolbar-height) - var(--og-space-4));
+  }
+
+  .toolbar__document {
+    flex: 1 1 120px;
+  }
+
+  .toolbar__spacer {
+    flex: 1 1 0;
+  }
+
+  .workspace-pane__bar {
+    gap: var(--og-space-1);
+    margin: var(--og-space-2) var(--og-space-2) 0;
+  }
+
+  .workspace-pane__bar > .og-tabstrip {
+    gap: 0;
+    padding: 0 var(--og-space-2);
+    max-width: 100%;
+  }
+
+  .workspace-pane__bar > .og-tabstrip .og-tab {
+    padding-inline: var(--og-space-2);
+    white-space: nowrap;
+  }
+
+  .workspace-pane__actions {
+    padding: var(--og-space-1);
+  }
+}
+
+/* Insert Bases (paste) dialog */
+.insert-bases__sequence {
+  display: block;
+  max-height: 220px;
+  margin: var(--og-space-2) 0 var(--og-space-3);
+  padding: var(--og-space-3);
+  overflow: auto;
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-sunken);
+  color: var(--og-color-text);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.insert-bases__transfer {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  margin-top: var(--og-space-3);
+}
+
+/* Edit Feature: segment selection and the live OVE preview */
+.feature-edit-segment-select {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+}
+
+.feature-edit-preview {
+  margin: var(--og-space-3) 0;
+}

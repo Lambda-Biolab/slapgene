@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=SlapGene
+Comment=Desktop molecular biology workspace
+Exec=/usr/bin/slapgene %U
+Terminal=false
+Type=Application
+Categories=Science;Biology;
+Icon=io.github.lambda_biolab.SlapGene
+MimeType=application/x-slapgene-project;application/x-snapgene-dna;chemical/x-genbank;text/x-fasta;text/x-fastq;chemical/x-embl-dl-nucleotide;text/plain;application/x-slapgene-sequence;
+StartupWMClass=io.github.lambda_biolab.SlapGene

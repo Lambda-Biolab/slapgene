@@ -1,0 +1,12 @@
+/* CU12b: Delete Restriction Fragment inside the shared cloning shell.
+ *
+ * The shared shell owns the chrome, the four-cell geometry and the footer
+ * action row; `insert-ligation-dialog.css` owns the restriction blocks the two
+ * dialogs share (source line, cut list, overview and readiness spacing). This
+ * module adds only the delete workspace's fact wrapping so a long document
+ * name, span label or enzyme list stays readable inside its quadrant. */
+
+.delete-fragment-overview .modal__hint {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

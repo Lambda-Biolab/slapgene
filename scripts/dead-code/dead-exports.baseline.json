@@ -1,0 +1,6 @@
+{
+  "dead": 776,
+  "testOnly": 503,
+  "measuredAt": "021bb09b",
+  "note": "shared-name tier merged into dead (no non-test importer = dead); recompute with make dead_code_all; lower after a verified removal, never raise without a reviewed reason"
+}

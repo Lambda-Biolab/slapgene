@@ -1,0 +1,23 @@
+/**
+ * Sequence workspace containment.
+ *
+ * The Sequence view keeps a usable OVE row body when the overview list opens.
+ * At compact heights the overview list takes less height and the panel owns
+ * one vertical scroll for any remaining overflow, instead of collapsing the
+ * sequence rows and selection pill into a thin strip.
+ */
+
+.view-panel--sequence {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.view-panel--sequence .view-panel__body {
+  flex: 1 0 auto;
+  min-height: clamp(140px, 20vh, 320px);
+  overflow: hidden;
+}
+
+.view-panel--sequence .sequence-minimap__list {
+  max-height: clamp(88px, 16vh, 160px);
+}

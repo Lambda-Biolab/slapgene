@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>R1c pinned OVE direct React mount harness</title>
+    <link rel="stylesheet" href="./main.css" />
+  </head>
+  <body>
+    <main id="app">
+      <pre id="provenance" data-testid="provenance"></pre>
+      <div id="stage"></div>
+      <div id="app-menu" role="menu" hidden>
+        <button type="button" data-testid="menu-item">Edit menu item</button>
+      </div>
+      <div id="app-dialog" role="dialog" aria-label="Harness dialog" hidden>
+        <button type="button" data-testid="dialog-item">Dialog action</button>
+      </div>
+      <label>
+        editable probe
+        <input id="editable-probe" data-testid="editable-probe" type="text" value="editable" />
+      </label>
+      <pre id="diagnostics" data-testid="diagnostics"></pre>
+    </main>
+    <script src="./main.js"></script>
+  </body>
+</html>

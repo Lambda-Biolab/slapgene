@@ -1,0 +1,295 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "gaps": 0,
+        "identity": 1.0,
+        "query": "GATTACAGATTACAGGATCC",
+        "score": 40.0,
+        "target": "GATTACAGATTACAGGATCC"
+      },
+      "id": "identical-global",
+      "inputSha256": "17d38510e57c906c1b79df77e30038a7ef9b7234661fff85bb006d89540ca0e9",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GATTACAGATTACAGGATCC",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GATTACAGATTACAGGATCC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "gapExtend": -0.1,
+        "gapOpen": -0.5,
+        "match": 2.0,
+        "mismatch": -1.0,
+        "mode": "global"
+      }
+    },
+    {
+      "expected": {
+        "gaps": 0,
+        "identity": 1.0,
+        "query": "TTGACCGATACGTAGGCTAA",
+        "score": 40.0,
+        "target": "TTGACCGATACGTAGGCTAA"
+      },
+      "id": "local-clips-unshared-flanks",
+      "inputSha256": "aebca39520c12087bdaabb3b0aa8cba3ef7298d89168633fea75fd1b0ae12091",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGACCGATACGTAGGCTAA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGGGTTGACCGATACGTAGGCTAATTTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "gapExtend": -0.1,
+        "gapOpen": -0.5,
+        "match": 2.0,
+        "mismatch": -1.0,
+        "mode": "local"
+      }
+    },
+    {
+      "expected": {
+        "gaps": 3,
+        "identity": 0.25,
+        "query": "ACGT",
+        "score": 1.2999999999999998,
+        "target": "A---"
+      },
+      "id": "single-base-global",
+      "inputSha256": "81d93d5fabe617ac83fbe39b6dce4493b6d23ce5bc74cac4944a61f5a695cb30",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "A",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "gapExtend": -0.1,
+        "gapOpen": -0.5,
+        "match": 2.0,
+        "mismatch": -1.0,
+        "mode": "global"
+      }
+    },
+    {
+      "expected": {
+        "gaps": 0,
+        "identity": 1.0,
+        "query": "ACGTRYSWKMBDHVN",
+        "score": 30.0,
+        "target": "ACGTRYSWKMBDHVN"
+      },
+      "id": "ambiguous-iupac-global",
+      "inputSha256": "05317134bd6f8560d2c362d7fdbedfa7cf644e9f91ae40cecaa4ab6f795bdbf7",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTRYSWKMBDHVN",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTRYSWKMBDHVN",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "gapExtend": -0.1,
+        "gapOpen": -0.5,
+        "match": 2.0,
+        "mismatch": -1.0,
+        "mode": "global"
+      }
+    },
+    {
+      "expected": {
+        "gaps": 0,
+        "identity": 0.9,
+        "query": "ACGTTCGTAC",
+        "score": 17.0,
+        "target": "ACGTACGTAC"
+      },
+      "id": "single-mismatch-global",
+      "inputSha256": "bc9b39ac2800d1497c0c3269150c41f7047ae57d831aed2dc5f9217ec0666288",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGTAC",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTTCGTAC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "gapExtend": -0.1,
+        "gapOpen": -0.5,
+        "match": 2.0,
+        "mismatch": -1.0,
+        "mode": "global"
+      }
+    },
+    {
+      "expected": {
+        "gaps": 0,
+        "identity": 0.875,
+        "query": "ACGTTCGT",
+        "score": 19.0,
+        "target": "ACGTACGT"
+      },
+      "id": "custom-scoring-global",
+      "inputSha256": "fb5f0a085efd255cb53eaa992fdfaa285b66c2dd4d2434dd99f33dd7965def6d",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGT",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTTCGT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "gapExtend": -1.0,
+        "gapOpen": -4.0,
+        "match": 3.0,
+        "mismatch": -2.0,
+        "mode": "global"
+      }
+    },
+    {
+      "expected": {
+        "gaps": 3,
+        "identity": 0.9754098360655737,
+        "query": "AAGCCCAATAAACCACTCTGACTGGCCGAATAGGGATATAGGCAACGACATGTGCGGCGAGCTCCTTGCGACAGTGACGCTTTCGCCGTTGCCTAAACCTATTTGAAGGAGTCTAGCAGCCG",
+        "score": 237.3,
+        "target": "AAGCCCAATAAACCACTCTGACTGGCCGAATAGGGATATAGGCAACGACATGTGCGGCGA---CCTTGCGACAGTGACGCTTTCGCCGTTGCCTAAACCTATTTGAAGGAGTCTAGCAGCCG"
+      },
+      "id": "long-read-global",
+      "inputSha256": "4a9b606353e3ab72a80db1373385da0508ce88fb8d3f6a46e1c678b37412c5a9",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAGCCCAATAAACCACTCTGACTGGCCGAATAGGGATATAGGCAACGACATGTGCGGCGACCTTGCGACAGTGACGCTTTCGCCGTTGCCTAAACCTATTTGAAGGAGTCTAGCAGCCG",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAGCCCAATAAACCACTCTGACTGGCCGAATAGGGATATAGGCAACGACATGTGCGGCGAGCTCCTTGCGACAGTGACGCTTTCGCCGTTGCCTAAACCTATTTGAAGGAGTCTAGCAGCCG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "gapExtend": -0.1,
+        "gapOpen": -0.5,
+        "match": 2.0,
+        "mismatch": -1.0,
+        "mode": "global"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.alignment.no-local-match",
+        "legacyDetail": "legacy align_pair('GGGG', 'TTTT') found no positive local alignment and returned the sentinel target='score=0.0,', query='TTTT', score=0.0, identity=0.0, gaps=0",
+        "reason": "failed"
+      },
+      "id": "no-local-match-rejection",
+      "inputSha256": "0ad570b68a6b06b708fd53390c9875ea572b091f3f66912fa1b0cbb727601c85",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGGG",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "gapExtend": -0.1,
+        "gapOpen": -0.5,
+        "match": 2.0,
+        "mismatch": -1.0,
+        "mode": "local"
+      }
+    }
+  ],
+  "description": "Global or local affine-gap pairwise alignment with score and identity",
+  "operation": "pairwise-alignment",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/pairwise-alignment",
+    "notes": "Scores, gapped strings, identity and gap counts are derived by executing the legacy the legacy alignment service align_global/align_pair functions with the scoring recorded in each case. The legacy _extract_pair parser truncates Biopython's 60-column block output, so the long-read case takes its full gapped strings from the repository's coordinate-based the legacy coordinate alignment extractor extractor and cross-checks its score against the legacy alignment service.align_global. A local request with no positive alignment is a named rejection, not the legacy zero-score sentinel.",
+    "payloadSha256": "7ed9e3fe03135351c0d4230d10b3a7ec317ed40b003e2d553ad77737ccfcadc9",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

@@ -1,0 +1,5 @@
+LOCUS       broken 1000 bp    DNA     linear   SYN 12-NOV-2026
+DEFINITION  length lie.
+ORIGIN
+        1 atgcgtacgt
+//

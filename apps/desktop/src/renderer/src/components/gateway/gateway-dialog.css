@@ -1,0 +1,15 @@
+/* Gateway cloned-product selectors (role tabs and BP+LR preview products).
+ *
+ * Both selectors are toggle buttons whose selected state is published through
+ * `aria-pressed`. The shared secondary button paints no pressed treatment, so
+ * without this rule the active source role and the viewed intermediate/final
+ * product are visually indistinguishable. The colours reuse the shared accent
+ * tokens, so light and dark follow the same palette as other selected rows. */
+
+[data-testid="gateway-role-selector"] .secondary-button[aria-pressed="true"],
+[data-testid="gateway-preview-selector"] .secondary-button[aria-pressed="true"] {
+  border-color: var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+  color: var(--og-color-accent-strong);
+  font-weight: var(--og-font-weight-semibold);
+}

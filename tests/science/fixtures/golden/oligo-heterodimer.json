@@ -1,0 +1,304 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "dgKcal": -2.6289889868718745,
+        "structureFound": true,
+        "tmCelsius": -7.786089684921706
+      },
+      "id": "perfect-duplex",
+      "inputSha256": "d6043fb486f8be7969895cf28bc62a3b4545aed9f9cec7e27cb7c10428dd946d",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GATTACA",
+          "strandedness": "single",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TGTAATC",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": -10.694493458417798,
+        "structureFound": true,
+        "tmCelsius": 38.00671258280971
+      },
+      "id": "poly-a-poly-t-duplex",
+      "inputSha256": "16b93a37ea27beacb9c901e422571fe648e0fea7432e59532c76ecfe79136974",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAAAAAAAAAAAAAAAAA",
+          "strandedness": "single",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTTTTTTTTTTTTTTTTTTT",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": -32.511066960612574,
+        "structureFound": true,
+        "tmCelsius": 79.38003930695407
+      },
+      "id": "gc-rich-duplex",
+      "inputSha256": "6cd3541521f6cd376f8a01a8609be7b84013dac3a5c4918a485f7f8ed92c6216",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCGCGCGCGCGCGCGCGCGC",
+          "strandedness": "single",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "CGCGCGCGCGCGCGCGCGCG",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": -1.8541724890635087,
+        "structureFound": true,
+        "tmCelsius": -12.89442684164959
+      },
+      "id": "palindromic-both-strands",
+      "inputSha256": "df8275691f9d464558d89e97773ff89e766aeb45ed8f7909dd211301948eefe0",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GAATTC",
+          "strandedness": "single",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GAATTC",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": -4.579362489063511,
+        "structureFound": true,
+        "tmCelsius": 6.299249413279824
+      },
+      "id": "six-base-palindromic-duplex",
+      "inputSha256": "131a52ee771468232483b0bc10df46effafdbb5c55cf22326b06834129fc6377",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCATGC",
+          "strandedness": "single",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCATGC",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "dgKcal": null,
+        "structureFound": false,
+        "tmCelsius": null
+      },
+      "id": "no-structure",
+      "inputSha256": "accf8398d43e16b222bfb9c62ab2e0c39795b811ac0b1c0dd6550e43b73e342a",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAAAAA",
+          "strandedness": "single",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAAAAA",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.oligo-heterodimer.empty-sequence",
+        "legacyDetail": "legacy primers.hairpin('') returned Structure(found=False, tm=0.0, dg=0.0) because _is_acgt refuses an empty string",
+        "reason": "failed"
+      },
+      "id": "empty-sequence-rejection",
+      "inputSha256": "a64443ad4f52313210289c94f3b059f32de3401ae50bcdba2ed9c5eda374cffb",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "single",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGT",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.oligo-heterodimer.non-acgt-base",
+        "legacyDetail": "legacy primers.hairpin('GATTACN') returned Structure(found=False, tm=0.0, dg=0.0): an ambiguity code stands for several oligos, so the wrapper's _is_acgt gate reports the no-structure sentinel; the science contract names the offending base",
+        "reason": "failed"
+      },
+      "id": "degenerate-base-rejection",
+      "inputSha256": "56f4b9059317118e0a0ea853acf07015f92ed62d58e42c08fd71f5d1c39c5cd6",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GATTACN",
+          "strandedness": "single",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGT",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.oligo-heterodimer.sequence-too-short",
+        "legacyDetail": "legacy primers.hairpin('AA') returned Structure(found=False, tm=0.0, dg=0.0): 2 bases cannot close a three-pair stem around a three-base loop, so the contract rejects the request by name instead of publishing structureFound=false",
+        "reason": "failed"
+      },
+      "id": "sequence-too-short-rejection",
+      "inputSha256": "baf3b6e54d0f32b70aa367be0abd42e769cfc6676e0a1df185e6c65ad0413d70",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AA",
+          "strandedness": "single",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGT",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.oligo-heterodimer.sequence-too-long",
+        "legacyDetail": "legacy primers.hairpin takes a bare string and has no length cap; the contract caps an oligo at 200 bases and rejects 201",
+        "reason": "failed"
+      },
+      "id": "sequence-too-long-rejection",
+      "inputSha256": "d8ea23c7d38babf24268a9bab85981918530db6d00c4408de6aa2adda5ba31a6",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "strandedness": "single",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGT",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.oligo-heterodimer.input-count",
+        "legacyDetail": "the legacy functions take one bare sequence string, so an input count has no legacy equivalent; the contract requires two DNA oligos",
+        "reason": "failed"
+      },
+      "id": "wrong-input-count-rejection",
+      "inputSha256": "32091a359572f25c1341d5e8bac8415de84451ffea3919cbc0da4c674a73caa0",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGTACGT",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    }
+  ],
+  "description": "Most stable DNA heterodimer of exactly two oligos, independent of input order",
+  "operation": "oligo-heterodimer",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/oligo-heterodimer",
+    "notes": "Oracle: primer3-py 2.3.0 calc_heterodimer under the same contract conditions (50 mM monovalent Na+, no divalent or dNTP, 250 nM strand, 37 C). The legacy primers module has no heterodimer primitive, so primer3 is called directly; nothing here is derived from legacy code. The science operation canonicalises the pair so (a, b) and (b, a) return the identical value. 0.0 sentinels are normalised to null.",
+    "payloadSha256": "71f65b5105ebb039a2dfcb590557d4fed10527c0529e058c50b235b5235f13f6",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

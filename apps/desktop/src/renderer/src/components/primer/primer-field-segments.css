@@ -1,0 +1,22 @@
+/* VR05: nucleotide-level segment tokens behind the shared editable primer field.
+ * Text keeps the normal foreground token; only the base background distinguishes
+ * the published 5' extension/tail from the 3' template-binding region, and the
+ * visible legend beside the field names every segment without relying on colour.
+ * The rules are scoped to the field's own decoration segments. */
+.primer-sequence-field__segment--primer-tail,
+.primer-sequence-field__segment--primer-extension,
+.primer-sequence-field__segment--primer-binding {
+  border-radius: var(--og-radius-sm);
+}
+
+.primer-sequence-field__segment--primer-tail {
+  background: color-mix(in srgb, var(--og-color-accent) 16%, transparent);
+}
+
+.primer-sequence-field__segment--primer-extension {
+  background: color-mix(in srgb, var(--og-color-warning-text) 16%, transparent);
+}
+
+.primer-sequence-field__segment--primer-binding {
+  background: color-mix(in srgb, var(--og-color-danger) 16%, transparent);
+}

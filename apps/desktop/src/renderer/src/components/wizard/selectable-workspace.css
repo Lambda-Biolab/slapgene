@@ -1,0 +1,73 @@
+/* A workspace marker that carries an identity behaves like a button target. */
+.assembly-workspace__host--markers [class*="og-map-marker--"],
+.assembly-workspace__host--markers [class*="og-map-marker--"] * {
+  cursor: pointer;
+}
+
+/* The circular drawing SVG is fitted around its drawn content; the
+ * interactive OVE rotate/zoom sliders stay unscaled and visible. */
+.assembly-workspace__canvas .circularViewSvg {
+  transform-origin: center center;
+}
+
+/* Expanded dense legend: keep the map canvas above a readable minimum and let
+ * the workspace/cell grow into the single outer scroll surface instead of
+ * collapsing the ring to ~32 px. The legend groups stay in normal flow, with
+ * no nested scroller trap. */
+@media (min-width: 1100px) {
+  .assembly-modal .assembly-quad__cell--dna:has(> .assembly-workspace:has(.map-site-legend[open])) {
+    overflow: auto;
+  }
+}
+
+.assembly-modal .assembly-quad__cell--dna > .assembly-workspace:has(.map-site-legend[open]) {
+  min-height: 380px !important;
+}
+
+@media (max-width: 1099px) {
+  /* Compact circular source/Product workspace maps keep a readable map size
+   * (V03 dense legend, V22/V23 Golden Gate source map) inside the one body
+   * scroll surface; linear workspaces keep the approved compact trim. */
+  .assembly-modal
+    .assembly-quad__cell--dna:has(
+      > .assembly-workspace
+        .assembly-workspace__canvas[data-workspace-view="map"][data-workspace-topology="circular"]
+    ) {
+    min-height: 320px;
+  }
+
+  .assembly-modal
+    .assembly-quad__cell--dna
+    > .assembly-workspace:has(
+      .assembly-workspace__canvas[data-workspace-view="map"][data-workspace-topology="circular"]
+    ) {
+    min-height: 300px !important;
+  }
+
+  .assembly-modal .assembly-quad__cell--dna > .assembly-workspace:has(.map-site-legend[open]) {
+    min-height: 380px !important;
+  }
+
+  .assembly-modal
+    .assembly-quad__cell--dna
+    > .assembly-workspace:has(.assembly-workspace__canvas[data-workspace-topology="circular"]):has(
+      .map-site-legend[open]
+    ) {
+    min-height: 400px !important;
+  }
+
+  .assembly-modal .assembly-quad__cell--dna:has(> .assembly-workspace:has(.map-site-legend[open])) {
+    min-height: 420px;
+  }
+}
+
+/* Measured linear workspace maps may need more height than the desktop grid
+ * row's fixed share. The DNA cell then scrolls as the outer quadrant instead of
+ * clipping the ruler or stacked labels; the map itself owns no scrollbar. */
+@media (min-width: 1100px) {
+  .assembly-quad__cell--dna:has(.static-map-preview--linear),
+  .assembly-quad__cell--dna:has(.assembly-workspace__canvas[data-workspace-topology="linear"]),
+  .assembly-quad__cell--dna:has(.assembly-workspace[data-display-style="horizontal"]) {
+    overflow: auto;
+  }
+}

@@ -1,0 +1,22 @@
+ID   REPRESENTATIVE; SV 1; circular; genomic DNA; STD; SYN; 120 BP.
+AC   representative_embl;
+SV   representative_embl.1
+DE   Representative EMBL record for OpenGene offline fixtures.
+OS   synthetic construct
+OC   other sequences; artificial sequences.
+KW   .
+CC   Representative sample, not a captured network response. See PROVENANCE.md.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..120
+FT                   /organism="synthetic construct"
+FT                   /mol_type="other DNA"
+FT   CDS             1..90
+FT                   /label="reporter"
+FT                   /transl_table=11
+XX
+SQ   Sequence 120 BP;
+     atggtgagcaagggcgaggagctgttcaccggggtggtgcccatcctggtcgagctggac        60
+     ggcgacgtaaacggccacaagttcagcgtgtccggcgagggcgagggcgatgccacctac       120
+//

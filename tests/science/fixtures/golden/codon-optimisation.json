@@ -1,0 +1,384 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "cai": 1.0,
+        "residues": "ATGGCTGGTTAA"
+      },
+      "id": "uniform-short-protein",
+      "inputSha256": "15af8294c2feed167b2492a6d04a819dd7a8b4d87c9a80e71e856a7b16928768",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "protein",
+          "residues": "MAG*",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "AAA": 0.5,
+            "AAC": 0.5,
+            "AAG": 0.5,
+            "AAT": 0.5,
+            "ACA": 0.25,
+            "ACC": 0.25,
+            "ACG": 0.25,
+            "ACT": 0.25,
+            "AGA": 0.16666666666666666,
+            "AGC": 0.16666666666666666,
+            "AGG": 0.16666666666666666,
+            "AGT": 0.16666666666666666,
+            "ATA": 0.3333333333333333,
+            "ATC": 0.3333333333333333,
+            "ATG": 1.0,
+            "ATT": 0.3333333333333333,
+            "CAA": 0.5,
+            "CAC": 0.5,
+            "CAG": 0.5,
+            "CAT": 0.5,
+            "CCA": 0.25,
+            "CCC": 0.25,
+            "CCG": 0.25,
+            "CCT": 0.25,
+            "CGA": 0.16666666666666666,
+            "CGC": 0.16666666666666666,
+            "CGG": 0.16666666666666666,
+            "CGT": 0.16666666666666666,
+            "CTA": 0.16666666666666666,
+            "CTC": 0.16666666666666666,
+            "CTG": 0.16666666666666666,
+            "CTT": 0.16666666666666666,
+            "GAA": 0.5,
+            "GAC": 0.5,
+            "GAG": 0.5,
+            "GAT": 0.5,
+            "GCA": 0.25,
+            "GCC": 0.25,
+            "GCG": 0.25,
+            "GCT": 0.25,
+            "GGA": 0.25,
+            "GGC": 0.25,
+            "GGG": 0.25,
+            "GGT": 0.25,
+            "GTA": 0.25,
+            "GTC": 0.25,
+            "GTG": 0.25,
+            "GTT": 0.25,
+            "TAA": 0.3333333333333333,
+            "TAC": 0.5,
+            "TAG": 0.3333333333333333,
+            "TAT": 0.5,
+            "TCA": 0.16666666666666666,
+            "TCC": 0.16666666666666666,
+            "TCG": 0.16666666666666666,
+            "TCT": 0.16666666666666666,
+            "TGA": 0.3333333333333333,
+            "TGC": 0.5,
+            "TGG": 1.0,
+            "TGT": 0.5,
+            "TTA": 0.16666666666666666,
+            "TTC": 0.5,
+            "TTG": 0.16666666666666666,
+            "TTT": 0.5
+          },
+          "name": "uniform"
+        }
+      }
+    },
+    {
+      "expected": {
+        "cai": 1.0,
+        "residues": "ATGGCTGGT"
+      },
+      "id": "uniform-short-protein-without-stop",
+      "inputSha256": "d133f340710adc43e32a8bfc6092559f5528f8e3ae5b36283ca70de77ef32aae",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "protein",
+          "residues": "MAG",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "AAA": 0.5,
+            "AAC": 0.5,
+            "AAG": 0.5,
+            "AAT": 0.5,
+            "ACA": 0.25,
+            "ACC": 0.25,
+            "ACG": 0.25,
+            "ACT": 0.25,
+            "AGA": 0.16666666666666666,
+            "AGC": 0.16666666666666666,
+            "AGG": 0.16666666666666666,
+            "AGT": 0.16666666666666666,
+            "ATA": 0.3333333333333333,
+            "ATC": 0.3333333333333333,
+            "ATG": 1.0,
+            "ATT": 0.3333333333333333,
+            "CAA": 0.5,
+            "CAC": 0.5,
+            "CAG": 0.5,
+            "CAT": 0.5,
+            "CCA": 0.25,
+            "CCC": 0.25,
+            "CCG": 0.25,
+            "CCT": 0.25,
+            "CGA": 0.16666666666666666,
+            "CGC": 0.16666666666666666,
+            "CGG": 0.16666666666666666,
+            "CGT": 0.16666666666666666,
+            "CTA": 0.16666666666666666,
+            "CTC": 0.16666666666666666,
+            "CTG": 0.16666666666666666,
+            "CTT": 0.16666666666666666,
+            "GAA": 0.5,
+            "GAC": 0.5,
+            "GAG": 0.5,
+            "GAT": 0.5,
+            "GCA": 0.25,
+            "GCC": 0.25,
+            "GCG": 0.25,
+            "GCT": 0.25,
+            "GGA": 0.25,
+            "GGC": 0.25,
+            "GGG": 0.25,
+            "GGT": 0.25,
+            "GTA": 0.25,
+            "GTC": 0.25,
+            "GTG": 0.25,
+            "GTT": 0.25,
+            "TAA": 0.3333333333333333,
+            "TAC": 0.5,
+            "TAG": 0.3333333333333333,
+            "TAT": 0.5,
+            "TCA": 0.16666666666666666,
+            "TCC": 0.16666666666666666,
+            "TCG": 0.16666666666666666,
+            "TCT": 0.16666666666666666,
+            "TGA": 0.3333333333333333,
+            "TGC": 0.5,
+            "TGG": 1.0,
+            "TGT": 0.5,
+            "TTA": 0.16666666666666666,
+            "TTC": 0.5,
+            "TTG": 0.16666666666666666,
+            "TTT": 0.5
+          },
+          "name": "uniform"
+        }
+      }
+    },
+    {
+      "expected": {
+        "cai": 1.0,
+        "residues": "ATGGCTGGTTAA"
+      },
+      "id": "synthetic-prefers-high-frequency",
+      "inputSha256": "15af8294c2feed167b2492a6d04a819dd7a8b4d87c9a80e71e856a7b16928768",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "protein",
+          "residues": "MAG*",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "ATG": 1.0,
+            "GCA": 0.1,
+            "GCC": 0.2,
+            "GCG": 0.0,
+            "GCT": 0.7,
+            "GGA": 0.2,
+            "GGC": 0.3,
+            "GGG": 0.1,
+            "GGT": 0.4,
+            "TAA": 0.6,
+            "TAG": 0.3,
+            "TGA": 0.1
+          },
+          "name": "synthetic"
+        }
+      }
+    },
+    {
+      "expected": {
+        "cai": 1.0,
+        "residues": "ATGGCCTGA"
+      },
+      "id": "synthetic-alt-prefers-gcc-and-tga",
+      "inputSha256": "e62a2ade5d6260769a08d12ad51387b285f7b9d1e9b3d0ffe0ec43c40ca98812",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "protein",
+          "residues": "MA*",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "ATG": 1.0,
+            "GCA": 0.2,
+            "GCC": 0.5,
+            "GCG": 0.0,
+            "GCT": 0.3,
+            "TAA": 0.2,
+            "TAG": 0.3,
+            "TGA": 0.5
+          },
+          "name": "synthetic-alt"
+        }
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.codon-optimisation.unknown-residue",
+        "legacyDetail": "legacy optimize_for_expression('ATGNNN', uniform, 'max-frequency') returned 'ATGNNN' (CAI 0.0); NNN has no amino-acid group",
+        "reason": "failed"
+      },
+      "id": "unknown-residue",
+      "inputSha256": "2375002cadbed61fac604021ebb12b2b59c26b5ef9bf5407249d3dd5dec65198",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "protein",
+          "residues": "MX",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "AAA": 0.5,
+            "AAC": 0.5,
+            "AAG": 0.5,
+            "AAT": 0.5,
+            "ACA": 0.25,
+            "ACC": 0.25,
+            "ACG": 0.25,
+            "ACT": 0.25,
+            "AGA": 0.16666666666666666,
+            "AGC": 0.16666666666666666,
+            "AGG": 0.16666666666666666,
+            "AGT": 0.16666666666666666,
+            "ATA": 0.3333333333333333,
+            "ATC": 0.3333333333333333,
+            "ATG": 1.0,
+            "ATT": 0.3333333333333333,
+            "CAA": 0.5,
+            "CAC": 0.5,
+            "CAG": 0.5,
+            "CAT": 0.5,
+            "CCA": 0.25,
+            "CCC": 0.25,
+            "CCG": 0.25,
+            "CCT": 0.25,
+            "CGA": 0.16666666666666666,
+            "CGC": 0.16666666666666666,
+            "CGG": 0.16666666666666666,
+            "CGT": 0.16666666666666666,
+            "CTA": 0.16666666666666666,
+            "CTC": 0.16666666666666666,
+            "CTG": 0.16666666666666666,
+            "CTT": 0.16666666666666666,
+            "GAA": 0.5,
+            "GAC": 0.5,
+            "GAG": 0.5,
+            "GAT": 0.5,
+            "GCA": 0.25,
+            "GCC": 0.25,
+            "GCG": 0.25,
+            "GCT": 0.25,
+            "GGA": 0.25,
+            "GGC": 0.25,
+            "GGG": 0.25,
+            "GGT": 0.25,
+            "GTA": 0.25,
+            "GTC": 0.25,
+            "GTG": 0.25,
+            "GTT": 0.25,
+            "TAA": 0.3333333333333333,
+            "TAC": 0.5,
+            "TAG": 0.3333333333333333,
+            "TAT": 0.5,
+            "TCA": 0.16666666666666666,
+            "TCC": 0.16666666666666666,
+            "TCG": 0.16666666666666666,
+            "TCT": 0.16666666666666666,
+            "TGA": 0.3333333333333333,
+            "TGC": 0.5,
+            "TGG": 1.0,
+            "TGT": 0.5,
+            "TTA": 0.16666666666666666,
+            "TTC": 0.5,
+            "TTG": 0.16666666666666666,
+            "TTT": 0.5
+          },
+          "name": "uniform"
+        }
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.codon-optimisation.residue-without-codons",
+        "legacyDetail": "legacy optimize_for_expression('ATGTGG', partial-M, 'max-frequency') returned 'ATGTGG' (CAI 0.0); the supplied table has no TGG",
+        "reason": "failed"
+      },
+      "id": "residue-without-codons",
+      "inputSha256": "fb134a243d23083d51ecbcf52091cac6fb533c6ec3b3701a89c424bca4a62ff7",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "protein",
+          "residues": "MW",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "table": {
+          "fractions": {
+            "ATG": 1.0
+          },
+          "name": "partial-M"
+        }
+      }
+    }
+  ],
+  "description": "Deterministic preferred-codon recoding of a protein against a caller-supplied table",
+  "operation": "codon-optimisation",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/codon-optimisation",
+    "notes": "Expected DNA is the legacy per-residue _max_frequency_codon choice over synonym_groups, cross-checked against optimize_for_expression and scored with codon_adaptation_index. Tables are request parameters. Canonical table hashes: uniform=3d4fa85a27c2ed6aa4dae3fc64cf3fa42ffad28c196fc4b25f65f9cfae3661f9, synthetic=59f1947e5c340464e3ac01f900d17e80f58889ac7ad503c0cdb68a92cca01a4e, synthetic-alt=86126074c0a777a30ac23b8db50c3357120a2ae60e5ceb97a98b17483665d676. No third-party codon-usage table is read or shipped; all tables are request parameters.",
+    "payloadSha256": "178616dc5a10a5578baca6dcb5c210a76596ed019357bd7f68a653d7d6732f5c",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

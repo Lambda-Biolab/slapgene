@@ -1,0 +1,364 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "deleted": 3,
+        "inserted": 3,
+        "length": 170,
+        "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTGCTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA"
+      },
+      "id": "standard-substitution",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 60
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "deleted": 6,
+        "inserted": 6,
+        "length": 170,
+        "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAATTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCGTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA"
+      },
+      "id": "multi-row-application",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "AAA",
+            "position": 40
+          },
+          {
+            "bases": "CGT",
+            "position": 120
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "deleted": 6,
+        "inserted": 6,
+        "length": 170,
+        "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAATTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCGTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA"
+      },
+      "id": "multi-row-reversed-order",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "CGT",
+            "position": 120
+          },
+          {
+            "bases": "AAA",
+            "position": 40
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "deleted": 3,
+        "inserted": 3,
+        "length": 170,
+        "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTNNKACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA"
+      },
+      "id": "lower-case-and-degenerate-codon",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "nnk",
+            "position": 80
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "deleted": 9,
+        "inserted": 9,
+        "length": 170,
+        "residues": "TACGCCAGCTGGCGAAAGGGTTTTGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTGCCACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGAAATGCAAGCTTGGCGTAATCATGGTCATA"
+      },
+      "id": "substitution-shrinks-replacement-context",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "TTT",
+            "position": 20
+          },
+          {
+            "bases": "GCC",
+            "position": 80
+          },
+          {
+            "bases": "AAA",
+            "position": 140
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-apply.non-codon-row",
+        "legacyDetail": "legacy the legacy document editor applies pcr.mutagenize(residues, pos, pos + 3, 'ACGT'), inserting four bases while deleting three at each row's original position on the already-mutated string; the splice is order-dependent, so it is refused instead of reproduced",
+        "reason": "failed"
+      },
+      "id": "non-codon-row-rejection",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "ACGT",
+            "position": 60
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-apply.overlapping-rows",
+        "legacyDetail": "legacy the legacy document editor splices row 2 of the already-mutated string, so the second row partly overwrites the first row's product; there is no single simultaneous reading of two rows that share a template base",
+        "reason": "failed"
+      },
+      "id": "overlapping-rows-rejection",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "AAA",
+            "position": 60
+          },
+          {
+            "bases": "CCC",
+            "position": 61
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-apply.mutation-out-of-range",
+        "legacyDetail": "legacy pcr.mutagenize(residues, 168, 171, 'GCT') clamps the end to the sequence length and silently deletes two bases",
+        "reason": "failed"
+      },
+      "id": "mutation-exceeds-template-rejection",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 168
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-apply.no-mutations",
+        "legacyDetail": "legacy the legacy document editor loops over dialog.mutations(); an empty list returns the source residues unchanged as a new document",
+        "reason": "failed"
+      },
+      "id": "no-mutations-rejection",
+      "inputSha256": "0efb37533eb4d6dccb146973ec0370b5ae0d03e519064bb75db96f2af815f112",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": []
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-apply.empty-template",
+        "legacyDetail": "legacy pcr.mutagenize('', 0, 3, 'GCT') returns 'GCT' as the product",
+        "reason": "failed"
+      },
+      "id": "empty-template-rejection",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 0
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-apply.unsupported-molecule",
+        "legacyDetail": "legacy pcr.mutagenize takes a bare residue string and has no molecule field; an RNA template is rejected before any splice",
+        "reason": "failed"
+      },
+      "id": "rna-template-rejection",
+      "inputSha256": "f68dd4d3bf1f0f0f25ae6c8e739cc7e6a44a3e107498a1c7bc6c0162ec708424",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "ACGUACGUACGUACGUACGUACGUACGUACGUACGUACGUACGUACGU",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 20
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.mutagenesis-apply.input-count",
+        "legacyDetail": "legacy the legacy document editor mutates one document's residues; a second sequence input has no meaning for a single edited product",
+        "reason": "failed"
+      },
+      "id": "two-template-inputs-rejection",
+      "inputSha256": "d138cc8de5d0b5a3ef5f789eb9ed8d6ea4b5a5651f9feb4408aefa40821d928a",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "mutations": [
+          {
+            "bases": "GCT",
+            "position": 60
+          }
+        ]
+      }
+    }
+  ],
+  "description": "One simultaneous codon substitution per row with the legacy inserted/deleted bookkeeping",
+  "operation": "mutagenesis-apply",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/mutagenesis-apply",
+    "notes": "Expected values execute the legacy document loop: pcr.mutagenize(residues, pos, pos + 3, bases) per row in request order. Every recorded case is codon-sized and non-overlapping, and the generator asserts the sequential splice equals the simultaneous edit before writing it. A non-codon row and overlapping rows are recorded as named rejections because the legacy order-dependent splice has no simultaneous equivalent.",
+    "payloadSha256": "6b92d16e4492a75e1991189957a13442bb55f24686efb1fe1481e02ebde99eca",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

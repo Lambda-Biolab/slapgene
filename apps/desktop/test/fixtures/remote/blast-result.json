@@ -1,0 +1,91 @@
+{
+  "_provenance": {
+    "label": "representative sample, not a network capture",
+    "source": "NCBI BLAST outfmt 13 (BlastOutput2) JSON schema",
+    "retrieved": "2026-11-12",
+    "url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Get&FORMAT_TYPE=JSON&RID=<representative>",
+    "httpStatus": null
+  },
+  "BlastOutput2": [
+    {
+      "report": {
+        "program": "blastn",
+        "version": "BLASTN 2.16.0+",
+        "reference": "Zheng Zhang, Scott Schwartz, Lukas Wagner, and Webb Miller (2000)",
+        "search_engine": "BLAST",
+        "query": {
+          "query_id": "Query_1",
+          "query_title": "representative 120 bp query",
+          "query_len": 120
+        },
+        "results": {
+          "search": {
+            "query_id": "Query_1",
+            "query_title": "representative 120 bp query",
+            "query_len": 120,
+            "hits": [
+              {
+                "num": 1,
+                "id": "gnl|BL_ORD_ID|0",
+                "description": [
+                  {
+                    "id": "gnl|BL_ORD_ID|0",
+                    "accession": "representative_blast",
+                    "title": "Escherichia coli plasmid pOpenGene-Reporter (representative), complete sequence"
+                  }
+                ],
+                "len": 2686,
+                "hsps": [
+                  {
+                    "num": 1,
+                    "bit_score": 221.9,
+                    "score": 111,
+                    "evalue": 4e-56,
+                    "identity": 120,
+                    "align_len": 120,
+                    "query_from": 1,
+                    "query_to": 120,
+                    "hit_from": 1540,
+                    "hit_to": 1659,
+                    "qseq": "ATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGTGTCCGGCGAGGGCGAGGGCGATGCCACCTAC",
+                    "hseq": "ATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGTGTCCGGCGAGGGCGAGGGCGATGCCACCTAC",
+                    "midline": "||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||"
+                  }
+                ]
+              },
+              {
+                "num": 2,
+                "id": "gnl|BL_ORD_ID|1",
+                "description": [
+                  {
+                    "id": "gnl|BL_ORD_ID|1",
+                    "accession": "representative_blast_partial",
+                    "title": "synthetic construct representative partial sequence"
+                  }
+                ],
+                "len": 900,
+                "hsps": [
+                  {
+                    "num": 1,
+                    "bit_score": 48.3,
+                    "score": 24,
+                    "evalue": 0.003,
+                    "identity": 54,
+                    "align_len": 60,
+                    "query_from": 30,
+                    "query_to": 89,
+                    "hit_from": 210,
+                    "hit_to": 269,
+                    "qseq": "CGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGT",
+                    "hseq": "CGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGT",
+                    "midline": "||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

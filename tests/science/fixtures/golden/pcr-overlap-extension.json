@@ -1,0 +1,113 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "length": 50,
+        "product": "AACCGGTTACGTACCATTGCATGCGGATCCTAACCGGAATTCCGGTTAAC"
+      },
+      "id": "two-fragment-overlap-join",
+      "inputSha256": "1058203270df1ff2055f96cabc026e8ce76677eee022e896d4aeaefc731d87e1",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGGGAACCGGTTACGTACCATTGCATGCGGATCCTAA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGCATGCGGATCCTAACCGGAATTCCGGTTAAC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "fragments": [
+          {
+            "circular": false,
+            "forwardPrimer": "AACCGGTTACGTACCA",
+            "reversePrimer": "TTAGGATCCGCATGCAA"
+          },
+          {
+            "circular": false,
+            "forwardPrimer": "TTGCATGCGGATCCTAA",
+            "reversePrimer": "GTTAACCGGAATTCCGG"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "length": 63,
+        "product": "AACCGGTTACGTACCATTGCATGCGGATCCTAACCGGAATTCCGGTTAACAGAGAGTCTCTGA"
+      },
+      "id": "three-fragment-overlap-chain",
+      "inputSha256": "8421c935c9166ed6a9b3295c7de96f2a8bd1ec208eb3db3ed4a0199377c223e0",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGGGAACCGGTTACGTACCATTGCATGCGGATCCTAA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGCATGCGGATCCTAACCGGAATTCCGGTTAAC",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "CCGGAATTCCGGTTAACAGAGAGTCTCTGA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "fragments": [
+          {
+            "circular": false,
+            "forwardPrimer": "AACCGGTTACGTACCA",
+            "reversePrimer": "TTAGGATCCGCATGCAA"
+          },
+          {
+            "circular": false,
+            "forwardPrimer": "TTGCATGCGGATCCTAA",
+            "reversePrimer": "GTTAACCGGAATTCCGG"
+          },
+          {
+            "circular": false,
+            "forwardPrimer": "CCGGAATTCCGGTTAAC",
+            "reversePrimer": "TCAGAGACTCTCT"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "Overlap-extension fusion of per-fragment PCR products",
+  "operation": "pcr-overlap-extension",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/pcr-overlap-extension",
+    "notes": "Each fragment is amplified with the legacy pydna-backed amplify() and fused by the legacy overlap-extension service at the longest exact terminal overlap. A zero-length overlap is a plain concatenation, as in the legacy loop. Primer annealing is exact; 5' tails and mismatch tolerance are not modelled.",
+    "payloadSha256": "c77e27f3f92b6f0fa8b340387d2976eeaf04b72e4ce964e75af4b111ea63275d",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

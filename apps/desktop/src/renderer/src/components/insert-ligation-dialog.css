@@ -1,0 +1,458 @@
+/* CU10/CU11: the restriction workspaces inside the shared cloning shell.
+ *
+ * The shell (WizardShell), the four-cell grid (WizardQuadrants), the footer and
+ * the map canvases own their own paint. This module only spaces the dialog's
+ * own blocks: the source/prepared lists, the reaction overview, the readiness
+ * cell and the footer reason. Every metric is a canonical token so light/dark
+ * and the compact layout follow the shared theme. */
+
+.cloning-config,
+.cloning-section,
+.cloning-source,
+.cloning-readiness,
+.cloning-overview {
+  display: grid;
+  gap: var(--og-space-2);
+  align-content: start;
+  min-width: 0;
+}
+
+/* Section headings inside a cell: the h2 dialog title stays the only large
+ * heading, so each workspace block is a quiet h3 label above its facts. */
+.cloning-cell__title {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+  color: var(--og-color-text);
+}
+
+/* The cut list and insert list are ordinary editable rows in a compact list. */
+.cloning-cut-list,
+.cloning-insert-list,
+.cloning-overview__parts,
+.cloning-insert-ends {
+  display: grid;
+  gap: var(--og-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--og-font-size-xs);
+  color: var(--og-color-text);
+}
+
+.cloning-cut__label,
+.cloning-insert {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+/* CU12b: a restriction cut row is a native checkbox with its enzyme and
+ * position; the label is the clickable surface, so the row and the checkbox
+ * both keep the 24 px pointer-target floor without adding a custom control. */
+.cloning-cut__label {
+  min-height: var(--og-space-9);
+  cursor: pointer;
+}
+
+.cloning-cut__label input[type="checkbox"] {
+  flex: none;
+  width: var(--og-space-9);
+  height: var(--og-space-9);
+  margin: 0;
+}
+
+/* CU11 fragment cut selection: a row stacks its source, optional cut/fragment
+ * controls and orientation inside the narrow Fragment config column. The line
+ * still lets the document picker shrink so nothing overflows horizontally. */
+.cloning-insert {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--og-space-1);
+}
+
+.cloning-insert__line {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.cloning-insert__source {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* CU11: the desktop Fragment grid gives this row a narrow config column. The
+ * default field basis plus a select's intrinsic option width pushed the row
+ * past the cell, hiding the document picker behind a horizontal scrollbar.
+ * Let both fields shrink and keep each select inside its own field; the
+ * document value stays recoverable from the prepared-fragments line and the
+ * map label, while the control itself stays fully reachable. */
+.cloning-insert .modal__field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.cloning-insert .modal__field select {
+  width: 100%;
+  min-width: 0;
+}
+
+.cloning-insert__cuts {
+  display: grid;
+  gap: var(--og-space-1);
+  min-width: 0;
+  padding-top: var(--og-space-1);
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+.cloning-insert__cuts .modal__field {
+  gap: 2px;
+  font-size: var(--og-font-size-xs);
+}
+
+.cloning-insert__cut-hint,
+.cloning-insert__fragment-summary {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cloning-insert__fragment-summary {
+  color: var(--og-color-text);
+}
+
+.cloning-inserts {
+  display: grid;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.cloning-inserts__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--og-space-2);
+}
+
+.cloning-insert-ends {
+  color: var(--og-color-text-muted);
+}
+
+/* The Product cell's labelled fact blocks (configuration, prepared DNA,
+ * output): label left, published value right, as the approved reference lays
+ * them out. A long document name wraps inside its own value column instead of
+ * widening the cell. */
+.cloning-facts {
+  display: grid;
+  gap: var(--og-space-1);
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+}
+
+.cloning-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--og-space-2);
+}
+
+.cloning-fact dt {
+  flex: 0 0 auto;
+  color: var(--og-color-text-muted);
+}
+
+.cloning-fact dd {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  color: var(--og-color-text);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* The published junctions under the reaction schematic: one compact row per
+ * join, the label and measured offset first and the prepared ends after, so the
+ * overview states the same joins the schematic marks without a second list of
+ * selectable rows. */
+.cloning-junctions {
+  display: grid;
+  gap: var(--og-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--og-font-size-xs);
+}
+
+.cloning-junction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--og-space-2);
+  padding: var(--og-space-1) var(--og-space-2);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+}
+
+.cloning-junction__label {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.cloning-junction__position {
+  color: var(--og-color-text-muted);
+}
+
+.cloning-junction__ends {
+  color: var(--og-color-text);
+}
+
+/* The reaction overview sits under the lower-left cell's own scroll; the
+ * schematic keeps its canvas chrome and this only spaces the parts list and
+ * pending product line around it. */
+.cloning-overview__parts {
+  color: var(--og-color-text-muted);
+}
+
+/* The footer's one blocker or remedy shares the action row with Cancel and
+ * Create. It may wrap inside its own box, but never pushes the actions out of
+ * the dialog or clips the sentence. */
+.cloning-footer__reason {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--og-font-size-xs);
+}
+
+.cloning-footer__action {
+  flex: 0 0 auto;
+}
+
+/* The accessible full-name list for existing annotations beside a map. The
+ * pinned OVE circular view may visually abbreviate a feature label; this native
+ * disclosure exposes the same published names without touching the map. */
+.cloning-annotations {
+  min-width: 0;
+  font-size: var(--og-font-size-xs);
+  color: var(--og-color-text);
+}
+
+.cloning-annotations summary {
+  min-height: var(--og-space-9);
+  cursor: pointer;
+}
+
+.cloning-annotations__list {
+  display: grid;
+  gap: var(--og-space-1);
+  margin: var(--og-space-1) 0 0;
+  padding-left: var(--og-space-4);
+  color: var(--og-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* The pending/unavailable reaction composition reuses the shared
+ * reaction-schematic shapes, occurrence colours and shape band; only the dashed
+ * placeholders and the prepared-end line belong to this dialog. No product
+ * length, topology, coordinate or join is drawn before the science publishes
+ * one. */
+.cloning-pending-reaction {
+  align-items: flex-start;
+}
+
+.cloning-pending-source {
+  max-width: 220px;
+}
+
+.cloning-pending-source--unresolved .reaction-schematic__source-name,
+.cloning-pending-source--unresolved .cloning-pending-source__role {
+  color: var(--og-color-text-muted);
+}
+
+.cloning-pending-source__role {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.cloning-pending-source__ends {
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+.cloning-pending-placeholder {
+  display: block;
+  width: 88px;
+  height: 30px;
+  border: 2px dashed var(--reaction-occurrence-color, var(--og-color-border-strong));
+  border-radius: 999px;
+}
+
+.cloning-pending-placeholder--ring {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+}
+
+.cloning-pending-product {
+  max-width: 220px;
+}
+
+.cloning-pending-product .reaction-schematic__shape-band {
+  width: 160px;
+  max-width: 100%;
+}
+
+.cloning-pending-product .reaction-schematic__product-name {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+/* Vector restriction sites: two ordered site selects, the replaced region
+ * summary and the retained backbone, all using the shared field contract. */
+.cloning-vector-sites {
+  display: grid;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.cloning-vector-sites .modal__field {
+  gap: 2px;
+}
+
+.cloning-vector-sites select {
+  min-height: var(--og-space-9);
+}
+
+.cloning-vector-region {
+  display: grid;
+  gap: 2px;
+  padding: var(--og-space-1) var(--og-space-2);
+  border: 1px solid var(--og-color-accent);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-accent-soft);
+  color: var(--og-color-accent-strong);
+  font-size: var(--og-font-size-xs);
+}
+
+.cloning-vector-region__label {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.cloning-vector-region__cuts,
+.cloning-vector-region__length {
+  overflow-wrap: anywhere;
+}
+
+.cloning-vector-orientation {
+  display: flex;
+  min-width: 0;
+}
+
+.cloning-readiness__action {
+  justify-self: center;
+  min-height: var(--og-space-9);
+}
+
+/* The ready summary leads with the published length and the compatible join
+ * count, matching the GT/restriction readiness card rather than burying the
+ * facts in a muted hint. */
+.cloning-readiness__summary {
+  color: var(--og-color-text);
+  line-height: var(--og-line-height-tight);
+}
+
+.cloning-readiness__summary > strong {
+  font-size: var(--og-font-size-md);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+/* VF05 closure: the restriction Vector/Fragment/Product overviews render the
+ * shared reaction composition inside the fixed-height lower-left quadrant. Keep
+ * its silhouettes, names, tiny callout and captured product length readable
+ * while fitting that cell without a nested scrollbar at every desktop size.
+ * The legend is lifted out of the narrow product column by the shared
+ * composition so it can use the full overview width; only the ready
+ * `.reaction-schematic` figure is compacted; pending compositions keep their
+ * aligned axis. The selector outranks the Product-view junction rules so both
+ * the direct Fragment overview and the nested Product overview share it. */
+.assembly-modal .cloning-overview:has(.reaction-schematic) {
+  gap: var(--og-space-1);
+}
+
+.assembly-modal .cloning-overview .reaction-schematic {
+  gap: var(--og-space-1);
+}
+
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__reaction {
+  gap: var(--og-space-2);
+  padding: 0;
+}
+
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__shape-band {
+  height: 80px;
+}
+
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__shape--ring {
+  width: 64px;
+  height: 64px;
+}
+
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__shape--bar {
+  width: 72px;
+  height: 22px;
+}
+
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__shape--line {
+  width: 108px;
+  height: 28px;
+}
+
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__source {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  max-width: 260px;
+}
+
+.assembly-modal
+  .cloning-overview
+  .reaction-schematic
+  .reaction-schematic__source
+  .reaction-schematic__shape-band,
+.assembly-modal
+  .cloning-overview
+  .reaction-schematic
+  .reaction-schematic__source
+  .reaction-schematic__source-name {
+  grid-column: 1 / -1;
+}
+
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__source-name,
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__product-name {
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__source-length,
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__source-strand,
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__product-length,
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__caption {
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__product {
+  max-width: 148px;
+}
+
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__figure {
+  max-width: 144px;
+}
+
+.assembly-modal .cloning-overview .reaction-schematic .reaction-schematic__product-legend {
+  margin-top: 0;
+}

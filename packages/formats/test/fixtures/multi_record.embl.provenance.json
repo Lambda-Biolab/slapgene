@@ -1,0 +1,23 @@
+{
+  "fixture": "multi_record.embl",
+  "sha256": "7359641303b0f58990f790f2a3410ed9f4a0b02db3e71041e58dd2f0f677c6b2",
+  "byteLength": 1681,
+  "authored": true,
+  "generator": "packages/formats/scripts/make-sequence-format-fixtures.mjs",
+  "format": "embl",
+  "purpose": "Two concatenated EMBL records: the circular join/qualifier record above plus a 40 bp linear record with a reverse complement feature. Exercises multi-record mapping and document IDs.",
+  "records": [
+    {
+      "id": "EMBLTEST",
+      "topology": "circular",
+      "length": 240,
+      "features": 6
+    },
+    {
+      "id": "EMBLTEST2",
+      "topology": "linear",
+      "length": 40,
+      "features": 1
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "aEnd": 39,
+        "aStart": 19,
+        "bEnd": 20,
+        "bStart": 0,
+        "gaps": 0,
+        "identity": 1.0,
+        "matches": 20,
+        "mismatches": 0,
+        "orientation": "a-before-b",
+        "overlapLength": 20,
+        "score": 40.0
+      },
+      "id": "overlapping-exact-reads",
+      "inputSha256": "5ea811a6010bd0030591a58c00d88477d93cfaedf7b83229fb8240a2becb37a8",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GATCCGTAGCTAGGCTAACTTGACCGATACGTAGGCTAA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTGACCGATACGTAGGCTAACGGATTCAGGTACCGATTA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "gapExtend": -0.5,
+        "gapOpen": -2.0,
+        "match": 2.0,
+        "minIdentity": 1.0,
+        "minOverlap": 20,
+        "mismatch": -1.0
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.contig.no-overlap",
+        "legacyDetail": "legacy align_global found no positive end-anchored overlap; best equal-length candidate score -1.0 at length 1",
+        "reason": "failed"
+      },
+      "id": "non-overlapping-reads-rejection",
+      "inputSha256": "ccf6241d45aacf746db0c0e38e88b86b3b9429c73bbe27597f7f98a95f684622",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "gapExtend": -0.5,
+        "gapOpen": -2.0,
+        "match": 2.0,
+        "minIdentity": 0.9,
+        "minOverlap": 20,
+        "mismatch": -1.0
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.contig.overlap-identity-too-low",
+        "legacyDetail": "legacy align_global best equal-length candidate length 30 has identity 0.8666666666666667 < 0.9",
+        "reason": "failed"
+      },
+      "id": "low-identity-overlap-rejection",
+      "inputSha256": "0302cba113a32584242299172f3fd4736ffcd967cb9b845be14c4399154d324d",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GATCCGTAGCTAGGCTAACACGTGACCTAGGCTTAACGGTACCATGCTA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGAGACCTAAGCTTAACAGTACCAAGCTACGGATTCAGGTACCGATTA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "gapExtend": -0.5,
+        "gapOpen": -2.0,
+        "match": 2.0,
+        "minIdentity": 0.9,
+        "minOverlap": 20,
+        "mismatch": -1.0
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.contig.overlap-too-short",
+        "legacyDetail": "legacy reads are 10 and 10 bp; the 20 bp minimum overlap cannot be met",
+        "reason": "failed"
+      },
+      "id": "short-reads-rejection",
+      "inputSha256": "dc6c4ff55693c01e1e42841f457bfd38857495580e090aebdd6376cb83e7dcde",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGTAC",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGTACGTAC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "gapExtend": -0.5,
+        "gapOpen": -2.0,
+        "match": 2.0,
+        "minIdentity": 0.9,
+        "minOverlap": 20,
+        "mismatch": -1.0
+      }
+    }
+  ],
+  "description": "End-anchored read overlap check with minimum overlap and identity gates",
+  "operation": "contig-overlap",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/contig-overlap",
+    "notes": "The legacy the legacy contig service is a CAP3 subprocess wrapper, so overlap values are derived from the legacy the legacy alignment service primitive rather than from a fabricated contig. CAP3 is not installed in this derivation environment; when absent, no CAP3-derived contig count is claimed. Pairs below the declared minimum overlap or identity are named rejections.",
+    "payloadSha256": "7e5801d9fa409fe550b70a414cd21a4447497a2ef764c388b583276c88a4a719",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

@@ -1,0 +1,422 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      create_draft:
+        description: Create a draft GitHub release after candidate validation
+        required: true
+        type: boolean
+        default: false
+      release_tag:
+        description: Existing v-prefixed tag that points to this validated commit (draft path only)
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  # A tag re-push must not cancel an in-flight release and leave a partial set
+  # of assets attached to the GitHub Release.
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: preflight (validate the tagged commit)
+    permissions:
+      contents: read
+      # Reason: the release-evidence step reads CI workflow runs and their jobs
+      # for the tagged commit; `gh run list` and `gh run view` need actions: read.
+      # Job-scoped so build/publish keep the workflow-level permissions only.
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Verify the validated commit passed the comprehensive CI gate
+        shell: bash
+        env:
+          # Workflow file is the single source of truth for the CI gate.
+          REQUIRED_WORKFLOW: "ci.yml"
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          runs=$(gh run list \
+            --workflow "$REQUIRED_WORKFLOW" \
+            --commit "$GITHUB_SHA" \
+            --event push \
+            --branch main \
+            --status completed \
+            --limit 20 \
+            --json databaseId,conclusion,headSha,status \
+            --jq '.[] | select(.status == "completed" and .conclusion == "success" and .headSha == env.GITHUB_SHA) | .databaseId') || {
+            echo "::error::Could not query '$REQUIRED_WORKFLOW' runs for commit ${GITHUB_SHA}. Check that preflight grants actions: read and that GITHUB_TOKEN is valid."
+            exit 1
+          }
+          if [ -z "$runs" ]; then
+            echo "::error::No successful push-to-main '$REQUIRED_WORKFLOW' run exists for commit ${GITHUB_SHA}. Land the commit on main with a green comprehensive CI gate, then tag it."
+            exit 1
+          fi
+          while IFS= read -r run_id; do
+            [ -n "$run_id" ] || continue
+            # shellcheck disable=SC2016  # jq variables inside the single-quoted filter
+            if gh run view "$run_id" --json jobs --jq '
+              [.jobs[] | select(.name == "comprehensive")] as $comprehensive
+              | [.jobs[] | select(.name | startswith("platform package ("))] as $platforms
+              | select(($comprehensive | length) == 1)
+              | select(($platforms | map(.name) | sort) == [
+                  "platform package (darwin/arm64)",
+                  "platform package (darwin/x64)",
+                  "platform package (linux/x64)",
+                  "platform package (win32/x64)"
+                ])
+              | select(all($platforms[]; .status == "completed" and .conclusion == "success"))
+              | $comprehensive[0] as $job
+              | select($job.status == "completed" and $job.conclusion == "success")
+              | select([
+                  "Run CI workflow and classifier tests",
+                  "Validate full product (comprehensive gate)",
+                  "Audit dependencies and production runtime",
+                  "Verify generated SBOMs, licence texts and notices",
+                  "Install Electron runtime libraries and Xvfb",
+                  "Install AppArmor profile for the checkout Electron",
+                  "Install Electron binary",
+                  "Build formats and desktop bundles",
+                  "Run full Electron regression",
+                  "Verify Linux package (comprehensive gate)",
+                  "Install AppArmor profile for the packaged Electron",
+                  "Run packaged Electron smoke (comprehensive gate)"
+                ] as $required
+                | all($required[]; . as $name | any($job.steps[]?; .name == $name and .conclusion == "success")))
+              | "ok"
+            ' | grep -qx "ok"; then
+              echo "'$REQUIRED_WORKFLOW' comprehensive gate and native platform packages for ${GITHUB_SHA} passed the complete required step set (run ${run_id}); release evidence satisfied."
+              exit 0
+            fi
+          done <<< "$runs"
+          echo "::error::'$REQUIRED_WORKFLOW' has a successful conclusion for ${GITHUB_SHA}, but no run proves that the complete comprehensive gate and all four platform package entries executed and succeeded. Fix main CI, then tag a commit with a complete green comprehensive run."
+          exit 1
+
+  build:
+    name: build and package (${{ matrix.platform }}/${{ matrix.arch }})
+    needs: preflight
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            artifact: linux-x64
+            platform: linux
+            arch: x64
+          - os: windows-latest
+            artifact: windows-x64
+            platform: win32
+            arch: x64
+          - os: macos-latest
+            artifact: darwin-x64
+            platform: darwin
+            arch: x64
+          - os: macos-latest
+            artifact: darwin-arm64
+            platform: darwin
+            arch: arm64
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - name: Use LF line endings for Windows checkouts
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: ./.github/actions/node-setup
+      - name: Run CI workflow and classifier tests
+        shell: bash
+        run: node --test scripts/ci/classify.test.mjs scripts/ci/docs.test.mjs scripts/ci/workflows.test.mjs
+      - name: Validate product
+        shell: bash
+        run: npm run check
+      - name: Audit dependencies and production runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm audit --omit=dev --audit-level=moderate
+          npm audit --audit-level=high
+      - name: Verify generated SBOMs, licence texts and notices
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/rewrite/generate-sbom.mjs --check
+          node scripts/rewrite/generate-ove-sbom.mjs --check
+          node scripts/rewrite/generate-license-texts.mjs --check
+          node scripts/rewrite/generate-notices.mjs --check
+      - name: Package and verify target artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run package --workspace @slapgene/desktop -- --target "${{ matrix.platform }}/${{ matrix.arch }}"
+          npm run package:verify --workspace @slapgene/desktop -- --platform "${{ matrix.platform }}" --arch "${{ matrix.arch }}"
+      - name: Build Debian package from verified Linux artifact
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: npm run package:deb --workspace @slapgene/desktop
+      - name: Ensure RPM build tooling on Linux runner
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends rpm
+          rpmbuild --version
+      - name: Build RPM package from verified Linux artifact
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: npm run package:rpm --workspace @slapgene/desktop
+      - name: Download and verify AppImage tool
+        id: appimage_tool
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          tool="$RUNNER_TEMP/appimagetool-x86_64.AppImage"
+          # Official AppImage project x86_64 asset; release API target commit
+          # 11d54c9acc7f246df1398050a4b880314ac76862 at pin time.
+          curl --fail --silent --show-error --location \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage \
+            --output "$tool"
+          printf '%s  %s\n' \
+            "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03" \
+            "$tool" | sha256sum --check -
+          chmod 0755 "$tool"
+          echo "tool=$tool" >> "$GITHUB_OUTPUT"
+      - name: Build AppImage from verified Linux artifact
+        if: matrix.platform == 'linux'
+        shell: bash
+        env:
+          APPIMAGE_TOOL: ${{ steps.appimage_tool.outputs.tool }}
+        run: |
+          set -euo pipefail
+          if [ ! -x "$APPIMAGE_TOOL" ]; then
+            echo "::error::Verified AppImage tool is not executable"
+            exit 1
+          fi
+          npm run package:appimage --workspace @slapgene/desktop
+      - name: Ensure NSIS installer tooling
+        if: matrix.platform == 'win32'
+        shell: pwsh
+        run: |
+          $makensis = (Get-Command makensis.exe -ErrorAction SilentlyContinue).Source
+          $nsisDirs = @(
+            (Join-Path ${env:ProgramFiles(x86)} "NSIS"),
+            (Join-Path $env:ProgramFiles "NSIS")
+          )
+          if (-not $makensis) {
+            foreach ($dir in $nsisDirs) {
+              $exe = Join-Path $dir "makensis.exe"
+              if (Test-Path -LiteralPath $exe) { $makensis = $exe; break }
+            }
+          }
+          if (-not $makensis) {
+            choco install nsis --no-progress -y
+            foreach ($dir in $nsisDirs) {
+              $exe = Join-Path $dir "makensis.exe"
+              if (Test-Path -LiteralPath $exe) { $makensis = $exe; break }
+            }
+          }
+          if (-not $makensis) {
+            Write-Error "makensis.exe is unavailable after installing NSIS"
+            exit 1
+          }
+          $nsisDir = Split-Path -Parent $makensis
+          if (($env:PATH -split ';') -notcontains $nsisDir) {
+            Add-Content -Path $env:GITHUB_PATH -Value $nsisDir
+            $env:PATH = "$nsisDir;$env:PATH"
+          }
+          & $makensis /VERSION
+
+      - name: Build Windows portable archive and NSIS installer from verified Windows artifact
+        if: matrix.platform == 'win32'
+        shell: bash
+        run: npm run package:windows --workspace @slapgene/desktop
+      - name: Build macOS DMG from verified macOS artifact
+        if: matrix.platform == 'darwin'
+        shell: bash
+        run: npm run package:dmg --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"
+      - name: Stage platform candidate files
+        id: stage_platform
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          stage=".opencode/work/slapgene-release-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.artifact }}"
+          if [ -e "$stage" ]; then
+            echo "::error::release staging path unexpectedly exists: $stage"
+            exit 1
+          fi
+          mkdir -p "$stage"
+          case "${{ matrix.platform }}" in
+            linux)
+              tar -czf "$stage/SlapGene-linux-x64.tar.gz" -C apps/desktop/dist/package SlapGene-linux-x64
+              debs=(apps/desktop/dist/package/slapgene_*_amd64.deb)
+              rpms=(apps/desktop/dist/package/slapgene-*-1.x86_64.rpm)
+              appimages=(apps/desktop/dist/package/SlapGene-*-x86_64.AppImage)
+              if [ "${#debs[@]}" -ne 1 ] || [ "${#rpms[@]}" -ne 1 ] || [ "${#appimages[@]}" -ne 1 ]; then
+                echo "::error::expected one Linux .deb, one RPM and one AppImage under apps/desktop/dist/package, found deb=${#debs[@]} rpm=${#rpms[@]} appimage=${#appimages[@]}"
+                exit 1
+              fi
+              cp "${debs[0]}" "${rpms[0]}" "${appimages[0]}" "$stage/"
+              ;;
+            win32)
+              portable=(apps/desktop/dist/package/SlapGene-*-win32-x64-portable.zip)
+              installers=(apps/desktop/dist/package/SlapGene-*-win32-x64-setup.exe)
+              if [ "${#portable[@]}" -ne 1 ] || [ "${#installers[@]}" -ne 1 ]; then
+                echo "::error::expected one Windows portable archive and one NSIS installer, found ${#portable[@]} portable and ${#installers[@]} installer"
+                exit 1
+              fi
+              cp "${portable[0]}" "${installers[0]}" "$stage/"
+              ;;
+            darwin)
+              dmgs=(apps/desktop/dist/package/SlapGene-*-${{ matrix.arch }}.dmg)
+              if [ "${#dmgs[@]}" -ne 1 ]; then
+                echo "::error::expected exactly one macOS ${{ matrix.arch }} DMG, found ${#dmgs[@]}"
+                exit 1
+              fi
+              cp "${dmgs[0]}" "$stage/"
+              ;;
+          esac
+          echo "stage=$stage" >> "$GITHUB_OUTPUT"
+      - name: Upload platform candidate files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: candidate-${{ matrix.artifact }}
+          path: ${{ steps.stage_platform.outputs.stage }}/*
+          if-no-files-found: error
+          retention-days: 14
+
+  candidate:
+    name: candidate (integrity and SBOM bundle)
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Download platform candidate files
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: candidate-*
+          path: ${{ runner.temp }}/downloaded-candidates
+          merge-multiple: true
+      - name: Stage private candidate with SBOMs and checksum verification
+        id: stage_candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          downloaded="$RUNNER_TEMP/downloaded-candidates"
+          stage="$RUNNER_TEMP/slapgene-rc-candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          if [ -e "$stage" ]; then
+            echo "::error::candidate staging path unexpectedly exists: $stage"
+            exit 1
+          fi
+          mkdir "$stage"
+          linux_tar=("$downloaded"/SlapGene-linux-x64.tar.gz)
+          debs=("$downloaded"/slapgene_*_amd64.deb)
+          rpms=("$downloaded"/slapgene-*-1.x86_64.rpm)
+          appimages=("$downloaded"/SlapGene-*-x86_64.AppImage)
+          win_portable=("$downloaded"/SlapGene-*-win32-x64-portable.zip)
+          win_setup=("$downloaded"/SlapGene-*-win32-x64-setup.exe)
+          dmg_x64=("$downloaded"/SlapGene-*-x64.dmg)
+          dmg_arm64=("$downloaded"/SlapGene-*-arm64.dmg)
+          if [ "${#linux_tar[@]}" -ne 1 ] || [ "${#debs[@]}" -ne 1 ] || [ "${#rpms[@]}" -ne 1 ] || [ "${#appimages[@]}" -ne 1 ] || [ "${#win_portable[@]}" -ne 1 ] || [ "${#win_setup[@]}" -ne 1 ] || [ "${#dmg_x64[@]}" -ne 1 ] || [ "${#dmg_arm64[@]}" -ne 1 ]; then
+            echo "::error::candidate set is incomplete: linux-tar=${#linux_tar[@]} deb=${#debs[@]} rpm=${#rpms[@]} appimage=${#appimages[@]} win-portable=${#win_portable[@]} win-nsis=${#win_setup[@]} dmg-x64=${#dmg_x64[@]} dmg-arm64=${#dmg_arm64[@]}"
+            exit 1
+          fi
+          downloaded_files=("$downloaded"/*)
+          if [ "${#downloaded_files[@]}" -ne 8 ]; then
+            echo "::error::candidate allowlist expected exactly 8 packaged artifacts, found ${#downloaded_files[@]}: ${downloaded_files[*]}"
+            exit 1
+          fi
+          cp \
+            "${linux_tar[0]}" \
+            "${debs[0]}" \
+            "${rpms[0]}" \
+            "${appimages[0]}" \
+            "${win_portable[0]}" \
+            "${win_setup[0]}" \
+            "${dmg_x64[0]}" \
+            "${dmg_arm64[0]}" \
+            "$stage/"
+          cp THIRD-PARTY-LICENSE-TEXTS.txt THIRD-PARTY-NOTICES.md LICENSE NOTICE "$stage/"
+          cp docs/sbom-npm.cdx.json docs/sbom-ove.cdx.json "$stage/"
+          for sbom in "$stage/sbom-npm.cdx.json" "$stage/sbom-ove.cdx.json"; do
+            if [ ! -s "$sbom" ] || ! grep -q '"bomFormat": "CycloneDX"' "$sbom"; then
+              echo "::error::invalid CycloneDX SBOM: $sbom"
+              exit 1
+            fi
+          done
+          (
+            cd "$stage"
+            sha256sum -- * > SHA256SUMS
+            sha256sum --check SHA256SUMS
+            cat SHA256SUMS
+          )
+          echo "stage=$stage" >> "$GITHUB_OUTPUT"
+      - name: Upload private release-candidate artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: slapgene-rc-candidate
+          path: ${{ steps.stage_candidate.outputs.stage }}/*
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: publish (manually approved draft only)
+    needs: candidate
+    if: github.event_name == 'workflow_dispatch' && inputs.create_draft == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: release-draft
+    permissions:
+      contents: write
+    steps:
+      - name: Verify the requested existing tag points to the validated commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Validate draft tag
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9][A-Za-z0-9.+-]*$ ]]; then
+            echo "::error::Draft creation requires an existing v-prefixed release_tag."
+            exit 1
+          fi
+          tagged_commit=$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")
+          if [ "$tagged_commit" != "$GITHUB_SHA" ]; then
+            echo "::error::Tag $RELEASE_TAG resolves to $tagged_commit, not validated commit $GITHUB_SHA."
+            exit 1
+          fi
+      - name: Download private candidate artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: slapgene-rc-candidate
+          path: release
+      - name: Attach release assets to GitHub Release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          files: release/*
+          tag_name: ${{ inputs.release_tag }}
+          draft: true
+          fail_on_unmatched_files: true
+          generate_release_notes: true

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "commandId": "cmd-compound-1",
+  "documentId": "doc-annotated-linear",
+  "surfaceId": "surface-main",
+  "transactionId": "tx-compound-1",
+  "baseRevision": 5,
+  "scope": "mutation",
+  "operation": {
+    "kind": "compound",
+    "edits": [
+      {
+        "kind": "add-feature",
+        "feature": {
+          "id": "feat-added-marker",
+          "name": "added marker",
+          "type": "misc_feature",
+          "strand": "forward",
+          "location": {
+            "kind": "single",
+            "segments": [
+              {
+                "start": 10,
+                "end": 20
+              }
+            ]
+          },
+          "color": "#00AAFF",
+          "qualifiers": [
+            {
+              "key": "label",
+              "value": "added marker"
+            },
+            {
+              "key": "note",
+              "value": "added by compound command"
+            }
+          ],
+          "originNodeId": null,
+          "metadata": {
+            "workflow": "r1-contract"
+          }
+        }
+      },
+      {
+        "kind": "insert",
+        "at": {
+          "kind": "caret",
+          "start": 240,
+          "end": 240
+        },
+        "residues": "GG"
+      }
+    ]
+  }
+}

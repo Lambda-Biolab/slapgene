@@ -1,0 +1,429 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "energy": -1.2,
+        "pairs": [
+          {
+            "i": 0,
+            "j": 8
+          },
+          {
+            "i": 1,
+            "j": 7
+          },
+          {
+            "i": 2,
+            "j": 6
+          }
+        ],
+        "structure": "(((...)))"
+      },
+      "id": "hairpin",
+      "inputSha256": "0fecca16e316496a68825c4b314a64fd3dbca3574482a42e432a3eea419a4039",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "GGGAAACCC",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "maxLength": 150
+      }
+    },
+    {
+      "expected": {
+        "energy": -21.9,
+        "pairs": [
+          {
+            "i": 0,
+            "j": 71
+          },
+          {
+            "i": 1,
+            "j": 70
+          },
+          {
+            "i": 9,
+            "j": 24
+          },
+          {
+            "i": 10,
+            "j": 23
+          },
+          {
+            "i": 11,
+            "j": 22
+          },
+          {
+            "i": 12,
+            "j": 21
+          },
+          {
+            "i": 34,
+            "j": 68
+          },
+          {
+            "i": 35,
+            "j": 67
+          },
+          {
+            "i": 38,
+            "j": 65
+          },
+          {
+            "i": 39,
+            "j": 64
+          },
+          {
+            "i": 40,
+            "j": 63
+          },
+          {
+            "i": 41,
+            "j": 62
+          },
+          {
+            "i": 44,
+            "j": 60
+          },
+          {
+            "i": 45,
+            "j": 59
+          },
+          {
+            "i": 46,
+            "j": 57
+          },
+          {
+            "i": 47,
+            "j": 56
+          }
+        ],
+        "structure": "((.......((((........)))).........((..((((..((((........)).)).)))).)).))...."
+      },
+      "id": "trna-like",
+      "inputSha256": "cbcdf64ca9aef3c700ff948df622cdfb8ed62300078a1b57125186fb0b917b02",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "GCGGAUUUAGCUCAGUUGGGAGAGCGCCAGACUGAAGAUCUGGAGGUCCUGUGUUCGAUCCACAGAAUUCGCACCA",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "maxLength": 150
+      }
+    },
+    {
+      "expected": {
+        "energy": 0.0,
+        "pairs": [],
+        "structure": "...................."
+      },
+      "id": "no-pairs",
+      "inputSha256": "3d7c9d58ae4c6450260d4b5a9c4df641d61ac7be9c8474693d73b4a505ef9e8e",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "ACACACACACACACACACAC",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "maxLength": 150
+      }
+    },
+    {
+      "expected": {
+        "energy": -51.1,
+        "pairs": [
+          {
+            "i": 0,
+            "j": 118
+          },
+          {
+            "i": 1,
+            "j": 117
+          },
+          {
+            "i": 2,
+            "j": 116
+          },
+          {
+            "i": 3,
+            "j": 115
+          },
+          {
+            "i": 4,
+            "j": 114
+          },
+          {
+            "i": 5,
+            "j": 113
+          },
+          {
+            "i": 6,
+            "j": 112
+          },
+          {
+            "i": 7,
+            "j": 111
+          },
+          {
+            "i": 10,
+            "j": 106
+          },
+          {
+            "i": 11,
+            "j": 105
+          },
+          {
+            "i": 13,
+            "j": 103
+          },
+          {
+            "i": 14,
+            "j": 102
+          },
+          {
+            "i": 16,
+            "j": 97
+          },
+          {
+            "i": 17,
+            "j": 96
+          },
+          {
+            "i": 18,
+            "j": 95
+          },
+          {
+            "i": 21,
+            "j": 93
+          },
+          {
+            "i": 22,
+            "j": 92
+          },
+          {
+            "i": 23,
+            "j": 91
+          },
+          {
+            "i": 25,
+            "j": 84
+          },
+          {
+            "i": 26,
+            "j": 83
+          },
+          {
+            "i": 27,
+            "j": 82
+          },
+          {
+            "i": 28,
+            "j": 81
+          },
+          {
+            "i": 29,
+            "j": 80
+          },
+          {
+            "i": 30,
+            "j": 78
+          },
+          {
+            "i": 31,
+            "j": 77
+          },
+          {
+            "i": 36,
+            "j": 75
+          },
+          {
+            "i": 37,
+            "j": 74
+          },
+          {
+            "i": 38,
+            "j": 73
+          },
+          {
+            "i": 39,
+            "j": 72
+          },
+          {
+            "i": 42,
+            "j": 68
+          },
+          {
+            "i": 43,
+            "j": 67
+          },
+          {
+            "i": 45,
+            "j": 64
+          },
+          {
+            "i": 46,
+            "j": 63
+          },
+          {
+            "i": 47,
+            "j": 56
+          },
+          {
+            "i": 48,
+            "j": 55
+          },
+          {
+            "i": 49,
+            "j": 54
+          }
+        ],
+        "structure": "((((((((..((.((.(((..(((.(((((((....((((..((.(((((....)))......))..))...)))).)).)))))......))).)))....)).))....))))))))."
+      },
+      "id": "longer-structured-5s",
+      "inputSha256": "65bf729697af10ba171036fc23e3c068fb2425970b45c5f3b389445d9fe00fe7",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "UGCCUGGCGGCCGUAGCGCGGUGGUCCCACCUGACCCCAUGCCGAACUCAGAAGUGAAACGCCGUAGCGCCGAUGGUAGUGUGGGGUCUCCCCAUGCGAGAGUAGGGAACUGCCAGGCAU",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "maxLength": 150
+      }
+    },
+    {
+      "expected": {
+        "energy": 0.0,
+        "pairs": [],
+        "structure": "...."
+      },
+      "id": "shorter-than-hairpin",
+      "inputSha256": "24bb1f7d8c6b7b2598fc250f74da34a35144dab4ff73f03eceee29ed56106b63",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "ACGU",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "maxLength": 150
+      }
+    },
+    {
+      "expected": {
+        "energy": -2.4,
+        "pairs": [
+          {
+            "i": 0,
+            "j": 8
+          },
+          {
+            "i": 1,
+            "j": 7
+          },
+          {
+            "i": 2,
+            "j": 6
+          }
+        ],
+        "structure": "(((...)))..."
+      },
+      "id": "dna-t-normalised-to-u",
+      "inputSha256": "f28a67eefd8a4167133d95cd87d70cedaf665c63fe80abc676336d6ca1856cb3",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGGAAACCCTTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "maxLength": 150
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.rna-fold.ambiguous-base",
+        "legacyDetail": "seqfold fold('GGGAAACCCN') raised RuntimeError: Unknown bp: ['N']. Only DNA/RNA foldable; the operation names the ambiguous base instead",
+        "reason": "failed"
+      },
+      "id": "ambiguous-base-rejection",
+      "inputSha256": "f83832d71c3fb1062c4e7e06f54519ee27ddd240c96358fd70ade1938c1a5bf1",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "GGGAAACCCN",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "maxLength": 150
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.rna-fold.sequence-too-long",
+        "legacyDetail": "seqfold has no length cap and folds the 120-base sequence to -51.1 kcal/mol (dot-bracket ((((((((..((.((.(((..(((.(((((((....((((..((.(((((....)))......))..))...)))).)).)))))......))).)))....)).))....)))))))).); the operation rejects it above the caller's maxLength before folding",
+        "reason": "failed"
+      },
+      "id": "over-length-rejection",
+      "inputSha256": "65bf729697af10ba171036fc23e3c068fb2425970b45c5f3b389445d9fe00fe7",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "UGCCUGGCGGCCGUAGCGCGGUGGUCCCACCUGACCCCAUGCCGAACUCAGAAGUGAAACGCCGUAGCGCCGAUGGUAGUGUGGGGUCUCCCCAUGCGAGAGUAGGGAACUGCCAGGCAU",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "maxLength": 100
+      }
+    }
+  ],
+  "description": "Turner-model minimum-free-energy RNA secondary structure as dot-bracket, pairs and kcal/mol",
+  "operation": "rna-fold",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/rna-fold",
+    "notes": "Expected values execute the MIT-licensed seqfold 0.10.2 (sdist sha256 45e090094ff240371301bde9926b781fcef6ce7e8a9da98df5580918a51b83af; linux x86_64 wheel sha256 b79f983eb459d3d14b90a74e362aaf020fcfaa97f4cf99aab8792ac4df174e76) fold/dg/dot_bracket at 37 C. seqfold is a derivation-only Python dependency; it is locked in the oracle dependency group, not vendored and never imported by the TypeScript package. The TypeScript basis is a port of seqfold's Turner 2004 tables and Zuker DP with its MIT notice; ViennaRNA is not the oracle and is used only by an offline divergence check to measure the approximation. seqfold's -inf sentinel for a sequence with no possible pair (and the +inf traceback sentinel seen on some uniquely-structured inputs) is normalised to an all-dot structure with 0.0 kcal/mol, which is what the no-pairs and shorter-than-hairpin cases record; on every sequence with a finite seqfold energy the port reproduces seqfold's structure and energy. The operation normalises T to U, so the T case's expectation is computed on the normalised sequence while the input remains DNA.",
+    "payloadSha256": "d3d74d486971e32d8481884486471113beb01c349f79a2084bbacad4fd86d025",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

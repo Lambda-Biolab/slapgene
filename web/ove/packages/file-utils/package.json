@@ -1,0 +1,13 @@
+{
+  "name": "@teselagen/file-utils",
+  "version": "0.3.23",
+  "type": "module",
+  "repository": "https://github.com/TeselaGen/tg-oss",
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "lodash-es": "^4.17.21",
+    "papaparse": "5.7.2",
+    "buffer": "5.7.1"
+  },
+  "license": "MIT"
+}

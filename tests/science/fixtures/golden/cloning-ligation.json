@@ -1,0 +1,213 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "junctions": [],
+        "length": 26,
+        "product": "AATTCAAAAAAAAAAAAAAAAAAAAG",
+        "topology": "circular"
+      },
+      "id": "circular-religation-ecori-fragment",
+      "inputSha256": "fcefd4364ee050b7fa5306b027a183918f65d1ecc441a778fe05ccd9a5b49c24",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GAATTCAAAAAAAAAAAAAAAAAAAA",
+          "strandedness": "double",
+          "topology": "circular"
+        }
+      ],
+      "parameters": {
+        "circular": true,
+        "fragments": [
+          {
+            "leftEnd": {
+              "kind": "5'",
+              "sequence": "AATT"
+            },
+            "residues": "AATTCAAAAAAAAAAAAAAAAAAAAG",
+            "rightEnd": {
+              "kind": "5'",
+              "sequence": "AATT"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "junctions": [
+          6,
+          15
+        ],
+        "length": 21,
+        "product": "AAACCCGGGTTTCCCGGGGGG",
+        "topology": "linear"
+      },
+      "id": "blunt-ligation-smaI-fragments",
+      "inputSha256": "99d00bf8c8b546ac500a16d137550870e05444094f07840beddd94f57573586f",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAACCCGGGTTTCCCGGGGGG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": false,
+        "fragments": [
+          {
+            "leftEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "residues": "AAACCC",
+            "rightEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            }
+          },
+          {
+            "leftEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "residues": "GGGTTTCCC",
+            "rightEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            }
+          },
+          {
+            "leftEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "residues": "GGGGGG",
+            "rightEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "junctions": [
+          1
+        ],
+        "length": 30,
+        "product": "AACCGGGAGACCTTTTCGTCTCGGGGAAAA",
+        "topology": "linear"
+      },
+      "id": "reverse-strand-bsaI-sticky-join",
+      "inputSha256": "b2fa0b13528e02301e4cfa70705bc8019cee6b5691f88cdf7ca8d57c18f66d4e",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AACCGGGAGACCTTTTCGTCTCGGGGAAAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": false,
+        "fragments": [
+          {
+            "leftEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "residues": "A",
+            "rightEnd": {
+              "kind": "5'",
+              "sequence": "CGGT"
+            }
+          },
+          {
+            "leftEnd": {
+              "kind": "5'",
+              "sequence": "ACCG"
+            },
+            "residues": "ACCGGGAGACCTTTTCGTCTCGGGGAAAA",
+            "rightEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.ligation.incompatible-ends",
+        "legacyDetail": "Overhang mismatch at junction 0 (enzyme EcoRI): fragment starts with 'GGGG', expected 'AATT'",
+        "reason": "failed"
+      },
+      "id": "incompatible-ends-rejection",
+      "inputSha256": "2d0caef3b29ccb6fc0df258df1420564a60430380b5adb39d8f383da6823fe01",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AATTCCCCGGGGGGGGCCCC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circular": false,
+        "fragments": [
+          {
+            "leftEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            },
+            "residues": "AATTCCCCGGGG",
+            "rightEnd": {
+              "kind": "5'",
+              "sequence": "AATT"
+            }
+          },
+          {
+            "leftEnd": {
+              "kind": "5'",
+              "sequence": "GGGG"
+            },
+            "residues": "GGGGCCCC",
+            "rightEnd": {
+              "kind": "blunt",
+              "sequence": ""
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "description": "Ligation of fragments with declared cohesive ends",
+  "operation": "cloning-ligation",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/cloning-ligation",
+    "notes": "Products and junctions come from the legacy cloning.ligate concatenation. The incompatible-ends case records the legacy ligate_multi diagnostic verbatim; the new engine must reject with science.ligation.incompatible-ends rather than emit an empty product.",
+    "payloadSha256": "5457c1ecfc6d6ed4d5ec6b7510bda077a0b389afb2bfcf02db97ea587e477181",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

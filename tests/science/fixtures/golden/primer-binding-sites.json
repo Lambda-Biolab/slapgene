@@ -1,0 +1,300 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "sites": [
+          {
+            "end": 10,
+            "gcPercent": 28.57142857142857,
+            "sequence": "GATTACA",
+            "start": 3,
+            "strand": 1,
+            "tm": -3.743971424158474
+          }
+        ]
+      },
+      "id": "forward-site",
+      "inputSha256": "b50192c6ee62a1c6ecdae05d7c246796198c48df2bb8e2cbf6355b429d0742f7",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAGATTACATTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "primer": "GATTACA"
+      }
+    },
+    {
+      "expected": {
+        "sites": [
+          {
+            "end": 10,
+            "gcPercent": 57.14285714285714,
+            "sequence": "GCTTACG",
+            "start": 3,
+            "strand": -1,
+            "tm": 11.104052289520723
+          }
+        ]
+      },
+      "id": "reverse-strand-site",
+      "inputSha256": "40323dd7c99527c80f6a3f8aa8a1b4ef2ee75e040ad960d2d7e9e3cbc621201c",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TTTGCTTACGAAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "primer": "CGTAAGC"
+      }
+    },
+    {
+      "expected": {
+        "sites": [
+          {
+            "end": 5,
+            "gcPercent": 44.44444444444444,
+            "sequence": "AACCGGTTA",
+            "start": 20,
+            "strand": 1,
+            "tm": 23.03814254349595
+          }
+        ]
+      },
+      "id": "circular-origin-span",
+      "inputSha256": "a34e2db3157b3205de4b1b9332480cfe9f9b28f8cd627fda2cffb51c303a64fe",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGTTATTTTTTTTTTTTTTGAACC",
+          "strandedness": "double",
+          "topology": "circular"
+        }
+      ],
+      "parameters": {
+        "primer": "AACCGGTTA"
+      }
+    },
+    {
+      "expected": {
+        "sites": [
+          {
+            "end": 5,
+            "gcPercent": 66.66666666666666,
+            "sequence": "NGC",
+            "start": 2,
+            "strand": -1,
+            "tm": null
+          },
+          {
+            "end": 6,
+            "gcPercent": 66.66666666666666,
+            "sequence": "GCN",
+            "start": 3,
+            "strand": 1,
+            "tm": null
+          },
+          {
+            "end": 11,
+            "gcPercent": 66.66666666666666,
+            "sequence": "NGC",
+            "start": 8,
+            "strand": -1,
+            "tm": null
+          },
+          {
+            "end": 12,
+            "gcPercent": 66.66666666666666,
+            "sequence": "GCN",
+            "start": 9,
+            "strand": 1,
+            "tm": null
+          }
+        ]
+      },
+      "id": "iupac-primer-both-strands",
+      "inputSha256": "1f86d63b50abc86136bbade0e3218792d5c16d40a398485a182df9bd85c52f51",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAGCATTTGCCAAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "primer": "GCN"
+      }
+    },
+    {
+      "expected": {
+        "sites": []
+      },
+      "id": "no-site",
+      "inputSha256": "224e40ae37019fa1e1ac171900687f5d5703b1e4b57bb8f9b89be950d712c545",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAAAAAAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "primer": "GGGGCCCC"
+      }
+    },
+    {
+      "expected": {
+        "sites": [
+          {
+            "end": 9,
+            "gcPercent": 50.0,
+            "sequence": "AGCTGA",
+            "start": 3,
+            "strand": 1,
+            "tm": -3.2068400562799297
+          },
+          {
+            "end": 18,
+            "gcPercent": 50.0,
+            "sequence": "AGCTGA",
+            "start": 12,
+            "strand": 1,
+            "tm": -3.2068400562799297
+          }
+        ]
+      },
+      "id": "duplicate-sites",
+      "inputSha256": "722d68fd13268998ebf2832ab896031e1206df025f779df5ebd85c716a30f980",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAGCTGACCCAGCTGATTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "primer": "AGCTGA"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.primer-binding-sites.empty-primer",
+        "legacyDetail": "legacy binding_sites('ACGT', '') returned [] instead of rejecting",
+        "reason": "failed"
+      },
+      "id": "empty-primer-rejection",
+      "inputSha256": "a3cb00fbe39e31a567619fcd1e04c01cf7e278edffc9c5956e3007cd68ce1ab9",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "primer": ""
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.primer-binding-sites.non-dna-primer",
+        "legacyDetail": "legacy binding_sites('ACGT', 'GATTACZ') returned [] after tm() fell back to 0.0; iupac_find treats a non-IUPAC character as its own literal",
+        "reason": "failed"
+      },
+      "id": "non-dna-primer-rejection",
+      "inputSha256": "a3cb00fbe39e31a567619fcd1e04c01cf7e278edffc9c5956e3007cd68ce1ab9",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACGT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "primer": "GATTACZ"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.primer-binding-sites.primer-longer-than-template",
+        "legacyDetail": "legacy binding_sites('ACG', 'ACGTACGT') returned []",
+        "reason": "failed"
+      },
+      "id": "primer-longer-than-template-rejection",
+      "inputSha256": "0c83024c4612ad1387585a5a10d25df0c59350980e84ff3203a547f4eaf9b1e1",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ACG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "primer": "ACGTACGT"
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.primer-binding-sites.unsupported-molecule",
+        "legacyDetail": "legacy binding_sites takes a bare residue string and has no molecule field; the RNA input is rejected before matching",
+        "reason": "failed"
+      },
+      "id": "rna-template-rejection",
+      "inputSha256": "48abbaaf42ab71e1f1c7257cf6208005f872946478cf5da83871e2b24f86dc1a",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "ACGUACGU",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "primer": "ACGT"
+      }
+    }
+  ],
+  "description": "Exact IUPAC-aware primer binding sites on both strands, with circular origin wrapping",
+  "operation": "primer-binding-sites",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/primer-binding-sites",
+    "notes": "Expected sites execute the legacy primers.binding_sites: an overlapping iupac_find on the top strand, then the reverse complement unless the primer is palindromic, stable-sorted by start, with one legacy tm() value per primer. The legacy scanner is linear-only, so the circular origin case runs it on template + template and keeps starts inside the first copy, which exposes an origin-spanning site in full; both bounds are then folded back into [0, size] with end < start denoting the wrap. The IUPAC case reports tm null rather than the legacy 0.0 sentinel. primer3 is imported by the legacy module only in this generator environment; the science handler never imports it and there is no mismatch-tolerant search.",
+    "payloadSha256": "36364b429f1ac75dc264c9aeafefbf88e4cfecc8ea723f7921646e86b7521bbf",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

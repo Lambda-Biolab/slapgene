@@ -1,0 +1,1177 @@
+/**
+ * Component-local presentation for the GX primer-dialog and Product-UX
+ * additions. It never computes or re-labels biological facts: every value in
+ * these nodes comes from the coordinator's frozen projections. All colours and
+ * metrics come from the canonical design tokens.
+ */
+
+/* VF06E compact primer dialog aligned with the approved original. Scope every
+   override to this modal so other dialogs keep their existing layout. */
+.modal.assembly-primer-dialog {
+  width: min(618px, 100%);
+}
+
+.assembly-primer-dialog [hidden] {
+  display: none !important;
+}
+
+.assembly-primer-dialog .modal__header {
+  gap: var(--og-space-2);
+  padding: var(--og-space-3) var(--og-space-4);
+}
+
+.assembly-primer-dialog .modal__header h2 {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: var(--og-font-size-xl);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-primer-dialog .modal__header .link-button {
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-2);
+}
+
+.assembly-primer-dialog .modal__body {
+  gap: var(--og-space-2);
+  padding: var(--og-space-1) var(--og-space-4) var(--og-space-2);
+}
+
+.assembly-primer-dialog .modal__footer {
+  gap: var(--og-space-2);
+  padding: var(--og-space-2) var(--og-space-4) var(--og-space-3);
+}
+
+.assembly-primer-dialog .modal__footer .primary-button,
+.assembly-primer-dialog .modal__footer .link-button {
+  min-height: 32px;
+  padding: 0 var(--og-space-4);
+}
+
+.assembly-primer-dialog .assembly-primer__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  margin: 0;
+  padding: var(--og-space-3) 0;
+  border-bottom: 1px solid var(--og-color-border-subtle);
+}
+
+.assembly-primer__heading {
+  margin: 0;
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-md);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-primer__subheading {
+  margin: var(--og-space-2) 0 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-primer__direct {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+/* VF06E compact PCR-products checklist: a non-interactive fact list, never a
+   row of inert checkboxes. */
+.assembly-primer__checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assembly-primer__checklist-row {
+  display: flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-width: 0;
+  min-height: var(--og-space-9);
+}
+
+.assembly-primer__checklist-mark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--og-color-accent);
+  border-radius: 2px;
+  background: var(--og-color-accent-soft);
+  color: var(--og-color-accent);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.assembly-primer__checklist--direct .assembly-primer__checklist-mark {
+  border-color: transparent;
+  background: transparent;
+  color: var(--og-color-text-muted);
+}
+
+.assembly-primer__checklist-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.assembly-primer__checklist-region {
+  flex: 0 0 auto;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  white-space: nowrap;
+}
+
+/* Compact one-line label/input rows with inline units. */
+.assembly-primer__row,
+.assembly-primer__option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--og-space-2);
+  min-width: 0;
+  margin: 0;
+}
+
+.assembly-primer__label,
+.assembly-primer__option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-md);
+}
+
+.assembly-primer__option-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-height: var(--og-space-9);
+  cursor: pointer;
+}
+
+.assembly-primer__option-label input[type="radio"] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--og-color-accent);
+}
+
+.assembly-primer__option-label:has(input:disabled) {
+  cursor: not-allowed;
+  color: var(--og-color-text-disabled);
+}
+
+.assembly-primer__inline {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--og-space-1);
+}
+
+.assembly-primer__inline input[type="number"] {
+  width: 70px;
+  height: 30px;
+  padding: 0 var(--og-space-2);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: var(--og-color-text);
+  font: inherit;
+  font-size: var(--og-font-size-md);
+  text-align: center;
+}
+
+.assembly-primer__range input[type="number"] {
+  width: 58px;
+}
+
+.assembly-primer__unit {
+  min-width: 14px;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  text-align: left;
+}
+
+.assembly-primer__overlap-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.assembly-primer__reason {
+  margin: 0;
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-xs);
+  line-height: 1.35;
+}
+
+.assembly-primer__reason .assembly-code {
+  font-size: var(--og-font-size-xs);
+  white-space: nowrap;
+}
+
+.assembly-primer-dialog .assembly-primer__advanced {
+  margin: 0;
+  padding: var(--og-space-2) 0 0;
+}
+
+.assembly-primer-dialog .assembly-primer__advanced > summary {
+  min-height: var(--og-space-9);
+  cursor: pointer;
+  color: var(--og-color-accent);
+  font-size: var(--og-font-size-md);
+  font-weight: var(--og-font-weight-medium);
+}
+
+/* Help keeps the full explanation collapsed by default. */
+.assembly-primer-dialog .assembly-primer__help {
+  position: relative;
+  margin-left: auto;
+}
+
+.assembly-primer__help-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--og-space-9);
+  height: var(--og-space-9);
+  list-style: none;
+  cursor: pointer;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-lg);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-primer__help-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.assembly-primer__help-body {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: var(--og-z-popover);
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  width: min(360px, 70vw);
+  max-height: min(340px, 60vh);
+  overflow: auto;
+  padding: var(--og-space-3);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  box-shadow: var(--og-shadow-overlay);
+}
+
+.assembly-primer__help-body p {
+  margin: 0;
+}
+
+/* Pre-product assembly plan: an oriented sequence of part bars and joins.
+   It is a schematic of the request, never a fabricated finished map. */
+.assembly-planning__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--og-space-1) var(--og-space-2);
+}
+
+.assembly-planning__header h3 {
+  margin: 0;
+}
+
+.assembly-planning__map {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--og-space-2);
+  /* VF05 closure: the planning schematic sits in the fixed-height lower-left
+   * Product quadrant; its block padding alone pushed the following Plan
+   * intent 3 px into an internal scroll at 1280x800. The border and horizontal
+   * padding keep the plan readable without any vertical overflow. */
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 var(--og-space-2);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+}
+
+.assembly-planning__free-ends {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.assembly-planning__bar {
+  min-width: 0;
+  max-width: 200px;
+}
+
+/* VF06: long planned names wrap inside their bar instead of overflowing it. */
+.assembly-planning__bar-name {
+  min-width: 0;
+  max-width: 100%;
+  font-weight: var(--og-font-weight-semibold);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.assembly-planning__bar-meta,
+.assembly-planning__badge {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.assembly-planning__badge {
+  align-self: center;
+  padding: 0 var(--og-space-1);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+}
+
+.assembly-planning__join {
+  display: inline-flex;
+  align-items: center;
+  min-width: 42px;
+  max-width: 100%;
+  padding: var(--og-space-1);
+  border-top: 2px dashed var(--og-color-border);
+  border-bottom: 2px dashed var(--og-color-border);
+  font-size: var(--og-font-size-xs);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.assembly-planning__join[data-verified="true"] {
+  border-color: var(--og-color-success);
+}
+
+.assembly-planning__join[data-verified="false"] {
+  border-color: var(--og-color-warning-text);
+}
+
+.assembly-planning__direction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-md);
+  font-weight: var(--og-font-weight-regular);
+}
+
+.assembly-planning__map .reaction-schematic__shape-band {
+  height: 72px;
+}
+
+.assembly-planning__map .reaction-schematic__shape--ring {
+  width: 52px;
+  height: 52px;
+}
+
+.assembly-planning__map .reaction-schematic__shape--bar {
+  width: 64px;
+  height: 22px;
+}
+
+.assembly-planning__map .reaction-schematic__figure {
+  max-width: 144px;
+}
+
+/* The planned product is a relationship node, not a molecule: a dashed
+   silhouette with a stated pending length, never residues or coordinates. */
+.assembly-planning__product {
+  min-width: 0;
+  max-width: min(280px, 100%);
+  overflow-wrap: anywhere;
+}
+
+.assembly-planning__product-meta {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.assembly-planning__product-name {
+  min-width: 0;
+  max-width: 100%;
+  font-weight: var(--og-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.assembly-planning__product-meta,
+.assembly-planning__join-status {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-planning__join-id {
+  font-weight: var(--og-font-weight-semibold);
+}
+
+/* The prepared contributions under their approved group name, matching the
+   restriction Product's own "Prepared DNA" facts. */
+.assembly-gibson-parts__title {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+/* CU11 source navigation: each resolved Prepared DNA row keeps its fact text
+   and concise in-wizard inspect action together, wrapping at compact widths. */
+.assembly-prepared__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--og-space-1) var(--og-space-2);
+}
+
+.assembly-prepared__facts {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* CU11: the inspect actions keep the canonical 24 px pointer-target floor
+ * (axe target-size) without changing their wrapping or row spacing. */
+.assembly-prepared__row .link-button {
+  min-height: var(--og-space-9);
+}
+
+.assembly-prepared__absent {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+/* The approved upper-left pending state is a truthful placeholder: the
+   absent product is named once, centered, and no plan or map is drawn there.
+   The planned assembly lives in the lower-left overview instead. */
+.assembly-product-placeholder {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--og-space-2);
+  min-height: 120px;
+  padding: var(--og-space-4);
+  text-align: center;
+}
+
+.assembly-product-placeholder h3 {
+  margin: 0;
+}
+
+.assembly-product-placeholder__status {
+  align-self: flex-end;
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+}
+
+/* The lower-left pending callouts are the approved numbered cards, one per
+   intended join, not a second prose list. */
+.assembly-planning__joins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--og-space-1) var(--og-space-2);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assembly-planning__joins > li {
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px var(--og-space-2);
+  border: 1px dashed var(--og-color-warning-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-warning-bg);
+  color: var(--og-color-warning-text);
+  font-size: var(--og-font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+/* The ready Product keeps the shared graphical assembly overview beside the
+   visible labeled junction rows: the graphic gets the room, the rows stay
+   reachable in the same cell instead of being pushed below it. The compact
+   fold stacks the same two parts because it has a single scroll surface. */
+.assembly-quad--product .assembly-junction__overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-junction__overview-facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+/* The Product overview's reaction composition stays one horizontal row in the
+ * 1.15fr schematic column: the sources keep their fractional insert bars, the
+ * product ring keeps its occurrence segments and join callouts, and no caption
+ * or shape wraps onto a second row that would hide the junction cards. */
+.assembly-modal--reference .assembly-junction__overview .reaction-schematic__reaction {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: var(--og-space-1);
+}
+
+.assembly-modal--reference .assembly-junction__overview .reaction-schematic__source {
+  flex: 0 0 auto;
+  max-width: 104px;
+}
+
+.assembly-modal--reference .assembly-junction__overview .reaction-schematic__product {
+  flex: 0 0 auto;
+  max-width: 184px;
+}
+
+.assembly-modal--reference .assembly-junction__overview .reaction-schematic__inserts {
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  min-width: 0;
+  gap: var(--og-space-1);
+}
+
+.assembly-modal--reference .assembly-junction__overview .reaction-schematic__insert {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+}
+
+.assembly-modal--reference
+  .assembly-junction__overview
+  .reaction-schematic__insert
+  .reaction-schematic__source {
+  width: 100%;
+  max-width: none;
+}
+
+.assembly-modal--reference .assembly-junction__overview .reaction-schematic__shape--bar {
+  width: 100%;
+  max-width: 56px;
+}
+
+.assembly-modal--reference .assembly-junction__overview .reaction-schematic__figure {
+  max-width: 176px;
+}
+
+.assembly-modal--reference .assembly-junction__overview .reaction-schematic__plus,
+.assembly-modal--reference .assembly-junction__overview .reaction-schematic__arrow {
+  flex: 0 0 auto;
+  font-size: var(--og-font-size-md);
+}
+
+/* Keep each junction's two sources and status together at the normal fold. */
+.assembly-modal--reference
+  .assembly-junction-list:has(> li:nth-child(4))
+  .assembly-junction__facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--og-space-3);
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-modal--reference
+  .assembly-junction-list:has(> li:nth-child(4))
+  .assembly-junction__title {
+  grid-row: span 2;
+}
+
+.product-inspector__panel--sequence .product-inspector__body > p {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+}
+
+@media (max-width: 1099px) {
+  .assembly-quad--product .assembly-quad__cell--dna:has(.product-inspector__panel--sequence),
+  .assembly-quad--product .product-inspector:has(.product-inspector__panel--sequence),
+  .assembly-quad--product .product-inspector__panel--sequence {
+    flex: 0 0 auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 1099px) {
+  .assembly-quad--product .assembly-junction__overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.gibson-readiness__state {
+  font-size: var(--og-font-size-xs);
+  color: var(--og-color-text-muted);
+}
+
+/* CU11: the overview header carries one compact inspect control per junction,
+ * so every join is reachable even when the summary list outgrows its cell.
+ * The chips repeat the rows' selection, not their facts. */
+.assembly-junction__overview-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--og-space-1) var(--og-space-2);
+}
+
+.assembly-junction__overview-heading h3 {
+  margin: 0;
+}
+
+.assembly-junction__overview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-1);
+}
+
+.assembly-junction__chip {
+  min-width: 30px;
+  min-height: 24px;
+  padding: 0 var(--og-space-1);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  color: inherit;
+  font: inherit;
+  font-size: var(--og-font-size-xs);
+  cursor: pointer;
+}
+
+.assembly-junction__chip[aria-current="true"] {
+  border-color: var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+}
+
+/* CU11: the invalidation rule is an explanation, not a status. Keep the
+ * summary as the pointer target while the sentence rests behind Details. */
+.assembly-fragment-invalidation > summary {
+  min-height: 24px;
+  padding-block: 2px;
+  cursor: pointer;
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-gibson-primers > summary,
+.assembly-gibson-overlaps > summary,
+.assembly-homology-options__advanced > summary,
+.assembly-planning__intent > summary,
+.assembly-new-document > summary {
+  /* A block summary keeps the native disclosure marker; padding lifts the
+   * pointer target to the 24 px floor without hiding it. */
+  min-height: 24px;
+  padding-block: 2px;
+  cursor: pointer;
+  font-size: var(--og-font-size-xs);
+}
+
+/* CU11/GP8: the modal body is the one compact scroll surface. At desktop the
+ * passive product sequence keeps OVE RowView's fixed bounded viewport and its
+ * own internal row scroll; at the compact fold the same RowView takes its
+ * content height inside the body scroller instead of stacking a second
+ * vertical scrollbar. Nothing is clipped or hidden: every row the fork's
+ * virtualized list measures expands here, and the body keeps the visible
+ * scrollbar. */
+@media (max-width: 1099px) {
+  .assembly-quad--product .product-inspector__panel--sequence .veRowView {
+    height: auto !important;
+    overflow-y: visible !important;
+  }
+
+  /* The workflow and inspector tab strips pin at the compact body's top; give
+   * OVE's own row selection scroll room equal to the real combined sticky tab
+   * band so Focus leaves the full target row visible without overshooting it
+   * by an unrelated spacing multiple. */
+  .assembly-modal .modal__body:has(.product-inspector__panel--sequence) {
+    scroll-padding-top: var(--assembly-compact-sticky-band);
+  }
+}
+
+/* CU11: dense Product maps suppress only the primer label group that crowds
+ * feature names on a small circular product; the approved references label
+ * features and junction callouts only. Primer spans stay drawn and every
+ * primer stays listed in the map Details and the Primers tab, where the
+ * identities remain accessible. Linear and sparse circular maps retain both
+ * label groups. The Display menu still toggles the whole primer layer. */
+.assembly-quad--product
+  .product-inspector__map
+  .assembly-preview[data-primer-labels="hidden"]
+  .veLabels
+  > g:has(text.vePrimer) {
+  display: none;
+}
+
+.assembly-footer__outputs {
+  margin: 0;
+  padding-left: var(--og-space-4);
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-footer__diagnostic > summary {
+  cursor: pointer;
+  font-size: var(--og-font-size-xs);
+}
+
+/* CU11 pending Product: the prepared facts, secondary disclosures and direct
+ * threshold fit the config cell's first view. These rules only compact the
+ * existing rows and details; facts, test ids, labels and control semantics
+ * stay unchanged. */
+.assembly-gibson-product-summary {
+  gap: var(--og-space-2) var(--og-space-3);
+}
+
+.assembly-gibson-product-summary .assembly-gibson-parts__title {
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-gibson-product-summary .assembly-limits__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assembly-gibson-product-summary .assembly-prepared__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 var(--og-space-2);
+}
+
+.assembly-gibson-product-summary .assembly-prepared__facts {
+  font-size: var(--og-font-size-sm);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-gibson-product-summary .assembly-prepared__row .link-button {
+  padding: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-gibson-product-summary .assembly-gibson-overlaps,
+.assembly-gibson-product-summary .assembly-gibson-primers,
+.assembly-homology-options__advanced[open],
+.assembly-homology-options__help[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-homology-options__help > summary {
+  min-height: var(--og-space-9);
+  padding-block: 2px;
+  cursor: pointer;
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-gibson-product-summary .modal__hint,
+.assembly-homology-options .modal__hint {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+/* The compact config padding left the direct threshold just under the 24 px
+ * pointer-target floor; keep the input's own box at the canonical floor. */
+.assembly-homology-options input[data-testid="assembly-overlap"] {
+  min-height: var(--og-space-9);
+}
+
+/* The one imperative readiness remedy is a real pointer target, not only a
+ * text link: keep its native button at the canonical 24 px floor. */
+.gibson-readiness__action .link-button {
+  min-height: var(--og-space-9);
+}
+
+/* The Output group keeps the existing opt-in PCR checkbox in the inspector. */
+.assembly-product-output {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.assembly-product-output .assembly-gibson-parts__title {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.assembly-product-output .assembly-toggle {
+  min-height: var(--og-space-9);
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-product-output .modal__hint {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad__cell--config .assembly-product-output .assembly-toggle input[type="checkbox"] {
+  width: var(--og-space-9);
+  height: var(--og-space-9);
+}
+
+/* CU11 ready Product hierarchy: only when a chosen candidate (`assembly-product`)
+ * is on the Product step. The pending path and every blocked/refused state keep
+ * their existing DOM and sizing untouched. */
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-quad__cell--readiness {
+  gap: var(--og-space-1);
+  padding: var(--og-space-1) var(--og-space-2);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"])
+  .assembly-quad__cell--readiness
+  > div {
+  min-width: 0;
+}
+
+.gibson-readiness.gibson-readiness--compact-ready {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--og-space-2);
+}
+
+.gibson-readiness--compact-ready .gibson-readiness__diagnostic[open] {
+  flex: 1 1 100%;
+}
+
+/* Keep the native disclosure marker visible and its pointer target at the
+ * 24 px floor: the shared diagnostic summary uses flex for its label, which
+ * removes the marker in Chromium. */
+.gibson-readiness--compact-ready .gibson-readiness__diagnostic > summary {
+  display: list-item;
+  min-height: var(--og-space-9);
+  line-height: var(--og-space-9);
+  padding-block: 0;
+  list-style-position: inside;
+  cursor: pointer;
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-products {
+  gap: var(--og-space-1);
+  padding-top: var(--og-space-1);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-products__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-products__heading h3,
+.assembly-quad--product:has([data-testid="assembly-product"])
+  .assembly-products__heading
+  .modal__hint {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-products-table {
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-products-table caption {
+  margin-bottom: 1px;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-products-table th,
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-products-table td {
+  padding: 1px var(--og-space-1);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-product {
+  gap: var(--og-space-1);
+  padding-top: var(--og-space-1);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-product__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-product__summary h3 {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-product__length {
+  font-size: var(--og-font-size-sm);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"])
+  .assembly-product__summary
+  .modal__hint {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"])
+  .assembly-product__sequence-detail
+  > summary,
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-new-document > summary {
+  min-height: var(--og-space-9);
+  padding-block: 2px;
+  cursor: pointer;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"])
+  .assembly-product__sequence-detail
+  .modal__hint {
+  display: inline;
+  margin: 0;
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"]) .assembly-product__sequence {
+  margin: var(--og-space-1) 0 0;
+  padding: var(--og-space-1);
+  font-size: var(--og-font-size-xs);
+}
+
+/* Ready prepared summary: compact the existing Prepared DNA rows and output so
+ * all owning-row facts and the output action share the config first view. */
+.assembly-quad--product:has([data-testid="assembly-product"])
+  .assembly-quad__cell--config
+  .assembly-gibson-product-summary {
+  gap: var(--og-space-1) var(--og-space-2);
+  padding: var(--og-space-1) var(--og-space-2);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"])
+  .assembly-gibson-product-summary
+  > .modal__row {
+  margin: 0;
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"])
+  .assembly-gibson-product-summary
+  > .modal__row
+  .link-button {
+  min-height: var(--og-space-9);
+  padding: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"])
+  .assembly-gibson-product-summary
+  .assembly-limits__list {
+  gap: 1px;
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"])
+  .assembly-gibson-product-summary
+  .assembly-prepared__row {
+  gap: 0 var(--og-space-1);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"])
+  .assembly-gibson-product-summary
+  .assembly-prepared__facts {
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad--product:has([data-testid="assembly-product"])
+  .assembly-gibson-product-summary
+  .assembly-prepared__row
+  .link-button {
+  min-height: var(--og-space-9);
+  padding: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+  white-space: nowrap;
+}
+
+/* Golden Gate preparation evidence: the Vector tab's source-cuts/region
+ * breakdown and the Fragment tab's resolved insert/state facts. It sits in the
+ * lower-left schematic cell, wraps inside the column, and owns no nested
+ * scroll surface or map controls (the source workspace above is the one map). */
+.golden-gate-prep {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.golden-gate-prep__title {
+  margin: 0;
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+  line-height: var(--og-line-height-tight);
+}
+
+.golden-gate-prep .modal__hint {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.golden-gate-prep__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.golden-gate-prep__figure .reaction-schematic__shape-band {
+  width: 100%;
+  max-width: 110px;
+  height: 64px;
+}
+
+.golden-gate-prep__figure .reaction-schematic__figure {
+  max-width: 110px;
+}
+
+.golden-gate-prep__figure .reaction-schematic__product-legend {
+  width: 100%;
+  justify-content: flex-start;
+  margin-top: 0;
+}
+
+.golden-gate-prep__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.golden-gate-prep__ends {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--og-space-2);
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--og-font-size-xs);
+}
+
+.golden-gate-prep__ends-title {
+  color: var(--og-color-text);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.golden-gate-prep__ends ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-1) var(--og-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--og-color-text-muted);
+}
+
+.golden-gate-prep--fragment {
+  min-width: 0;
+}
+
+.assembly-quad__cell--schematic > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* VF05: four-junction products keep every ordinary join visible at the
+ * desktop fold while the longer 1-based headings state their canonical offset
+ * separately. The lower-left facts use a two-column grid instead of a single
+ * tall stack; compact layouts keep their single scrolling body. */
+@media (min-width: 1100px) {
+  .assembly-modal--reference .assembly-junction-list:has(> li:nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--og-space-1);
+  }
+
+  .assembly-modal--reference .assembly-junction-list:has(> li:nth-child(4)) .assembly-junction {
+    padding: var(--og-space-1);
+  }
+
+  .assembly-modal--reference
+    .assembly-junction-list:has(> li:nth-child(4))
+    .assembly-junction__facts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    font-size: var(--og-font-size-xs);
+    line-height: var(--og-line-height-tight);
+  }
+
+  .assembly-modal--reference
+    .assembly-junction-list:has(> li:nth-child(4))
+    .assembly-junction__title {
+    grid-row: auto;
+  }
+}

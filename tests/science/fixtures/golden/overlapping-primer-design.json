@@ -1,0 +1,678 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "primers": [
+          {
+            "forward": {
+              "bindingEnd": 21,
+              "bindingRegion": "ATGCAACCGTTAGGCACTAGC",
+              "bindingStart": 0,
+              "gcPercent": 54.347826086956516,
+              "name": "fragment_1_forward",
+              "overlapLength": 25,
+              "overlapTmCelsius": 62.93979809810679,
+              "phosphorylated5Prime": false,
+              "sequence": "GCACATCGGATCCGTTACAGGTCACATGCAACCGTTAGGCACTAGC",
+              "tail": "GCACATCGGATCCGTTACAGGTCAC",
+              "tmCelsius": 59.069488628344175
+            },
+            "index": 0,
+            "reverse": {
+              "bindingEnd": 126,
+              "bindingRegion": "TAACGGATCGTGCTAACCGG",
+              "bindingStart": 106,
+              "gcPercent": 53.333333333333336,
+              "name": "fragment_1_reverse",
+              "overlapLength": 25,
+              "overlapTmCelsius": 60.373266876645346,
+              "phosphorylated5Prime": false,
+              "sequence": "GTACCGTTACTGGATCCATGCTAGCTAACGGATCGTGCTAACCGG",
+              "tail": "GTACCGTTACTGGATCCATGCTAGC",
+              "tmCelsius": 58.188346039518365
+            }
+          },
+          {
+            "forward": {
+              "bindingEnd": 22,
+              "bindingRegion": "GCTAGCATGGATCCAGTAACGG",
+              "bindingStart": 0,
+              "gcPercent": 53.191489361702125,
+              "name": "fragment_2_forward",
+              "overlapLength": 25,
+              "overlapTmCelsius": 63.10534459087506,
+              "phosphorylated5Prime": false,
+              "sequence": "AGTCACCGGTTAGCACGATCCGTTAGCTAGCATGGATCCAGTAACGG",
+              "tail": "AGTCACCGGTTAGCACGATCCGTTA",
+              "tmCelsius": 58.73585860901363
+            },
+            "index": 1,
+            "reverse": {
+              "bindingEnd": 75,
+              "bindingRegion": "GTGACCTGTAACGGATCCGATG",
+              "bindingStart": 53,
+              "gcPercent": 53.191489361702125,
+              "name": "fragment_2_reverse",
+              "overlapLength": 25,
+              "overlapTmCelsius": 62.962145385401584,
+              "phosphorylated5Prime": false,
+              "sequence": "CGATGCTAGTGCCTAACGGTTGCATGTGACCTGTAACGGATCCGATG",
+              "tail": "CGATGCTAGTGCCTAACGGTTGCAT",
+              "tmCelsius": 58.68412913733357
+            }
+          }
+        ]
+      },
+      "id": "snapgene-vector-insert-circular",
+      "inputSha256": "46b688408dfbbebb66be051f34bbc282ad9c251a6f57aba212a6fc564b9f18db",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCAACCGTTAGGCACTAGCATCGGAACCTTGAGCTACGGTACCAATTGCCGAGTCATTCAGGAACGTTACCGATACTTGCAAGGTCATTGACCGATTGCAGTCACCGGTTAGCACGATCCGTTA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCTAGCATGGATCCAGTAACGGTACCGATTGCAGCTGTACCGGTACTTAGGCACATCGGATCCGTTACAGGTCAC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "primers": [
+          {
+            "forward": {
+              "bindingEnd": 21,
+              "bindingRegion": "ATGCAACCGTTAGGCACTAGC",
+              "bindingStart": 0,
+              "gcPercent": 52.38095238095239,
+              "name": "fragment_1_forward",
+              "overlapLength": 0,
+              "overlapTmCelsius": 0.0,
+              "phosphorylated5Prime": false,
+              "sequence": "ATGCAACCGTTAGGCACTAGC",
+              "tail": "",
+              "tmCelsius": 59.069488628344175
+            },
+            "index": 0,
+            "reverse": {
+              "bindingEnd": 126,
+              "bindingRegion": "TAACGGATCGTGCTAACCGG",
+              "bindingStart": 106,
+              "gcPercent": 53.333333333333336,
+              "name": "fragment_1_reverse",
+              "overlapLength": 25,
+              "overlapTmCelsius": 60.373266876645346,
+              "phosphorylated5Prime": false,
+              "sequence": "GTACCGTTACTGGATCCATGCTAGCTAACGGATCGTGCTAACCGG",
+              "tail": "GTACCGTTACTGGATCCATGCTAGC",
+              "tmCelsius": 58.188346039518365
+            }
+          },
+          {
+            "forward": {
+              "bindingEnd": 22,
+              "bindingRegion": "GCTAGCATGGATCCAGTAACGG",
+              "bindingStart": 0,
+              "gcPercent": 53.191489361702125,
+              "name": "fragment_2_forward",
+              "overlapLength": 25,
+              "overlapTmCelsius": 63.10534459087506,
+              "phosphorylated5Prime": false,
+              "sequence": "AGTCACCGGTTAGCACGATCCGTTAGCTAGCATGGATCCAGTAACGG",
+              "tail": "AGTCACCGGTTAGCACGATCCGTTA",
+              "tmCelsius": 58.73585860901363
+            },
+            "index": 1,
+            "reverse": {
+              "bindingEnd": 75,
+              "bindingRegion": "GTGACCTGTAACGGATCCGATG",
+              "bindingStart": 53,
+              "gcPercent": 54.54545454545454,
+              "name": "fragment_2_reverse",
+              "overlapLength": 0,
+              "overlapTmCelsius": 0.0,
+              "phosphorylated5Prime": false,
+              "sequence": "GTGACCTGTAACGGATCCGATG",
+              "tail": "",
+              "tmCelsius": 58.68412913733357
+            }
+          }
+        ]
+      },
+      "id": "snapgene-vector-insert-linear",
+      "inputSha256": "46b688408dfbbebb66be051f34bbc282ad9c251a6f57aba212a6fc564b9f18db",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCAACCGTTAGGCACTAGCATCGGAACCTTGAGCTACGGTACCAATTGCCGAGTCATTCAGGAACGTTACCGATACTTGCAAGGTCATTGACCGATTGCAGTCACCGGTTAGCACGATCCGTTA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCTAGCATGGATCCAGTAACGGTACCGATTGCAGCTGTACCGGTACTTAGGCACATCGGATCCGTTACAGGTCAC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circularAssembly": false
+      }
+    },
+    {
+      "expected": {
+        "primers": [
+          {
+            "forward": {
+              "bindingEnd": 21,
+              "bindingRegion": "ATGCAACCGTTAGGCACTAGC",
+              "bindingStart": 0,
+              "gcPercent": 53.48837209302325,
+              "name": "fragment_1_forward",
+              "overlapLength": 22,
+              "overlapTmCelsius": 58.68412913733363,
+              "phosphorylated5Prime": false,
+              "sequence": "CATCGGATCCGTTACAGGTCACATGCAACCGTTAGGCACTAGC",
+              "tail": "CATCGGATCCGTTACAGGTCAC",
+              "tmCelsius": 59.069488628344175
+            },
+            "index": 0,
+            "reverse": {
+              "bindingEnd": 126,
+              "bindingRegion": "TAACGGATCGTGCTAACCGG",
+              "bindingStart": 106,
+              "gcPercent": 54.761904761904766,
+              "name": "fragment_1_reverse",
+              "overlapLength": 22,
+              "overlapTmCelsius": 58.735858609013746,
+              "phosphorylated5Prime": false,
+              "sequence": "CCGTTACTGGATCCATGCTAGCTAACGGATCGTGCTAACCGG",
+              "tail": "CCGTTACTGGATCCATGCTAGC",
+              "tmCelsius": 58.188346039518365
+            }
+          },
+          {
+            "forward": {
+              "bindingEnd": 22,
+              "bindingRegion": "GCTAGCATGGATCCAGTAACGG",
+              "bindingStart": 0,
+              "gcPercent": 54.761904761904766,
+              "name": "fragment_2_forward",
+              "overlapLength": 20,
+              "overlapTmCelsius": 58.18834603951842,
+              "phosphorylated5Prime": false,
+              "sequence": "CCGGTTAGCACGATCCGTTAGCTAGCATGGATCCAGTAACGG",
+              "tail": "CCGGTTAGCACGATCCGTTA",
+              "tmCelsius": 58.73585860901363
+            },
+            "index": 1,
+            "reverse": {
+              "bindingEnd": 75,
+              "bindingRegion": "GTGACCTGTAACGGATCCGATG",
+              "bindingStart": 53,
+              "gcPercent": 52.38095238095239,
+              "name": "fragment_2_reverse",
+              "overlapLength": 20,
+              "overlapTmCelsius": 56.24272432934117,
+              "phosphorylated5Prime": false,
+              "sequence": "CTAGTGCCTAACGGTTGCATGTGACCTGTAACGGATCCGATG",
+              "tail": "CTAGTGCCTAACGGTTGCAT",
+              "tmCelsius": 58.68412913733357
+            }
+          }
+        ]
+      },
+      "id": "match-overlap-tm-circular",
+      "inputSha256": "46b688408dfbbebb66be051f34bbc282ad9c251a6f57aba212a6fc564b9f18db",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCAACCGTTAGGCACTAGCATCGGAACCTTGAGCTACGGTACCAATTGCCGAGTCATTCAGGAACGTTACCGATACTTGCAAGGTCATTGACCGATTGCAGTCACCGGTTAGCACGATCCGTTA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCTAGCATGGATCCAGTAACGGTACCGATTGCAGCTGTACCGGTACTTAGGCACATCGGATCCGTTACAGGTCAC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "matchOverlapTm": true
+      }
+    },
+    {
+      "expected": {
+        "primers": [
+          {
+            "forward": {
+              "bindingEnd": 21,
+              "bindingRegion": "ATGCAACCGTTAGGCACTAGC",
+              "bindingStart": 0,
+              "gcPercent": 52.38095238095239,
+              "name": "fragment_1_forward",
+              "overlapLength": 0,
+              "overlapTmCelsius": 0.0,
+              "phosphorylated5Prime": false,
+              "sequence": "ATGCAACCGTTAGGCACTAGC",
+              "tail": "",
+              "tmCelsius": 59.069488628344175
+            },
+            "index": 0,
+            "reverse": {
+              "bindingEnd": 126,
+              "bindingRegion": "TAACGGATCGTGCTAACCGG",
+              "bindingStart": 106,
+              "gcPercent": 55.55555555555556,
+              "name": "fragment_1_reverse",
+              "overlapLength": 25,
+              "overlapTmCelsius": 62.93979809810679,
+              "phosphorylated5Prime": false,
+              "sequence": "GCACATCGGATCCGTTACAGGTCACTAACGGATCGTGCTAACCGG",
+              "tail": "GCACATCGGATCCGTTACAGGTCAC",
+              "tmCelsius": 58.188346039518365
+            }
+          },
+          {
+            "forward": {
+              "bindingEnd": 22,
+              "bindingRegion": "GTGACCTGTAACGGATCCGATG",
+              "bindingStart": 0,
+              "gcPercent": 53.191489361702125,
+              "name": "fragment_2_forward",
+              "overlapLength": 25,
+              "overlapTmCelsius": 63.10534459087506,
+              "phosphorylated5Prime": false,
+              "sequence": "AGTCACCGGTTAGCACGATCCGTTAGTGACCTGTAACGGATCCGATG",
+              "tail": "AGTCACCGGTTAGCACGATCCGTTA",
+              "tmCelsius": 58.68412913733357
+            },
+            "index": 1,
+            "reverse": {
+              "bindingEnd": 75,
+              "bindingRegion": "GCTAGCATGGATCCAGTAACGG",
+              "bindingStart": 53,
+              "gcPercent": 54.54545454545454,
+              "name": "fragment_2_reverse",
+              "overlapLength": 0,
+              "overlapTmCelsius": 0.0,
+              "phosphorylated5Prime": false,
+              "sequence": "GCTAGCATGGATCCAGTAACGG",
+              "tail": "",
+              "tmCelsius": 58.73585860901363
+            }
+          }
+        ]
+      },
+      "id": "reverse-orientation-linear",
+      "inputSha256": "9597a503829ee289b495e3b6c6d04ab494cf070eb16d05ba15d98ffd871b8a8f",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCAACCGTTAGGCACTAGCATCGGAACCTTGAGCTACGGTACCAATTGCCGAGTCATTCAGGAACGTTACCGATACTTGCAAGGTCATTGACCGATTGCAGTCACCGGTTAGCACGATCCGTTA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GTGACCTGTAACGGATCCGATGTGCCTAAGTACCGGTACAGCTGCAATCGGTACCGTTACTGGATCCATGCTAGC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "circularAssembly": false
+      }
+    },
+    {
+      "expected": {
+        "primers": [
+          {
+            "forward": {
+              "bindingEnd": 21,
+              "bindingRegion": "ATGCAACCGTTAGGCACTAGC",
+              "bindingStart": 0,
+              "gcPercent": 54.347826086956516,
+              "name": "fragment_1_forward",
+              "overlapLength": 25,
+              "overlapTmCelsius": 63.834398276923196,
+              "phosphorylated5Prime": true,
+              "sequence": "GCAGCTGTACCGGTACTTAGGCACAATGCAACCGTTAGGCACTAGC",
+              "tail": "GCAGCTGTACCGGTACTTAGGCACA",
+              "tmCelsius": 59.069488628344175
+            },
+            "index": 0,
+            "reverse": {
+              "bindingEnd": 74,
+              "bindingRegion": "CGGTAACGTTCCTGAATGACTCG",
+              "bindingStart": 51,
+              "gcPercent": 52.083333333333336,
+              "name": "fragment_1_reverse",
+              "overlapLength": 25,
+              "overlapTmCelsius": 60.373266876645346,
+              "phosphorylated5Prime": true,
+              "sequence": "GTACCGTTACTGGATCCATGCTAGCCGGTAACGTTCCTGAATGACTCG",
+              "tail": "GTACCGTTACTGGATCCATGCTAGC",
+              "tmCelsius": 59.243279529142114
+            }
+          },
+          {
+            "forward": {
+              "bindingEnd": 22,
+              "bindingRegion": "GCTAGCATGGATCCAGTAACGG",
+              "bindingStart": 0,
+              "gcPercent": 55.319148936170215,
+              "name": "fragment_2_forward",
+              "overlapLength": 25,
+              "overlapTmCelsius": 63.15026355242452,
+              "phosphorylated5Prime": true,
+              "sequence": "GCCGAGTCATTCAGGAACGTTACCGGCTAGCATGGATCCAGTAACGG",
+              "tail": "GCCGAGTCATTCAGGAACGTTACCG",
+              "tmCelsius": 58.73585860901363
+            },
+            "index": 1,
+            "reverse": {
+              "bindingEnd": 75,
+              "bindingRegion": "GTGACCTGTAACGGATCCGATG",
+              "bindingStart": 53,
+              "gcPercent": 55.319148936170215,
+              "name": "fragment_2_reverse",
+              "overlapLength": 25,
+              "overlapTmCelsius": 62.80482508367379,
+              "phosphorylated5Prime": true,
+              "sequence": "GCTAGCTAACGGATCGTGCTAACCGGTGACCTGTAACGGATCCGATG",
+              "tail": "GCTAGCTAACGGATCGTGCTAACCG",
+              "tmCelsius": 58.68412913733357
+            }
+          },
+          {
+            "forward": {
+              "bindingEnd": 21,
+              "bindingRegion": "CGGTTAGCACGATCCGTTAGC",
+              "bindingStart": 0,
+              "gcPercent": 56.52173913043478,
+              "name": "fragment_3_forward",
+              "overlapLength": 25,
+              "overlapTmCelsius": 62.93979809810679,
+              "phosphorylated5Prime": true,
+              "sequence": "GCACATCGGATCCGTTACAGGTCACCGGTTAGCACGATCCGTTAGC",
+              "tail": "GCACATCGGATCCGTTACAGGTCAC",
+              "tmCelsius": 59.55949426939344
+            },
+            "index": 2,
+            "reverse": {
+              "bindingEnd": 74,
+              "bindingRegion": "TGTGCCTAAGTACCGGTACAGC",
+              "bindingStart": 52,
+              "gcPercent": 53.191489361702125,
+              "name": "fragment_3_reverse",
+              "overlapLength": 25,
+              "overlapTmCelsius": 62.962145385401584,
+              "phosphorylated5Prime": true,
+              "sequence": "CGATGCTAGTGCCTAACGGTTGCATTGTGCCTAAGTACCGGTACAGC",
+              "tail": "CGATGCTAGTGCCTAACGGTTGCAT",
+              "tmCelsius": 59.88820001829026
+            }
+          }
+        ]
+      },
+      "id": "phosphorylated-three-fragment-circular",
+      "inputSha256": "57ca1861d4a0e42a3b420adc7cb0139bfcaa3420b8e6f63c6593073bba8b1e2f",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCAACCGTTAGGCACTAGCATCGGAACCTTGAGCTACGGTACCAATTGCCGAGTCATTCAGGAACGTTACCG",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCTAGCATGGATCCAGTAACGGTACCGATTGCAGCTGTACCGGTACTTAGGCACATCGGATCCGTTACAGGTCAC",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "CGGTTAGCACGATCCGTTAGCTAGCATGGATCCAGTAACGGTACCGATTGCAGCTGTACCGGTACTTAGGCACA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "phosphorylate5Prime": true
+      }
+    },
+    {
+      "expected": {
+        "primers": [
+          {
+            "forward": {
+              "bindingEnd": 20,
+              "bindingRegion": "ATGCAACCGTTAGGCACTAG",
+              "bindingStart": 0,
+              "gcPercent": 50.0,
+              "name": "fragment_1_forward",
+              "overlapLength": 0,
+              "overlapTmCelsius": 0.0,
+              "phosphorylated5Prime": false,
+              "sequence": "ATGCAACCGTTAGGCACTAG",
+              "tail": "",
+              "tmCelsius": 56.24272432934123
+            },
+            "index": 0,
+            "reverse": {
+              "bindingEnd": 126,
+              "bindingRegion": "TAACGGATCGTGCTAACCGG",
+              "bindingStart": 106,
+              "gcPercent": 54.761904761904766,
+              "name": "fragment_1_reverse",
+              "overlapLength": 22,
+              "overlapTmCelsius": 58.735858609013746,
+              "phosphorylated5Prime": false,
+              "sequence": "CCGTTACTGGATCCATGCTAGCTAACGGATCGTGCTAACCGG",
+              "tail": "CCGTTACTGGATCCATGCTAGC",
+              "tmCelsius": 58.188346039518365
+            }
+          },
+          {
+            "forward": {
+              "bindingEnd": 21,
+              "bindingRegion": "GCTAGCATGGATCCAGTAACG",
+              "bindingStart": 0,
+              "gcPercent": 53.48837209302325,
+              "name": "fragment_2_forward",
+              "overlapLength": 22,
+              "overlapTmCelsius": 60.528844042155015,
+              "phosphorylated5Prime": false,
+              "sequence": "CACCGGTTAGCACGATCCGTTAGCTAGCATGGATCCAGTAACG",
+              "tail": "CACCGGTTAGCACGATCCGTTA",
+              "tmCelsius": 56.67153537270593
+            },
+            "index": 1,
+            "reverse": {
+              "bindingEnd": 75,
+              "bindingRegion": "GTGACCTGTAACGGATCCGA",
+              "bindingStart": 55,
+              "gcPercent": 55.00000000000001,
+              "name": "fragment_2_reverse",
+              "overlapLength": 0,
+              "overlapTmCelsius": 0.0,
+              "phosphorylated5Prime": false,
+              "sequence": "GTGACCTGTAACGGATCCGA",
+              "tail": "",
+              "tmCelsius": 57.46203849549954
+            }
+          }
+        ]
+      },
+      "id": "custom-window-linear",
+      "inputSha256": "46b688408dfbbebb66be051f34bbc282ad9c251a6f57aba212a6fc564b9f18db",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCAACCGTTAGGCACTAGCATCGGAACCTTGAGCTACGGTACCAATTGCCGAGTCATTCAGGAACGTTACCGATACTTGCAAGGTCATTGACCGATTGCAGTCACCGGTTAGCACGATCCGTTA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCTAGCATGGATCCAGTAACGGTACCGATTGCAGCTGTACCGGTACTTAGGCACATCGGATCCGTTACAGGTCAC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "bindingLengthMax": 25,
+        "bindingLengthMin": 20,
+        "bindingTmMax": 66,
+        "bindingTmMin": 55,
+        "bindingTmTarget": 60,
+        "circularAssembly": false,
+        "gcMax": 70,
+        "gcMin": 30,
+        "overlapLengthMax": 30,
+        "overlapLengthMin": 18,
+        "overlapLengthTarget": 22
+      }
+    },
+    {
+      "expectedError": {
+        "code": "science.overlapping-primer-design.too-few-fragments",
+        "legacyDetail": "legacy design_overlapping_primers accepted one fragment and returned one self-wrapped circular pair; an assembly needs at least two fragments",
+        "reason": "failed"
+      },
+      "id": "single-fragment-rejection",
+      "inputSha256": "137623195ecf7515345a8120cd6aa74d810f39599de72ec2ab1ffb001a084240",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCAACCGTTAGGCACTAGCATCGGAACCTTGAGCTACGGTACCAATTGCCGAGTCATTCAGGAACGTTACCGATACTTGCAAGGTCATTGACCGATTGCAGTCACCGGTTAGCACGATCCGTTA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.overlapping-primer-design.fragment-too-short",
+        "legacyDetail": "legacy design_overlapping_primers raised 'Fragment too short (17 bp) for minimum binding length (18)'",
+        "reason": "failed"
+      },
+      "id": "short-fragment-rejection",
+      "inputSha256": "29faa39d1e9ba9e2def72dd4b2632be1ae42f0478e557e35f3c4c339a45da7b7",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCAACCGTTAGGCACTAGCATCGGAACCTTGAGCTACGGTACCAATTGCCGAGTCATTCAGGAACGTTACCGATACTTGCAAGGTCATTGACCGATTGCAGTCACCGGTTAGCACGATCCGTTA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCTAGCATGGATCCAGT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.overlapping-primer-design.non-acgt",
+        "legacyDetail": "legacy tm() returned the 0.0 sentinel for every candidate containing the N and designed around the ambiguity instead of failing",
+        "reason": "failed"
+      },
+      "id": "ambiguous-fragment-rejection",
+      "inputSha256": "d1eba73c4ceefea29bc30adee661a376a27c6df2a682aaeadedd33ea36505327",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCAACCGTTAGGCACTAGCATCGGAACCTTGAGCTACGGTACCAATTGCCGAGTCATTCAGGAACGTTACCGATACTTGCAAGGTCATTGACCGATTGCAGTCACCGGTTAGCACGATCCGTTA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCTAGCATGGATCCAGTAACGGTACCGATTGCAGCTGTACNGGTACTTAGGCACATCGGATCCGTTACAGGTCAC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.overlapping-primer-design.invalid-parameters",
+        "legacyDetail": "legacy OverlappingPrimerParams asserted nothing: overlap_length_target 45 outside [15, 40] was accepted and the design used it as the tail length",
+        "reason": "failed"
+      },
+      "id": "target-outside-window-rejection",
+      "inputSha256": "46b688408dfbbebb66be051f34bbc282ad9c251a6f57aba212a6fc564b9f18db",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCAACCGTTAGGCACTAGCATCGGAACCTTGAGCTACGGTACCAATTGCCGAGTCATTCAGGAACGTTACCGATACTTGCAAGGTCATTGACCGATTGCAGTCACCGGTTAGCACGATCCGTTA",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GCTAGCATGGATCCAGTAACGGTACCGATTGCAGCTGTACCGGTACTTAGGCACATCGGATCCGTTACAGGTCAC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "overlapLengthTarget": 45
+      }
+    }
+  ],
+  "description": "Gibson/In-Fusion/HiFi overlapping primer pairs for an ordered fragment set, with 5' homology arms copied from the adjacent fragments",
+  "operation": "overlapping-primer-design",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/overlapping-primer-design",
+    "notes": "Expected values execute the legacy primers.design_overlapping_primers with an OverlappingPrimerParams built from the request parameters and the matching circular_assembly keyword. Per fragment, the forward binding region is _find_binding_region(from_5p=True), the reverse binding region is the reverse complement of _find_binding_region(from_5p=False), and each published tail is what the legacy builder prepended to that binding region, so overlapLength is the published tail length. tmCelsius is the legacy tm() of the binding region (the annealing duplex, not the tailed primer), overlapTmCelsius is tm() of the 5' tail itself (0 for an empty tail, which has no duplex), and gcPercent is gc_content_pct of the published primer. Circular assemblies wrap the first forward tail from the last fragment and the last reverse tail from the first; linear assemblies leave those two tails empty. Inputs are recorded in assembly order and never reordered or reverse-complemented, so the reverse-orientation case pins that the design follows the supplied residues. The reference chains the operation, not prove it: current TypeScript is compared with this oracle over generated fragment sets by the differential recorded in the contract doc.",
+    "payloadSha256": "73936ad82f050c5cc440cafd9b4ea055e4577631f7b3e6284ba3d50e3b2acb9d",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

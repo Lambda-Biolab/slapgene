@@ -1,0 +1,319 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "ampliconLength": 300,
+        "bestEffort": false,
+        "forward": {
+          "bindingEnd": 21,
+          "bindingStart": 0,
+          "gcPercent": 52.38095238095239,
+          "sequence": "GGTAATCCAGCACAATTCGCG",
+          "tmCelsius": 58.36604752737469
+        },
+        "reverse": {
+          "bindingEnd": 300,
+          "bindingStart": 279,
+          "gcPercent": 52.38095238095239,
+          "sequence": "CTACCACATTTCATCGCGGGA",
+          "tmCelsius": 58.529600333104725
+        }
+      },
+      "id": "gc-balanced-300-bp",
+      "inputSha256": "7b80ac4e4b41f2282917fdc0b5afbda8ab186852cb24d59bdfcf6c93d30e2f54",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGTAATCCAGCACAATTCGCGTGTGCTGTTAAATCGTACGACCCGCACCCATTTACACGCCCCTTAGAACTTTGAGCTATCGGAGTCAGTCGCGCCCGTTTAGATGGAAGAGTGTTGGGGACCTGACTGCTGAACAGTCGTTTGATAGACGCTTGGTTCGTACCCCAAGGGTTGTATACTTACCGGAAAAGTGACGTTACTCGCCAGGTGTTTCTTCGCGCCGACTATCAGCTGAGGTGAAATCCGGCGATAAATAACTAAACCGCGGCGTGATAATGGTCCCGCGATGAAATGTGGTAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "ampliconLength": 300,
+        "bestEffort": false,
+        "forward": {
+          "bindingEnd": 24,
+          "bindingStart": 0,
+          "gcPercent": 41.66666666666667,
+          "sequence": "TAAAATATAATTTTGCGCGCGCGC",
+          "tmCelsius": 59.9761020178139
+        },
+        "reverse": {
+          "bindingEnd": 300,
+          "bindingStart": 279,
+          "gcPercent": 52.38095238095239,
+          "sequence": "CTACCACATTTCATCGCGGGA",
+          "tmCelsius": 58.529600333104725
+        }
+      },
+      "id": "at-rich-edge-extends-binding",
+      "inputSha256": "9171a449216d8ad6674e8f1adcebcf3729c6317d8c6845b3d94e9158a42a298f",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "TAAAATATAATTTTGCGCGCGCGCGCTGTTAAATCGTACGACCCGCACCCATTTACACGCCCCTTAGAACTTTGAGCTATCGGAGTCAGTCGCGCCCGTTTAGATGGAAGAGTGTTGGGGACCTGACTGCTGAACAGTCGTTTGATAGACGCTTGGTTCGTACCCCAAGGGTTGTATACTTACCGGAAAAGTGACGTTACTCGCCAGGTGTTTCTTCGCGCCGACTATCAGCTGAGGTGAAATCCGGCGATAAATAACTAAACCGCGGCGTGATAATGGTCCCGCGATGAAATGTGGTAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "ampliconLength": 300,
+        "bestEffort": false,
+        "forward": {
+          "bindingEnd": 23,
+          "bindingStart": 0,
+          "gcPercent": 52.17391304347826,
+          "sequence": "ATGATCAGTCACACTAGGGGGGT",
+          "tmCelsius": 60.0807288626724
+        },
+        "reverse": {
+          "bindingEnd": 300,
+          "bindingStart": 281,
+          "gcPercent": 57.89473684210527,
+          "sequence": "ATCGCCTCTCGGCAAGACA",
+          "tmCelsius": 59.84741009188667
+        }
+      },
+      "id": "gc-run-clamp-rejects-short-prefix",
+      "inputSha256": "625685412d0550f93407984745001f67219ceec8413b7e73648e7d436e7f8c15",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGATCAGTCACACTAGGGGGGTCGTAGCGACGGCGACGTGATAGTAGTTTTGGATCGCAAGGAATGTCTCAGCACGCAAGTCGGAATAATATACTCGACGTCTTCTTTTATGGTAGGCGCAAGATCGTACCGTCCGTTTTAAATACCTATATTTCCGGAGAAGTTATAGGGTACGGTGTTGTAGGAAGATAATAGGCCCGCGCTCTACAGTGAGGGATTCGGGAAAATGCGTCATTGATATCGTGGTACGGTTAAGGTACTAGCGGCGCTTGAAGAGCCATGTCTTGCCGAGAGGCGAT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "ampliconLength": 238,
+        "bestEffort": true,
+        "forward": {
+          "bindingEnd": 23,
+          "bindingStart": 0,
+          "gcPercent": 52.17391304347826,
+          "sequence": "GGGGGTCAGGATGAAAGGATACA",
+          "tmCelsius": 59.05778364027833
+        },
+        "reverse": {
+          "bindingEnd": 238,
+          "bindingStart": 208,
+          "gcPercent": 0.0,
+          "sequence": "ATTTTATAAATTTAATTAATATTATTATAT",
+          "tmCelsius": 41.76248901778757
+        }
+      },
+      "id": "at-rich-3-prime-edge-best-effort",
+      "inputSha256": "851f6dd07f3afd8ccb55d6f861de0c8098fe4be6ae04a6ff31b28888b584434a",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGGGGTCAGGATGAAAGGATACATACAACGTCCTATATCAATCAGTCCTGCTCCGTGTCCGCTGCTGGCATTTCCAACTTTCTTAGAGAAGTACACCCGTGACTAGCACTTCATCACGTCATCGTGGCCTCAACGCGCATCGTCGACGTAGCCTACCCATAAATACCTCCGTACTTAGCCATCGACCCGAACATCGGGTAAAATTTTAATATAATAATATTAATTAAATTTATAAAAT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "ampliconLength": 63,
+        "bestEffort": true,
+        "forward": {
+          "bindingEnd": 30,
+          "bindingStart": 0,
+          "gcPercent": 0.0,
+          "sequence": "ATATTTAAATATTAAATTTATAAATTATTT",
+          "tmCelsius": 42.53979427247447
+        },
+        "reverse": {
+          "bindingEnd": 63,
+          "bindingStart": 33,
+          "gcPercent": 0.0,
+          "sequence": "AATTTAATTAATTAAATTTAATTAAATTAA",
+          "tmCelsius": 43.487844550443754
+        }
+      },
+      "id": "all-at-template-best-effort",
+      "inputSha256": "cec443d2f471754961601685ad14ee7589591bd1bf5e054525d27857f4373ab5",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATATTTAAATATTAAATTTATAAATTATTTAAATTAATTTAATTAAATTTAATTAATTAAATT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expected": {
+        "ampliconLength": 18,
+        "bestEffort": true,
+        "forward": {
+          "bindingEnd": 18,
+          "bindingStart": 0,
+          "gcPercent": 50.0,
+          "sequence": "ATGCGATCGATCGATCGA",
+          "tmCelsius": 54.921215909004104
+        },
+        "reverse": {
+          "bindingEnd": 18,
+          "bindingStart": 0,
+          "gcPercent": 50.0,
+          "sequence": "TCGATCGATCGATCGCAT",
+          "tmCelsius": 54.92121590900405
+        }
+      },
+      "id": "exactly-eighteen-bases",
+      "inputSha256": "fe106d92c57f3d48e08909e9dcefa43170cf0cdf1d98cfe58b1666fc5683ba6d",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCGATCGATCGATCGA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.pcr-primer-design.template-too-short",
+        "legacyDetail": "legacy design_pcr_primers raised 'Fragment too short (17 bp) for minimum binding length (18)'",
+        "reason": "failed"
+      },
+      "id": "template-shorter-than-binding-length-rejection",
+      "inputSha256": "4acb2fc966931ddc7c122032173407e28a705e1af50280ef017d4e6e064fea30",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGATCAGTCACACTAG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.pcr-primer-design.invalid-base",
+        "legacyDetail": "legacy design_pcr_primers silently returned 'GGTAATCCAGCACAATTCGCG' + 'GGGTNCGTACGATTTAAC' after tm() fell back to 0.0 for every candidate containing the N",
+        "reason": "failed"
+      },
+      "id": "ambiguous-base-template-rejection",
+      "inputSha256": "3e12ff80a1d69b535941e5adce74564aad2578a8b2800f8caaf5c376b0fef35c",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGTAATCCAGCACAATTCGCGTGTGCTGTTAAATCGTACGNACCC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.pcr-primer-design.empty-template",
+        "legacyDetail": "legacy design_pcr_primers raised 'Fragment too short (0 bp) for minimum binding length (18)'",
+        "reason": "failed"
+      },
+      "id": "empty-template-rejection",
+      "inputSha256": "d49335fec34ecb7a29adf834f230b66cabdcc37620d43dd1c98b64381fd4407b",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.pcr-primer-design.unsupported-molecule",
+        "legacyDetail": "legacy design_pcr_primers takes a bare residue string and has no molecule field; the RNA input is rejected before any binding scan",
+        "reason": "failed"
+      },
+      "id": "rna-template-rejection",
+      "inputSha256": "6b5385652e50c8c45d853b7be3c262d7d1f76f263298ba8968267bf6fe917600",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "rna",
+          "residues": "ACGUACGUACGUACGUACGUA",
+          "strandedness": "single",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    },
+    {
+      "expectedError": {
+        "code": "science.pcr-primer-design.input-count",
+        "legacyDetail": "legacy design_pcr_primers takes exactly one template string; a second sequence input has no meaning for an edge-binding pair",
+        "reason": "failed"
+      },
+      "id": "two-template-inputs-rejection",
+      "inputSha256": "505e2942b61356364be30ed347cb4e04f5ec67a3e7d4e615e491ec36a474fd28",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGTAATCCAGCACAATTCGCGTGTGCTGTTAAATCGTACGACCCGCACCCATTTACACGCCCCTTAGAACTTTGAGCTATCGGAGTCAGTCGCGCCCGTTTAGATGGAAGAGTGTTGGGGACCTGACTGCTGAACAGTCGTTTGATAGACGCTTGGTTCGTACCCCAAGGGTTGTATACTTACCGGAAAAGTGACGTTACTCGCCAGGTGTTTCTTCGCGCCGACTATCAGCTGAGGTGAAATCCGGCGATAAATAACTAAACCGCGGCGTGATAATGGTCCCGCGATGAAATGTGGTAG",
+          "strandedness": "double",
+          "topology": "linear"
+        },
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGATCAGTCACACTAGGGGGGTCGTAGCGACGGCGACGTGATAGTAGTTTTGGATCGCAAGGAATGTCTCAGCACGCAAGTCGGAATAATATACTCGACGTCTTCTTTTATGGTAGGCGCAAGATCGTACCGTCCGTTTTAAATACCTATATTTCCGGAGAAGTTATAGGGTACGGTGTTGTAGGAAGATAATAGGCCCGCGCTCTACAGTGAGGGATTCGGGAAAATGCGTCATTGATATCGTGGTACGGTTAAGGTACTAGCGGCGCTTGAAGAGCCATGTCTTGCCGAGAGGCGAT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {}
+    }
+  ],
+  "description": "Edge-binding forward/reverse PCR primer pair whose amplicon is the template exactly",
+  "operation": "pcr-primer-design",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/pcr-primer-design",
+    "notes": "Expected pairs execute the legacy primers.design_pcr_primers: the shortest 18-30 bp 5'-prefix and 3'-suffix whose tm() is in [58, 62], gc_content_pct in [40, 60], and with no single-G/C run longer than 5 at the primer's 3' end (the reverse primer's clamp is checked on its reverse complement, its Tm and GC on the top-strand candidate). When no candidate qualifies in a direction the legacy _closest_binding scores abs(tm - 60) + 1000*clamp + 100*gc_out with a strict < keeping the shorter candidate, and bestEffort records that fallback; a template of at least 18 bp therefore always gets a pair. Published tmCelsius/gcPercent are measured on the published primer, whose Tm differs from the top-strand candidate's only in Biopython's summation order (corpus maximum 5.7e-14 degC). Below 18 bases and for non-ACGT templates the new contract rejects by name; the legacy entry point either raised Fragment-too-short or silently selected through the tm() 0.0 sentinel. No parameters: the legacy entry point fixed the OverlappingPrimerParams defaults, so custom windows are named unavailable in this slice.",
+    "payloadSha256": "ccfb06c30dc53c4f5b801891e8fb0c35cd106cb1c11269f009d02c66ae6863fc",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

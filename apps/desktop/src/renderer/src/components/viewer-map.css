@@ -1,0 +1,479 @@
+/**
+ * VF01 viewer map presentation, scoped to the two viewer-owned surfaces
+ * (`.static-map-preview` and the wizard's `.assembly-workspace`).
+ *
+ * The pinned OVE fork stays untouched: these rules only adapt what its
+ * supported presentation props already draw, using the canonical tokens.
+ */
+
+/* Annotated feature labels on the canvas are text, not data fills. The fork
+ * paints them in the annotation colour, which drops below AA for light fills
+ * on white and for dark fills in the dark theme. The
+ * map's arcs, primers and cut-site chrome keep their own colours; only the
+ * outside feature/primer label glyphs take the canvas label token, which
+ * clears AA in both themes. */
+.static-map-preview
+  .veCircularView
+  .veLabels
+  text.veCircularViewLabelText:not(.veCutsite):not(.veCutsiteLabel),
+.static-map-preview
+  .veCircularView
+  .veLabels
+  tspan.veCircularViewLabelText:not(.veCutsite):not(.veCutsiteLabel),
+.assembly-workspace
+  .veCircularView
+  .veLabels
+  text.veCircularViewLabelText:not(.veCutsite):not(.veCutsiteLabel),
+.assembly-workspace
+  .veCircularView
+  .veLabels
+  tspan.veCircularViewLabelText:not(.veCutsite):not(.veCutsiteLabel),
+.ove-surface
+  .veCircularView
+  .veLabels
+  text.veCircularViewLabelText:not(.veCutsite):not(.veCutsiteLabel),
+.ove-surface
+  .veCircularView
+  .veLabels
+  tspan.veCircularViewLabelText:not(.veCutsite):not(.veCutsiteLabel) {
+  fill: var(--og-color-ove-text) !important;
+  color: var(--og-color-ove-text) !important;
+  font-family: var(--og-font-sans);
+  font-weight: var(--og-font-weight-medium);
+}
+
+/* Linear feature/primer labels are text on the canvas too. Their inline
+ * annotation colour can fall below AA on light and dark surfaces, so the
+ * non-cut label glyphs take the canvas text token; cut-site labels keep their
+ * own semantic colour below. */
+.static-map-preview .veLinearView .veLabelText:not(.veCutsiteLabel),
+.assembly-workspace .veLinearView .veLabelText:not(.veCutsiteLabel),
+.ove-surface .veLinearView .veLabelText:not(.veCutsiteLabel) {
+  color: var(--og-color-ove-text) !important;
+  fill: var(--og-color-ove-text) !important;
+  font-family: var(--og-font-sans);
+  font-weight: var(--og-font-weight-medium);
+  /* OVE anchors each external label to the bottom of a 15 px feature row; the
+   * inherited 1.35 body line-height made the 18 px box extend above the row
+   * and clip at the row viewport top. Match the fork's feature-row height. */
+  line-height: 15px;
+  /* A selected/junction window can cross a label row; keep the glyph readable
+   * over the scientific highlight without hiding the highlight itself. */
+  text-shadow:
+    0 0 2px var(--og-color-ove-surface),
+    0 0 2px var(--og-color-ove-surface),
+    0 0 2px var(--og-color-ove-surface);
+  z-index: 11 !important;
+}
+
+/* Cut-site labels are chrome, not scientific annotation fills. The pinned
+ * fork assigns them only the pastel salmon/lightblue/lightgrey palette (2.5:1
+ * on white, 1.3:1 on dark) and gives circular labels the `veCutsite
+ * veCircularViewCutsite` annotation classes, not `veCutsiteLabel`; its inline
+ * fill on single `text.veCutsite` and grouped `tspan.veCutsite` labels wins
+ * over ordinary rules, so the shared preview surfaces restate the existing
+ * AA-safe semantic colour with !important in both themes. */
+.static-map-preview .veCircularView .veLabels text.veCutsiteLabel,
+.static-map-preview .veCircularView .veLabels tspan.veCutsiteLabel,
+.static-map-preview .veCircularView .veLabels text.veCutsite,
+.static-map-preview .veCircularView .veLabels tspan.veCutsite,
+.static-map-preview .veLinearView .veCutsiteLabel,
+.assembly-workspace .veCircularView .veLabels text.veCutsiteLabel,
+.assembly-workspace .veCircularView .veLabels tspan.veCutsiteLabel,
+.assembly-workspace .veCircularView .veLabels text.veCutsite,
+.assembly-workspace .veCircularView .veLabels tspan.veCutsite,
+.assembly-workspace .veLinearView .veCutsiteLabel,
+.ove-surface .veCircularView .veLabels text.veCutsiteLabel,
+.ove-surface .veCircularView .veLabels tspan.veCutsiteLabel,
+.ove-surface .veCircularView .veLabels text.veCutsite,
+.ove-surface .veCircularView .veLabels tspan.veCutsite,
+.ove-surface .veLinearView .veCutsiteLabel {
+  fill: var(--og-color-danger) !important;
+  color: var(--og-color-danger) !important;
+  font-style: italic;
+}
+
+.bp3-dark .static-map-preview .veCircularView .veLabels text.veCutsiteLabel,
+.bp3-dark .static-map-preview .veCircularView .veLabels tspan.veCutsiteLabel,
+.bp3-dark .static-map-preview .veCircularView .veLabels text.veCutsite,
+.bp3-dark .static-map-preview .veCircularView .veLabels tspan.veCutsite,
+.bp3-dark .static-map-preview .veLinearView .veCutsiteLabel,
+.bp3-dark .assembly-workspace .veCircularView .veLabels text.veCutsiteLabel,
+.bp3-dark .assembly-workspace .veCircularView .veLabels tspan.veCutsiteLabel,
+.bp3-dark .assembly-workspace .veCircularView .veLabels text.veCutsite,
+.bp3-dark .assembly-workspace .veCircularView .veLabels tspan.veCutsite,
+.bp3-dark .assembly-workspace .veLinearView .veCutsiteLabel,
+.bp3-dark .ove-surface .veCircularView .veLabels text.veCutsiteLabel,
+.bp3-dark .ove-surface .veCircularView .veLabels tspan.veCutsiteLabel,
+.bp3-dark .ove-surface .veCircularView .veLabels text.veCutsite,
+.bp3-dark .ove-surface .veCircularView .veLabels tspan.veCutsite,
+.bp3-dark .ove-surface .veLinearView .veCutsiteLabel {
+  fill: var(--og-color-ove-text) !important;
+  color: var(--og-color-ove-text) !important;
+}
+
+/* The fork gives the circular view an inline overflow:hidden box and places
+ * labels/leaders in the reserved band; keep them visible inside the measured
+ * canvas bounds so the fit can contain them instead of clipping at the box. */
+.static-map-preview .veCircularView,
+.assembly-workspace .veCircularView,
+.ove-surface[data-panel="map"] .veCircularView {
+  overflow: visible !important;
+}
+
+/* Fit scaling moves the drawing SVG only, never the interactive circular
+ * controls: OVE places its rotate/zoom sliders as absolute siblings of the
+ * SVG, so scaling the wrapper clipped them at compact sizes. */
+.static-map-preview__canvas--circular .circularViewSvg,
+.assembly-workspace__canvas .circularViewSvg,
+.ove-surface[data-panel="map"] .circularViewSvg {
+  transform: scale(var(--map-fit-scale, 1));
+  transform-origin: center center;
+}
+
+/* Linear maps grow to their measured content height; no inner vertical
+ * scroller in Fit. The Sequence mini-map keeps its own bounded strip rules. */
+.static-map-preview:not(.sequence-minimap__preview) .veLinearView .veRowItemWrapper,
+.assembly-workspace .veLinearView .veRowItemWrapper {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* The main linear map's row scroller otherwise clips the first ruler digit at
+ * the row left edge and the 10 px axis glyph descenders below the 15 px axis
+ * box. The fitted linear map needs no nested scroll; let the ruler paint inside
+ * the panel clipped only by the surface itself. */
+.ove-surface[data-panel="map"] .veLinearView .tg-pinch-helper {
+  overflow: visible !important;
+}
+
+/* SimpleCircularOrLinearView renders an empty controls header before the
+ * passive map view (its VisibilityOptions condition is always truthy even
+ * when no controls are requested). That 5 px margin offsets the linear view
+ * inside the bordered canvas; the static previews request no controls, so the
+ * empty header must take no space. */
+.static-map-preview .static-map-preview__canvas div:has(+ .veLinearView),
+.static-map-preview .static-map-preview__canvas div:has(+ .veCircularView),
+.assembly-workspace .assembly-workspace__canvas div:has(+ .veLinearView),
+.assembly-workspace .assembly-workspace__canvas div:has(+ .veCircularView) {
+  display: none !important;
+}
+
+.static-map-preview__canvas--circular {
+  flex: 0 0 auto;
+}
+
+/* A linear Product map may grow past the desktop grid row's fixed share; the
+ * outer DNA quadrant owns that overflow instead of the map growing an inner
+ * vertical scroller. */
+@media (min-width: 1100px) {
+  .assembly-quad__cell--dna:has(.static-map-preview--linear),
+  .assembly-quad__cell--dna:has(.assembly-workspace__canvas[data-workspace-topology="linear"]),
+  .assembly-quad__cell--dna:has(.assembly-workspace[data-display-style="horizontal"]) {
+    overflow: auto;
+  }
+
+  .product-inspector__panel--map:has(.static-map-preview--linear),
+  .product-inspector__panel--map:has(.assembly-workspace[data-display-style="horizontal"]) {
+    overflow: visible;
+  }
+}
+
+/* Accessible dense site legend: compact summary under the map, coordinates
+ * grouped by enzyme, selected state carried by text and aria-current as well
+ * as a non-colour outline. */
+.map-site-legend {
+  min-width: 0;
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-xs);
+}
+
+.map-site-legend > summary {
+  min-height: var(--og-space-9);
+  line-height: var(--og-space-9);
+  color: var(--og-color-text-muted);
+  cursor: pointer;
+}
+
+.map-site-legend__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+}
+
+.map-site-legend__group h4 {
+  margin: 0 0 2px;
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.map-site-legend__group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--og-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-site-legend__item {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-1);
+  border: 1px solid transparent;
+  border-radius: var(--og-radius-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.map-site-legend__item button {
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-1);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.map-site-legend__item--selected {
+  border-color: var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+  color: var(--og-color-text);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+/* The pinned CircularView clamps the centre name to a 72.5 px box with three
+ * lines and `word-break: break-all`. The adapter passes a readable
+ * `nameFontSizeCircularView`; long identifiers stay on one line and truncate
+ * with an ellipsis rather than breaking mid-name or shrinking to a tiny size.
+ * The full name remains the wrapper's DOM text and title tooltip, and the
+ * workspace's visually-hidden title also carries it for assistive text. */
+.static-map-preview .veCircularView .veCircularViewMiddleOfVectorText,
+.assembly-workspace .veCircularView .veCircularViewMiddleOfVectorText,
+.ove-surface .veCircularView .veCircularViewMiddleOfVectorText {
+  color: var(--og-color-ove-text);
+  font-family: var(--og-font-sans);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.static-map-preview .veCircularView .veCircularViewMiddleOfVectorText .veCircularViewTextWrapper,
+.assembly-workspace .veCircularView .veCircularViewMiddleOfVectorText .veCircularViewTextWrapper,
+.ove-surface .veCircularView .veCircularViewMiddleOfVectorText .veCircularViewTextWrapper {
+  display: block !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  -webkit-line-clamp: unset !important;
+  line-height: var(--og-line-height-tight);
+}
+
+.static-map-preview .veCircularView .veCircularViewMiddleOfVectorText > span,
+.assembly-workspace .veCircularView .veCircularViewMiddleOfVectorText > span,
+.ove-surface .veCircularView .veCircularViewMiddleOfVectorText > span {
+  color: var(--og-color-ove-axis);
+  font-weight: var(--og-font-weight-regular);
+}
+
+/* Linear maps draw their title in the same neutral canvas hierarchy instead of
+ * the fork's plain 16 px text; the compact top padding leaves the row room. */
+.static-map-preview .veLinearView .sequenceNameText,
+.assembly-workspace .veLinearView .sequenceNameText,
+.ove-surface .veLinearView .sequenceNameText {
+  padding-top: var(--og-space-4);
+  color: var(--og-color-ove-text);
+  font-family: var(--og-font-sans);
+  font-size: var(--og-font-size-md);
+  font-weight: var(--og-font-weight-semibold);
+  line-height: var(--og-line-height-tight);
+}
+
+.static-map-preview .veLinearView .sequenceNameText span:last-of-type,
+.assembly-workspace .veLinearView .sequenceNameText span:last-of-type,
+.ove-surface .veLinearView .sequenceNameText span:last-of-type {
+  color: var(--og-color-ove-axis);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-regular);
+}
+
+/* The full identity stays readable outside the ring: OVE's centre title is a
+ * fixed 72.5 px foreignObject and truncates long names, so the header wraps
+ * rather than ellipsising the only full-name presentation. */
+.static-map-preview .static-map-preview__name {
+  min-width: 0;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Linear maps render each feature twice: once in the arrow and once in the
+ * full external label row. Keep the single external identity wherever a map
+ * preview, workspace or main viewer draws LinearView; the Sequence rows keep
+ * their own in-feature text. */
+.static-map-preview .veLinearView .veRowViewFeaturesContainer text.veLabelText,
+.assembly-workspace .veLinearView .veRowViewFeaturesContainer text.veLabelText,
+.ove-surface[data-panel="map"] .veLinearView .veRowViewFeaturesContainer text.veLabelText {
+  display: none !important;
+}
+
+/* Leader lines are meaningful non-text indicators: the fork paints them at
+ * 0.1 opacity, which drops below 3:1. Restore the axis token at full opacity
+ * in both themes, for circular SVG polylines and linear label-line divs. */
+.static-map-preview .veLabelLine,
+.assembly-workspace .veLabelLine,
+.ove-surface .veLabelLine {
+  stroke: var(--og-color-ove-axis) !important;
+  background: var(--og-color-ove-axis) !important;
+  opacity: 1 !important;
+}
+
+/* Annotation fills are scientific data and keep their exact hue. Data fills
+ * that fall below the 3:1 non-text threshold on a theme surface still need a
+ * readable boundary, so the outline (not the fill) takes the contrast text
+ * token in both themes. */
+.static-map-preview .veFeature path,
+.static-map-preview .vePrimer path,
+.static-map-preview .vePart path,
+.static-map-preview .veRowViewFeature path,
+.static-map-preview .veRowViewPrimer path,
+.static-map-preview .veRowViewPart path,
+.assembly-workspace .veFeature path,
+.assembly-workspace .vePrimer path,
+.assembly-workspace .vePart path,
+.assembly-workspace .veRowViewFeature path,
+.assembly-workspace .veRowViewPrimer path,
+.assembly-workspace .veRowViewPart path,
+.ove-surface .veFeature path,
+.ove-surface .vePrimer path,
+.ove-surface .vePart path,
+.ove-surface .veRowViewFeature path,
+.ove-surface .veRowViewPrimer path,
+.ove-surface .veRowViewPart path {
+  stroke: var(--og-color-ove-text) !important;
+  stroke-width: 1 !important;
+  paint-order: stroke fill;
+}
+
+/* Rulers and their digits carry the axis token in both themes. */
+.static-map-preview .veRowViewAxis text,
+.static-map-preview .veRowViewAxis .veAxisTick,
+.assembly-workspace .veRowViewAxis text,
+.assembly-workspace .veRowViewAxis .veAxisTick,
+.ove-surface .veRowViewAxis text,
+.ove-surface .veRowViewAxis .veAxisTick,
+.static-map-preview .veCircularViewAxisNumber text,
+.static-map-preview .veCircularViewAxisNumber rect,
+.assembly-workspace .veCircularViewAxisNumber text,
+.assembly-workspace .veCircularViewAxisNumber rect,
+.ove-surface .veCircularViewAxisNumber text,
+.ove-surface .veCircularViewAxisNumber rect {
+  fill: var(--og-color-ove-axis) !important;
+  color: var(--og-color-ove-axis) !important;
+  font-weight: var(--og-font-weight-medium);
+}
+
+/* Circular ruler digits are painted after selection/marker layers but can
+ * sit over a warning-coloured junction window or caret; a surface casing
+ * keeps the digit legible over any underlying scientific indicator without
+ * hiding the indicator. */
+.static-map-preview .veCircularViewAxisNumber text,
+.assembly-workspace .veCircularViewAxisNumber text,
+.ove-surface .veCircularViewAxisNumber text {
+  paint-order: stroke fill;
+  stroke: var(--og-color-ove-surface) !important;
+  stroke-width: 3px !important;
+  stroke-linejoin: round;
+}
+
+/* Linear map rulers sit above the selection/highlight channel and carry the
+ * same surface casing as the circular ruler so a junction window never
+ * obscures a digit. */
+.static-map-preview .veLinearView .veRowViewAxis,
+.assembly-workspace .veLinearView .veRowViewAxis,
+.ove-surface[data-panel="map"] .veLinearView .veRowViewAxis {
+  position: relative;
+  z-index: 11;
+}
+
+.static-map-preview .veLinearView .veRowViewAxis text,
+.assembly-workspace .veLinearView .veRowViewAxis text,
+.ove-surface[data-panel="map"] .veLinearView .veRowViewAxis text {
+  paint-order: stroke fill;
+  stroke: var(--og-color-ove-surface) !important;
+  stroke-width: 3px !important;
+  stroke-linejoin: round;
+}
+
+/* OVE's linear axis never clamps its first number into the row, so the
+ * origin digit paints 1.4 px past the left scroller edge. Keep the scroller
+ * intact (required for zoom/pan view continuity) and nudge only that first
+ * label back inside. */
+.ove-surface[data-panel="map"] .veLinearView .veRowViewAxis text:first-of-type {
+  transform: translateX(2px);
+}
+
+/* Circular ruler labels with the same origin collision are hidden by the
+ * adapter's presentation-only declutter pass. */
+[data-og-axis-overlap-hidden="true"] {
+  visibility: hidden !important;
+}
+
+/* Marker carets stay visible on the canvas without masking ruler digits:
+ * use the caret token, keep a surface outline, lift the polygon handle clear
+ * of the ruler number and drop the light-theme black handle mask. */
+.static-map-preview .veCaret,
+.assembly-workspace .veCaret,
+.ove-surface .veCaret {
+  stroke: var(--og-color-ove-caret);
+}
+
+.static-map-preview .veRowViewCaret,
+.assembly-workspace .veRowViewCaret,
+.ove-surface .veRowViewCaret {
+  background: var(--og-color-ove-caret) !important;
+}
+
+.static-map-preview .vePolygonCaretHandle,
+.assembly-workspace .vePolygonCaretHandle,
+.ove-surface .vePolygonCaretHandle {
+  fill: var(--og-color-ove-caret) !important;
+  stroke: var(--og-color-ove-surface) !important;
+  stroke-width: 1 !important;
+  paint-order: stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(3px) scale(0.7);
+}
+
+/* Linear point markers previously drew a full-height selection band and
+ * caret across every label row. Keep the junction visible as a short tick
+ * beneath later-painted labels and ruler instead of obscuring them, while the
+ * callout badge and leader carry the identity. */
+.static-map-preview .veLinearView .veRowViewSelectionLayer.og-map-overlay-marker,
+.assembly-workspace .veLinearView .veRowViewSelectionLayer.og-map-overlay-marker,
+.ove-surface[data-panel="map"] .veLinearView .veRowViewSelectionLayer.og-map-overlay-marker {
+  top: 0 !important;
+  height: 10px !important;
+  opacity: 1 !important;
+  z-index: auto !important;
+}
+
+.static-map-preview .veLinearView .veRowViewCaret.og-map-overlay-marker,
+.assembly-workspace .veLinearView .veRowViewCaret.og-map-overlay-marker,
+.ove-surface[data-panel="map"] .veLinearView .veRowViewCaret.og-map-overlay-marker {
+  top: 0 !important;
+  height: 10px !important;
+  z-index: auto !important;
+}
+
+/* Main-viewer selected/highlight segments use the same >=3:1 rendered fill:
+ * the selection channel otherwise paints them at 0.3 and the light selection
+ * token only clears 3:1 at full strength. */
+.ove-surface[data-panel="map"] .veSelectionLayer path.selectionLayer,
+.ove-surface[data-panel="map"] .veRowViewSelectionLayer {
+  opacity: 1 !important;
+}

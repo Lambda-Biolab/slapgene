@@ -1,0 +1,817 @@
+/* GX7: the lower-left preparation panel. Text facts only, so the source map
+ * in the primary workspace stays the one molecular renderer in the step. */
+.assembly-prep-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.assembly-quad .primer-row--empty {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  align-items: center;
+  min-height: 36px;
+  gap: var(--og-space-1);
+}
+
+.assembly-prep-panel p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* CU11: a closed native select sizes to its longest option, so a long-named
+ * open document (the restriction digest product stays open beside short Gibson
+ * sources) made the source picker 385 px wide and stretched the Vector and
+ * Fragment config fieldsets past their 338/360 px column. Let the fieldset,
+ * the field and the source select shrink to the column; the option list, its
+ * order and the selected value are unchanged, and the source actions stay in
+ * the cell. */
+.assembly-quad__cell--config fieldset,
+.assembly-quad__cell--config .modal__field,
+.assembly-quad__cell--config .modal__field select {
+  min-width: 0;
+  min-inline-size: 0;
+}
+
+.assembly-quad__cell--config select[data-testid="assembly-vector-source"],
+.assembly-quad__cell--config select[data-testid^="assembly-row-source-"] {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* CU11: the compact config field padding leaves the range inputs 23.4 px tall,
+ * just below axe's 24 px pointer-target floor (serious target-size on
+ * `assembly-row-range-0-from`). The canonical 24 px token keeps the box at the
+ * floor inclusive of padding and border; the field row's 2 px gap and the
+ * layout are unchanged. */
+.assembly-quad__cell--config .assembly-range-editor input {
+  min-height: var(--og-space-9);
+}
+
+/* CU11: the typed endpoints are two short numbers, but the 180 px field basis
+ * stacked them on their own full-width rows inside the ~330 px config column.
+ * The always-open range block then pushed Name, Orientation and the row
+ * actions below the inspector's fold. A 7.5 rem basis lets the endpoints share
+ * one row at every dialog width; the inputs keep their 24 px target height and
+ * the Apply/Cancel row is unchanged. */
+.assembly-quad__cell--config .assembly-range-editor > .modal__field {
+  flex-basis: 7.5rem;
+}
+
+/* CU11: the row's Name and Orientation are two short fields that the 180 px
+ * default basis stacked one above the other, adding their full label rows to
+ * the inspector. A narrower basis keeps them on one row inside the ~330 px
+ * config column and in the wider compact column, so the row actions sit
+ * closer to the source and range decisions above. Both controls keep their
+ * label, value and full editing behaviour. */
+.assembly-quad__cell--config .assembly-config__section[data-hierarchy="options"] > .modal__field {
+  flex-basis: 8rem;
+}
+
+/* CU11: at 1280x800 the Fragment row's config cell is 384 px tall, and the
+ * Region picker, two typed range endpoints and their Apply/Cancel row stacked
+ * into three lines (118 px). That pushed Name, Orientation and every row
+ * action below the cell's fold; the nested config scrollbar hid the Move,
+ * Reverse and Remove controls. The Fragment range editor carries the Region
+ * picker as its leading field, so one three-column row holds Region, Range
+ * from and Range to and the existing action row spans beneath them. Every
+ * control, label and test id stays; only the wrapping changes. Scoped to the
+ * Fragment row (`.assembly-fragment`), so the Vector step's single range
+ * editor keeps its layout. */
+.assembly-quad__cell--config
+  .assembly-fragment
+  .assembly-config__section[data-hierarchy="range"]
+  .assembly-range-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--og-space-2) var(--og-space-3);
+  width: 100%;
+  min-width: 0;
+}
+
+.assembly-quad__cell--config
+  .assembly-fragment
+  .assembly-config__section[data-hierarchy="range"]
+  .assembly-range-editor
+  > .modal__field {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.assembly-quad__cell--config
+  .assembly-fragment
+  .assembly-config__section[data-hierarchy="range"]
+  .assembly-range-editor
+  > .assembly-range-editor__actions,
+.assembly-quad__cell--config
+  .assembly-fragment
+  .assembly-config__section[data-hierarchy="range"]
+  .assembly-range-editor
+  > .assembly-range-editor__error {
+  grid-column: 1 / -1;
+}
+
+.assembly-quad__cell--config
+  .assembly-fragment
+  .assembly-config__section[data-hierarchy="range"]
+  .assembly-range-editor
+  > .assembly-range-editor__error {
+  flex: 0 0 auto;
+}
+
+/* Tighten the Fragment row's own vertical rhythm (2 px tokens) so the whole
+ * active editor fits the 1280x800 config cell without hiding controls. The
+ * dashed section separators stay; no target, label or field changes size. */
+.assembly-quad__cell--config .assembly-fragment {
+  padding-block: var(--og-space-1);
+  row-gap: var(--og-space-1);
+}
+
+.assembly-quad__cell--config
+  .assembly-fragment
+  .assembly-config__section[data-hierarchy="options"] {
+  row-gap: var(--og-space-1);
+}
+
+.assembly-quad__cell--config
+  .assembly-fragment
+  .assembly-config__section
+  + .assembly-config__section {
+  padding-top: var(--og-space-1);
+}
+
+/* The row actions wrap into two lines inside the narrow config column. Keep
+ * their two lines but tighten the 8 px row gap between them (the .modal__row
+ * default) so Move/Reverse/Remove stay wholly inside the 1280x800 cell. */
+.assembly-quad__cell--config
+  .assembly-fragment
+  .assembly-config__section[data-hierarchy="options"]
+  .modal__row {
+  row-gap: var(--og-space-1);
+}
+
+/* CU11 state closure: the Vector first view keeps its key controls inside the
+ * 1280x800 configuration cell. Only Vector-scoped selectors live here; shared
+ * shell geometry and primitive markup stay unchanged. Secondary source,
+ * preparation and explanation facts move behind native disclosures, while the
+ * source selector, method, applicable cut/site/range summary, orientation and
+ * closing intent remain immediately visible and keyboard-operable. */
+.assembly-quad__cell--config .assembly-wizard__group.assembly-vector-config {
+  padding: var(--og-space-1) var(--og-space-2);
+  gap: 0 var(--og-space-2);
+}
+
+.assembly-vector-config .assembly-config__section {
+  gap: var(--og-space-1) var(--og-space-2);
+}
+
+.assembly-vector-config .assembly-config__section + .assembly-config__section {
+  padding-top: var(--og-space-1);
+}
+
+.assembly-vector-config .assembly-vector-source-select {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.assembly-vector-config .assembly-vector-source-select .modal__field {
+  flex: 0 1 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-vector-config .assembly-vector-source-select .modal__field > span {
+  flex: 0 0 auto;
+}
+
+.assembly-vector-config .assembly-vector-source-select select {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.assembly-vector-config .assembly-source-ports {
+  flex: 1 1 100%;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-vector-config .assembly-source-ports .link-button {
+  flex: 0 0 auto;
+  min-height: var(--og-space-9);
+  padding: var(--og-space-1) var(--og-space-2);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-vector-config .assembly-vector-disclosure {
+  flex: 1 1 100%;
+  min-width: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-vector-config .assembly-vector-disclosure > summary {
+  display: list-item;
+  min-height: var(--og-space-9);
+  line-height: var(--og-space-9);
+  cursor: pointer;
+}
+
+.assembly-vector-config .assembly-vector-disclosure > summary:focus-visible {
+  outline: var(--og-focus-width) var(--og-focus-style) var(--og-focus-color);
+  outline-offset: 0;
+}
+
+.assembly-vector-config .assembly-vector-disclosure[open] > summary {
+  margin-bottom: var(--og-space-1);
+}
+
+.assembly-vector-config .assembly-vector-disclosure .modal__hint {
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-vector-config .assembly-source-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  margin: 0;
+}
+
+.assembly-vector-config .assembly-source-inspector__row {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, max-content) minmax(0, 1fr);
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-vector-config .assembly-source-inspector__row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.assembly-vector-config .assembly-wizard__choice[data-testid="assembly-gibson-linearization"] {
+  padding-top: 0;
+  gap: var(--og-space-1) var(--og-space-2);
+}
+
+/* VF03: the preparation choices stack as one compact vertical radio list,
+ * matching the reference configuration panel; each row keeps its 24 px target. */
+.assembly-vector-config .assembly-vector-method__choices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.assembly-vector-config .assembly-vector-method__choices .assembly-toggle {
+  min-height: var(--og-space-9);
+}
+
+/* Keep the vertical radio list and the rest of the first-view Vector controls
+ * inside the 1280x800 config cell without a nested scrollbar. */
+.assembly-vector-config .assembly-config__section {
+  gap: var(--og-space-1) var(--og-space-2);
+}
+
+.assembly-vector-config .assembly-config__section + .assembly-config__section {
+  padding-top: var(--og-space-1);
+}
+
+.assembly-vector-config .assembly-vector-method__choices .assembly-toggle {
+  align-items: center;
+  gap: var(--og-space-1);
+  min-width: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-vector-config .assembly-vector-method__choices .assembly-toggle span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.assembly-vector-config .assembly-fragment[data-testid="assembly-gibson-cuts"] {
+  padding: 0;
+  border: 0;
+  gap: var(--og-space-1);
+}
+
+.assembly-vector-config .assembly-vector-cuts__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--og-space-1) var(--og-space-2);
+  width: 100%;
+  min-width: 0;
+}
+
+.assembly-vector-config .assembly-vector-cuts__grid .modal__field {
+  flex: initial;
+  min-width: 0;
+}
+
+.assembly-vector-config .assembly-vector-cuts__grid select {
+  width: 100%;
+  min-width: 0;
+}
+
+.assembly-vector-config .assembly-fragment[data-testid="assembly-gibson-vector-pcr"] {
+  padding: 0;
+  border: 0;
+  gap: 0;
+}
+
+.assembly-vector-config .assembly-fragment[data-testid="assembly-gibson-vector-pcr"] .modal__row {
+  row-gap: var(--og-space-1);
+}
+
+.assembly-vector-config [data-testid="assembly-gibson-vector-design"] {
+  min-height: var(--og-space-9);
+  padding: var(--og-space-1) var(--og-space-2);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-vector-config .assembly-topology--compact {
+  flex: 1 1 100%;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.assembly-vector-config .assembly-topology--compact > legend {
+  margin-bottom: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-vector-config .assembly-topology--compact .assembly-topology__options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--og-space-2);
+}
+
+.assembly-vector-config .assembly-topology--compact .assembly-topology__option {
+  min-width: 0;
+  padding: var(--og-space-1) var(--og-space-2);
+  column-gap: var(--og-space-1);
+}
+
+.assembly-vector-config .assembly-topology--compact .assembly-topology__label {
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+/* Keep the native radio hit area at 24px while painting a smaller ring. */
+.assembly-quad__cell--config .assembly-topology--compact .assembly-topology__option,
+.assembly-quad__cell--config .assembly-toggle {
+  min-height: var(--og-space-9);
+}
+
+@media (forced-colors: none) {
+  .assembly-quad__cell--config
+    :is(.assembly-topology__option, .assembly-toggle)
+    input[type="radio"] {
+    appearance: none;
+    width: var(--og-space-9);
+    height: var(--og-space-9);
+    color: var(--og-color-text-muted);
+    background: radial-gradient(
+      circle,
+      var(--radio-dot, transparent) 4px,
+      transparent 5px 6px,
+      currentColor 6px 7px,
+      transparent 8px
+    );
+  }
+
+  .assembly-quad__cell--config
+    :is(.assembly-topology__option, .assembly-toggle)
+    input[type="radio"]:checked {
+    color: var(--og-color-accent);
+    --radio-dot: currentColor;
+  }
+}
+
+.assembly-vector-config .assembly-vector-orientation {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.assembly-vector-config .assembly-vector-orientation .orientation-buttons {
+  gap: var(--og-space-1);
+}
+
+/* CU11 Fragment state closure: the active Fragment editor keeps its primary
+ * source, preparation, range, orientation and row actions in the first
+ * configuration view. Every selector here is scoped to the Fragment config
+ * cell, so Vector/Product cells and shared primitives are untouched. */
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment-source
+  .modal__field {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-width: 0;
+  width: 100%;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment-source
+  .modal__field
+  > span {
+  flex: 0 0 auto;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment-source
+  select {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"] .assembly-fragment-mode {
+  flex-direction: column;
+  padding-top: 0;
+  gap: 2px;
+  align-items: flex-start;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment-mode
+  .assembly-toggle {
+  gap: var(--og-space-1);
+  min-height: var(--og-space-9);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-config__section[data-hierarchy="options"]
+  > .assembly-orientation-field {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+.assembly-orientation-field {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-range-editor__actions {
+  min-height: var(--og-space-9);
+  gap: var(--og-space-2);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-range-editor__actions
+  .modal__hint {
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment-disclosure {
+  flex: 1 1 100%;
+  min-width: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment-disclosure
+  > summary {
+  display: list-item;
+  min-height: var(--og-space-9);
+  line-height: var(--og-space-9);
+  cursor: pointer;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment-disclosure
+  > summary:focus-visible {
+  outline: var(--og-focus-width) var(--og-focus-style) var(--og-focus-color);
+  outline-offset: 0;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment-disclosure[open]
+  > summary {
+  margin-bottom: var(--og-space-1);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment-disclosure
+  .modal__hint {
+  margin: 0;
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-config__section[data-hierarchy="options"]
+  > .modal__field {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-config__section[data-hierarchy="options"]
+  > .modal__field
+  > span {
+  flex: 0 0 auto;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-config__section[data-hierarchy="options"]
+  > .modal__field
+  input,
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-config__section[data-hierarchy="options"]
+  > .modal__field
+  select {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-config__section[data-hierarchy="options"]
+  .modal__row {
+  flex-wrap: nowrap;
+  gap: var(--og-space-1) var(--og-space-2);
+  row-gap: var(--og-space-1);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-config__section[data-hierarchy="options"]
+  .modal__row
+  .link-button {
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-1);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+  white-space: nowrap;
+}
+
+/* The compact closing-junction intent keeps its radios and visible summary,
+ * with the same compact typography the Vector step uses. */
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-topology--compact {
+  flex: 1 1 100%;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-topology--compact
+  > legend {
+  margin-bottom: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-topology--compact
+  .assembly-topology__options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--og-space-2);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-topology--compact
+  .assembly-topology__option {
+  min-width: 0;
+  padding: var(--og-space-1) var(--og-space-2);
+  column-gap: var(--og-space-1);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-topology--compact
+  .assembly-topology__label {
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-topology--compact
+  .assembly-topology__summary {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+/* Keep the secondary source controls compact below the primary editor. */
+.assembly-modal--reference :is(.assembly-insert__source, .assembly-secondary) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  background: none;
+  border: none;
+}
+
+.assembly-modal--reference .assembly-row-count-tools,
+.assembly-modal--reference
+  :is(.assembly-insert__source, .assembly-secondary)
+  .assembly-source-ports,
+.assembly-modal--reference
+  :is(.assembly-insert__source, .assembly-secondary)
+  .assembly-paste-disclosure[open] {
+  grid-column: 1 / -1;
+}
+
+.assembly-modal--reference .assembly-secondary .link-button {
+  min-height: var(--og-space-9);
+  font-size: var(--og-font-size-sm);
+  padding-block: 0;
+}
+
+.assembly-paste-disclosure > summary {
+  display: list-item;
+  color: var(--og-color-accent);
+  font-size: var(--og-font-size-sm);
+  line-height: var(--og-space-9);
+  cursor: pointer;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"] .assembly-insert,
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"] .assembly-secondary {
+  gap: var(--og-space-1);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"] .assembly-insert__source,
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"] .assembly-secondary {
+  gap: var(--og-space-1);
+  padding: var(--og-space-1) var(--og-space-2);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-source-ports
+  .modal__hint {
+  flex: 1 1 180px;
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-source-ports
+  .link-button {
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-1);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment
+  textarea {
+  min-width: 0;
+}
+
+/* CU11 Fragment state closure: every interactive row control keeps the 24 px
+ * pointer-target floor, including the compact action row, range actions and
+ * ordered list rows. */
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-range-editor__actions
+  .link-button {
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-1);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-fragment-list__row {
+  min-height: var(--og-space-9);
+  align-items: center;
+}
+
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"] .assembly-fragment input,
+.assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment
+  select {
+  min-height: var(--og-space-9);
+}
+
+/* VF03: the lower-left schematic keeps one visible workspace. Preparation
+ * facts and the prepared preview sit behind their own native disclosure, and
+ * validation prose is collapsed while warnings and readiness stay visible. */
+.assembly-prepared-preview {
+  flex: 1 1 100%;
+  min-width: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-prepared-preview > summary,
+.assembly-quad .gibson-readiness__diagnostic > summary {
+  display: list-item;
+  min-height: var(--og-space-9);
+  line-height: var(--og-space-9);
+  cursor: pointer;
+}
+
+.assembly-prepared-preview > summary:focus-visible,
+.assembly-quad .gibson-readiness__diagnostic > summary:focus-visible {
+  outline: var(--og-focus-width) var(--og-focus-style) var(--og-focus-color);
+  outline-offset: 0;
+}
+
+.assembly-prepared-preview[open] > summary,
+.assembly-quad .gibson-readiness__diagnostic[open] > summary {
+  margin-bottom: var(--og-space-1);
+}
+
+.assembly-prepared-preview > *:not(summary) {
+  min-width: 0;
+}
+
+/* Reference fragment editor: keep the active row compact so the source,
+ * method, range, orientation and actions fit the first desktop view. The
+ * legend and topology explanation remain readable to assistive technology;
+ * the four row actions use icons with the same accessible names. */
+.assembly-modal--reference .assembly-fragment > legend,
+.assembly-modal--reference .assembly-topology--compact .assembly-topology__summary {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.assembly-modal--reference
+  .assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment
+  .assembly-config__section[data-hierarchy="options"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  column-gap: var(--og-space-2);
+  row-gap: var(--og-space-1);
+}
+
+.assembly-modal--reference
+  .assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment
+  .assembly-config__section[data-hierarchy="options"]
+  > :is(.modal__field, .assembly-orientation-field) {
+  grid-row: 1;
+}
+
+.assembly-modal--reference
+  .assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment
+  .assembly-config__section[data-hierarchy="options"]
+  > .assembly-orientation-field {
+  grid-column: 2;
+  flex: none;
+}
+
+.assembly-modal--reference
+  .assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment
+  .assembly-config__section[data-hierarchy="options"]
+  > .modal__row {
+  grid-row: 1;
+  grid-column: 3;
+  flex-wrap: nowrap;
+  gap: var(--og-space-1);
+}
+
+.assembly-modal--reference
+  .assembly-quad__cell--config[data-testid="assembly-quad-fragments-config"]
+  .assembly-fragment
+  .assembly-config__section[data-hierarchy="options"]
+  > :not(.modal__field, .assembly-orientation-field, .modal__row) {
+  grid-column: 1 / -1;
+}
+
+.assembly-modal--reference .assembly-row-action {
+  display: inline-flex;
+  width: var(--og-space-9);
+  height: var(--og-space-9);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--og-color-text-muted);
+}
+
+.assembly-modal--reference .assembly-row-action:hover:not(:disabled) {
+  color: var(--og-color-accent);
+}
+
+.assembly-modal .assembly-quad__cell .assembly-row-action {
+  flex: 0 0 var(--og-space-9);
+  width: var(--og-space-9);
+  min-width: var(--og-space-9);
+  padding: 0;
+}

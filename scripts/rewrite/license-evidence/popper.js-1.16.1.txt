@@ -1,0 +1,33 @@
+popper.js@1.16.1 is distributed under MIT.
+
+Basis: Exact release tag v1.16.1 contains LICENSE.md with Copyright © 2016 Federico Zivolo and contributors; packages/popper/package.json declares MIT at 1.16.1.
+Evidence sources:
+- LICENSE.md at v1.16.1 (primary license text): https://raw.githubusercontent.com/FezVrasta/popper.js/696f521e3e515cab2aec6850e2386800099bb7b2/LICENSE.md (sha256 2961310ed05cd9373a08b8191c071425a7fede0ca5d807ca38fa5f5f61c5b834)
+- packages/popper/package.json at v1.16.1 (MIT, version 1.16.1): https://raw.githubusercontent.com/FezVrasta/popper.js/696f521e3e515cab2aec6850e2386800099bb7b2/packages/popper/package.json (sha256 cf597ddbffbcb2368022a4f30b71de98ef3b1e1e11fcf3df028976775e6eab62)
+Required notice location: THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt).
+
+The MIT License (MIT)
+=====================
+
+Copyright © 2016 Federico Zivolo and contributors
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the “Software”), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.

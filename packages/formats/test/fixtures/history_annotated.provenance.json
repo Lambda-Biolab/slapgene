@@ -1,0 +1,62 @@
+{
+  "fixture": "history_annotated.dna",
+  "sha256": "987f15021b1c6a25f82e2be25d754dfb01239b1e84420c52b889c0d65d5a4783",
+  "byteLength": 1732,
+  "authored": true,
+  "generator": "packages/formats/test/fixtures/generate-history-fixture.py",
+  "encoding": "stdlib lzma preset 6 + xml.etree.ElementTree + struct",
+  "dialect": "legacy single-packet 0x0B XZ/XML; not native SnapGene History",
+  "sequence": {
+    "name": "HistoryFixture",
+    "residues": "ATGCGTACGTTAGC",
+    "topology": "linear"
+  },
+  "nodes": [
+    {
+      "uuid": "history-node-1",
+      "label": "Initial construct",
+      "residues": "ATGCGT",
+      "author": "Ada Lovelace",
+      "parent": null,
+      "timestamp": "2026-01-02T03:04:05.123Z",
+      "cloningParams": null
+    },
+    {
+      "uuid": "history-node-2",
+      "label": "Insert AC",
+      "residues": "ATGCGTAC",
+      "author": "Ada Lovelace",
+      "parent": "history-node-1",
+      "timestamp": "2026-01-02T03:05:06.250Z",
+      "cloningParams": null
+    },
+    {
+      "uuid": "history-node-3",
+      "label": "Add adapters",
+      "residues": "ATGCGTACGTTAGC",
+      "author": "Grace Hopper",
+      "parent": "history-node-2",
+      "timestamp": "2026-01-02T03:06:07.375Z",
+      "cloningParams": {
+        "strategy": "gibson",
+        "label": "Gibson Assembly",
+        "fragment_names": [
+          "backbone",
+          "insert"
+        ],
+        "overlap": 20,
+        "enzyme": null,
+        "product_topology": "linear"
+      }
+    },
+    {
+      "uuid": "history-node-4",
+      "label": "Alternative branch",
+      "residues": "ATGCGTGG",
+      "author": "Ada Lovelace",
+      "parent": "history-node-2",
+      "timestamp": "2026-01-02T03:07:08.500Z",
+      "cloningParams": null
+    }
+  ]
+}

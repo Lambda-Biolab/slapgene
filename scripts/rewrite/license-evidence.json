@@ -1,0 +1,756 @@
+{
+  "schemaVersion": 2,
+  "noticeLocation": {
+    "source": "THIRD-PARTY-LICENSE-TEXTS.txt",
+    "packaged": "resources/licences/third-party-license-texts.txt"
+  },
+  "fallbackPackages": [
+    {
+      "ref": "@dmsnell/diff-match-patch@1.1.0",
+      "license": "Apache-2.0",
+      "textFile": "scripts/rewrite/license-evidence/dmsnell-diff-match-patch-1.1.0.txt",
+      "textSha256": "2ad76897d63c6e86b3d6ed7aef7a33db0f33e0d72de0613bb196227550e5e722",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/@dmsnell/diff-match-patch/-/diff-match-patch-1.1.0.tgz",
+        "integrity": "sha512-yejLPmM5pjsGvxS9gXablUSbInW7H976c/FJ4iQxWIm7/38xBySRemTPDe34lhg1gVLbJntX0+sH0jYfU+PN9A=="
+      },
+      "upstream": {
+        "repository": "https://github.com/dmsnell/diff-match-patch",
+        "revision": "c03ac60c9bb1f9d21e0622028406678593b4b074",
+        "revisionKind": "commit (npm gitHead for 1.1.0)",
+        "sources": [
+          {
+            "path": "dmsnell-LICENSE",
+            "role": "LICENSE (primary license text)",
+            "url": "https://raw.githubusercontent.com/dmsnell/diff-match-patch/c03ac60c9bb1f9d21e0622028406678593b4b074/LICENSE",
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          },
+          {
+            "path": "dmsnell-index.js",
+            "role": "javascript/index.js (copyright header)",
+            "url": "https://raw.githubusercontent.com/dmsnell/diff-match-patch/c03ac60c9bb1f9d21e0622028406678593b4b074/javascript/index.js",
+            "sha256": "d6ebeb708865e67a87faef8a8fa2925aad0ba8d8a7b2ca536877cd096e881992"
+          },
+          {
+            "path": "dmsnell-AUTHORS.md",
+            "role": "AUTHORS.md (contributors)",
+            "url": "https://raw.githubusercontent.com/dmsnell/diff-match-patch/c03ac60c9bb1f9d21e0622028406678593b4b074/AUTHORS.md",
+            "sha256": "d81f9a91e6a44e8fa57e63757c4f844824284af487fbb213b971b6adc07ecc2b"
+          }
+        ]
+      },
+      "basis": "Exact-version upstream LICENSE at the published npm gitHead is the Apache License, Version 2.0; javascript/index.js carries the copyright and Apache header. No NOTICE file exists in the 1.1.0 tree.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "@icons/material@0.2.4",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/icons-material-0.2.4.txt",
+      "textSha256": "6d9db034b7b3b9507bce677df09e3571a531f67f366530243b03619e576ca4e5",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/@icons/material/-/material-0.2.4.tgz",
+        "integrity": "sha512-QPcGmICAPbGLGb6F/yNf/KzKqvFx8z5qx3D1yFqVAjoFmXK35EgyW+cJ57Te3CNsmzblwtzakLGFqHPqrfb4Tw=="
+      },
+      "upstream": {
+        "repository": "https://github.com/at-icons/material",
+        "revision": "47a3170f27d1c1061e69b1b68f7dfd8d4d7845f3 (v0.2.4); eb0ee2393f200b544900d7360741ef760a6db48c (repository master LICENSE)",
+        "revisionKind": "tag v0.2.4 for package; master commit for repository LICENSE",
+        "sources": [
+          {
+            "path": "icons-package.json",
+            "role": "package.json at v0.2.4 commit (MIT and author metadata)",
+            "url": "https://raw.githubusercontent.com/at-icons/material/47a3170f27d1c1061e69b1b68f7dfd8d4d7845f3/package.json",
+            "sha256": "4468c8912e221c71f135cc60cddbb2f6a1f54fac7a49d79f763707888b8e46bd"
+          },
+          {
+            "path": "icons-LICENSE",
+            "role": "repository master LICENSE (MIT text and copyright)",
+            "url": "https://raw.githubusercontent.com/at-icons/material/eb0ee2393f200b544900d7360741ef760a6db48c/LICENSE",
+            "sha256": "0ddbd95fe0a3dcb47ae472fff558e7594f9344fbc39ede793c8ee71b11887e56"
+          }
+        ]
+      },
+      "basis": "The v0.2.4 tree has no LICENSE file; its package.json declares MIT and author case <case@casesandberg.com>. The repository master commit eb0ee239 adds the MIT LICENSE with Copyright (c) 2020 Case Sandberg, matching the exact-version package metadata; the notice reproduces that repository LICENSE.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "@nodable/entities@3.1.0",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/nodable-entities-3.1.0.txt",
+      "textSha256": "881877e094ba81c0dc90ceb6ea79775b57d1bfb91dfb099a8b5c9bde892d8e39",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/@nodable/entities/-/entities-3.1.0.tgz",
+        "integrity": "sha512-LsS/DjHr+uDM647Gru/cA8+J3a3HfhttwCKLyuoyN7yXTFCxKBtSgMQBvrW9yNPa2/zDRUNuGPaH5QUFoa4arQ=="
+      },
+      "upstream": {
+        "repository": "https://github.com/nodable/val-parsers",
+        "revision": "b89ecb0d419969e2989b74c5304bc9b66931727e (tag v3.1.0)",
+        "revisionKind": "tag v3.1.0",
+        "sources": [
+          {
+            "path": "nodable-LICENSE",
+            "role": "LICENSE at tag v3.1.0",
+            "url": "https://raw.githubusercontent.com/nodable/val-parsers/b89ecb0d419969e2989b74c5304bc9b66931727e/LICENSE",
+            "sha256": "750cb3fb6362804957ef52caaf9b5c824015be44d494637330d7cd8834d31d40"
+          },
+          {
+            "path": "nodable-package.json",
+            "role": "Entity/package.json at tag v3.1.0",
+            "url": "https://raw.githubusercontent.com/nodable/val-parsers/b89ecb0d419969e2989b74c5304bc9b66931727e/Entity/package.json",
+            "sha256": "81fc13661f9431f9f72ae5a1723482a1bcb473af463b93ca0b27c42461a6c6c9"
+          }
+        ]
+      },
+      "basis": "Exact release tag v3.1.0 carries a root MIT LICENSE (Copyright (c) 2026 Nodable) and Entity/package.json version 3.1.0.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "change-emitter@0.1.6",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/change-emitter-0.1.6.txt",
+      "textSha256": "490fbceaa2ab21529b0d0c9885cf23e05499d005f99afdfe77cc94c516a4aadc",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/change-emitter/-/change-emitter-0.1.6.tgz",
+        "integrity": "sha512-YXzt1cQ4a2jqazhcuSWEOc1K2q8g9H6eWNsyZgi640LDzRWVQ2eDe+Y/kVdftH+vYdPF2rgDb3dLdpxE1jvAxw=="
+      },
+      "upstream": {
+        "repository": "https://github.com/acdlite/change-emitter",
+        "revision": "8b6198fc863929441c1210e95350700641d571b4",
+        "revisionKind": "commit (npm gitHead for 0.1.6 and repository HEAD)",
+        "sources": [
+          {
+            "path": "change-emitter-package.json",
+            "role": "package.json at 0.1.6 commit (MIT and author)",
+            "url": "https://raw.githubusercontent.com/acdlite/change-emitter/8b6198fc863929441c1210e95350700641d571b4/package.json",
+            "sha256": "530fa6fdbdd373ef30e6a59ba84cc5f5986e5daa75af5618414af51e1924f5f1"
+          },
+          {
+            "path": "change-emitter-README.md",
+            "role": "README.md at 0.1.6 commit (no license section)",
+            "url": "https://raw.githubusercontent.com/acdlite/change-emitter/8b6198fc863929441c1210e95350700641d571b4/README.md",
+            "sha256": "10e20c53ae6a5a65b0e919df3848b8eddb10a1c81126127e3f36abc058b42149"
+          }
+        ]
+      },
+      "basis": "The exact 0.1.6 tree has no LICENSE file and the README has no license section. The only upstream license grant is package.json (\"license\": \"MIT\") with author Andrew Clark; MIT terms accompany that grant.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "delegate@3.2.0",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/delegate-3.2.0.txt",
+      "textSha256": "140d5588caee4a8af454d641ab5d1defd070ebf041da1dce795edb418b0928d6",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/delegate/-/delegate-3.2.0.tgz",
+        "integrity": "sha512-IofjkYBZaZivn0V8nnsMJGBr4jVLxHDheKSW88PyxS5QC4Vo9ZbZVvhzlSxY87fVq3STR6r+4cGepyHkcWOQSw=="
+      },
+      "upstream": {
+        "repository": "https://github.com/zenorocha/delegate",
+        "revision": "1fe374c9693576ebf95c42edeb59ebe146aef58f (tag v3.2.0)",
+        "revisionKind": "tag v3.2.0",
+        "sources": [
+          {
+            "path": "delegate-readme.md",
+            "role": "readme.md at v3.2.0 (License section)",
+            "url": "https://raw.githubusercontent.com/zenorocha/delegate/1fe374c9693576ebf95c42edeb59ebe146aef58f/readme.md",
+            "sha256": "93b4b2ecd5ed0ade8cefff215bef19611da38da224205b404db3a499106bf24b"
+          },
+          {
+            "path": "delegate-package.json",
+            "role": "package.json at v3.2.0 (MIT)",
+            "url": "https://raw.githubusercontent.com/zenorocha/delegate/1fe374c9693576ebf95c42edeb59ebe146aef58f/package.json",
+            "sha256": "59afa3b0a530a4a3694fc95159885176c90f6bb05e9c6f966448fe4c34108204"
+          }
+        ]
+      },
+      "basis": "The exact v3.2.0 tree has no LICENSE file; its readme.md License section declares the MIT License, linked to http://zenorocha.mit-license.org/, © Zeno Rocha.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "dom-scroll-into-view@2.0.1",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/dom-scroll-into-view-2.0.1.txt",
+      "textSha256": "fb6e924af1b14e3583991497c9a935e60af3018ccafd3182546e1e37af491d08",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/dom-scroll-into-view/-/dom-scroll-into-view-2.0.1.tgz",
+        "integrity": "sha512-bvVTQe1lfaUr1oFzZX80ce9KLDlZ3iU+XGNE/bz9HnGdklTieqsbmsLHe+rT2XWqopvL0PckkYqN7ksmm5pe3w=="
+      },
+      "upstream": {
+        "repository": "https://github.com/yiminghe/dom-scroll-into-view",
+        "revision": "3bfbf509dfdc210fef24174a649584bc5cdf0617 (master at version 2.0.1)",
+        "revisionKind": "repository master commit carrying version 2.0.1",
+        "sources": [
+          {
+            "path": "dom-scroll-readme.md",
+            "role": "README.md at 2.0.1 (License section)",
+            "url": "https://raw.githubusercontent.com/yiminghe/dom-scroll-into-view/3bfbf509dfdc210fef24174a649584bc5cdf0617/README.md",
+            "sha256": "c3effbe7f6e3508fe4ccbc69656aa986bbe299a4e7cf0aacb3ec6ede12bfb95f"
+          },
+          {
+            "path": "dom-scroll-package.json",
+            "role": "package.json at 2.0.1 (MIT and author)",
+            "url": "https://raw.githubusercontent.com/yiminghe/dom-scroll-into-view/3bfbf509dfdc210fef24174a649584bc5cdf0617/package.json",
+            "sha256": "ba507aeec5d5feedbbacaf9f9d034417300ff604205be2aaf0b29c58919dcbd1"
+          }
+        ]
+      },
+      "basis": "The 2.0.1 tree has no LICENSE file; its README states the package is released under the MIT license and package.json declares MIT with author yiminghe@gmail.com.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "good-listener@1.2.2",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/good-listener-1.2.2.txt",
+      "textSha256": "77537c259e89ab08a2c3e3594fa4f18b0135ec594ed89952734e461fcbfa1fb8",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/good-listener/-/good-listener-1.2.2.tgz",
+        "integrity": "sha512-goW1b+d9q/HIwbVYZzZ6SsTr4IgE+WA44A0GmPIQstuOrgsFcT7VEJ48nmr9GaRtNu0XTKacFLGnBPAM6Afouw=="
+      },
+      "upstream": {
+        "repository": "https://github.com/zenorocha/good-listener",
+        "revision": "74ff6376e7f0b7c5c8d7e4b228fcbf9189f0d21d (tag v1.2.2)",
+        "revisionKind": "tag v1.2.2",
+        "sources": [
+          {
+            "path": "good-listener-readme.md",
+            "role": "readme.md at v1.2.2 (License section)",
+            "url": "https://raw.githubusercontent.com/zenorocha/good-listener/74ff6376e7f0b7c5c8d7e4b228fcbf9189f0d21d/readme.md",
+            "sha256": "359f9d57eea812ac4c93cfffe4dc40ab53f8a63492ab4821d96bc4ac336f6e64"
+          },
+          {
+            "path": "good-listener-package.json",
+            "role": "package.json at v1.2.2 (MIT)",
+            "url": "https://raw.githubusercontent.com/zenorocha/good-listener/74ff6376e7f0b7c5c8d7e4b228fcbf9189f0d21d/package.json",
+            "sha256": "c459345c7ace9b6590c31d4ee8227ae0f3b9265545bd1caaf90751ccc1f0c661"
+          }
+        ]
+      },
+      "basis": "The exact v1.2.2 tree has no LICENSE file; its readme.md License section declares the MIT License, linked to http://zenorocha.mit-license.org/, © Zeno Rocha.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "gud@1.0.0",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/gud-1.0.0.txt",
+      "textSha256": "52edcd5dc5df35de7881f6c74c902c8c79a613ca8dc38c673ddc87c5f2423ad4",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/gud/-/gud-1.0.0.tgz",
+        "integrity": "sha512-zGEOVKFM5sVPPrYs7J5/hYEw2Pof8KCyOwyhG8sAF26mCAeUFAcYPu1mwB7hhpIP29zOIBaDqwuHdLp0jvZXjw=="
+      },
+      "upstream": {
+        "repository": "https://github.com/jamiebuilds/gud (npm metadata points at renamed repository jamiebuilds/global-unique-id)",
+        "revision": "51f5b138b22c1af5db764289805d38847691dc79 (tag v1.0.0); dba372a7c541a1d1773cc8bc550944a93d99421a (repository master LICENSE)",
+        "revisionKind": "tag v1.0.0 for package; master commit for repository LICENSE",
+        "sources": [
+          {
+            "path": "gud-package.json",
+            "role": "package.json at v1.0.0 (MIT and author)",
+            "url": "https://raw.githubusercontent.com/jamiebuilds/global-unique-id/51f5b138b22c1af5db764289805d38847691dc79/package.json",
+            "sha256": "9f50cc0f45efad26f87e11837dc92f779a4531c5ecfeae72d4a9d2ca6aa91659"
+          },
+          {
+            "path": "gud-license",
+            "role": "repository master license (MIT text)",
+            "url": "https://raw.githubusercontent.com/jamiebuilds/gud/dba372a7c541a1d1773cc8bc550944a93d99421a/license",
+            "sha256": "a12c3d66c90212bd599fb4c7c2e771d79440c84b3a229f9164cf20f59411c140"
+          }
+        ]
+      },
+      "basis": "The v1.0.0 tree has no LICENSE file; package.json declares MIT and author Jamie Kyle. The renamed repository master commit dba372a7 carries an MIT license file (with a blank holder line), reproduced verbatim.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "is-mobile@3.1.1",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/is-mobile-3.1.1.txt",
+      "textSha256": "692d0adabd287284ea4f034461c254147d783089080a9946eb7e323e96b93a99",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/is-mobile/-/is-mobile-3.1.1.tgz",
+        "integrity": "sha512-RRoXXR2HNFxNkUnxtaBdGBXtFlUMFa06S0NUKf/LCF+MuGLu13gi9iBCkoEmc6+rpXuwi5Mso5V8Zf7mNynMBQ=="
+      },
+      "upstream": {
+        "repository": "https://github.com/juliangruber/is-mobile",
+        "revision": "da02efcb62e1d15922d9c46013ad853bb466093b (tag v3.1.1)",
+        "revisionKind": "tag v3.1.1",
+        "sources": [
+          {
+            "path": "is-mobile-readme.md",
+            "role": "README.md at v3.1.1 (License section with full MIT terms)",
+            "url": "https://raw.githubusercontent.com/juliangruber/is-mobile/da02efcb62e1d15922d9c46013ad853bb466093b/README.md",
+            "sha256": "1f1f35b6a103d7b010f51a6d7d61e3e47dbc71db2c69cbb7c0ffd40c641b04e2"
+          },
+          {
+            "path": "is-mobile-package.json",
+            "role": "package.json at v3.1.1 (MIT)",
+            "url": "https://raw.githubusercontent.com/juliangruber/is-mobile/da02efcb62e1d15922d9c46013ad853bb466093b/package.json",
+            "sha256": "a5c6f166297418c2f349fd27ddbaada0da1a12365bfe2f049e39ff9ee4817287"
+          }
+        ]
+      },
+      "basis": "Exact-version README.md License section contains the full MIT grant and Copyright (c) 2013 Julian Gruber; package.json also declares MIT.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "isarray@0.0.1",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/isarray-0.0.1.txt",
+      "textSha256": "36ae650d6cafa384c78c62bfe2571bc09bdd9d1116f28cd4ddb1b9aa8641bc0a",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/isarray/-/isarray-0.0.1.tgz",
+        "integrity": "sha512-D2S+3GLxWH+uhrNEcoh/fnmYeP8E8/zHl644d/jdA0g2uyXvy3sb0qxotE+ne0LtccHknQzWwZEzhak7oJ0COQ=="
+      },
+      "upstream": {
+        "repository": "https://github.com/juliangruber/isarray",
+        "revision": "69ba56c0890c19aeee26632427109cc7c6716983 (tag 0.0.1)",
+        "revisionKind": "tag 0.0.1",
+        "sources": [
+          {
+            "path": "isarray-001-readme.md",
+            "role": "README.md at tag 0.0.1 (License section with full MIT terms)",
+            "url": "https://raw.githubusercontent.com/juliangruber/isarray/69ba56c0890c19aeee26632427109cc7c6716983/README.md",
+            "sha256": "5601c343c9aa96449e18aca7a4562038b1d4062f4742a2c9c7f9039f1a303f72"
+          },
+          {
+            "path": "isarray-001-package.json",
+            "role": "package.json at tag 0.0.1 (MIT)",
+            "url": "https://raw.githubusercontent.com/juliangruber/isarray/69ba56c0890c19aeee26632427109cc7c6716983/package.json",
+            "sha256": "083f974e63787f3d95611642c78c036bc2c5e0fbed443804500b9328ea69f74d"
+          }
+        ]
+      },
+      "basis": "Exact release tag 0.0.1 README.md License section contains the full MIT grant and Copyright (c) 2013 Julian Gruber; package.json also declares MIT.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "isarray@1.0.0",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/isarray-1.0.0.txt",
+      "textSha256": "a337860fac78425899a9d6ae9255c12804be0294d6363c910e8dea3089d6624c",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz",
+        "integrity": "sha512-VLghIWNM6ELQzo7zwmcg0NmTVyWKYjvIeM83yjp0wRDTmUnrM678fQbcKBo6n2CJEF0szoG//ytg+TKla89ALQ=="
+      },
+      "upstream": {
+        "repository": "https://github.com/juliangruber/isarray",
+        "revision": "2a23a281f369e9ae06394c0fb4d2381355a6ba33 (tag v1.0.0)",
+        "revisionKind": "tag v1.0.0",
+        "sources": [
+          {
+            "path": "isarray-100-readme.md",
+            "role": "README.md at tag v1.0.0 (License section with full MIT terms)",
+            "url": "https://raw.githubusercontent.com/juliangruber/isarray/2a23a281f369e9ae06394c0fb4d2381355a6ba33/README.md",
+            "sha256": "ff138e683771b187f3629c383db72ee7d632009010a36d08e18e8d2a34222ec7"
+          },
+          {
+            "path": "isarray-100-package.json",
+            "role": "package.json at tag v1.0.0 (MIT)",
+            "url": "https://raw.githubusercontent.com/juliangruber/isarray/2a23a281f369e9ae06394c0fb4d2381355a6ba33/package.json",
+            "sha256": "93165ce56e458216c18240cd961a522af5b18e51da06f55d88ac552234455d95"
+          }
+        ]
+      },
+      "basis": "Exact release tag v1.0.0 README.md License section contains the full MIT grant and Copyright (c) 2013 Julian Gruber; package.json also declares MIT.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "jsondiffpatch@0.7.7",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/jsondiffpatch-0.7.7.txt",
+      "textSha256": "c72ea053feacaa63762ab3b47e461068362e6ec8cd9c6b334f4560cf493bf46c",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/jsondiffpatch/-/jsondiffpatch-0.7.7.tgz",
+        "integrity": "sha512-C3375q+xluwQYS6Je613YqXpZhW9uSi2YFRR+8QTJVYhdk0GZiDr7HD9bXNrdV9PJCpmwsCgJM9ZXXESSZPCzA=="
+      },
+      "upstream": {
+        "repository": "https://github.com/benjamine/jsondiffpatch",
+        "revision": "ce76b39942891bbbeb60bf6a2ab3b7cbdb758923",
+        "revisionKind": "commit (npm gitHead for 0.7.7)",
+        "sources": [
+          {
+            "path": "jsondiffpatch-MIT-LICENSE.txt",
+            "role": "MIT-LICENSE.txt (primary license text)",
+            "url": "https://raw.githubusercontent.com/benjamine/jsondiffpatch/ce76b39942891bbbeb60bf6a2ab3b7cbdb758923/MIT-LICENSE.txt",
+            "sha256": "d8690c69e1c144eced7ca92271413a978b169276ea79c5b4728a71eaede742f7"
+          },
+          {
+            "path": "jsondiffpatch-package.json",
+            "role": "packages/jsondiffpatch/package.json (MIT, version 0.7.7)",
+            "url": "https://raw.githubusercontent.com/benjamine/jsondiffpatch/ce76b39942891bbbeb60bf6a2ab3b7cbdb758923/packages/jsondiffpatch/package.json",
+            "sha256": "04dd84d106bfe0aa9ab868247f2423f508568f1d9101d3aae438f209ecb4563e"
+          }
+        ]
+      },
+      "basis": "Exact-version upstream tree contains MIT-LICENSE.txt with Copyright (c) 2018 Benjamin Eidelman; packages/jsondiffpatch/package.json declares MIT at 0.7.7.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "paths-js@0.4.11",
+      "license": "Apache-2.0",
+      "textFile": "scripts/rewrite/license-evidence/paths-js-0.4.11.txt",
+      "textSha256": "c082b94ba7f524732e71bda989909c744ba753087b0679498bee28963c7fcbc7",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/paths-js/-/paths-js-0.4.11.tgz",
+        "integrity": "sha512-3mqcLomDBXOo7Fo+UlaenG6f71bk1ZezPQy2JCmYHy2W2k5VKpP+Jbin9H0bjXynelTbglCqdFhSEkeIkKTYUA=="
+      },
+      "upstream": {
+        "repository": "https://github.com/andreaferretti/paths-js",
+        "revision": "8d3d32ffc5d3c3e10dbd2ba3ac1c5d9a3340d5ac (tag 0.4.11)",
+        "revisionKind": "tag 0.4.11",
+        "sources": [
+          {
+            "path": "paths-js-LICENSE",
+            "role": "LICENSE (primary license text)",
+            "url": "https://raw.githubusercontent.com/andreaferretti/paths-js/8d3d32ffc5d3c3e10dbd2ba3ac1c5d9a3340d5ac/LICENSE",
+            "sha256": "0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9"
+          },
+          {
+            "path": "paths-js-package.json",
+            "role": "package.json (Apache-2.0 and author)",
+            "url": "https://raw.githubusercontent.com/andreaferretti/paths-js/8d3d32ffc5d3c3e10dbd2ba3ac1c5d9a3340d5ac/package.json",
+            "sha256": "a0bb6c469d4eeb40058564c3ca19a34d2b537180a27f2604c5d60959e2a4ca46"
+          }
+        ]
+      },
+      "basis": "Exact release tag 0.4.11 contains the Apache License, Version 2.0 LICENSE and package.json declares Apache-2.0 and author Andrea Ferretti; no NOTICE file exists.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "popper.js@1.16.1",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/popper.js-1.16.1.txt",
+      "textSha256": "52f354a42eadef9692719972d3c20f9c9765785069d484b776f36821d369294f",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/popper.js/-/popper.js-1.16.1.tgz",
+        "integrity": "sha512-Wb4p1J4zyFTbM+u6WuO4XstYx4Ky9Cewe4DWrel7B0w6VVICvPwdOpotjzcf6eD8TsckVnIMNONQyPIUFOUbCQ=="
+      },
+      "upstream": {
+        "repository": "https://github.com/FezVrasta/popper.js",
+        "revision": "696f521e3e515cab2aec6850e2386800099bb7b2 (tag v1.16.1)",
+        "revisionKind": "tag v1.16.1",
+        "sources": [
+          {
+            "path": "popper-LICENSE.md",
+            "role": "LICENSE.md at v1.16.1 (primary license text)",
+            "url": "https://raw.githubusercontent.com/FezVrasta/popper.js/696f521e3e515cab2aec6850e2386800099bb7b2/LICENSE.md",
+            "sha256": "2961310ed05cd9373a08b8191c071425a7fede0ca5d807ca38fa5f5f61c5b834"
+          },
+          {
+            "path": "popper-package.json",
+            "role": "packages/popper/package.json at v1.16.1 (MIT, version 1.16.1)",
+            "url": "https://raw.githubusercontent.com/FezVrasta/popper.js/696f521e3e515cab2aec6850e2386800099bb7b2/packages/popper/package.json",
+            "sha256": "cf597ddbffbcb2368022a4f30b71de98ef3b1e1e11fcf3df028976775e6eab62"
+          }
+        ]
+      },
+      "basis": "Exact release tag v1.16.1 contains LICENSE.md with Copyright © 2016 Federico Zivolo and contributors; packages/popper/package.json declares MIT at 1.16.1.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "select@1.1.2",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/select-1.1.2.txt",
+      "textSha256": "c33e9cf9bb1ff8a78d09f233f38b6cb98251e9598a6d884ac9df3d5f3e62918e",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/select/-/select-1.1.2.tgz",
+        "integrity": "sha512-OwpTSOfy6xSs1+pwcNrv0RBMOzI39Lp3qQKUTPVVPRjCdNa5JH/oPRiqsesIskK8TVgmRiHwO4KXlV2Li9dANA=="
+      },
+      "upstream": {
+        "repository": "https://github.com/zenorocha/select",
+        "revision": "53e4a21d674cdfb09026e0474d95dc3779e7ff4a (tag v1.1.2)",
+        "revisionKind": "tag v1.1.2",
+        "sources": [
+          {
+            "path": "select-readme.md",
+            "role": "readme.md at v1.1.2 (License section)",
+            "url": "https://raw.githubusercontent.com/zenorocha/select/53e4a21d674cdfb09026e0474d95dc3779e7ff4a/readme.md",
+            "sha256": "7751cfa73d05c8203ecb7783ce3a5ee7ead8cebc93a10fcb07b6336be9b66bfe"
+          },
+          {
+            "path": "select-package.json",
+            "role": "package.json at v1.1.2 (MIT)",
+            "url": "https://raw.githubusercontent.com/zenorocha/select/53e4a21d674cdfb09026e0474d95dc3779e7ff4a/package.json",
+            "sha256": "f073b6001509e3b04c47963d2d190b1f2840cdb6ba77dbaeab68f9beed88eb48"
+          }
+        ]
+      },
+      "basis": "The exact v1.1.2 tree has no LICENSE file; its readme.md License section declares the MIT License, linked to http://zenorocha.mit-license.org/, © Zeno Rocha.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "string-splice@1.3.0",
+      "license": "ISC",
+      "textFile": "scripts/rewrite/license-evidence/string-splice-1.3.0.txt",
+      "textSha256": "0d70ae3367479e0a285600884cc97e9c2584f2e56fb039647759ef9f8c8824fa",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/string-splice/-/string-splice-1.3.0.tgz",
+        "integrity": "sha512-1EeY4zIwmmY1NkFs40ty7jxJa5QWnGElhda2+7ZKvfH9lLviDsv6Xl64V3fF7f411cZqWpcsAyD2g0tT8wLISQ=="
+      },
+      "upstream": {
+        "repository": "https://github.com/tnrich/string-splice",
+        "revision": "871fbac95ff3ded310af1f7032f01cd393e852cd (npm gitHead not present in GitHub repository; GitHub master is version 1.2.0 at dc193b8cd92b61861c87520ff2c45351bccd8c53)",
+        "revisionKind": "published npm 1.3.0 tarball; npm gitHead unavailable on GitHub",
+        "sources": [
+          {
+            "path": "string-splice-package.json",
+            "role": "GitHub master package.json (version 1.2.0, ISC) corroboration",
+            "url": "https://raw.githubusercontent.com/tnrich/string-splice/dc193b8cd92b61861c87520ff2c45351bccd8c53/package.json",
+            "sha256": "65ad7c3a25882a294bbeeb56970b794971f3e0c2b7e2d21710d735adfe1449f1"
+          },
+          {
+            "path": "string-splice-1.3.0.tgz",
+            "role": "published npm 1.3.0 tarball (package.json license ISC, author tnrich; README attribution; no LICENSE file)",
+            "url": "https://registry.npmjs.org/string-splice/-/string-splice-1.3.0.tgz",
+            "sha256": "dc4ce8b7c130916764e3030baa4229c7d3dbf2d320805846d7fa3fe8cf50e9da"
+          },
+          {
+            "path": "string-splice-1.3.0/package.json",
+            "role": "package.json inside published 1.3.0 tarball",
+            "url": "https://registry.npmjs.org/string-splice/-/string-splice-1.3.0.tgz",
+            "sha256": "2c4932ca8804969deb61bcb0854c6f6932dcfc94ac6b39c33d23a70a78c1eee9"
+          },
+          {
+            "path": "string-splice-1.3.0/README.md",
+            "role": "README.md inside published 1.3.0 tarball (Stack Overflow attribution)",
+            "url": "https://registry.npmjs.org/string-splice/-/string-splice-1.3.0.tgz",
+            "sha256": "54eb99fd7cab219e96aa5d9acfe0fee7e62d8df2659e021e2fa7d6011db35efe"
+          }
+        ]
+      },
+      "basis": "The published 1.3.0 npm tarball has no LICENSE file; its package.json declares ISC and author tnrich; the tarball README records the Stack Overflow attribution. The npm gitHead 871fbac is not present in the GitHub repository (master is 1.2.0, also ISC). Tarball integrity is verified by package-lock.json.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    },
+    {
+      "ref": "toggle-selection@1.0.6",
+      "license": "MIT",
+      "textFile": "scripts/rewrite/license-evidence/toggle-selection-1.0.6.txt",
+      "textSha256": "9e11a36a24a567ae702a419e3db42a36f0cbb80474e1a6cf3db9412c0e43b131",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/toggle-selection/-/toggle-selection-1.0.6.tgz",
+        "integrity": "sha512-BiZS+C1OS8g/q2RRbJmy59xpyghNBqrr6k5L/uKBGRsTfxmu3ffiRnd8mlGPUVayg8pvfi5urfnu8TU7DVOkLQ=="
+      },
+      "upstream": {
+        "repository": "https://github.com/sudodoki/toggle-selection",
+        "revision": "466460c75ca40630d8de940490718247fce79a3e (tag v1.0.6); 888650b271ee4937e2baff6a43bee744635601e3 (gh-pages repository LICENSE)",
+        "revisionKind": "tag v1.0.6 for package; gh-pages commit for repository LICENSE",
+        "sources": [
+          {
+            "path": "toggle-package.json",
+            "role": "package.json at v1.0.6 (MIT, author and contributors)",
+            "url": "https://raw.githubusercontent.com/sudodoki/toggle-selection/466460c75ca40630d8de940490718247fce79a3e/package.json",
+            "sha256": "fbde858ede9465c03e5270332090684350327e360760d185b2ed4fc3aff73f15"
+          },
+          {
+            "path": "toggle-README.md",
+            "role": "README.md at v1.0.6 (credit to @shvaikalesh)",
+            "url": "https://raw.githubusercontent.com/sudodoki/toggle-selection/466460c75ca40630d8de940490718247fce79a3e/README.md",
+            "sha256": "7479eef62fd8fd10a629b4403172e9db730f0e94cb0e7e1f7a6507d0760f1083"
+          },
+          {
+            "path": "toggle-LICENSE",
+            "role": "repository gh-pages LICENSE (MIT, Copyright (c) 2017 sudodoki)",
+            "url": "https://raw.githubusercontent.com/sudodoki/toggle-selection/888650b271ee4937e2baff6a43bee744635601e3/LICENSE",
+            "sha256": "771e50e27b24269923639e8e0cc650e7187ffeab5726f6a6f47d9ea83865089d"
+          }
+        ]
+      },
+      "basis": "The v1.0.6 tree has no LICENSE file; package.json declares MIT with author sudodoki and contributor Aleksej Shvajka, and README credits @shvaikalesh. The repository gh-pages commit 888650b2 carries the MIT LICENSE with Copyright (c) 2017 sudodoki, reproduced below.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    }
+  ],
+  "licenseElections": [
+    {
+      "ref": "jszip@3.10.2",
+      "declaredExpression": "(MIT OR GPL-3.0-or-later)",
+      "electedLicense": "MIT",
+      "publishedTarball": {
+        "url": "https://registry.npmjs.org/jszip/-/jszip-3.10.2.tgz",
+        "integrity": "sha512-3l+rb15IOWtUhU0H5MFqES/T6Kh7abYwjosBey/vD6hDt8zoEffkSC5Ws5SGtgVw3gBx2NEbhTeSW1+kWkpyTQ=="
+      },
+      "upstream": {
+        "repository": "https://github.com/Stuk/jszip",
+        "revision": "020fa3384c994f923123141bbeebae0c3a44dd0d (tag v3.10.2)",
+        "revisionKind": "tag v3.10.2",
+        "sources": [
+          {
+            "path": "jszip-LICENSE.markdown",
+            "role": "LICENSE.markdown (declared dual-license grant and MIT text)",
+            "url": "https://raw.githubusercontent.com/Stuk/jszip/020fa3384c994f923123141bbeebae0c3a44dd0d/LICENSE.markdown",
+            "sha256": "566c953c6090b1218ca6217dd7359d45dde46581968586dc607d59a78af6a9c4"
+          },
+          {
+            "path": "jszip-package.json",
+            "role": "package.json (license field and version 3.10.2)",
+            "url": "https://raw.githubusercontent.com/Stuk/jszip/020fa3384c994f923123141bbeebae0c3a44dd0d/package.json",
+            "sha256": "4138415020992b9a832333c64a13bd7e17faa462f7e0c0dd505f824d397f7281"
+          }
+        ]
+      },
+      "basis": "Exact-version LICENSE.markdown states JSZip is dual licensed and may be used under the MIT license or GPLv3, at the user's choice; the MIT branch is elected for SlapGene. The full upstream LICENSE.markdown is retained in the license text output.",
+      "noticeLocation": "THIRD-PARTY-LICENSE-TEXTS.txt (packaged as resources/licences/third-party-license-texts.txt)"
+    }
+  ],
+  "buildTimeOnlyPackages": [
+    {
+      "ref": "@sonarsource/analyzer-commons-configurations@2.31.0-5284",
+      "license": "LGPL-3.0-only",
+      "status": "build-time-only",
+      "redistributed": false,
+      "declaredIn": [
+        "package-lock.json (transitive dependency of eslint-plugin-sonarjs; development=true)"
+      ],
+      "evidence": [
+        "Transitive dependency of the root devDependency eslint-plugin-sonarjs; no exported app source import/require",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
+      ],
+      "licenseFiles": [
+        {
+          "path": "node_modules/@sonarsource/analyzer-commons-configurations/package.json",
+          "role": "published package manifest (license field; tarball has no LICENSE file)",
+          "sha256": "b9d716db774bacd658facfc75f845d58edf5bd7b46cebcdbff7267f428fda401"
+        }
+      ],
+      "noticeLocation": "THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)"
+    },
+    {
+      "ref": "axe-core@4.14.0",
+      "license": "MPL-2.0",
+      "status": "build-time-only",
+      "redistributed": false,
+      "declaredIn": [
+        "apps/desktop/package.json (devDependencies)",
+        "package-lock.json (development=true)"
+      ],
+      "evidence": [
+        "Declared under @slapgene/desktop devDependencies; no exported app source import/require",
+        "Read only by Playwright E2E accessibility harnesses from node_modules/axe-core/axe.min.js; not imported by app source or bundled",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
+      ],
+      "licenseFiles": [
+        {
+          "path": "node_modules/axe-core/LICENSE",
+          "role": "published package license text",
+          "sha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e"
+        },
+        {
+          "path": "node_modules/axe-core/LICENSE-3RD-PARTY.txt",
+          "role": "published package third-party notices",
+          "sha256": "4f8563870d0fca38bbc3e00b6f670cb7fa9f380ba9f26a7f7d1184a6b18b1653"
+        }
+      ],
+      "noticeLocation": "THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)"
+    },
+    {
+      "ref": "caniuse-lite@1.0.30001826",
+      "license": "CC-BY-4.0",
+      "status": "build-time-only",
+      "redistributed": false,
+      "declaredIn": [
+        "package-lock.json (transitive dependency of browserslist; development=true)"
+      ],
+      "evidence": [
+        "Transitive build dependency of browserslist used for Vite/CSS target resolution; no exported app source import/require",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Exact license CC-BY-4.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
+      ],
+      "licenseFiles": [
+        {
+          "path": "node_modules/caniuse-lite/LICENSE",
+          "role": "published package license text",
+          "sha256": "fd3a263fe19ed8faa9068b43abaebafc02c77897b0c6fc09abc04bb592e5f16e"
+        }
+      ],
+      "noticeLocation": "THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)"
+    },
+    {
+      "ref": "eslint-plugin-sonarjs@4.2.2",
+      "license": "LGPL-3.0-only",
+      "status": "build-time-only",
+      "redistributed": false,
+      "declaredIn": [
+        "package.json (devDependencies)",
+        "package-lock.json (development=true)"
+      ],
+      "evidence": [
+        "Declared in root devDependencies and imported only by eslint.config.mjs for linting; no exported app source import/require",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
+      ],
+      "licenseFiles": [
+        {
+          "path": "node_modules/eslint-plugin-sonarjs/LICENSE",
+          "role": "published package license text",
+          "sha256": "b93b383060f0b26e95538455d8a92b0c9bc5bf61c3a1fd42583fc3d535330a03"
+        }
+      ],
+      "noticeLocation": "THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)"
+    },
+    {
+      "ref": "lightningcss@1.33.0",
+      "license": "MPL-2.0",
+      "status": "build-time-only",
+      "redistributed": false,
+      "declaredIn": [
+        "package-lock.json (dependency of Vite; development=true)"
+      ],
+      "evidence": [
+        "Vite CSS build/minification dependency; no exported app source import/require",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
+      ],
+      "licenseFiles": [
+        {
+          "path": "node_modules/lightningcss/LICENSE",
+          "role": "published package license text",
+          "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+        }
+      ],
+      "noticeLocation": "THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)"
+    },
+    {
+      "ref": "lightningcss-linux-x64-gnu@1.33.0",
+      "license": "MPL-2.0",
+      "status": "build-time-only",
+      "redistributed": false,
+      "declaredIn": [
+        "package-lock.json (optional platform dependency of lightningcss; development=true)"
+      ],
+      "evidence": [
+        "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
+      ],
+      "licenseFiles": [
+        {
+          "path": "node_modules/lightningcss-linux-x64-gnu/LICENSE",
+          "role": "published package license text",
+          "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+        }
+      ],
+      "noticeLocation": "THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)"
+    },
+    {
+      "ref": "lightningcss-linux-x64-musl@1.33.0",
+      "license": "MPL-2.0",
+      "status": "build-time-only",
+      "redistributed": false,
+      "declaredIn": [
+        "package-lock.json (optional platform dependency of lightningcss; development=true)"
+      ],
+      "evidence": [
+        "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
+      ],
+      "licenseFiles": [
+        {
+          "path": "node_modules/lightningcss-linux-x64-musl/LICENSE",
+          "role": "published package license text",
+          "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+        }
+      ],
+      "noticeLocation": "THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)"
+    }
+  ]
+}

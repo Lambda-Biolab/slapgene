@@ -1,0 +1,546 @@
+{
+  "capabilityVersion": "1.0",
+  "cases": [
+    {
+      "expected": {
+        "fragments": [
+          {
+            "end": 43,
+            "length": 43,
+            "residues": "ATGCTTATACACAGGAAACGCTTCGCTCGCAGAACCTTGGTAC",
+            "start": 0
+          },
+          {
+            "end": 113,
+            "length": 70,
+            "residues": "CTCACGATGGCCCGCATAGTAAATAGGGAGCCAAGTTATGCTTTACAGGACTGCATTGTTCCTGGACTCA",
+            "start": 43
+          },
+          {
+            "end": 240,
+            "length": 127,
+            "residues": "TATGTGGAGCTGCCCATTGAAGCCGTGCCCGCTGCACGTTAGAACGGTACATAGAATTAGCAATACTAATTTTCGCTGTCTCCGGAGTAAGACGCAACCTTTCTGGGGGCGGGGACCGCGGACGTAA",
+            "start": 113
+          }
+        ],
+        "sites": [
+          {
+            "cut": 43,
+            "enzyme": "KpnI",
+            "position": 38,
+            "strand": 1
+          },
+          {
+            "cut": 113,
+            "enzyme": "NdeI",
+            "position": 111,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "annotated-fixture-common-enzyme-set",
+      "inputSha256": "386bcfac35650457d26793e99342721ae420ae4aacb4e4cb863bf9335688efbc",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "ATGCTTATACACAGGAAACGCTTCGCTCGCAGAACCTTGGTACCTCACGATGGCCCGCATAGTAAATAGGGAGCCAAGTTATGCTTTACAGGACTGCATTGTTCCTGGACTCATATGTGGAGCTGCCCATTGAAGCCGTGCCCGCTGCACGTTAGAACGGTACATAGAATTAGCAATACTAATTTTCGCTGTCTCCGGAGTAAGACGCAACCTTTCTGGGGGCGGGGACCGCGGACGTAA",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "EcoRI",
+            "overhang": "5'",
+            "site": "GAATTC"
+          },
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "BamHI",
+            "overhang": "5'",
+            "site": "GGATCC"
+          },
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "HindIII",
+            "overhang": "5'",
+            "site": "AAGCTT"
+          },
+          {
+            "cutFwd": 2,
+            "cutRev": 6,
+            "name": "NotI",
+            "overhang": "5'",
+            "site": "GCGGCCGC"
+          },
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "XhoI",
+            "overhang": "5'",
+            "site": "CTCGAG"
+          },
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "SalI",
+            "overhang": "5'",
+            "site": "GTCGAC"
+          },
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "XbaI",
+            "overhang": "5'",
+            "site": "TCTAGA"
+          },
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "NcoI",
+            "overhang": "5'",
+            "site": "CCATGG"
+          },
+          {
+            "cutFwd": 2,
+            "cutRev": 4,
+            "name": "NdeI",
+            "overhang": "5'",
+            "site": "CATATG"
+          },
+          {
+            "cutFwd": 5,
+            "cutRev": 1,
+            "name": "PstI",
+            "overhang": "3'",
+            "site": "CTGCAG"
+          },
+          {
+            "cutFwd": 5,
+            "cutRev": 1,
+            "name": "KpnI",
+            "overhang": "3'",
+            "site": "GGTACC"
+          },
+          {
+            "cutFwd": 5,
+            "cutRev": 1,
+            "name": "SacI",
+            "overhang": "3'",
+            "site": "GAGCTC"
+          },
+          {
+            "cutFwd": 3,
+            "cutRev": 3,
+            "name": "SmaI",
+            "overhang": "blunt",
+            "site": "CCCGGG"
+          },
+          {
+            "cutFwd": 3,
+            "cutRev": 3,
+            "name": "EcoRV",
+            "overhang": "blunt",
+            "site": "GATATC"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "fragments": [
+          {
+            "end": 27,
+            "length": 26,
+            "residues": "AATTCAAAAAAAAAAAAAAAAAAAAG",
+            "start": 1
+          },
+          {
+            "end": 53,
+            "length": 26,
+            "residues": "GATCCCCCCCCCCCCCCCCCCCCCCA",
+            "start": 27
+          },
+          {
+            "end": 1,
+            "length": 26,
+            "residues": "AGCTTGGGGGGGGGGGGGGGGGGGGG",
+            "start": 53
+          }
+        ],
+        "sites": [
+          {
+            "cut": 1,
+            "enzyme": "EcoRI",
+            "position": 0,
+            "strand": 1
+          },
+          {
+            "cut": 27,
+            "enzyme": "BamHI",
+            "position": 26,
+            "strand": 1
+          },
+          {
+            "cut": 53,
+            "enzyme": "HindIII",
+            "position": 52,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "circular-origin-wrap",
+      "inputSha256": "c3cc98a315cf62c8a642bf1cad01a760926bd8f8e2c1ed63738278a05f93d93a",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GAATTCAAAAAAAAAAAAAAAAAAAAGGATCCCCCCCCCCCCCCCCCCCCCCAAGCTTGGGGGGGGGGGGGGGGGGGG",
+          "strandedness": "double",
+          "topology": "circular"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "EcoRI",
+            "overhang": "5'",
+            "site": "GAATTC"
+          },
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "BamHI",
+            "overhang": "5'",
+            "site": "GGATCC"
+          },
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "HindIII",
+            "overhang": "5'",
+            "site": "AAGCTT"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "fragments": [
+          {
+            "end": 10,
+            "length": 10,
+            "residues": "AAAAGGTCTC",
+            "start": 0
+          },
+          {
+            "end": 11,
+            "length": 1,
+            "residues": "A",
+            "start": 10
+          },
+          {
+            "end": 32,
+            "length": 21,
+            "residues": "AAAAGAGACCTTTTCGTCTCG",
+            "start": 11
+          },
+          {
+            "end": 35,
+            "length": 3,
+            "residues": "GGG",
+            "start": 32
+          }
+        ],
+        "sites": [
+          {
+            "cut": 10,
+            "enzyme": "BsaI",
+            "position": 15,
+            "strand": -1
+          },
+          {
+            "cut": 11,
+            "enzyme": "BsaI",
+            "position": 4,
+            "strand": 1
+          },
+          {
+            "cut": 32,
+            "enzyme": "BsmBI",
+            "position": 25,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "rebase-type-iis-reverse-strand-sites",
+      "inputSha256": "fc3deda52359aefba385acad8638dcf132a246e5d231ce649ec93095b2fe544f",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAAAGGTCTCAAAAAGAGACCTTTTCGTCTCGGGG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 7,
+            "cutRev": 11,
+            "name": "BsaI",
+            "overhang": "5'",
+            "site": "GGTCTC"
+          },
+          {
+            "cutFwd": 7,
+            "cutRev": 11,
+            "name": "BsmBI",
+            "overhang": "5'",
+            "site": "CGTCTC"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "fragments": [
+          {
+            "end": 6,
+            "length": 6,
+            "residues": "AAACCC",
+            "start": 0
+          },
+          {
+            "end": 15,
+            "length": 9,
+            "residues": "GGGTTTCCC",
+            "start": 6
+          },
+          {
+            "end": 21,
+            "length": 6,
+            "residues": "GGGGGG",
+            "start": 15
+          }
+        ],
+        "sites": [
+          {
+            "cut": 6,
+            "enzyme": "SmaI",
+            "position": 3,
+            "strand": 1
+          },
+          {
+            "cut": 15,
+            "enzyme": "SmaI",
+            "position": 12,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "linear-blunt-smaI-sites",
+      "inputSha256": "99d00bf8c8b546ac500a16d137550870e05444094f07840beddd94f57573586f",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAACCCGGGTTTCCCGGGGGG",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 3,
+            "cutRev": 3,
+            "name": "SmaI",
+            "overhang": "blunt",
+            "site": "CCCGGG"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "fragments": [
+          {
+            "end": 8,
+            "length": 8,
+            "residues": "AAACTGCA",
+            "start": 0
+          },
+          {
+            "end": 12,
+            "length": 4,
+            "residues": "GTTT",
+            "start": 8
+          }
+        ],
+        "sites": [
+          {
+            "cut": 8,
+            "enzyme": "PstI",
+            "position": 3,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "linear-three-prime-psti-cut",
+      "inputSha256": "b8ee421be53c3f6322f90b3dc50addbad7a97ee1adec89b27f4ef3f11fbf4f98",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAACTGCAGTTT",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 5,
+            "cutRev": 1,
+            "name": "PstI",
+            "overhang": "3'",
+            "site": "CTGCAG"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "fragments": [
+          {
+            "end": 1,
+            "length": 1,
+            "residues": "G",
+            "start": 0
+          },
+          {
+            "end": 6,
+            "length": 5,
+            "residues": "GATCC",
+            "start": 1
+          }
+        ],
+        "sites": [
+          {
+            "cut": 1,
+            "enzyme": "BamHI",
+            "position": 0,
+            "strand": 1
+          },
+          {
+            "cut": 1,
+            "enzyme": "MboI",
+            "position": 1,
+            "strand": 1
+          }
+        ]
+      },
+      "id": "linear-overlapping-bamhi-mboi-sites",
+      "inputSha256": "c68405650ea9b2c5490d5241ad8e8c22c9a7e7cd52068f924b8351040b28c1b0",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "GGATCC",
+          "strandedness": "double",
+          "topology": "linear"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 1,
+            "cutRev": 5,
+            "name": "BamHI",
+            "overhang": "5'",
+            "site": "GGATCC"
+          },
+          {
+            "cutFwd": 0,
+            "cutRev": 4,
+            "name": "MboI",
+            "overhang": "5'",
+            "site": "GATC"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "fragments": [
+          {
+            "end": -3,
+            "length": 26,
+            "residues": "AAAAAGAGACCAAAAAAAAAAAAAAA",
+            "start": -3
+          }
+        ],
+        "sites": [
+          {
+            "cut": -3,
+            "enzyme": "BsaI",
+            "position": 2,
+            "strand": -1
+          }
+        ]
+      },
+      "id": "circular-reverse-iis-cut-before-origin",
+      "inputSha256": "7b81b387ebe66a05c31fedccc139f1e88e0f4ad4c0167e5032cba9b27fd40ede",
+      "inputs": [
+        {
+          "kind": "sequence",
+          "molecule": "dna",
+          "residues": "AAGAGACCAAAAAAAAAAAAAAAAAA",
+          "strandedness": "double",
+          "topology": "circular"
+        }
+      ],
+      "parameters": {
+        "enzymes": [
+          {
+            "cutFwd": 7,
+            "cutRev": 11,
+            "name": "BsaI",
+            "overhang": "5'",
+            "site": "GGTCTC"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "Restriction site finding and top-strand digest fragments",
+  "operation": "restriction-digest",
+  "provenance": {
+    "derivationCommand": "Offline golden-corpus export; payload pinned in tests/science/fixtures/golden; see tests/science/fixtures/README.md",
+    "fixtureId": "public-science-golden/restriction-digest",
+    "notes": "Enzyme definitions are request parameters, not hidden module state. The Type IIS case carries the published BsaI and BsmBI offsets and exercises both strands; the common set is palindromic. The added cases cover blunt SmaI cuts, a 3-prime PstI cut and overlapping BamHI/MboI sites that share one top-strand cut.",
+    "payloadSha256": "5435c8fd8df75c5e7829b9a7aa700388e36fa07d010a403da83a8a5708e8951d",
+    "runtime": {
+      "biopython": "1.87",
+      "pydna": "5.5.11",
+      "python": "3.12.13"
+    },
+    "sources": [
+      {
+        "path": "tests/science/fixtures/README.md",
+        "sha256": "06703d94d09469083eb11911a7d00293d35483dcd790c9c5360e33bdb99587e5"
+      }
+    ]
+  },
+  "schemaVersion": 1
+}

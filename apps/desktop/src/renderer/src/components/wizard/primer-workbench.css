@@ -1,0 +1,544 @@
+/* CU05/CU11: the compact primer-workbench presentation, scoped to the
+ * workbench's own row classes. The shared stylesheet is untouched: every rule
+ * here hangs off a class the row editor adds (`primer-row__*`,
+ * `primer-field*`, `gibson-primer__segments*`) or off the native
+ * `details`/`summary` elements it renders, so no other surface can inherit a
+ * change. The row's visible compact facts, accessible footprint bar, visible
+ * segment legend, pair state and editable fields are styled by `styles.css`
+ * and these scoped refinements; the disclosure only groups the two
+ * already-rendered diagnostic blocks (template-frame sentence and per-region
+ * split list) behind one collapsed summary. */
+
+/* CU11 state closure: the Fragment workbench's lower-left quadrant shows both
+ * editable rows and the single pair/amplicon status in the 1280x800 first view.
+ * Inside the quadrant card the shared rows drop their own card chrome and use
+ * the quadrant's tight rhythm; every control keeps its 24 px target and the
+ * regions disclosure keeps its clickable summary. Long/best-effort notices
+ * follow the pair status, so they stay reachable without crowding the rows. */
+.assembly-primers {
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.assembly-primers .assembly-primer {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.assembly-primers .assembly-primer + .assembly-primer {
+  padding-top: var(--og-space-1);
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+.assembly-primers .primer-row__meta {
+  column-gap: var(--og-space-2);
+}
+
+.assembly-primer .gibson-primer__footprint {
+  height: var(--og-space-2);
+}
+
+/* The two 5' additions and the template annealer use the same tokens in the
+ * bar and the visible legend, so the colour swatches and the segment names
+ * cannot disagree. */
+.gibson-primer__footprint .gibson-primer__segment--binding,
+.gibson-primer__swatch--binding {
+  background: color-mix(in srgb, var(--og-color-danger) 62%, var(--og-color-surface-raised));
+}
+
+.gibson-primer__swatch--tail {
+  background: var(--og-color-accent);
+}
+
+.gibson-primer__swatch--extension {
+  background: var(--og-color-warning-text);
+}
+
+.assembly-primer .gibson-primer__fields .modal__field > input {
+  min-height: var(--og-space-9);
+  padding-block: var(--og-space-1);
+}
+
+/* The editable oligo is the row's single sequence readout: the shared
+ * PrimerSequenceEditor textarea keeps its monospace font and the decoration
+ * layer behind it carries the published segment positions. */
+.assembly-primer .gibson-primer__fields .primer-field--sequence {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.assembly-primer .gibson-primer__fields .primer-field--sequence .primer-sequence-row__field {
+  flex: 1 1 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.assembly-primer
+  .gibson-primer__fields
+  .primer-field--sequence
+  .primer-sequence-row__field
+  > .primer-sequence-field {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.assembly-primer .gibson-primer__fields .primer-field--sequence .primer-sequence-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.assembly-primer .gibson-primer__fields .primer-field--sequence .primer-sequence-field__input {
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-xs);
+  font-variant-ligatures: none;
+  letter-spacing: normal;
+}
+
+/* VR05 correction (V18): a long oligo exposes the textarea's native horizontal
+ * scrollbar, which sits inside the textarea box. The field must reserve the
+ * whole 17.6 px glyph line above the 6 px scrollbar plus its border and block
+ * padding, otherwise Chromium paints the scrollbar over the single glyph row.
+ * The decoration layer shares the same block padding so its glyphs stay aligned
+ * with the textarea caret, selection and scroll sync. */
+.assembly-primer .primer-sequence-row .primer-sequence-field__input,
+.assembly-primer .primer-sequence-field__decorations {
+  padding-block: var(--og-space-1);
+}
+
+.assembly-primer .primer-sequence-row .primer-sequence-field__input {
+  /* 32.5 px = 2 px border + 4 px block padding + 17.6 px line + 6 px scrollbar + 2.9 px slack. */
+  height: 2.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-color: auto;
+}
+
+.assembly-primer .primer-sequence-row .primer-sequence-field__input::-webkit-scrollbar {
+  height: 6px;
+}
+
+.assembly-primer .primer-sequence-row .primer-sequence-field__input::-webkit-scrollbar-thumb {
+  border-radius: var(--og-radius-pill);
+  background: var(--og-color-border-strong);
+}
+
+.assembly-primer .primer-sequence-row .primer-sequence-field__input::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* CU11: at desktop width the name field keeps a compact fixed column and the
+ * sequence field takes the remaining room (see the fixed controls beside it),
+ * so the published 58-67 nt oligos fit without horizontal clipping. Narrow
+ * shells keep the single-column stack from the shared stylesheet. */
+@media (min-width: 1100px) {
+  .assembly-primer .gibson-primer__fields {
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) auto;
+    column-gap: var(--og-space-2);
+  }
+}
+
+.assembly-primers .assembly-primer > p[role="status"],
+.assembly-primers .assembly-primer > .modal__hint,
+.assembly-primers .assembly-primer > .modal__error {
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+/* CU11 copy closure: each row's copy confirmation sits on its existing
+ * legend/disclosure line instead of adding a new block row. That line already
+ * holds the 24 px disclosure summary target, so success and refusal feedback
+ * add no net vertical flow and cannot push the pair status or best-effort
+ * notice below the fixed-height 1280x800 lower-left quadrant. The status is
+ * non-interactive text; wrapping keeps the refusal sentence readable. */
+.primer-row__regions-line > .primer-row__copy-status {
+  margin: 0;
+  margin-left: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.primer-row__regions-line > .primer-row__copy-status.modal__error {
+  padding-block: 0;
+}
+
+.assembly-primers > .primer-pair__status {
+  margin: 0;
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-primers > .assembly-wizard__facts.primer-pair__status {
+  color: var(--og-color-text);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+/* One wrapping meta line per row: the measured-facts paragraph and the
+ * GC/strand/source paragraph are flex items of this line, so they sit side by
+ * side when the quadrant is wide enough and wrap together when it is not.
+ * Neither paragraph is a stacked block any more. */
+.primer-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--og-space-3);
+  margin: 0;
+  min-width: 0;
+}
+
+/* CU11: the approved workbench names the row's side and puts Copy/Inspect at
+ * the end of the same line. Both are real buttons with the canonical 24 px
+ * target; the actions never wrap into their own stacked block at desktop size,
+ * so the editable fields keep their position in the quadrant. */
+.gibson-primer__side {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+  line-height: var(--og-line-height-tight);
+}
+
+.primer-row__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  margin-left: auto;
+}
+
+.primer-row__actions .link-button {
+  min-height: var(--og-space-9);
+  padding-inline: var(--og-space-1);
+}
+
+/* CU11: the ordered oligo's ends and its own length sit beside the editable
+ * sequence field, as in the approved workbench. They are the field's own
+ * characters, not a second measurement. */
+.gibson-primer__end,
+.gibson-primer__length {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+  white-space: nowrap;
+}
+
+/* CU11: the Fragment workspace's upper-left binding view. The caller renders
+ * this instead of the Map workspace while a row's Inspect action is open; the
+ * DNA cell itself is `overflow: hidden`, so this wrapper is the one scroll
+ * surface and a tab stop for its keyboard-reachable content. */
+.primer-binding-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: var(--og-space-2);
+  min-height: 0;
+  overflow: auto;
+}
+
+.primer-binding-workspace > .primer-inspector {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* CU11/VF05: at the compact fold the modal body is the one scroll surface.
+ * The binding view expands to its content height in that surface instead of
+ * nesting a second vertical scroller inside the DNA quadrant; the binding
+ * facts remain reachable by scrolling the body. */
+@media (max-width: 1099px) {
+  .assembly-modal .assembly-quad__cell--dna:has(.primer-binding-workspace) {
+    min-height: 0;
+  }
+
+  .assembly-modal .assembly-workspace:has(.primer-binding-workspace) {
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  .assembly-modal .primer-binding-workspace {
+    flex: 0 0 auto;
+    min-height: 0;
+    overflow: visible;
+  }
+}
+
+/* CU11: the distinct binding inspector opened from a row's Inspect action. It
+ * is a view inside the primer quadrant, over the row's own planned template;
+ * the shared OVE preview and the facts list keep their own styling. */
+.primer-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+  padding-top: var(--og-space-2);
+  border-top: 1px solid var(--og-color-border-subtle);
+}
+
+.primer-inspector__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.primer-inspector__heading {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+  line-height: var(--og-line-height-tight);
+}
+
+.primer-inspector__context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--og-space-2);
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.primer-inspector__frame {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.primer-inspector__advanced-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-1) var(--og-space-4);
+  margin: 0;
+}
+
+.primer-inspector__advanced-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.primer-inspector__advanced-facts dt {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.primer-inspector__advanced-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-xs);
+}
+
+.primer-inspector__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-2) var(--og-space-4);
+  margin: 0;
+  min-width: 0;
+}
+
+.primer-inspector__facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.primer-inspector__facts dt {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.primer-inspector__facts dd {
+  margin: 0;
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.primer-inspector__advanced {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.primer-inspector__advanced > summary {
+  cursor: pointer;
+  min-height: var(--og-space-9);
+}
+
+.primer-row__meta > p {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.primer-row__regions-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-1) var(--og-space-3);
+  min-width: 0;
+}
+
+/* VR05: compact structured row metrics. Each dt/dd pair stays a wrapping
+ * fact item with the same spacing as the previous prose line, while the
+ * [data-metric] hooks and labels make every published scalar addressable. */
+.primer-row__metrics {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--og-space-1) var(--og-space-3);
+  margin: 0;
+  min-width: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.primer-row__metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2em;
+  min-width: 0;
+}
+
+.primer-row__metric dt {
+  color: var(--og-color-text-muted);
+}
+
+.primer-row__metric dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--og-color-text);
+  font-weight: var(--og-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The visible segment legend: the swatches repeat the bar's colours and the
+ * text names every already-published region with its own length, so the 5'
+ * extension vs template-binding distinction never depends on colour alone or
+ * on opening the disclosure. */
+.gibson-primer__segments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-1) var(--og-space-3);
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  list-style: none;
+}
+
+.gibson-primer__segment-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-1);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+  white-space: nowrap;
+}
+
+.gibson-primer__swatch {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--og-space-5);
+  height: var(--og-space-4);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+}
+
+.primer-row__regions {
+  margin: 0;
+  min-width: 0;
+}
+
+.primer-row__regions[open] {
+  flex: 1 1 100%;
+}
+
+/* The 24px minimum is the canonical clickable target (axe `target-size`, as
+ * surfaced by CU03 on a crowded native summary). It is a plain min-height on
+ * the default `display: list-item`: no flex here, because a flexed summary can
+ * drop the native marker, and the marker is the only open/closed affordance. */
+.primer-row__regions > summary {
+  cursor: pointer;
+  min-height: var(--og-space-9);
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+  line-height: var(--og-line-height-tight);
+}
+
+.primer-row__regions > summary:hover {
+  color: var(--og-color-accent);
+}
+
+/* The summary marker is the only open/closed affordance, so it keeps the
+ * default triangle and the muted label beside it; no state is colour-only. */
+.primer-row__regions[open] > summary {
+  margin-bottom: var(--og-space-1);
+}
+
+.primer-row__regions-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+/* VR05: the structured metrics and visible segment legend are slightly taller
+ * than the prose line they replaced. At the compact fold keep the rows' vertical
+ * rhythm tight so the rows, preparation and readiness remain reachable in one
+ * body viewport without dropping a metric, target or legend item. */
+@media (max-width: 1099px) {
+  .assembly-modal .assembly-primers {
+    gap: var(--og-space-1);
+  }
+
+  .assembly-primers .assembly-primer + .assembly-primer {
+    padding-top: 0;
+  }
+
+  .assembly-primer .gibson-primer__fields {
+    row-gap: 0;
+  }
+
+  .primer-row__metrics {
+    row-gap: 0;
+  }
+
+  /* The shared monospaced field keeps its line-height; dropping only the block
+   * padding and trimming the box height still leaves the full glyph line above
+   * the 6 px horizontal scrollbar, while reclaiming the compact fold's pixels. */
+  .assembly-primer .primer-sequence-row .primer-sequence-field__input,
+  .assembly-primer .primer-sequence-field__decorations {
+    padding-block: 0;
+  }
+
+  .assembly-primer .primer-sequence-row .primer-sequence-field__input {
+    /* 29.25 px = 2 px border + 0 block padding + 17.6 px line + 6 px scrollbar + 3.65 px slack. */
+    height: 2.25rem;
+  }
+
+  /* The Reverse Complement action keeps its 24 px target but drops the base
+   * button's wide vertical margin/padding in the compact stack so the taller
+   * glyph-safe field does not add height to the one-body-viewport fold. */
+  .assembly-primer .gibson-primer__fields > .link-button {
+    min-height: var(--og-space-9);
+    margin-top: 0;
+    padding-block: var(--og-space-1);
+  }
+}

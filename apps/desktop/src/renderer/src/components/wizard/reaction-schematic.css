@@ -1,0 +1,783 @@
+/**
+ * The shared result schematic's scoped geometry (CU07).
+ *
+ * Component-local so the global stylesheet keeps its single writer. Every
+ * rule targets this module's own classes, so it never depends on bundle order
+ * and never adds a class a caller must learn. All metrics and colors come
+ * from the canonical tokens; the module adds proportions only. The graph is a
+ * compact, wrapping row: part bars and join markers flow inside the caller's
+ * column (which stays inside the shell's 65-75% working region) and wrap to
+ * further lines instead of forcing a wider layout, so markers stay reachable
+ * at narrow widths. No molecular drawing lives here; that stays with OVE.
+ */
+
+.reaction-schematic {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+  margin: 0;
+}
+
+.reaction-schematic__caption {
+  font-size: var(--og-font-size-sm);
+  color: var(--og-color-text-muted);
+}
+
+/* The compact default graph: it wraps within the caller's column and never
+ * claims more width than the column offers (`max-width: 100%` with `min-width:
+ * 0` on the items), so the surrounding 65-75% workspace geometry is untouched. */
+.reaction-schematic__graph {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reaction-schematic__part {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--og-space-2);
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--og-space-1) var(--og-space-2);
+  border: 1px solid var(--og-color-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-raised);
+  font-size: var(--og-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.reaction-schematic__part-name {
+  font-weight: var(--og-font-weight-medium);
+}
+
+.reaction-schematic__part-length,
+.reaction-schematic__part-strand {
+  color: var(--og-color-text-muted);
+}
+
+.reaction-schematic__part-strand {
+  font-family: var(--og-font-mono);
+}
+
+/* Joins the result publishes no attachment identity for render as their own
+ * named-marker strip, retaining their evidence; they are never force-fitted
+ * between contributions. Same compact, wrapping geometry as the graph. */
+.reaction-schematic__markers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-2);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reaction-schematic__marker {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  list-style: none;
+}
+
+/* The join marker retains the join's published evidence; the selected state
+ * is a semantic current-marker state (aria-current/data-selected), not a
+ * pressed control, so the marker keeps the 24 px target floor without a
+ * pointer cursor. */
+.reaction-schematic__join {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--og-space-9);
+  min-width: var(--og-space-9);
+  padding: 0 var(--og-space-2);
+  border: 1px solid var(--og-color-border-strong);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-raised);
+  color: var(--og-color-text);
+  font-size: var(--og-font-size-sm);
+}
+
+.reaction-schematic__join[aria-current="true"],
+.reaction-schematic__join[data-selected="true"],
+.reaction-schematic__join--selected {
+  border-color: var(--og-color-accent);
+  background: var(--og-color-accent-soft);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+/* A pending or unavailable join states its status with the dashed boundary,
+ * the symbol and the words in its label, never colour alone. */
+.reaction-schematic__join--pending,
+.reaction-schematic__join--unavailable {
+  border-style: dashed;
+  color: var(--og-color-text-muted);
+}
+
+.reaction-schematic__end {
+  display: inline-flex;
+  align-items: center;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-sm);
+  list-style: none;
+}
+
+.reaction-schematic__note {
+  margin: 0;
+  padding: var(--og-space-2);
+  border: 1px solid var(--og-color-warning-border);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-warning-bg);
+  color: var(--og-color-warning-text);
+}
+
+/* Occurrence-specific colours shared by each ordered source and its segment
+ * inside the product silhouette. Every colour is a canonical token (or a mix of
+ * two); the rendered name, legend and product order mean colour is never the
+ * only carrier. */
+.reaction-schematic__occ--0 {
+  --reaction-occurrence-color: var(--og-color-text-muted);
+}
+
+.reaction-schematic__occ--1 {
+  --reaction-occurrence-color: var(--og-color-accent);
+}
+
+.reaction-schematic__occ--2 {
+  --reaction-occurrence-color: var(--og-color-success);
+}
+
+.reaction-schematic__occ--3 {
+  --reaction-occurrence-color: var(--og-color-warning-text);
+}
+
+.reaction-schematic__occ--4 {
+  --reaction-occurrence-color: var(--og-color-danger);
+}
+
+.reaction-schematic__occ--5 {
+  --reaction-occurrence-color: color-mix(
+    in srgb,
+    var(--og-color-accent) 55%,
+    var(--og-color-success)
+  );
+}
+
+/* Semantic preparation roles keep the same token pairing as the source map:
+ * retained is the accent arc and excluded is the danger arc. */
+.reaction-schematic__role--retained {
+  --reaction-occurrence-color: var(--og-color-accent);
+}
+
+.reaction-schematic__role--excluded {
+  --reaction-occurrence-color: var(--og-color-danger);
+}
+
+/* The approved reaction composition: ordered source shapes, an arrow and the
+ * product figure. The shapes are relationship graphics, not a map: one fixed
+ * shape band keeps every source silhouette, the product ring/track and the
+ * operators on one horizontal axis while all captions start on one row. */
+.reaction-schematic__reaction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--og-space-3);
+  min-width: 0;
+  padding: var(--og-space-1) var(--og-space-1) var(--og-space-2);
+}
+
+.reaction-schematic__source,
+.reaction-schematic__product {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  color: var(--og-color-text);
+  text-align: center;
+}
+
+.reaction-schematic__source {
+  max-width: 220px;
+}
+
+.reaction-schematic__shape-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 112px;
+  min-width: 0;
+}
+
+.reaction-schematic__shape {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.reaction-schematic__source .reaction-schematic__shape {
+  color: var(--reaction-occurrence-color, var(--og-color-border-strong));
+}
+
+.reaction-schematic__shape--ring {
+  width: 84px;
+  height: 84px;
+  color: var(--og-color-border-strong);
+}
+
+.reaction-schematic__shape--line {
+  width: 132px;
+  height: 32px;
+  color: var(--og-color-border-strong);
+}
+
+.reaction-schematic__shape--bar {
+  width: 88px;
+  height: 30px;
+  color: var(--og-color-accent);
+}
+
+.reaction-schematic__source-name {
+  padding-inline: 2px;
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+/* The occurrence ordinal keeps repeated source names and slots beyond the six
+ * occurrence colours distinguishable by label, never by colour alone. */
+.reaction-schematic__occurrence {
+  color: var(--og-color-text-muted);
+  font-family: var(--og-font-mono);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-regular);
+}
+
+.reaction-schematic__source-length,
+.reaction-schematic__source-strand {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.reaction-schematic__source-strand {
+  font-family: var(--og-font-mono);
+}
+
+/* A declared slot with no resolved length keeps its truthful dashed
+ * placeholder; the pending stylesheet supplies its dimensions. */
+.reaction-schematic__source--unresolved .reaction-schematic__shape-band {
+  opacity: 0.85;
+}
+
+/* Several inserts stay one ordered group, as the approved multi-fragment
+ * composition shows them beside one plus, never one plus per fragment. */
+.reaction-schematic__inserts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--og-space-2);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reaction-schematic__insert {
+  min-width: 0;
+  list-style: none;
+}
+
+.reaction-schematic__plus,
+.reaction-schematic__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 112px;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xl);
+  line-height: 1;
+}
+
+/* The product figure: the ordered contribution segments sit on one ring or
+ * linear track, using the same occurrence colours as their source shapes.
+ * Join markers anchor at their published boundary and their labels are placed
+ * without collisions at the figure's edges. */
+/* The figure owns the full shape band; the SVG is fitted inside it with its
+ * true aspect ratio and labels take free lanes outside the shape and its
+ * anchor halo. */
+.reaction-schematic__figure {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 176px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.reaction-schematic__figure--linear {
+  max-width: 176px;
+}
+
+.reaction-schematic__product-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.reaction-schematic__product-track {
+  fill: none;
+  stroke: var(--og-color-border-strong);
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.reaction-schematic__figure--circular .reaction-schematic__product-track {
+  stroke-linecap: butt;
+}
+
+.reaction-schematic__figure--pending .reaction-schematic__product-track {
+  stroke-dasharray: 5 5;
+  stroke: var(--og-color-border-strong);
+}
+
+.reaction-schematic__figure--circular .reaction-schematic__product-segment {
+  fill: none;
+  stroke: var(--reaction-occurrence-color, var(--og-color-accent));
+  stroke-width: 13;
+  stroke-linecap: butt;
+}
+
+.reaction-schematic__figure--linear .reaction-schematic__product-segment {
+  fill: none;
+  stroke: var(--reaction-occurrence-color, var(--og-color-accent));
+  stroke-width: 13;
+  stroke-linecap: butt;
+}
+
+.reaction-schematic__product-segment--unresolved {
+  fill: none;
+  stroke: var(--reaction-occurrence-color, var(--og-color-border-strong));
+  stroke-dasharray: 4 4;
+}
+
+.reaction-schematic__leader {
+  stroke: var(--og-color-border-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.reaction-schematic__junction-anchor {
+  fill: var(--og-color-warning-text);
+  stroke: var(--og-color-surface);
+  stroke-width: 1;
+}
+
+.reaction-schematic__junction-anchor--pending,
+.reaction-schematic__junction-anchor--unavailable {
+  fill: var(--og-color-surface);
+  stroke: var(--og-color-border-strong);
+  stroke-dasharray: 2 2;
+}
+
+.reaction-schematic__marker-position {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.reaction-schematic__marker-position > * {
+  flex: 0 0 auto;
+  pointer-events: auto;
+}
+
+.reaction-schematic__join--positioned {
+  box-shadow: var(--og-shadow-raised);
+  white-space: nowrap;
+}
+
+.reaction-schematic__product-name {
+  font-size: var(--og-font-size-sm);
+  font-weight: var(--og-font-weight-semibold);
+}
+
+.reaction-schematic__product-length {
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.reaction-schematic__markers--unplaced {
+  margin-top: var(--og-space-1);
+}
+
+/* Dense or repeated marker and contribution identities wrap as one readable,
+ * focusable list instead of colliding over the small product silhouette. */
+.reaction-schematic__markers--dense {
+  justify-content: center;
+  margin-top: var(--og-space-1);
+}
+
+.reaction-schematic__product-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--og-space-1) var(--og-space-2);
+  min-width: 0;
+  max-width: 100%;
+  margin: var(--og-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--og-font-size-xs);
+}
+
+.reaction-schematic__product-legend > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-1);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.reaction-schematic__product-legend > li[data-tiny-callout="true"] {
+  padding: 0 var(--og-space-1);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface-raised);
+  color: var(--og-color-text);
+}
+
+.reaction-schematic__legend-swatch {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--og-space-2);
+  height: var(--og-space-2);
+  border-radius: 50%;
+  background: var(--reaction-occurrence-color, var(--og-color-accent));
+}
+
+/* A retained/excluded key uses a distinct swatch shape as well as its role
+ * text, so the two preparation arcs never rely on colour alone. */
+.reaction-schematic__product-legend
+  > li.reaction-schematic__role--excluded
+  .reaction-schematic__legend-swatch {
+  border-radius: 2px;
+}
+
+/* CU11 junction sequence detail (in-place, compact).
+ *
+ * The selected sequence window is the visible detail inside the lower-left
+ * schematic cell: one compact header row with the bounded navigation and the
+ * existing coding-context disclosure, one shared-fact row, a whole-window
+ * product-coordinate strip, the passive OVE window with its local tick axis,
+ * and a wrapping item strip. The redundant stacked map is gone. Every colour
+ * is a token and every rule is scoped to the assembly modal so bundle order
+ * never decides it. */
+.assembly-modal .assembly-junction__detail {
+  gap: 1px;
+  min-width: 0;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.assembly-modal .assembly-junction__detail-header {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: var(--og-space-2);
+  min-width: 0;
+}
+
+.assembly-modal .assembly-junction__detail-heading {
+  flex: 0 0 auto;
+}
+
+.assembly-modal .assembly-junction__cds-disclosure {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-modal .assembly-junction__cds-disclosure > summary {
+  display: list-item;
+  min-height: var(--og-space-9);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-space-9);
+  color: var(--og-color-text-muted);
+}
+
+.assembly-modal .assembly-junction__cds-disclosure > p {
+  max-width: 360px;
+  margin: var(--og-space-1) 0 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-modal .assembly-junction__detail-nav {
+  flex: 0 0 auto;
+  align-items: center;
+  margin-left: auto;
+}
+
+.assembly-modal .assembly-junction__detail-nav button {
+  min-height: var(--og-space-9);
+  padding: 0 var(--og-space-3);
+  font-size: var(--og-font-size-xs);
+  white-space: nowrap;
+}
+
+.assembly-modal .assembly-junction__window {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.assembly-modal .assembly-junction__facts-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--og-space-3);
+  min-width: 0;
+}
+
+.assembly-modal .assembly-junction__facts-row > .assembly-wizard__facts {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+.assembly-modal .assembly-junction__sequence-frame,
+.assembly-modal .assembly-junction__sequence-canvas {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.assembly-modal .assembly-junction__sequence-frame {
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-sm);
+  background: var(--og-color-surface);
+  overflow: hidden;
+}
+
+.assembly-modal .assembly-junction__detail .static-sequence-preview {
+  gap: 0;
+}
+
+.assembly-modal .assembly-junction__detail .static-sequence-preview__canvas {
+  border: 0;
+  border-top: 1px solid var(--og-color-border-subtle);
+  border-radius: 0;
+}
+
+/* The compact window is one OVE row inside the fixed-height frame. Keep the
+ * row lanes compact enough to fit that frame: the fork's 10 px top/bottom
+ * spacers and 5 px lane margins would otherwise create scroll-only overflow
+ * without adding any fact. The sequence glyph text is not a clipped box; keep
+ * its SVG text overflow visible so the contrast probe can sample the rendered
+ * glyphs rather than treating the text box as hidden overflow. */
+.assembly-modal .assembly-junction__detail .veRowView .veRowItemSpacer {
+  height: 0;
+}
+
+.assembly-modal .assembly-junction__detail .veRowView > div {
+  min-height: 0 !important;
+}
+
+.assembly-modal .assembly-junction__detail .veRowViewPrimersContainer {
+  margin-top: 3px !important;
+}
+
+.assembly-modal .assembly-junction__detail .veRowViewFeaturesContainer {
+  margin-top: 1px !important;
+}
+
+.assembly-modal .assembly-junction__detail .veRowView .veAxis {
+  margin-top: 1px !important;
+}
+
+.assembly-modal .assembly-junction__detail .ve-row-item-sequence text,
+.assembly-modal .assembly-junction__detail .tg-primer-bases,
+.assembly-modal .assembly-junction__detail .tg-primer-bases-insert {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  pointer-events: none;
+}
+
+.assembly-modal .assembly-junction__product-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.assembly-modal .assembly-junction__product-strip-track {
+  position: relative;
+  overflow: hidden;
+  height: 6px;
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: 2px;
+  background: var(--og-color-surface-sunken);
+}
+
+.assembly-modal .assembly-junction__product-strip-shared {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--og-color-success);
+  border-right: 1px solid var(--og-color-success);
+  background: var(--og-color-success);
+  opacity: 0.35;
+}
+
+.assembly-modal .assembly-junction__product-strip-boundary {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--og-color-warning-text);
+}
+
+.assembly-modal .assembly-junction__product-strip-labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--og-space-3);
+  min-width: 0;
+}
+
+.assembly-modal .assembly-junction__product-strip-labels > .assembly-wizard__facts {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.assembly-modal .assembly-junction__product-strip-axis {
+  font-family: var(--og-font-mono);
+}
+
+/* The shared interval, the clicked item and the boundary marker are distinct:
+ * the shared interval is a success fill with a matching outline; a selected
+ * item carries the accent outline; the boundary keeps its existing point
+ * marker class and token. Flanks stay unmarked. */
+.assembly-modal
+  .assembly-junction__detail
+  .veRowViewSelectionLayer.gibson-preview--junction-homology {
+  opacity: 0.18;
+  outline: 1px solid var(--og-color-success);
+  outline-offset: -1px;
+}
+
+.assembly-modal
+  .assembly-junction__detail
+  .veRowViewSelectionLayer.gibson-preview--junction-selected {
+  opacity: 0.34;
+  outline: 1px solid var(--og-color-accent);
+  outline-offset: -1px;
+}
+
+/* The bare passive row view sits outside .veEditor; its axis chrome takes the
+ * OVE axis token in both themes. The axis numbers are window-local and are
+ * labeled as such in the product-coordinate strip above the rows. */
+.assembly-modal .assembly-junction__detail .veRowViewAxis text,
+.assembly-modal .assembly-junction__detail .veAxis text {
+  fill: var(--og-color-ove-axis);
+}
+
+.assembly-modal .assembly-junction__detail .veRowViewAxis .veAxisLine,
+.assembly-modal .assembly-junction__detail .veAxis .veAxisLine {
+  stroke: var(--og-color-ove-axis);
+}
+
+.assembly-modal .assembly-junction__detail .veRowViewAxis .veAxisTick,
+.assembly-modal .assembly-junction__detail .veAxis .veAxisTick {
+  fill: var(--og-color-ove-axis);
+}
+
+.assembly-modal .assembly-junction__marked {
+  margin: 0;
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+}
+
+.assembly-modal .assembly-junction__items-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--og-space-1) var(--og-space-3);
+  min-width: 0;
+}
+
+.assembly-modal .assembly-junction__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--og-space-1);
+  min-width: 0;
+  margin-top: 0;
+  font-size: var(--og-font-size-xs);
+}
+
+.assembly-modal .assembly-junction__items-title {
+  flex: 0 0 auto;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  font-weight: var(--og-font-weight-semibold);
+  line-height: var(--og-space-9);
+}
+
+.assembly-modal .assembly-junction__items ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assembly-modal .assembly-junction__items li {
+  display: flex;
+  min-width: 0;
+  list-style: none;
+}
+
+.assembly-modal .assembly-junction__item {
+  width: auto;
+  max-width: 100%;
+  min-height: var(--og-space-9);
+  padding: 2px var(--og-space-2);
+  font-size: var(--og-font-size-xs);
+  line-height: var(--og-line-height-tight);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

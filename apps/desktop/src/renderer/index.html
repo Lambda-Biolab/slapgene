@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    />
+    <!--
+      Chromium's own surfaces (scrollbars, form controls) may use either scheme;
+      the resolved theme arrives from the main process and `color-scheme` is then
+      set by the token CSS from `html[data-theme]`.
+    -->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SlapGene</title>
+  </head>
+  <body>
+    <!--
+      Pre-bootstrap default only. The main process resolves the stored
+      appearance before this window is created and `src/main.tsx` replaces these
+      attributes with the real theme before React mounts, so no wrong-theme frame
+      is shown. The `data-theme` attribute is the colour-token authority; the
+      `bp3-dark` class is added only for dark (OVE / Blueprint 3 compatibility).
+    -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

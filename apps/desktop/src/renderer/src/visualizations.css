@@ -1,0 +1,107 @@
+/*
+ * Track B2: scientific visualisations.
+ *
+ * Loaded after `styles.css` (see `main.tsx`) so a rule here wins on equal
+ * specificity. It covers two situations the shared sheets cannot:
+ * marks painted on a surface whose colour is fixed rather than themed (the gel
+ * imaging canvas), and an OVE row view mounted outside `.veEditor`, where the
+ * pinned fork's dark rules do not apply.
+ *
+ * Every colour here is a semantic token reference; no raw literal is
+ * introduced. Data colours (band intensities, channel traces, annotation fills)
+ * are untouched.
+ */
+
+/* ---- Gel selection mark on the fixed dark imaging canvas -----------------
+ * `.gel-figure` paints `--og-color-gel-backdrop` in both themes, so the
+ * selected-lane outline has to read on that colour, not on the shell.
+ * `--og-color-accent-border` measures 2.42:1 on it in the dark theme (its value
+ * is tuned for dark chrome) and 9:1 in light. The OVE canvas selection token is
+ * the one semantic selection colour declared for a canvas in both themes, and it
+ * keeps the mark above 3:1 on this canvas either way: 4.89:1 light, 3.97:1 dark.
+ */
+.gel-lane-group--selected .gel-lane {
+  stroke: var(--og-color-ove-selection);
+}
+
+/* The same canvas is why the band focus ring cannot use
+ * `--og-color-accent-strong`: it measures 2.27:1 on the gel backdrop in the
+ * light theme (a near-black ring on a near-black canvas) and 9.17:1 in dark.
+ * The gel label token is the text colour of that canvas and measures 10.27:1
+ * on the backdrop in both themes. */
+.gel-band-hit:focus-visible {
+  stroke: var(--og-color-gel-label);
+}
+
+/* ---- A bare OVE row view, mounted without `.veEditor` --------------------
+ * `PrimerBindingPreview` mounts `RowView` directly, so the pinned fork's dark
+ * neutral-text rules (`.bp3-dark .veEditor text`) never reach it and the residue
+ * rows keep the light theme's black fill: 1.27:1 on the dark preview canvas.
+ * Scoped to this component and to the dark attribute only, because the fork's
+ * light values are already correct and must stay byte-identical. Base colours
+ * are painted as shapes behind the letters, so no data colour is affected.
+ */
+html[data-theme="dark"] .primer-binding-preview .veRowView text {
+  fill: var(--og-color-ove-text);
+}
+
+/* The preview hides its ruler today; the row view's own axis would inherit the
+ * same black, so it is themed with the OVE axis token for the same reason. */
+html[data-theme="dark"] .primer-binding-preview .veRowView .veRowViewAxis text,
+html[data-theme="dark"] .primer-binding-preview .veRowView .veAxis text {
+  fill: var(--og-color-ove-axis);
+}
+
+/* ---- The shared static sequence preview, the same bare row view ----------
+ * `StaticSequencePreview` (the product inspector's Sequence tab and the junction
+ * window) mounts `RowView` directly outside `.veEditor`, so the fork's dark
+ * neutral-text rule never reaches it and the bases keep their black fill on the
+ * dark canvas — the reviewer's unreadable dark sequence. The fork pins the row
+ * bases inside `.ve-row-item-sequence` (both strands), so the rule targets that
+ * container's text and nothing else in the row view: rulers, cut-site glyphs and
+ * the annotation/selection layers keep their own fills. Scoped to this component
+ * and the dark attribute only, the bases take the OVE text token, which measures
+ * ~14:1 on the preview's `--og-color-surface` canvas. The base colours are
+ * shapes painted behind the letters, so no scientific colour is repainted. */
+html[data-theme="dark"] .static-sequence-preview .ve-row-item-sequence text {
+  fill: var(--og-color-ove-text);
+}
+
+/* ---- Primer bases inside the primer's own hatch --------------------------
+ * Same bare row view, and the same missing neutral-text rule: OVE keeps a
+ * hard-coded black fill for the primer bases. That is 15.89:1 in the light theme
+ * (black on the pale hatch) but 3.23:1 in dark, where the 40 % hatch sits over
+ * the dark canvas. The bases are a label painted on a data fill, so the fill is
+ * left alone and the label takes the theme text colour: 11.94:1 light, 5.32:1
+ * dark (the dark rule above resolves to the same value here).
+ */
+.primer-binding-preview .veRowView .tg-primer-bases {
+  fill: var(--og-color-text);
+}
+
+/* ---- Primer highlight glyphs on the dark sequence surfaces ---------------
+ * The fork draws every primer annotation as a 40 % green hatch and paints the
+ * primer bases (`tg-primer-bases`, plus the 5' tail `tg-primer-bases-insert`)
+ * with a hard-coded black fill. That is legible on the pale light hatch but
+ * only ~2.6:1 on the dark theme, where the hatch composites to a muted green
+ * over the near-black canvas (the CU11 review's measured band). Both passive
+ * sequence surfaces get the OVE text token for those glyphs: 5.27:1 on the
+ * measured composited band and 13.6:1 on the canvas. The primer data colour and
+ * every annotation fill stay byte-identical; only the label over the fill
+ * changes. Light theme is untouched. */
+html[data-theme="dark"] .static-sequence-preview .tg-primer-bases,
+html[data-theme="dark"] .static-sequence-preview .tg-primer-bases-insert,
+html[data-theme="dark"] .ove-surface .tg-primer-bases,
+html[data-theme="dark"] .ove-surface .tg-primer-bases-insert {
+  fill: var(--og-color-ove-text);
+}
+
+/* ---- Selected primer ----------------------------------------------------
+ * A primer click is an annotation selection, not a base selection: the primer's
+ * own body carries the emphasis and the annealed plasmid span is left alone.
+ * The class comes from the projection, so core bytes never hold it. */
+.ove-surface g.og-primer--selected > path,
+.ove-surface .og-primer--selected path.veCircularViewPrimer {
+  stroke: var(--og-color-accent);
+  stroke-width: 2.5;
+}

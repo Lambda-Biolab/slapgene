@@ -1,0 +1,31 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "declaration": false,
+    "types": ["vite/client"],
+    "verbatimModuleSyntax": true,
+    "baseUrl": ".",
+    "paths": {
+      "@slapgene/ove-adapter": ["../../packages/ove-adapter/src/index.ts"],
+      "@slapgene/ove-adapter/primer-binding": [
+        "../../packages/ove-adapter/src/primer-binding.ts"
+      ],
+      "@slapgene/core": ["../../packages/core/src/index.ts"],
+      "@slapgene/science": ["../../packages/science/src/index.ts"],
+      "@slapgene/ui": ["../../packages/ui/src/index.ts"],
+      "@blueprintjs/core/*": ["../../node_modules/@blueprintjs/core/*"],
+      "@blueprintjs/icons/*": ["../../node_modules/@blueprintjs/icons/*"]
+    }
+  },
+  "include": [
+    "src/renderer/**/*.ts",
+    "src/renderer/**/*.tsx",
+    "src/shared/**/*.ts",
+    "../../packages/ove-adapter/src/ove-modules.d.ts"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "fixture": "annotated_preservation.dna",
+  "sha256": "47e828fe1b68299de9eceff97873e5c470a14bb82c0a4b84509b37974bb00424",
+  "byteLength": 2237,
+  "authored": true,
+  "generator": "packages/formats/scripts/make-preservation-fixture.mjs",
+  "format": "snapgene-dna",
+  "purpose": "Authored SnapGene TLV stream with repeated qualifiers, color, reverse join, forward and reverse origin wraps, stored-sequence and unmapped primers, raw history packets, notes, enzyme set and unknown 0x77 packet."
+}

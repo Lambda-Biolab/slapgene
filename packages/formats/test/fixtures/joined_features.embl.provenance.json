@@ -1,0 +1,20 @@
+{
+  "fixture": "joined_features.embl",
+  "sha256": "77e1b1a9a7b178fe10548b630675e00ff04fa74a5082a4d12b56e3fe66d15347",
+  "byteLength": 1289,
+  "authored": true,
+  "generator": "packages/formats/scripts/make-sequence-format-fixtures.mjs",
+  "format": "embl",
+  "purpose": "Circular 240 bp record with forward and reverse joined features, complements, both origin-wrap orientations and deliberately ordered repeated qualifiers (note, gene, note).",
+  "topology": "circular",
+  "accession": "X00001",
+  "version": "X00001.2",
+  "features": [
+    "source 1..240",
+    "CDS join(1..30,61..90) qualifiers note,gene,note",
+    "CDS complement(join(31..60,91..120))",
+    "misc_feature complement(150..170)",
+    "misc_feature join(230..240,1..10)",
+    "misc_feature complement(join(231..240,1..5))"
+  ]
+}

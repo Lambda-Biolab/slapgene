@@ -1,0 +1,137 @@
+{
+  "seed": "0x5eed1a2b",
+  "tierResidues": {
+    "small": 5000,
+    "medium": 50000,
+    "large": 250000,
+    "annotationHeavy": 5000
+  },
+  "files": [
+    {
+      "path": "dna/annotation-heavy.dna",
+      "bytes": 323593,
+      "sha256": "a3d46cb2a534bc9e9b15e14173d6bff06809a1b0d73546dad6cd9985d18a4a38",
+      "generator": "molecule"
+    },
+    {
+      "path": "dna/large.dna",
+      "bytes": 250445,
+      "sha256": "8cc64abe32c4c10897ed639781c52edf33f310b01f8f264d938bd6be0208e708",
+      "generator": "molecule"
+    },
+    {
+      "path": "dna/medium.dna",
+      "bytes": 50443,
+      "sha256": "7afbb784fe85674ca58c996b1278774a5fb5eaff428fef262d97e9f3c8bf62a2",
+      "generator": "molecule"
+    },
+    {
+      "path": "dna/small.dna",
+      "bytes": 5441,
+      "sha256": "8e4d260233803ad2febb67e802073b5f51dd3c2071d9d1fb058e8febccccb7a3",
+      "generator": "molecule"
+    },
+    {
+      "path": "embl/annotation-heavy.embl",
+      "bytes": 7255,
+      "sha256": "14acd050aca4a955d5b4f820439acf772b900621f55e600e8d54d2c4b1563743",
+      "generator": "molecule"
+    },
+    {
+      "path": "embl/large.embl",
+      "bytes": 337962,
+      "sha256": "81831f0ac3d05a1882aafedbe6ac0788ed1d1444841bbada0e1c9fda7d413dde",
+      "generator": "molecule"
+    },
+    {
+      "path": "embl/medium.embl",
+      "bytes": 67988,
+      "sha256": "c1618d0975ebeac4bc8eab0e7c08732f35cedaad389a7b08fb4dbdb0a53679b4",
+      "generator": "molecule"
+    },
+    {
+      "path": "embl/small.embl",
+      "bytes": 7233,
+      "sha256": "a2c31ba51f1851ce7a3dfa78cbacd326e3b029728821a84f964a6bec6a2ea16c",
+      "generator": "molecule"
+    },
+    {
+      "path": "fasta/annotation-heavy.fasta",
+      "bytes": 5129,
+      "sha256": "fc9940188208bf7e79de8fe9e6b09065ad3550d35bab3a6a27594997153e170e",
+      "generator": "molecule"
+    },
+    {
+      "path": "fasta/large.fasta",
+      "bytes": 254201,
+      "sha256": "05a3787d1bde599b5b3616e479ff7eb7222490ae0ee7b2878403d9b747f71c62",
+      "generator": "molecule"
+    },
+    {
+      "path": "fasta/medium.fasta",
+      "bytes": 50869,
+      "sha256": "c47e4561586a7daa810da76d68f54ee580d8a98e2429d10c95c91e5883e2b327",
+      "generator": "molecule"
+    },
+    {
+      "path": "fasta/small.fasta",
+      "bytes": 5118,
+      "sha256": "af9495e8ff3f70bec64398798ffc20cbe500ab05ae92fc369f5da5b7fc2fd6d8",
+      "generator": "molecule"
+    },
+    {
+      "path": "fastq/annotation-heavy.fastq",
+      "bytes": 10045,
+      "sha256": "99b79da1ebf799108f97cf711dd97f4df2b86df0ad1960e09601368767ed3d31",
+      "generator": "molecule"
+    },
+    {
+      "path": "fastq/large.fastq",
+      "bytes": 500034,
+      "sha256": "35ec90441830cb2a82b6cbdb18b89e35a93a718d990db6b94fdc27bd64e00ad7",
+      "generator": "molecule"
+    },
+    {
+      "path": "fastq/medium.fastq",
+      "bytes": 100035,
+      "sha256": "4e4ffd5eecc3d222fe855765d2d4d353f4781a90821f622a56a05afd7848c2bd",
+      "generator": "molecule"
+    },
+    {
+      "path": "fastq/small.fastq",
+      "bytes": 10034,
+      "sha256": "22e48b59343e34a0be6b0ad56dbf9bd60dc50561d3205e18c88fc12dcd2c00b2",
+      "generator": "molecule"
+    },
+    {
+      "path": "genbank/annotation-heavy.gb",
+      "bytes": 91291,
+      "sha256": "675400830fb618eb8143368142536873788f2778eb5f11e9a1be1911feeacfba",
+      "generator": "molecule"
+    },
+    {
+      "path": "genbank/large.gb",
+      "bytes": 350609,
+      "sha256": "396e45ca190f1a6325100978d76f49bf12e444d73864cebca8e759216ef6bca2",
+      "generator": "molecule"
+    },
+    {
+      "path": "genbank/medium.gb",
+      "bytes": 70615,
+      "sha256": "239020728b734f6398c1e6515e996c14c64f00d4e65826716e1296ed095e2c6a",
+      "generator": "molecule"
+    },
+    {
+      "path": "genbank/small.gb",
+      "bytes": 7609,
+      "sha256": "c033129bae982311edfd0626cdd493daf75dad0016729fd8484252440ee857e0",
+      "generator": "molecule"
+    },
+    {
+      "path": "project/multi-document.opengene",
+      "bytes": 98926,
+      "sha256": "5f35ff4299426d28af10e89ae2bd58696b79254e770498bbc7f57cbe545ec220",
+      "generator": "project"
+    }
+  ]
+}
