@@ -119,8 +119,14 @@ function horizontalSizing(
   );
   const maximumCaptionWidth = rowCount === 3 ? WIDE_LABEL_CAPTION_WIDTH : MAX_CAPTION_WIDTH;
   const maxCaptionForMap = Math.max(MIN_CAPTION_WIDTH, nodeWidth - minimumMapWidth - 4);
+  // Reason: a three-row tree has vertical room for only three caption bands,
+  // so long labels wrap into one more line on wider system fonts and overflow
+  // their node. Prefer the wide caption when the node can still keep the
+  // readable map floor, instead of the generic proportional split.
+  const preferredCaptionWidth =
+    rowCount === 3 ? WIDE_LABEL_CAPTION_WIDTH : Math.round(nodeWidth * (tightRows ? 0.68 : 0.58));
   const captionWidth = clampNumber(
-    Math.round(nodeWidth * (tightRows ? 0.68 : 0.58)),
+    preferredCaptionWidth,
     MIN_CAPTION_WIDTH,
     Math.min(maximumCaptionWidth, maxCaptionForMap),
   );

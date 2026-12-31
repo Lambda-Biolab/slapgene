@@ -693,7 +693,10 @@ function NodeCaption({
   const baseTypography = captionTypography(width);
   const compact = forceCompact || baseTypography.compact;
   const labelFont = compact ? "9px" : baseTypography.labelFont;
-  const dense = forceCompact;
+  // Compact captions already use the smaller type size; keeping the dense
+  // line height on them prevents narrow side captions from growing past the
+  // row reservation on wider system fonts.
+  const dense = compact;
   const captionRef = useRef<HTMLDivElement>(null);
   const onCaptionSizeRef = useRef(onCaptionSize);
   onCaptionSizeRef.current = onCaptionSize;

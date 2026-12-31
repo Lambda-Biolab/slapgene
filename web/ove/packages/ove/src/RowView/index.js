@@ -241,8 +241,13 @@ class _RowView extends React.Component {
       if (rowToScrollTo < start || rowToScrollTo > end) {
         //wrap this in a set timeout to give onDoubleClick enough time to fire before jumping the rowview around
         setTimeout(() => {
-          this.InfiniteScroller &&
-            this.InfiniteScroller.scrollTo(rowToScrollTo);
+          if (!this.InfiniteScroller) return;
+          this.InfiniteScroller.scrollTo(rowToScrollTo);
+          // Reason: scrollTo only writes scrollTop. When the new value equals
+          // the current position (or the scroll event is coalesced), react-list
+          // never recomputes its visible range and the selected row stays
+          // unmounted; recompute the frame explicitly after the jump.
+          this.InfiniteScroller.updateFrame();
         }, 0);
         clearInterval(this.jumpIntervalId); //tnr this was triggering a nasty error in cypress related to sinon -
         //this will try to run the following logic at most 10 times with a 100ms pause between each
@@ -254,8 +259,8 @@ class _RowView extends React.Component {
             );
             if (!el) {
               //sometimes the el isn't on the page even after the jump because of drawing issues, so we'll try the scroll one more time
-              this.InfiniteScroller &&
-                this.InfiniteScroller.scrollTo(rowToScrollTo);
+              this.InfiniteScroller.scrollTo(rowToScrollTo);
+              this.InfiniteScroller.updateFrame();
               return;
             } else {
               el.scrollIntoView &&
