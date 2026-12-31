@@ -38,7 +38,7 @@ import { isArray, isFunction, isPlainObject, noop } from "lodash-es";
 import { flatMap } from "lodash-es";
 import urljoin from "url-join";
 import popoverOverflowModifiers from "../utils/popoverOverflowModifiers";
-import writeXlsxFile from "write-excel-file";
+import { createExampleXlsxBlob } from "./exampleXlsxExport";
 import { startCase } from "lodash-es";
 import { getNewName } from "./getNewName";
 import { isObject } from "lodash-es";
@@ -52,24 +52,6 @@ import { useStableReference } from "../utils/hooks/useStableReference";
 
 const manualEnterMessage = "Build CSV File";
 const manualEnterSubMessage = "Paste or type data to build a CSV file";
-
-const helperText = [
-  `How to Use This Template to Upload New Data`,
-  `1. Go to the first tab and delete the example data.`,
-  `2. Input your rows of data organized under the appropriate columns. If you're confused about a column name, go to the "Column Info" tab for clarification.`,
-  `3. Save the file.`,
-  `4. Return to the interface from which you dowloaded this template.`,
-  `5. Upload the completed file.`
-];
-
-const helperSchema = [
-  {
-    column: undefined,
-    type: String,
-    value: student => student,
-    width: 200
-  }
-];
 
 const setValidateAgainstSchema = newValidateAgainstSchema => {
   if (!newValidateAgainstSchema) return;
@@ -505,55 +487,9 @@ const Uploader = ({
             ) || "Example";
 
           const handleDownloadXlsxFile = async () => {
-            const dataDictionarySchema = [
-              { value: f => f.displayName || f.path, column: `Column Name` },
-              // {
-              //   value: f => f.isUnique ? "Unique" : "",
-              //   column: `Unique?`
-              // },
-              {
-                value: f => (f.isRequired ? "Required" : "Optional"),
-                column: `Required?`
-              },
-              {
-                value: f => (f.type === "dropdown" ? "text" : f.type || "text"),
-                column: `Data Type`
-              },
-              {
-                value: f => f.description,
-                column: `Notes`
-              },
-              {
-                value: f => f.example || f.defaultValue || "",
-                column: `Example Data`
-              }
-            ];
-
-            const mainExampleData = {};
-            const fieldsToUse = [
-              ...validateAgainstSchema.fields,
-              ...(validateAgainstSchema.exampleDownloadFields ?? [])
-            ];
-            const mainSchema = fieldsToUse.map(f => {
-              mainExampleData[f.displayName || f.path] =
-                f.example || f.defaultValue;
-              return {
-                column: f.displayName || f.path,
-                value: v => {
-                  return v[f.displayName || f.path];
-                }
-              };
-            });
-            const blobFile = await writeXlsxFile(
-              [[mainExampleData], fieldsToUse, helperText],
-              {
-                headerStyle: {
-                  fontWeight: "bold"
-                },
-                schema: [mainSchema, dataDictionarySchema, helperSchema],
-                sheets: [nameToUse, "Column Info", "Upload Instructions"],
-                filePath: "file.xlsx"
-              }
+            const blobFile = await createExampleXlsxBlob(
+              validateAgainstSchema,
+              nameToUse
             );
             downloadjs(blobFile, `${nameToUse}.xlsx`, "xlsx");
           };
