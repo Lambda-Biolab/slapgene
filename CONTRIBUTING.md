@@ -48,22 +48,12 @@ latest base and confirm the required checks passed on the final candidate.
 - For documentation alone, verify the wording, links and examples. Follow
   the checks selected by CI for sensitive paths.
 - For features, fixes and runtime or packaging changes, verify the behavior
-  and run full validation before merging. Ask a maintainer to apply
-  `ci:comprehensive` once the PR is ready. Wait for `validate`, the full
-  Electron suite and the platform jobs to pass. Review skipped tests.
-- If more work is needed, remove the label during development and reapply
-  it for the revised candidate. Earlier results do not cover later changes.
+  and require full validation of the final candidate. Check the Electron
+  results and all four platform jobs alongside `validate`. Review skipped tests.
+- Use a draft while iterating. Mark it ready for review when the entire
+  change is ready to test. If you push a correction, check the new results.
 - Report unresolved failures and missing platform checks. Leave unfinished
   changes on their branch.
 
 See [checks and releases](docs/development/checks-and-releases.md) for CI
 details. Only maintainers with owner authorization may tag or publish a release.
-
-## Packaging checks
-
-The platform matrix builds installable packages on
-Ubuntu (portable archive, `.deb`, RPM and AppImage), Windows (portable ZIP and
-NSIS installer) and macOS (DMG) and uploads short-lived workflow artifacts. The
-Ubuntu job installs RPM tooling and verifies a SHA-256-pinned official AppImage
-tool before use. A hosted build, content check or checksum is not native install
-or launch qualification.

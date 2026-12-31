@@ -7,6 +7,7 @@
 // least-privilege permissions, gated publication and no stale rewrite
 // workflows.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
@@ -23,6 +24,26 @@ const NODE_SETUP = path.join(REPO_ROOT, ".github/actions/node-setup/action.yml")
 function read(file) {
   return readFileSync(file, "utf8");
 }
+
+const WINDOWS_RESERVED_DEVICE = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/iu;
+
+test("tracked paths avoid Windows reserved device names and trailing dot/space", () => {
+  const listed = execFileSync("git", ["ls-files", "-z"], {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+  });
+  const offenders = listed
+    .split("\0")
+    .filter(Boolean)
+    .filter((file) =>
+      file.split(/[\\/]/u).some((segment) => {
+        if (/[ .]$/u.test(segment)) return true;
+        const stem = segment.split(".")[0] ?? "";
+        return WINDOWS_RESERVED_DEVICE.test(stem);
+      }),
+    );
+  assert.deepEqual(offenders, []);
+});
 
 test("workflow set retires stale rewrite workflows and keeps four focused workflows", () => {
   const files = readdirSync(WORKFLOW_DIR).sort();
@@ -412,6 +433,65 @@ test("release builds native installables and stages a checksum-verified candidat
   assert.match(publish, /name: slapgene-rc-candidate/);
 });
 
+test("AppImage jobs verify the tool and Type 2 runtime before building", () => {
+  const toolUrl =
+    "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage";
+  const toolCommit = "11d54c9acc7f246df1398050a4b880314ac76862";
+  const toolDigest = "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03";
+  const runtimeUrl =
+    "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64";
+  const runtimeCommit = "fedfad51acc2860b2916a1eef32ba4a500ff31ef";
+  const runtimeDigest = "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46";
+  for (const [file, text] of [
+    ["ci.yml", read(CI)],
+    ["release.yml", read(RELEASE)],
+  ]) {
+    for (const marker of [
+      toolUrl,
+      toolCommit,
+      toolDigest,
+      runtimeUrl,
+      runtimeCommit,
+      runtimeDigest,
+    ]) {
+      assert.ok(text.includes(marker), `${file} must contain ${marker}`);
+    }
+    assert.equal(text.split(runtimeUrl).length - 1, 1, `${file} has one runtime source URL`);
+    assert.match(text, /runtime="\$RUNNER_TEMP\/[^"]+"/);
+    assert.match(
+      text,
+      /AppImage\/type2-runtime\/releases\/download\/continuous\/runtime-x86_64 \\\n\s+--output "\$runtime"/,
+    );
+    assert.match(
+      text,
+      /617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46" \\\n\s+"\$runtime" \| sha256sum --check -/,
+    );
+    assert.match(
+      text,
+      /e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03" \\\n\s+"\$tool" \| sha256sum --check -/,
+    );
+    assert.match(text, /echo "runtime=\$runtime" >> "\$GITHUB_OUTPUT"/);
+    assert.match(
+      text,
+      /if \[ ! -x "\$APPIMAGE_TOOL" \] \|\| \[ ! -s "\$APPIMAGETOOL_RUNTIME_FILE" \]; then/,
+    );
+    assert.match(
+      text,
+      /APPIMAGE_TOOL: \$\{\{ steps\.appimage_tool\.outputs\.tool \}\}\n\s+APPIMAGETOOL_RUNTIME_FILE: \$\{\{ steps\.appimage_tool\.outputs\.runtime \}\}/,
+    );
+  }
+  const appImageScript = read(path.join(REPO_ROOT, "apps/desktop/scripts/package-appimage.mjs"));
+  assert.match(
+    appImageScript,
+    /env: \{ \.\.\.process\.env, ARCH: "x86_64", APPIMAGE_EXTRACT_AND_RUN: "1" \}/,
+  );
+  assert.doesNotMatch(
+    appImageScript,
+    /runtime-x86_64|type2-runtime|APPIMAGETOOL_RUNTIME_FILE\s*=/,
+    "runtime acquisition stays in the verified workflow, not the packager",
+  );
+});
+
 test("release builds Linux package formats only after verified Linux packaging", () => {
   const release = read(RELEASE);
   const ci = read(CI);
@@ -488,7 +568,11 @@ test("release installs deps per build job and stages without destructive cleanup
     "generate-sbom.mjs --check",
     "Run CI workflow and classifier tests",
   ]) {
-    assert.match(build, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), marker);
+    assert.doesNotMatch(
+      build,
+      new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+      `release build must not repeat preflight-proven step: ${marker}`,
+    );
   }
   assert.doesNotMatch(build, /make check/, "release build must not require make on Windows");
 });
@@ -527,16 +611,23 @@ test("workflows remain credential-free, least privilege and publication is gated
   assert.doesNotMatch(read(SECURITY), /contents: write/);
 });
 
-test("every workflow node-setup has a CI script test step", () => {
+test("CI and maintenance setup runs the workflow tests; release preflight proves them", () => {
   for (const [file, text] of [
     ["ci.yml", read(CI)],
     ["maintenance.yml", read(MAINTENANCE)],
-    ["release.yml", read(RELEASE)],
   ]) {
     const setups = (text.match(/uses: \.\/\.github\/actions\/node-setup/g) ?? []).length;
     const testRuns = (text.match(/- name: Run CI workflow and classifier tests/g) ?? []).length;
     assert.equal(testRuns, setups, file);
   }
+  const release = read(RELEASE);
+  assert.equal((release.match(/uses: \.\/\.github\/actions\/node-setup/g) ?? []).length, 1);
+  assert.equal(
+    (release.match(/- name: Run CI workflow and classifier tests/g) ?? []).length,
+    0,
+    "release artifact jobs must not repeat the workflow tests proven by preflight",
+  );
+  assert.ok(release.includes("Run CI workflow and classifier tests"));
 });
 
 test("dependency review runs only for public repositories and does not request write permissions", () => {

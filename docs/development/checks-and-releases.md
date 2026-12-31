@@ -1,25 +1,17 @@
 # Checks and releases
 
-## When checks run
+## Before review
 
-| Event | What runs |
-| --- | --- |
-| Push to a working branch without a PR | Run focused tests locally. The main CI workflow does not start. |
-| Open or update a PR against `main` | The `validate` job selects checks from the changed paths. Superseded PR runs are canceled. |
-| PR with `ci:comprehensive` | Full Linux checks, Electron tests and the platform matrix in addition to PR validation. New pushes repeat them while the label is present. |
-| Push to `main` or manual CI run | Comprehensive checks and platform matrix. |
-| Scheduled maintenance | Weekly full Electron and adapter runs, performance measurements and mutation tests. |
+Push related changes to one working branch. Use a draft for early feedback.
+Run affected tests locally and check links for Markdown changes. Broad or
+sensitive changes can trigger additional checks.
 
-Ordinary Markdown changes get whitespace and link checks. Code changes run
-checks for affected workspaces, with selected Electron and packaging tests
-where relevant. Broad, sensitive or unrecognized changes get wider checks.
-
-Apply the full label only for final review. The [merge checklist](../../CONTRIBUTING.md#before-merge)
-is a contributor rule. The workflow does not automatically apply the label
-or prevent a merge without it.
-
-See [CI](../../.github/workflows/ci.yml), [path classification](../../scripts/ci/classify.mjs)
-and [maintenance](../../.github/workflows/maintenance.yml).
+Follow the [merge checklist](../../CONTRIBUTING.md#before-merge). Confirm
+the exact revision and inspect the job list in [CI](../../.github/workflows/ci.yml).
+A focused test result cannot qualify a feature for merge. Review
+[path classification](../../scripts/ci/classify.mjs) if the selected jobs
+look unexpected. [Scheduled maintenance](../../.github/workflows/maintenance.yml)
+covers additional regression and performance checks.
 
 ## Build packages
 
@@ -38,9 +30,10 @@ specific packages.
 
 ## Prepare a release
 
-1. Choose a commit on `main`. Confirm its **push** run passed the
-   comprehensive job and all four platform jobs. A manual or PR run alone
-   cannot satisfy the [release workflow](../../.github/workflows/release.yml).
+1. Choose a commit on `main`. Confirm the [release workflow](../../.github/workflows/release.yml)
+   can verify the complete Linux test suite and all four platform builds
+   for the exact contents you plan to release. Investigate missing evidence
+   before proceeding.
 2. Start **Release** for that commit with `create_draft` set to `false`.
    This stages a private candidate without creating a tag or release.
 3. Verify the package list, notices, software inventories and `SHA256SUMS`.

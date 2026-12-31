@@ -8,19 +8,10 @@ For current package results, see the
 [CI runs](https://github.com/Lambda-Biolab/slapgene/actions/workflows/ci.yml)
 for your commit.
 
-<details>
-<summary>Historical packaging notes at the initial export</summary>
-
-SlapGene 0.1.0 binaries have not been released. Packaging targets and test
-evidence are not the same as native operating-system qualification. Hosted CI
-workflow definitions build native Ubuntu (portable archive, `.deb`, RPM and
-AppImage), Windows and macOS candidates and stage a private checksum-verified
-workflow artifact, but hosted execution has not run and a hosted build, content
-check or checksum is not native install or launch qualification. Rebuild and
-rerun the applicable checks on the final combined candidate before making a
-release-support claim.
-
-</details>
+The Linux jobs download the official x86_64 AppImage tool and Type 2
+runtime. They check both SHA-256 digests before setting `APPIMAGE_TOOL`
+and `APPIMAGETOOL_RUNTIME_FILE`. Keep both pins current when updating
+the toolchain.
 
 ## What to verify on a release candidate
 
