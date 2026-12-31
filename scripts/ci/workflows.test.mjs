@@ -725,6 +725,57 @@ test("dependency review runs only for public repositories and does not request w
   assert.doesNotMatch(text, /pull-requests: write/);
 });
 
+test("workflow actions are pinned to Node 24-compatible releases", () => {
+  const expectedActions = {
+    "actions/checkout": {
+      sha: "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      version: "7.0.1",
+    },
+    "actions/setup-node": {
+      sha: "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+      version: "7.2.0",
+    },
+    "actions/upload-artifact": {
+      sha: "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      version: "7.0.2",
+    },
+    "actions/download-artifact": {
+      sha: "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+      version: "8.0.2",
+    },
+    "actions/dependency-review-action": {
+      sha: "bbc44d14a204704ccc493733616cd1e93a0321ec",
+      version: "5.0.1",
+    },
+    "softprops/action-gh-release": {
+      sha: "4b16ca36ffa01f3b44351ceb81325d21f48602d5",
+      version: "3.1.1",
+    },
+  };
+  const seen = new Map(Object.keys(expectedActions).map((action) => [action, 0]));
+  for (const file of [CI, MAINTENANCE, RELEASE, SECURITY, NODE_SETUP]) {
+    const text = read(file);
+    const relative = path.relative(REPO_ROOT, file);
+    for (const match of text.matchAll(
+      /^\s*-?\s*uses:\s*([^\s#@]+)@([^\s#]+)(?:\s+#\s*(.*))?$/gm,
+    )) {
+      const [, action, ref, comment] = match;
+      const expected = expectedActions[action];
+      if (!expected) continue;
+      assert.equal(ref, expected.sha, `${relative} pins ${action} to ${expected.version}`);
+      assert.equal(
+        comment?.trim(),
+        `v${expected.version}`,
+        `${relative} comments ${action} version accurately`,
+      );
+      seen.set(action, seen.get(action) + 1);
+    }
+  }
+  for (const [action, count] of seen) {
+    assert.ok(count > 0, `${action} is referenced by active workflow or composite action`);
+  }
+});
+
 test("workflows keep SHA-pinned actions and reference existing command paths", () => {
   const workflowFiles = [CI, MAINTENANCE, RELEASE, SECURITY, NODE_SETUP];
   for (const file of workflowFiles) {
