@@ -12,6 +12,7 @@
     "./style.css": "./style.css"
   },
   "scripts": {
+    "test": "npm run test:xlsx",
     "test:xlsx": "vitest run --config vitest.xlsx.config.mjs"
   },
   "dependencies": {

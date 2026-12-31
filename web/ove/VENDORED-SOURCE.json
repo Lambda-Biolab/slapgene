@@ -747,7 +747,7 @@
     "packages/ui/README.md": "c02179ec1b4a07e0ed59b806eeab038be6062900b61f638591d5ff44e2c9e432",
     "packages/ui/cypress.config.ts": "dbbf5ae1c58bbaab99551a834e297c77b610d0c9b7aa83b5c4236a037bbcc9aa",
     "packages/ui/index.html": "a2ae72a7e452e82239f44016071b0ab25b08ca881bc50dad6b894b104f0f0785",
-    "packages/ui/package.json": "595b365c07bc2c952e0c7dbcd0fae6c5233aa8b4ea801a66b8dae1555d1186c7",
+    "packages/ui/package.json": "9e537180083a0b003a913d7ce4a9b1f58dcda139dea3fcf808f5d4d0bd69f0b1",
     "packages/ui/src/AdvancedOptions.js": "1bc7a25286da649c9df71eef64096fe2f660bfb9d434e4699ad0e207f7ccb1e1",
     "packages/ui/src/AdvancedOptions.spec.js": "eb4bcec1e2ee28268b57de70df4905c1a757a49ff0b8a9e2fef0c8f1da1e2482",
     "packages/ui/src/AssignDefaultsModeContext.js": "af1b94139e09996773c32863798d9bb1af1d9f111b671d5bd87b85f6c8bc0886",
