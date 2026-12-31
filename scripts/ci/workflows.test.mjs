@@ -568,7 +568,11 @@ test("release installs deps per build job and stages without destructive cleanup
     "generate-sbom.mjs --check",
     "Run CI workflow and classifier tests",
   ]) {
-    assert.match(build, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), marker);
+    assert.doesNotMatch(
+      build,
+      new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+      `release build must not repeat preflight-proven step: ${marker}`,
+    );
   }
   assert.doesNotMatch(build, /make check/, "release build must not require make on Windows");
 });
@@ -607,16 +611,23 @@ test("workflows remain credential-free, least privilege and publication is gated
   assert.doesNotMatch(read(SECURITY), /contents: write/);
 });
 
-test("every workflow node-setup has a CI script test step", () => {
+test("CI and maintenance setup runs the workflow tests; release preflight proves them", () => {
   for (const [file, text] of [
     ["ci.yml", read(CI)],
     ["maintenance.yml", read(MAINTENANCE)],
-    ["release.yml", read(RELEASE)],
   ]) {
     const setups = (text.match(/uses: \.\/\.github\/actions\/node-setup/g) ?? []).length;
     const testRuns = (text.match(/- name: Run CI workflow and classifier tests/g) ?? []).length;
     assert.equal(testRuns, setups, file);
   }
+  const release = read(RELEASE);
+  assert.equal((release.match(/uses: \.\/\.github\/actions\/node-setup/g) ?? []).length, 1);
+  assert.equal(
+    (release.match(/- name: Run CI workflow and classifier tests/g) ?? []).length,
+    0,
+    "release artifact jobs must not repeat the workflow tests proven by preflight",
+  );
+  assert.ok(release.includes("Run CI workflow and classifier tests"));
 });
 
 test("dependency review runs only for public repositories and does not request write permissions", () => {

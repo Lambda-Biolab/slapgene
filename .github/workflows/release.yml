@@ -137,26 +137,8 @@ jobs:
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: ./.github/actions/node-setup
-      - name: Run CI workflow and classifier tests
-        shell: bash
-        run: node --test scripts/ci/classify.test.mjs scripts/ci/docs.test.mjs scripts/ci/workflows.test.mjs
-      - name: Validate product
-        shell: bash
-        run: npm run check
-      - name: Audit dependencies and production runtime
-        shell: bash
-        run: |
-          set -euo pipefail
-          npm audit --omit=dev --audit-level=moderate
-          npm audit --audit-level=high
-      - name: Verify generated SBOMs, licence texts and notices
-        shell: bash
-        run: |
-          set -euo pipefail
-          node scripts/rewrite/generate-sbom.mjs --check
-          node scripts/rewrite/generate-ove-sbom.mjs --check
-          node scripts/rewrite/generate-license-texts.mjs --check
-          node scripts/rewrite/generate-notices.mjs --check
+      # The exact-commit preflight proves the comprehensive gate and all
+      # platform package entries passed; artifact jobs only build and package.
       - name: Package and verify target artifact
         shell: bash
         run: |
