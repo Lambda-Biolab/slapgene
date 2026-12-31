@@ -7,14 +7,16 @@ import { describe, expect, it } from "vitest";
 /**
  * Independent completeness checks for the committed licence inventories.
  *
- * The root npm SBOM is compared with npm's own resolved tree (`npm ls --all
- * --json`), not with the generated notices. The OVE SBOM is compared with the
- * production closure resolved directly from `package-lock.json` and the
- * vendored workspace manifests plus `web/ove/VENDORED-SOURCE.json`. Neither
- * check copies expected totals from the generated files.
+ * The root npm SBOM is compared with the complete resolved lockfile graph
+ * (`package-lock.json`), not with the host's installed tree or the generated
+ * notices. The OVE SBOM is compared with the production closure resolved
+ * directly from `package-lock.json` and the vendored workspace manifests plus
+ * `web/ove/VENDORED-SOURCE.json`. Neither check copies expected totals from the
+ * generated files.
  */
 
 const REPO_ROOT = path.resolve(__dirname, "../../../..");
+const EVIDENCE_TEXT_DIRECTORY = "scripts/rewrite/license-evidence/";
 const VENDOR_MANIFEST_PATH = "web/ove/VENDORED-SOURCE.json";
 const VENDOR_WORKSPACES = [
   "@teselagen/bio-parsers",
@@ -48,6 +50,8 @@ interface LockEntry {
   readonly dependencies?: Readonly<Record<string, string>>;
   readonly optionalDependencies?: Readonly<Record<string, string>>;
   readonly license?: string;
+  readonly os?: readonly string[];
+  readonly cpu?: readonly string[];
 }
 
 interface LockFile {
@@ -136,6 +140,7 @@ interface BuildTimeOnlyEvidenceEntry {
   readonly redistributed: boolean;
   readonly declaredIn: readonly string[];
   readonly evidence: readonly string[];
+  readonly publishedTarball?: EvidenceTarball;
   readonly licenseFiles: readonly {
     readonly path: string;
     readonly role: string;
@@ -153,15 +158,6 @@ interface LicenseEvidenceManifest {
   readonly fallbackPackages: readonly FallbackEvidenceEntry[];
   readonly licenseElections: readonly ElectionEvidenceEntry[];
   readonly buildTimeOnlyPackages: readonly BuildTimeOnlyEvidenceEntry[];
-}
-
-interface NpmLsNode {
-  readonly version?: string;
-  readonly dependencies?: Readonly<Record<string, NpmLsNode>>;
-}
-
-interface NpmLsTree {
-  readonly dependencies?: Readonly<Record<string, NpmLsNode>>;
 }
 
 function readJson<T>(relativePath: string): T {
@@ -208,44 +204,30 @@ function sorted(values: Iterable<string>): string[] {
   return [...values].sort((left, right) => (left < right ? -1 : left > right ? 1 : 0));
 }
 
-function aliasMap(lock: LockFile): ReadonlyMap<string, string> {
-  const aliases = new Map<string, string>();
-  for (const [key, entry] of Object.entries(lock.packages)) {
-    const marker = "node_modules/";
-    const index = key.lastIndexOf(marker);
-    if (index === -1 || typeof entry.version !== "string") continue;
-    const installName = key.slice(index + marker.length);
-    const canonicalName = typeof entry.name === "string" ? entry.name : installName;
-    if (canonicalName !== installName) {
-      aliases.set(`${installName}@${entry.version}`, `${canonicalName}@${entry.version}`);
-    }
+function lockEntryRef(key: string, entry: LockEntry): string {
+  if (typeof entry.version !== "string") {
+    throw new Error(`package-lock.json entry ${key} lacks a version`);
   }
-  return aliases;
+  if (key.includes("node_modules/")) {
+    const name =
+      typeof entry.name === "string"
+        ? entry.name
+        : key.slice(key.lastIndexOf("node_modules/") + "node_modules/".length);
+    return `${name}@${entry.version}`;
+  }
+  if (typeof entry.name !== "string") {
+    throw new Error(`package-lock.json workspace entry ${key} lacks a name`);
+  }
+  return `${entry.name}@${entry.version}`;
 }
 
-function resolvedNpmRefs(lock: LockFile): Set<string> {
-  const command = process.platform === "win32" ? "npm.cmd" : "npm";
-  const result = spawnSync(command, ["ls", "--all", "--json", "--legacy-peer-deps"], {
-    cwd: REPO_ROOT,
-    encoding: "utf8",
-    maxBuffer: 64 * 1024 * 1024,
-    env: { ...process.env, npm_config_update_notifier: "false" },
-    shell: process.platform === "win32",
-  });
-  if (typeof result.stdout !== "string" || result.stdout.trim() === "") {
-    throw new Error(`npm ls produced no JSON: ${String(result.stderr ?? result.error)}`);
+function lockGraphRefs(lock: LockFile): Set<string> {
+  const refs = new Set<string>();
+  for (const [key, entry] of Object.entries(lock.packages)) {
+    if (key === "" || entry.link === true) continue;
+    refs.add(lockEntryRef(key, entry));
   }
-  const tree = JSON.parse(result.stdout) as NpmLsTree;
-  const rawRefs = new Set<string>();
-  const visit = (dependencies: Readonly<Record<string, NpmLsNode>> | undefined): void => {
-    for (const [name, node] of Object.entries(dependencies ?? {})) {
-      if (typeof node.version === "string") rawRefs.add(`${name}@${node.version}`);
-      visit(node.dependencies);
-    }
-  };
-  visit(tree.dependencies);
-  const aliases = aliasMap(lock);
-  return new Set([...rawRefs].map((ref) => aliases.get(ref) ?? ref));
+  return refs;
 }
 
 function workspaceKeyMap(lock: LockFile): ReadonlyMap<string, string> {
@@ -728,7 +710,16 @@ interface BuildTimeOnlyContext {
 function assertBuildTimeOnlyLicenseFiles(entry: BuildTimeOnlyEvidenceEntry): void {
   expect(entry.licenseFiles.length).toBeGreaterThan(0);
   for (const file of entry.licenseFiles) {
-    expect(file.path.startsWith("node_modules/"), `${entry.ref} license file path`).toBe(true);
+    const installed = file.path.startsWith("node_modules/");
+    const checkedIn = file.path.startsWith(EVIDENCE_TEXT_DIRECTORY);
+    expect(
+      installed || checkedIn,
+      `${entry.ref} ${file.path} must be installed or checked-in evidence`,
+    ).toBe(true);
+    expect(
+      file.path.split(/[\\/]/u).includes(".."),
+      `${entry.ref} ${file.path} must stay inside the repository`,
+    ).toBe(false);
     expect(file.sha256, `${entry.ref} license file hash`).toMatch(/^[0-9a-f]{64}$/u);
     const actual = readFileSync(path.join(REPO_ROOT, file.path));
     expect(sha256(actual), `${entry.ref} ${file.path}`).toBe(file.sha256);
@@ -768,6 +759,27 @@ function assertBuildTimeOnlyEntry(
     lockEntries.every(({ entry: lockEntry }) => lockEntry.dev === true),
     `${entry.ref} must remain a development dependency in package-lock.json`,
   ).toBe(true);
+  expect(
+    lockEntries.every(({ entry: lockEntry }) => lockEntry.license === entry.license),
+    `${entry.ref} exact license must match package-lock.json`,
+  ).toBe(true);
+  if (entry.publishedTarball !== undefined) {
+    expect(entry.publishedTarball.url, entry.ref).toMatch(/^https:\/\//u);
+    expect(entry.publishedTarball.integrity, entry.ref).toMatch(/^sha512-/u);
+    const pinnedEntries = lockEntries.filter(
+      ({ entry: lockEntry }) => lockEntry.resolved !== undefined,
+    );
+    if (pinnedEntries.length > 0) {
+      expect(
+        pinnedEntries.some(
+          ({ entry: lockEntry }) =>
+            lockEntry.resolved === entry.publishedTarball?.url &&
+            lockEntry.integrity === entry.publishedTarball?.integrity,
+        ),
+        `${entry.ref} published tarball evidence must match package-lock.json`,
+      ).toBe(true);
+    }
+  }
   const oveComponent = context.oveSbom.components.find(
     (component) => component["bom-ref"] === entry.ref,
   );
@@ -784,14 +796,14 @@ function assertBuildTimeOnlyEntries(
 }
 
 describe("licence inventory completeness", () => {
-  it("covers every package in npm's resolved graph and resolves every dependency ref", () => {
+  it("covers every package in the resolved lockfile graph and resolves every dependency ref", () => {
     const lock = readJson<LockFile>("package-lock.json");
     const sbom = readJson<CycloneSbom>("docs/sbom-npm.cdx.json");
     const componentRefs = sbom.components.map((component) => component["bom-ref"] ?? "");
     expect(componentRefs.every((ref) => ref !== "")).toBe(true);
     expect(new Set(componentRefs).size).toBe(componentRefs.length);
 
-    const resolved = resolvedNpmRefs(lock);
+    const resolved = lockGraphRefs(lock);
     expect(sorted(componentRefs)).toEqual(sorted(resolved));
 
     const rootRef = sbom.metadata.component["bom-ref"] ?? "";
@@ -894,6 +906,48 @@ describe("licence inventory completeness", () => {
     assertJszipInstalledEvidence(
       manifest.licenseElections.find((entry) => entry.ref === "jszip@3.10.2"),
     );
+  });
+
+  it("includes every optional platform package with lockfile license evidence", () => {
+    const lock = readJson<LockFile>("package-lock.json");
+    const manifest = readJson<LicenseEvidenceManifest>("scripts/rewrite/license-evidence.json");
+    const sbom = readJson<CycloneSbom>("docs/sbom-npm.cdx.json");
+    const components = new Map(
+      sbom.components.map((component) => [component["bom-ref"] ?? "", component]),
+    );
+    const buildTimeEvidence = new Map(
+      manifest.buildTimeOnlyPackages.map((entry) => [entry.ref, entry]),
+    );
+    const platformLockEntries = new Map<string, LockEntry>();
+    for (const [key, entry] of Object.entries(lock.packages)) {
+      if (!key.includes("node_modules/") || entry.link === true) continue;
+      if (entry.os === undefined && entry.cpu === undefined) continue;
+      const ref = lockEntryRef(key, entry);
+      const existing = platformLockEntries.get(ref);
+      if (existing !== undefined && existing.license !== entry.license) {
+        throw new Error(`conflicting lock licenses for platform package ${ref}`);
+      }
+      platformLockEntries.set(ref, entry);
+    }
+    expect(platformLockEntries.size).toBeGreaterThan(0);
+    for (const [ref, lockEntry] of [...platformLockEntries].sort(([left], [right]) =>
+      left < right ? -1 : left > right ? 1 : 0,
+    )) {
+      const component = components.get(ref);
+      expect(component, `${ref} missing from npm SBOM`).toBeDefined();
+      expect(lockEntry.license, `${ref} lockfile license`).toBeTruthy();
+      expect(licenseSubject(component ?? {}), `${ref} license subject`).toBe(lockEntry.license);
+      const verdict = propertyValue(component ?? {}, "slapgene:license-verdict");
+      expect(VERDICTS.has(verdict ?? ""), `${ref} verdict`).toBe(true);
+      expect(verdict, `${ref} must not remain an open owner decision`).not.toBe(
+        "needs-owner-decision",
+      );
+      if (verdict === "build-time-only") {
+        const evidence = buildTimeEvidence.get(ref);
+        expect(evidence, `${ref} build-time-only evidence entry`).toBeDefined();
+        expect(evidence?.license, `${ref} evidence license`).toBe(lockEntry.license);
+      }
+    }
   });
 
   it("marks verified build-time-only packages explicitly and rejects any shipped copy", () => {

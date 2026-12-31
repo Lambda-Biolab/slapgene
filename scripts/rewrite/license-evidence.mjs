@@ -16,6 +16,7 @@ import { BUILD_TIME_ONLY } from "./license-policy.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const EVIDENCE_MANIFEST_PATH = "scripts/rewrite/license-evidence.json";
+export const EVIDENCE_TEXT_DIRECTORY = "scripts/rewrite/license-evidence/";
 export const FALLBACK_NOTICE_LOCATION = {
   source: "THIRD-PARTY-LICENSE-TEXTS.txt",
   packaged: "resources/licences/third-party-license-texts.txt",
@@ -128,20 +129,43 @@ function validateStringList(value, label) {
 
 function validateLicenseFile(file, ref) {
   assertString(file?.path, `${ref} license file path`);
-  if (!file.path.startsWith("node_modules/")) {
-    fail(`${ref} license file path must be under node_modules: ${file.path}`);
+  if (path.isAbsolute(file.path) || file.path.split(/[\\/]/u).includes("..")) {
+    fail(`${ref} license file path escapes the repository: ${file.path}`);
+  }
+  const installed = file.path.startsWith("node_modules/");
+  const checkedIn = file.path.startsWith(EVIDENCE_TEXT_DIRECTORY);
+  if (!installed && !checkedIn) {
+    fail(
+      `${ref} license file path must be under node_modules/ or ${EVIDENCE_TEXT_DIRECTORY}: ${file.path}`,
+    );
   }
   assertString(file?.role, `${ref} license file role`);
   assertSha256(file?.sha256, `${ref} license file ${file.path} SHA-256`);
+  if (checkedIn) {
+    const absolute = path.join(REPO_ROOT, file.path);
+    if (!existsSync(absolute)) fail(`${ref} checked-in license evidence is missing: ${file.path}`);
+    const actual = sha256(readFileSync(absolute));
+    if (actual !== file.sha256) {
+      fail(
+        `${ref} checked-in license evidence hash mismatch for ${file.path} ` +
+          `(manifest ${file.sha256}, file ${actual})`,
+      );
+    }
+  }
 }
 
 function buildTimeOnlySummary(entry) {
+  const tarball =
+    entry.publishedTarball === undefined
+      ? ""
+      : ` Published tarball: ${entry.publishedTarball.url} (${entry.publishedTarball.integrity}). `;
   return (
     `Verified build-time-only/not redistributed; exact license ${entry.license} preserved. ` +
     "Development dependency source remains in the public manifest and lockfile, " +
     "but its package code is not shipped by SlapGene. " +
     `Evidence: ${entry.evidence.join("; ")}. ` +
     `License evidence files: ${entry.licenseFiles.map((file) => file.path).join("; ")}. ` +
+    tarball +
     `Manifest: ${EVIDENCE_MANIFEST_PATH}#${entry.ref}. ` +
     `Notice location: ${entry.noticeLocation}.`
   );
@@ -164,6 +188,7 @@ function parseBuildTimeOnlyEntry(rawEntry) {
   if (entry.redistributed !== false) fail(`${ref} redistributed must be false`);
   validateStringList(entry.declaredIn, `${ref} declaredIn`);
   validateStringList(entry.evidence, `${ref} evidence`);
+  if (entry.publishedTarball !== undefined) validateTarball(entry.publishedTarball, ref);
   validateLicenseFiles(entry.licenseFiles, ref);
   return { ...entry, ref, evidence: buildTimeOnlySummary(entry) };
 }
