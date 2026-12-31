@@ -233,7 +233,7 @@ jobs:
               package_dir="$PWD/apps/desktop/dist/package"
               debs=("$package_dir"/slapgene_*_"${deb_arch}".deb)
               rpms=("$package_dir"/slapgene-*-1."${rpm_arch}".rpm)
-              appimages=("$package_dir"/SlapGene-*_"${appimage_arch}".AppImage)
+              appimages=("$package_dir"/SlapGene-*-"${appimage_arch}".AppImage)
               if [ "${#debs[@]}" -ne 1 ] || [ "${#rpms[@]}" -ne 1 ] || [ "${#appimages[@]}" -ne 1 ]; then
                 echo "::error::expected one Linux .deb, one RPM and one AppImage for ${{ matrix.artifact }} under apps/desktop/dist/package, found deb=${#debs[@]} rpm=${#rpms[@]} appimage=${#appimages[@]}"
                 exit 1

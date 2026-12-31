@@ -408,7 +408,7 @@ test("release builds native installables and stages a checksum-verified candidat
     'package_dir="$PWD/apps/desktop/dist/package"',
     'debs=("$package_dir"/slapgene_*_"${deb_arch}".deb)',
     'rpms=("$package_dir"/slapgene-*-1."${rpm_arch}".rpm)',
-    'appimages=("$package_dir"/SlapGene-*_"${appimage_arch}".AppImage)',
+    'appimages=("$package_dir"/SlapGene-*-"${appimage_arch}".AppImage)',
     'linux_artifact="SlapGene-${{ matrix.artifact }}"',
     'tar -czf "$stage/${linux_artifact}.tar.gz" -C apps/desktop/dist/package "$linux_artifact"',
     "expected one Linux .deb, one RPM and one AppImage",
