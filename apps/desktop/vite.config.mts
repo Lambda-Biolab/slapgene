@@ -120,12 +120,12 @@ function oveIsolationPlugin(): Plugin {
         if (index >= 0) runtimeRoots.add(id.slice(0, index + marker.length));
       }
       const expectedReactRoots = new Set([
-        path.join(oveNodeModules, "react"),
-        path.join(oveNodeModules, "react-dom"),
-        path.join(oveNodeModules, "react-redux"),
-        path.join(oveNodeModules, "redux"),
-        path.join(oveNodeModules, "redux-form"),
-        path.join(oveNodeModules, "redux-thunk"),
+        normalized(path.join(oveNodeModules, "react")),
+        normalized(path.join(oveNodeModules, "react-dom")),
+        normalized(path.join(oveNodeModules, "react-redux")),
+        normalized(path.join(oveNodeModules, "redux")),
+        normalized(path.join(oveNodeModules, "redux-form")),
+        normalized(path.join(oveNodeModules, "redux-thunk")),
       ]);
       const unexpected = [...runtimeRoots].filter((root) => !expectedReactRoots.has(root));
       if (unexpected.length > 0) {
