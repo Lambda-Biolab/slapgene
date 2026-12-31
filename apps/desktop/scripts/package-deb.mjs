@@ -32,8 +32,8 @@ import { allExtensions, linuxMimeTypes } from "./platform-associations.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const appRoot = path.resolve(here, "..");
-const defaultPayload = path.join(appRoot, "dist", "package", "SlapGene-linux-x64");
 const packagingRoot = path.join(appRoot, "packaging", "linux");
+const DEB_ARCHITECTURES = { x64: "amd64", arm64: "arm64" };
 
 function fail(message) {
   console.error(`package:deb: ${message}`);
@@ -58,6 +58,13 @@ const DEB_ARG_HANDLERS = new Map([
     "--out",
     (state, argv, index) => {
       state.out = path.resolve(takeValue(argv, index + 1, "--out"));
+      return 1;
+    },
+  ],
+  [
+    "--arch",
+    (state, argv, index) => {
+      state.arch = takeValue(argv, index + 1, "--arch");
       return 1;
     },
   ],
@@ -93,7 +100,8 @@ const DEB_ARG_HANDLERS = new Map([
 
 function parseArgs(argv) {
   const state = {
-    payload: defaultPayload,
+    arch: "x64",
+    payload: undefined,
     out: undefined,
     version: undefined,
     keepRoot: false,
@@ -106,6 +114,10 @@ function parseArgs(argv) {
     if (handler === undefined) fail(`unexpected argument ${arg}`);
     index += handler(state, argv, index);
   }
+  if (!Object.hasOwn(DEB_ARCHITECTURES, state.arch)) {
+    fail(`unsupported Linux architecture ${state.arch}; expected x64 or arm64`);
+  }
+  state.payload ??= path.join(appRoot, "dist", "package", `SlapGene-linux-${state.arch}`);
   return state;
 }
 
@@ -126,13 +138,13 @@ function versionFromManifest() {
   return version;
 }
 
-function writeControl(root, version) {
+function writeControl(root, version, architecture) {
   const control = [
     "Package: slapgene",
     `Version: ${version}`,
     "Section: science",
     "Priority: optional",
-    "Architecture: amd64",
+    `Architecture: ${architecture}`,
     "Maintainer: Lambda Biolab",
     "Depends: libnss3, libgbm1, libgtk-3-0 | libgtk-3-0t64, libasound2t64 | libasound2, libnotify4, libxss1, libxtst6, xdg-utils",
     "Description: SlapGene desktop",
@@ -240,14 +252,23 @@ function validateAssociationMetadata(desktopEntry, mimeInfo, desktopText, mimeTe
   }
 }
 
+function validatePayloadArch(payload, arch) {
+  const base = path.basename(payload);
+  const expected = `SlapGene-linux-${arch}`;
+  if (/^SlapGene-linux-(?:x64|arm64)$/.test(base) && base !== expected) {
+    fail(`payload directory ${base} does not match --arch ${arch} (expected ${expected})`);
+  }
+}
+
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (process.platform !== "linux") fail("the .deb target can only be built on Linux");
+  validatePayloadArch(args.payload, args.arch);
 
   const executable = path.join(args.payload, "slapgene");
   if (!existsSync(executable)) {
     fail(
-      `missing payload executable ${executable}; run 'node scripts/package.mjs --target linux/x64' first`,
+      `missing payload executable ${executable}; run 'node scripts/package.mjs --target linux/${args.arch}' first`,
     );
   }
   const profile = path.join(packagingRoot, "slapgene.apparmor");
@@ -261,7 +282,9 @@ function main() {
   validateAssociationMetadata(desktopEntry, mimeInfo, desktopText, mimeText);
 
   const version = args.version ?? versionFromManifest();
-  const out = args.out ?? path.join(appRoot, "dist", "package", `slapgene_${version}_amd64.deb`);
+  const debArch = DEB_ARCHITECTURES[args.arch];
+  const out =
+    args.out ?? path.join(appRoot, "dist", "package", `slapgene_${version}_${debArch}.deb`);
   const root = args.root ?? path.join(appRoot, "dist", "package", "deb-root");
   rmSync(root, { recursive: true, force: true });
   mkdirSync(path.join(root, "DEBIAN"), { recursive: true });
@@ -289,7 +312,7 @@ function main() {
   installIcons(root);
   cpSync(profile, path.join(root, "etc", "apparmor.d", "slapgene"));
 
-  writeControl(root, version);
+  writeControl(root, version, debArch);
   writeMaintainerScripts(root);
 
   if (args.stageOnly) {

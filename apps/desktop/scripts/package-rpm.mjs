@@ -29,13 +29,14 @@ import { allExtensions, linuxMimeTypes } from "./platform-associations.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const appRoot = path.resolve(here, "..");
-const defaultPayload = path.join(appRoot, "dist", "package", "SlapGene-linux-x64");
 const packagingRoot = path.join(appRoot, "packaging", "linux");
 const iconsRoot = path.resolve(appRoot, "../../assets/slapgene");
+const RPM_ARCHITECTURES = { x64: "x86_64", arm64: "aarch64" };
 
 export function parseArgs(argv, defaults = {}) {
   const state = {
-    payload: defaults.payload ?? defaultPayload,
+    arch: defaults.arch ?? "x64",
+    payload: defaults.payload,
     out: undefined,
     version: undefined,
     root: undefined,
@@ -44,7 +45,9 @@ export function parseArgs(argv, defaults = {}) {
   };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
-    if (arg === "--payload") state.payload = path.resolve(requireValue(argv, ++index, "--payload"));
+    if (arg === "--arch") state.arch = requireValue(argv, ++index, "--arch");
+    else if (arg === "--payload")
+      state.payload = path.resolve(requireValue(argv, ++index, "--payload"));
     else if (arg === "--out") state.out = path.resolve(requireValue(argv, ++index, "--out"));
     else if (arg === "--version") state.version = requireValue(argv, ++index, "--version");
     else if (arg === "--root") state.root = path.resolve(requireValue(argv, ++index, "--root"));
@@ -52,6 +55,10 @@ export function parseArgs(argv, defaults = {}) {
     else if (arg === "--stage-only") state.stageOnly = true;
     else throw new Error(`unexpected argument ${arg}`);
   }
+  if (!Object.hasOwn(RPM_ARCHITECTURES, state.arch)) {
+    throw new Error(`unsupported Linux architecture ${state.arch}; expected x64 or arm64`);
+  }
+  state.payload ??= path.join(appRoot, "dist", "package", `SlapGene-linux-${state.arch}`);
   return state;
 }
 
@@ -69,7 +76,11 @@ function versionFromManifest() {
   return manifest.version;
 }
 
-export function buildSpec({ version }) {
+export function buildSpec({ version, arch = "x64" }) {
+  const rpmArch = RPM_ARCHITECTURES[arch];
+  if (rpmArch === undefined) {
+    throw new Error(`unsupported Linux architecture ${arch}; expected x64 or arm64`);
+  }
   return [
     "%global debug_package %{nil}",
     "%global _build_id_links none",
@@ -79,7 +90,7 @@ export function buildSpec({ version }) {
     "Summary: SlapGene desktop",
     "License: Apache-2.0",
     "URL: https://github.com/lambda-biolab/slapgene",
-    "BuildArch: x86_64",
+    `BuildArch: ${rpmArch}`,
     "AutoReqProv: no",
     "Requires: nss",
     "Requires: gtk3",
@@ -92,7 +103,7 @@ export function buildSpec({ version }) {
     "",
     "%description",
     "SlapGene is an open-source molecular biology desktop workspace.",
-    "This package installs the Linux x64 desktop payload under /opt/slapgene.",
+    `This package installs the Linux ${arch} desktop payload under /opt/slapgene.`,
     "",
     "%install",
     'mkdir -p "%{buildroot}/opt/slapgene"',
@@ -154,11 +165,22 @@ export function validateMetadata(desktopText, mimeText) {
   }
 }
 
-function requireFiles(payload) {
+function validatePayloadArch(payload, arch) {
+  const base = path.basename(payload);
+  const expected = `SlapGene-linux-${arch}`;
+  if (/^SlapGene-linux-(?:x64|arm64)$/.test(base) && base !== expected) {
+    throw new Error(
+      `payload directory ${base} does not match --arch ${arch} (expected ${expected})`,
+    );
+  }
+}
+
+function requireFiles(payload, arch) {
+  validatePayloadArch(payload, arch);
   const executable = path.join(payload, "slapgene");
   if (!existsSync(executable)) {
     throw new Error(
-      `missing payload executable ${executable}; run 'node scripts/package.mjs --target linux/x64' first`,
+      `missing payload executable ${executable}; run 'node scripts/package.mjs --target linux/${arch}' first`,
     );
   }
   const desktopEntry = path.join(packagingRoot, "io.github.lambda_biolab.SlapGene.desktop");
@@ -170,14 +192,14 @@ function requireFiles(payload) {
   return { desktopEntry, mimeInfo };
 }
 
-export function stageRpm({ payload, root, version }) {
-  const { desktopEntry, mimeInfo } = requireFiles(payload);
+export function stageRpm({ payload, root, version, arch = "x64" }) {
+  const { desktopEntry, mimeInfo } = requireFiles(payload, arch);
   rmSync(root, { recursive: true, force: true });
   for (const directory of ["BUILD", "RPMS", "SOURCES", "SPECS", "SRPMS"]) {
     mkdirSync(path.join(root, directory), { recursive: true });
   }
   const specPath = path.join(root, "SPECS", "slapgene.spec");
-  writeFileSync(specPath, buildSpec({ version }), "utf8");
+  writeFileSync(specPath, buildSpec({ version, arch }), "utf8");
   return { specPath, desktopEntry, mimeInfo };
 }
 
@@ -203,8 +225,10 @@ function main(argv) {
   if (process.platform !== "linux") throw new Error("the RPM target can only be built on Linux");
   const version = args.version ?? versionFromManifest();
   const root = args.root ?? path.join(appRoot, "dist", "package", "rpmbuild");
-  const out = args.out ?? path.join(appRoot, "dist", "package", `slapgene-${version}-1.x86_64.rpm`);
-  const staged = stageRpm({ payload: args.payload, root, version });
+  const rpmArch = RPM_ARCHITECTURES[args.arch];
+  const out =
+    args.out ?? path.join(appRoot, "dist", "package", `slapgene-${version}-1.${rpmArch}.rpm`);
+  const staged = stageRpm({ payload: args.payload, root, version, arch: args.arch });
   if (args.stageOnly) {
     console.log(`package:rpm: staged ${staged.specPath}`);
     return;
@@ -215,7 +239,7 @@ function main(argv) {
   execFileSync("rpmbuild", rpmbuildArgs({ ...staged, root, payload: args.payload }), {
     stdio: "inherit",
   });
-  const built = path.join(root, "RPMS", "x86_64", `slapgene-${version}-1.x86_64.rpm`);
+  const built = path.join(root, "RPMS", rpmArch, `slapgene-${version}-1.${rpmArch}.rpm`);
   if (!existsSync(built)) throw new Error(`rpmbuild did not produce ${built}`);
   rmSync(out, { force: true });
   mkdirSync(path.dirname(out), { recursive: true });

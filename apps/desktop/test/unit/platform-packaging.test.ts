@@ -50,8 +50,8 @@ function writeExecutable(filePath: string): void {
   chmodSync(filePath, 0o755);
 }
 
-function linuxFixture(): string {
-  const payload = path.join(tempDir(), "SlapGene-linux-x64");
+function linuxFixture(arch: "x64" | "arm64" = "x64"): string {
+  const payload = path.join(tempDir(), `SlapGene-linux-${arch}`);
   writeExecutable(path.join(payload, "slapgene"));
   writeText(path.join(payload, "resources", "app", "package.json"), "{}\n");
   return payload;
@@ -160,6 +160,7 @@ describe("platform package builders", () => {
     const control = readFileSync(path.join(root, "DEBIAN", "control"), "utf8");
     expect(control).toContain("Package: slapgene");
     expect(control).toContain("Version: 9.9.9");
+    expect(control).toContain("Architecture: amd64");
     expect(control).toContain("libasound2t64 | libasound2");
     expect(control).toContain("libgtk-3-0 | libgtk-3-0t64");
     expect(statSync(path.join(root, "DEBIAN", "postinst")).mode & 0o111).toBeGreaterThan(0);
@@ -226,6 +227,65 @@ describe("platform package builders", () => {
     expect(readlinkSync(path.join(root, "usr", "bin", "slapgene"))).toBe("/opt/slapgene/slapgene");
   });
 
+  linuxIt("stages an arm64 Debian root with arm64 architecture metadata", () => {
+    const payload = linuxFixture("arm64");
+    const root = path.join(tempDir(), "deb-root-arm64");
+    const result = runScript("package-deb.mjs", [
+      "--stage-only",
+      "--arch",
+      "arm64",
+      "--payload",
+      payload,
+      "--root",
+      root,
+      "--version",
+      "9.9.9",
+    ]);
+
+    expect(result.status, result.stderr).toBe(0);
+    const control = readFileSync(path.join(root, "DEBIAN", "control"), "utf8");
+    expect(control).toContain("Architecture: arm64");
+    expect(control).not.toContain("Architecture: amd64");
+  });
+
+  linuxIt("builds an arm64 Debian package with the arch-specific default filename", () => {
+    const payload = linuxFixture("arm64");
+    const root = path.join(tempDir(), "deb-root-arm64-build");
+    const binDir = path.join(tempDir(), "bin");
+    const logPath = path.join(tempDir(), "dpkg-deb.log");
+    writeText(
+      path.join(binDir, "dpkg-deb"),
+      [
+        "#!/bin/sh",
+        'printf \'%s\\n\' "$*" >> "$DEB_TEST_LOG"',
+        'if [ "$1" = "--version" ]; then exit 0; fi',
+        "for last; do :; done",
+        'printf fixture > "$last"',
+        "exit 0",
+        "",
+      ].join("\n"),
+    );
+    chmodSync(path.join(binDir, "dpkg-deb"), 0o755);
+    const out = path.join(appRoot, "dist", "package", "slapgene_9.9.9_arm64.deb");
+    rmSync(out, { force: true });
+    try {
+      const result = runScript(
+        "package-deb.mjs",
+        ["--arch", "arm64", "--payload", payload, "--root", root, "--version", "9.9.9"],
+        {
+          ...process.env,
+          PATH: `${binDir}${path.delimiter}${process.env.PATH ?? ""}`,
+          DEB_TEST_LOG: logPath,
+        },
+      );
+      expect(result.status, result.stderr).toBe(0);
+      expect(existsSync(out)).toBe(true);
+      expect(readFileSync(logPath, "utf8")).toContain("--build --root-owner-group");
+    } finally {
+      rmSync(out, { force: true });
+    }
+  });
+
   linuxIt("stages an RPM spec covering the packaged payload and desktop integration", () => {
     const payload = linuxFixture();
     const root = path.join(tempDir(), "rpmbuild");
@@ -243,6 +303,8 @@ describe("platform package builders", () => {
     const spec = readFileSync(path.join(root, "SPECS", "slapgene.spec"), "utf8");
     expect(spec).toContain("Name: slapgene");
     expect(spec).toContain("Version: 9.9.9");
+    expect(spec).toContain("BuildArch: x86_64");
+    expect(spec).toContain("Linux x64 desktop payload");
     expect(spec).toContain("AutoReqProv: no");
     expect(spec).toContain("/opt/slapgene");
     expect(spec).toContain("io.github.lambda_biolab.SlapGene.desktop");
@@ -260,6 +322,73 @@ describe("platform package builders", () => {
     ]);
     expect(missing.status).toBe(1);
     expect(missing.stderr).toContain("missing payload executable");
+  });
+
+  linuxIt("stages an arm64 RPM spec with aarch64 architecture metadata", () => {
+    const payload = linuxFixture("arm64");
+    const root = path.join(tempDir(), "rpmbuild-arm64");
+    const result = runScript("package-rpm.mjs", [
+      "--stage-only",
+      "--arch",
+      "arm64",
+      "--payload",
+      payload,
+      "--root",
+      root,
+      "--version",
+      "9.9.9",
+    ]);
+
+    expect(result.status, result.stderr).toBe(0);
+    const spec = readFileSync(path.join(root, "SPECS", "slapgene.spec"), "utf8");
+    expect(spec).toContain("BuildArch: aarch64");
+    expect(spec).toContain("Linux arm64 desktop payload");
+    expect(spec).not.toContain("BuildArch: x86_64");
+  });
+
+  linuxIt("builds an arm64 RPM with the arch-specific default filename", () => {
+    const payload = linuxFixture("arm64");
+    const root = path.join(tempDir(), "rpmbuild-arm64-build");
+    const binDir = path.join(tempDir(), "bin");
+    const logPath = path.join(tempDir(), "rpmbuild.log");
+    writeText(
+      path.join(binDir, "rpmbuild"),
+      [
+        "#!/bin/sh",
+        'printf \'%s\\n\' "$*" >> "$RPM_TEST_LOG"',
+        'topdir=""',
+        'for arg in "$@"; do',
+        '  case "$arg" in',
+        '    "_topdir "*) topdir="${arg#"_topdir "}" ;;',
+        "  esac",
+        "done",
+        'mkdir -p "$topdir/RPMS/aarch64"',
+        'printf fixture > "$topdir/RPMS/aarch64/slapgene-9.9.9-1.aarch64.rpm"',
+        "exit 0",
+        "",
+      ].join("\n"),
+    );
+    chmodSync(path.join(binDir, "rpmbuild"), 0o755);
+    const out = path.join(appRoot, "dist", "package", "slapgene-9.9.9-1.aarch64.rpm");
+    rmSync(out, { force: true });
+    try {
+      const result = runScript(
+        "package-rpm.mjs",
+        ["--arch", "arm64", "--payload", payload, "--root", root, "--version", "9.9.9"],
+        {
+          ...process.env,
+          PATH: `${binDir}${path.delimiter}${process.env.PATH ?? ""}`,
+          RPM_TEST_LOG: logPath,
+        },
+      );
+      expect(result.status, result.stderr).toBe(0);
+      expect(existsSync(out)).toBe(true);
+      const log = readFileSync(logPath, "utf8");
+      expect(log).toContain("_topdir");
+      expect(log).toContain("slapgene.spec");
+    } finally {
+      rmSync(out, { force: true });
+    }
   });
 
   linuxIt("stages an AppImage AppDir with executable launcher, desktop entry and icons", () => {
@@ -314,6 +443,145 @@ describe("platform package builders", () => {
     ]);
     expect(noTool.status).toBe(1);
     expect(noTool.stderr).toContain("appimagetool not found");
+  });
+
+  linuxIt("stages an arm64 AppImage AppDir from an arm64 payload", () => {
+    const payload = linuxFixture("arm64");
+    const appDir = path.join(tempDir(), "SlapGene-arm64.AppDir");
+    const result = runScript("package-appimage.mjs", [
+      "--skip-image",
+      "--arch",
+      "arm64",
+      "--payload",
+      payload,
+      "--appdir",
+      appDir,
+      "--version",
+      "9.9.9",
+    ]);
+
+    expect(result.status, result.stderr).toBe(0);
+    expect(readFileSync(path.join(appDir, "AppRun"), "utf8")).toContain(
+      'exec "$APPDIR/slapgene" "$@"',
+    );
+    expect(existsSync(path.join(appDir, "io.github.lambda_biolab.SlapGene.png"))).toBe(true);
+  });
+
+  for (const [arch, appimageArch] of [
+    ["x64", "x86_64"],
+    ["arm64", "aarch64"],
+  ] as const) {
+    linuxIt(
+      `builds ${arch} AppImage with ARCH=${appimageArch} and arch-specific default filename`,
+      () => {
+        const payload = linuxFixture(arch);
+        const appDir = path.join(tempDir(), `SlapGene-AppDir-${arch}`);
+        const tool = path.join(tempDir(), `appimagetool-${appimageArch}.AppImage`);
+        const logPath = path.join(tempDir(), `appimagetool-${arch}.log`);
+        writeText(
+          tool,
+          [
+            "#!/bin/sh",
+            'printf \'ARCH=%s\\n\' "$ARCH" > "$APPIMAGE_TEST_LOG"',
+            'printf \'%s\\n\' "$*" >> "$APPIMAGE_TEST_LOG"',
+            "for last; do :; done",
+            'printf fixture > "$last"',
+            "exit 0",
+            "",
+          ].join("\n"),
+        );
+        chmodSync(tool, 0o755);
+        const out = path.join(
+          appRoot,
+          "dist",
+          "package",
+          `SlapGene-9.9.9-${appimageArch}.AppImage`,
+        );
+        rmSync(out, { force: true });
+        try {
+          const result = runScript(
+            "package-appimage.mjs",
+            [
+              "--arch",
+              arch,
+              "--payload",
+              payload,
+              "--appdir",
+              appDir,
+              "--version",
+              "9.9.9",
+              "--tool",
+              tool,
+            ],
+            {
+              ...process.env,
+              APPIMAGE_EXTRACT_AND_RUN: "1",
+              APPIMAGE_TEST_LOG: logPath,
+            },
+          );
+          expect(result.status, result.stderr).toBe(0);
+          expect(existsSync(out)).toBe(true);
+          const log = readFileSync(logPath, "utf8");
+          expect(log).toContain(`ARCH=${appimageArch}`);
+          expect(log).toContain("--no-appstream");
+          expect(log).toContain(`SlapGene-9.9.9-${appimageArch}.AppImage`);
+        } finally {
+          rmSync(out, { force: true });
+        }
+      },
+    );
+  }
+
+  linuxIt("rejects mismatched Linux payload architecture and unsupported ARM variants", () => {
+    const x64Payload = linuxFixture("x64");
+    for (const [script, args] of [
+      [
+        "package-deb.mjs",
+        [
+          "--stage-only",
+          "--arch",
+          "arm64",
+          "--payload",
+          x64Payload,
+          "--root",
+          path.join(tempDir(), "deb-mismatch"),
+        ],
+      ],
+      [
+        "package-rpm.mjs",
+        [
+          "--stage-only",
+          "--arch",
+          "arm64",
+          "--payload",
+          x64Payload,
+          "--root",
+          path.join(tempDir(), "rpm-mismatch"),
+        ],
+      ],
+      [
+        "package-appimage.mjs",
+        [
+          "--skip-image",
+          "--arch",
+          "arm64",
+          "--payload",
+          x64Payload,
+          "--appdir",
+          path.join(tempDir(), "appimage-mismatch"),
+        ],
+      ],
+    ] as const) {
+      const mismatch = runScript(script, [...args]);
+      expect(mismatch.status).toBe(1);
+      expect(mismatch.stderr).toContain("does not match --arch arm64");
+    }
+
+    for (const script of ["package-deb.mjs", "package-rpm.mjs", "package-appimage.mjs"]) {
+      const unsupported = runScript(script, ["--arch", "armv7l"]);
+      expect(unsupported.status).toBe(1);
+      expect(unsupported.stderr).toContain("unsupported Linux architecture armv7l");
+    }
   });
 
   linuxIt(
