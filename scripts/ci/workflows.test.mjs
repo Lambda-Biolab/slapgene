@@ -412,6 +412,65 @@ test("release builds native installables and stages a checksum-verified candidat
   assert.match(publish, /name: slapgene-rc-candidate/);
 });
 
+test("AppImage jobs verify the tool and Type 2 runtime before building", () => {
+  const toolUrl =
+    "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage";
+  const toolCommit = "11d54c9acc7f246df1398050a4b880314ac76862";
+  const toolDigest = "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03";
+  const runtimeUrl =
+    "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64";
+  const runtimeCommit = "fedfad51acc2860b2916a1eef32ba4a500ff31ef";
+  const runtimeDigest = "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46";
+  for (const [file, text] of [
+    ["ci.yml", read(CI)],
+    ["release.yml", read(RELEASE)],
+  ]) {
+    for (const marker of [
+      toolUrl,
+      toolCommit,
+      toolDigest,
+      runtimeUrl,
+      runtimeCommit,
+      runtimeDigest,
+    ]) {
+      assert.ok(text.includes(marker), `${file} must contain ${marker}`);
+    }
+    assert.equal(text.split(runtimeUrl).length - 1, 1, `${file} has one runtime source URL`);
+    assert.match(text, /runtime="\$RUNNER_TEMP\/[^"]+"/);
+    assert.match(
+      text,
+      /AppImage\/type2-runtime\/releases\/download\/continuous\/runtime-x86_64 \\\n\s+--output "\$runtime"/,
+    );
+    assert.match(
+      text,
+      /617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46" \\\n\s+"\$runtime" \| sha256sum --check -/,
+    );
+    assert.match(
+      text,
+      /e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03" \\\n\s+"\$tool" \| sha256sum --check -/,
+    );
+    assert.match(text, /echo "runtime=\$runtime" >> "\$GITHUB_OUTPUT"/);
+    assert.match(
+      text,
+      /if \[ ! -x "\$APPIMAGE_TOOL" \] \|\| \[ ! -s "\$APPIMAGETOOL_RUNTIME_FILE" \]; then/,
+    );
+    assert.match(
+      text,
+      /APPIMAGE_TOOL: \$\{\{ steps\.appimage_tool\.outputs\.tool \}\}\n\s+APPIMAGETOOL_RUNTIME_FILE: \$\{\{ steps\.appimage_tool\.outputs\.runtime \}\}/,
+    );
+  }
+  const appImageScript = read(path.join(REPO_ROOT, "apps/desktop/scripts/package-appimage.mjs"));
+  assert.match(
+    appImageScript,
+    /env: \{ \.\.\.process\.env, ARCH: "x86_64", APPIMAGE_EXTRACT_AND_RUN: "1" \}/,
+  );
+  assert.doesNotMatch(
+    appImageScript,
+    /runtime-x86_64|type2-runtime|APPIMAGETOOL_RUNTIME_FILE\s*=/,
+    "runtime acquisition stays in the verified workflow, not the packager",
+  );
+});
+
 test("release builds Linux package formats only after verified Linux packaging", () => {
   const release = read(RELEASE);
   const ci = read(CI);

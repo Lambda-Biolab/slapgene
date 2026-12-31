@@ -4,7 +4,10 @@ SlapGene 0.1.0 binaries have not been released. Packaging targets and test
 evidence are not the same as native operating-system qualification. Hosted CI
 workflow definitions build native Ubuntu (portable archive, `.deb`, RPM and
 AppImage), Windows and macOS candidates and stage a private checksum-verified
-workflow artifact, but hosted execution has not run and a hosted build, content
+workflow artifact. The Linux package jobs download the official AppImage
+project x86_64 `appimagetool` and AppImage Type 2 runtime to runner temp and
+verify both pinned SHA-256 digests before setting `APPIMAGE_TOOL` and
+`APPIMAGETOOL_RUNTIME_FILE`. Hosted execution has not run and a hosted build, content
 check or checksum is not native install or launch qualification. Rebuild and
 rerun the applicable checks on the final combined candidate before making a
 release-support claim.

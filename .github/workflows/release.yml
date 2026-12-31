@@ -179,32 +179,43 @@ jobs:
         if: matrix.platform == 'linux'
         shell: bash
         run: npm run package:rpm --workspace @slapgene/desktop
-      - name: Download and verify AppImage tool
+      - name: Download and verify AppImage tool and runtime
         id: appimage_tool
         if: matrix.platform == 'linux'
         shell: bash
         run: |
           set -euo pipefail
           tool="$RUNNER_TEMP/appimagetool-x86_64.AppImage"
-          # Official AppImage project x86_64 asset; release API target commit
-          # 11d54c9acc7f246df1398050a4b880314ac76862 at pin time.
+          runtime="$RUNNER_TEMP/appimage-type2-runtime-x86_64"
+          # Official AppImage project x86_64 assets; release API target commits
+          # 11d54c9acc7f246df1398050a4b880314ac76862 and
+          # fedfad51acc2860b2916a1eef32ba4a500ff31ef at pin time.
           curl --fail --silent --show-error --location \
             https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage \
             --output "$tool"
           printf '%s  %s\n' \
             "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03" \
             "$tool" | sha256sum --check -
+          curl --fail --silent --show-error --location \
+            https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64 \
+            --output "$runtime"
+          printf '%s  %s\n' \
+            "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46" \
+            "$runtime" | sha256sum --check -
           chmod 0755 "$tool"
+          chmod 0644 "$runtime"
           echo "tool=$tool" >> "$GITHUB_OUTPUT"
+          echo "runtime=$runtime" >> "$GITHUB_OUTPUT"
       - name: Build AppImage from verified Linux artifact
         if: matrix.platform == 'linux'
         shell: bash
         env:
           APPIMAGE_TOOL: ${{ steps.appimage_tool.outputs.tool }}
+          APPIMAGETOOL_RUNTIME_FILE: ${{ steps.appimage_tool.outputs.runtime }}
         run: |
           set -euo pipefail
-          if [ ! -x "$APPIMAGE_TOOL" ]; then
-            echo "::error::Verified AppImage tool is not executable"
+          if [ ! -x "$APPIMAGE_TOOL" ] || [ ! -s "$APPIMAGETOOL_RUNTIME_FILE" ]; then
+            echo "::error::Verified AppImage tool or Type 2 runtime is unavailable"
             exit 1
           fi
           npm run package:appimage --workspace @slapgene/desktop
