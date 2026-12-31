@@ -76,7 +76,7 @@ test("CI keeps one PR validate job, no path filters and an explicit comprehensiv
   assert.match(text, /name: .*draft && 'draft summary' \|\| 'validate'/);
   assert.match(
     text,
-    /needs: \[scope, focused, comprehensive, platform-package\]\n    if: always\(\)/,
+    /needs: \[scope, focused, comprehensive, platform-package\]\n {4}if: always\(\)/,
   );
   assert.match(text, /if: github\.event\.pull_request\.draft && needs\.scope\.outputs\.docs_only/);
   assert.match(text, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
@@ -137,7 +137,7 @@ test("CI comprehensive gate runs full Linux validation and packaged smoke", () =
     text.indexOf("  comprehensive:"),
     text.indexOf("  platform-package:"),
   );
-  assert.match(comprehensive, /needs: scope\n    if: needs\.scope\.outputs\.full == 'true'/);
+  assert.match(comprehensive, /needs: scope\n {4}if: needs\.scope\.outputs\.full == 'true'/);
   for (const marker of [
     "Run CI workflow and classifier tests",
     "Validate full product (comprehensive gate)",
@@ -171,7 +171,7 @@ test("CI comprehensive gate runs full Linux validation and packaged smoke", () =
 test("CI platform package matrix validates and builds installables on all three OSes", () => {
   const text = read(CI);
   const platform = text.slice(text.indexOf("  platform-package:"));
-  assert.match(platform, /needs: scope\n    if: needs\.scope\.outputs\.full == 'true'/);
+  assert.match(platform, /needs: scope\n {4}if: needs\.scope\.outputs\.full == 'true'/);
   for (const os of ["ubuntu-24.04", "windows-latest", "macos-latest"]) {
     assert.match(platform, new RegExp(`os: ${os.replace(/\./g, "\\.")}`), os);
   }
