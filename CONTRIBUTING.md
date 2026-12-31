@@ -62,8 +62,9 @@ packaging inputs change. A pull request labelled `ci:comprehensive`, a push to
 native OS package matrix. The matrix validates and builds installables on
 Ubuntu (portable archive, `.deb`, RPM and AppImage), Windows (portable ZIP and
 NSIS installer) and macOS (DMG) and uploads short-lived workflow artifacts. The
-Ubuntu job installs RPM tooling and verifies a SHA-256-pinned official AppImage
-tool before use. A hosted build, content check or checksum is not native install
+Ubuntu job installs RPM tooling and verifies SHA-256-pinned official AppImage
+tool and Type 2 runtime assets before use. A hosted build, content check or
+checksum is not native install
 or launch qualification.
 
 Contributors may optionally install the local pre-commit hooks documented in

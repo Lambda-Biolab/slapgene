@@ -3,11 +3,15 @@
  * Generate a deterministic CycloneDX SBOM for the npm workspaces.
  *
  * `npm sbom` is the generator: it ships with the npm version pinned by the root
- * `devEngines` field and reads the installed tree, so no new dependency is
- * added. npm emits two volatile fields (a random `serialNumber` and a wall-clock
+ * `devEngines` field and scans the lockfile in `--package-lock-only` mode, so no
+ * new dependency is added and the component set is identical on Linux, macOS
+ * and Windows (including every optional platform package in the lock graph).
+ * npm emits two volatile fields (a random `serialNumber` and a wall-clock
  * `timestamp`) and derives the root component name from the checkout directory.
- * This wrapper normalises them so the same lockfile and installed tree produce
- * byte-identical output:
+ * Lock-only mode also omits the package.json description/author metadata that an
+ * installed-tree scan can read; the committed inventory carries lockfile-derived
+ * metadata only. This wrapper normalises the volatile fields so the same
+ * lockfile produces byte-identical output:
  *
  * - `metadata.timestamp` is omitted (the field is optional in CycloneDX 1.5;
  *   a wall-clock value would make every run differ).
@@ -15,6 +19,8 @@
  *   component set, so it changes only when the inventory changes.
  * - the root component name is the root package name, not the directory name.
  * - components and the dependency graph are sorted.
+ * - lock-only mode has no per-host `description` or `author` metadata; the
+ *   wrapper does not merge installed package manifests, so hosts stay identical.
  * - per-component `hashes` arrays are removed. npm copies registry integrity
  *   digests into the SBOM, and detect-secrets flags every digest as a hex
  *   high-entropy string. Committing them would require a scanner exclusion or
@@ -30,7 +36,7 @@
  *   node scripts/rewrite/generate-sbom.mjs --with-hashes --out /tmp/opencode/npm.cdx.json
  *   node scripts/rewrite/generate-sbom.mjs --out /tmp/opencode/npm.cdx.json
  *
- * `--check` exits 1 when the committed file no longer matches the tree.
+ * `--check` exits 1 when the committed file no longer matches package-lock.json.
  */
 
 import { execFileSync } from "node:child_process";
@@ -53,12 +59,20 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 const DEFAULT_OUT = "docs/sbom-npm.cdx.json";
 const LOCK_PATH = "package-lock.json";
 const ROOT_MANIFEST = "package.json";
-// Reason: npm 11.8.0 refuses `npm sbom` when the installed tree has a peer
-// problem (the adapter-local esbuild 0.25.0 is the nearest resolution for a
-// nested vitest/vite peer range). The lockfile records that edge and this lane
-// must not change manifests or locks, so the generator asks npm to skip peer
-// validation. The component set is identical to `npm ls --all --json`.
-const NPM_SBOM_ARGS = ["sbom", "--sbom-format", "cyclonedx", "--legacy-peer-deps"];
+// Reason: npm 11.8.0 refuses `npm sbom` when the lockfile has a peer problem
+// (the adapter-local esbuild 0.25.0 is the nearest resolution for a nested
+// vitest/vite peer range). The lockfile records that edge and this lane must
+// not change manifests or locks, so the generator asks npm to skip peer
+// validation. `--package-lock-only` makes the output independent of the host OS
+// and installed tree instead of scanning whichever optional platform packages
+// happened to be installed.
+const NPM_SBOM_ARGS = [
+  "sbom",
+  "--sbom-format",
+  "cyclonedx",
+  "--legacy-peer-deps",
+  "--package-lock-only",
+];
 // RFC 4122 DNS namespace, used only as a stable UUIDv5 namespace.
 const UUID_NAMESPACE = Buffer.from("6ba7b8109dad11d180b400c04fd430c8", "hex");
 
