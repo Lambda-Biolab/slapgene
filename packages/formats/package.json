@@ -24,7 +24,7 @@
     "@slapgene/core": "*",
     "color": "3.2.1",
     "fast-xml-parser": "5.12.2",
-    "fflate": "0.8.3",
+    "fflate": "0.8.4",
     "lodash-es": "4.18.1",
     "lzma-wasm": "1.0.7",
     "validate.io-nonnegative-integer-array": "1.0.1"
@@ -32,7 +32,7 @@
   "devDependencies": {
     "@types/node": "24.10.1",
     "typescript": "5.9.3",
-    "vite": "8.3.8",
+    "vite": "8.4.6",
     "vitest": "4.1.12"
   }
 }
