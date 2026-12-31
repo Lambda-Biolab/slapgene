@@ -168,16 +168,20 @@ test("CI comprehensive gate runs full Linux validation and packaged smoke", () =
   assert.match(comprehensive, /name: ci-comprehensive-electron-failure/);
 });
 
-test("CI platform package matrix validates and builds installables on all three OSes", () => {
+test("CI platform package matrix validates and builds installables for x64 and arm64 runners", () => {
   const text = read(CI);
   const platform = text.slice(text.indexOf("  platform-package:"));
   assert.match(platform, /needs: scope\n {4}if: needs\.scope\.outputs\.full == 'true'/);
-  for (const os of ["ubuntu-24.04", "windows-latest", "macos-latest"]) {
+  for (const os of ["ubuntu-24.04", "ubuntu-24.04-arm", "windows-latest", "macos-latest"]) {
     assert.match(platform, new RegExp(`os: ${os.replace(/\./g, "\\.")}`), os);
   }
   for (const platformTarget of ["linux", "win32", "darwin"]) {
     assert.match(platform, new RegExp(`platform: ${platformTarget}`), platformTarget);
   }
+  assert.match(
+    platform,
+    /- os: ubuntu-24\.04\n\s+platform: linux\n\s+arch: x64\n\s+- os: ubuntu-24\.04-arm\n\s+platform: linux\n\s+arch: arm64/,
+  );
   assert.match(platform, /arch: x64/);
   assert.match(platform, /arch: arm64/);
   assert.match(platform, /Use LF line endings for Windows checkouts/);
@@ -193,18 +197,27 @@ test("CI platform package matrix validates and builds installables on all three 
     platform,
     /npm run package:verify --workspace @slapgene\/desktop -- --platform "\$\{\{ matrix\.platform \}\}" --arch "\$\{\{ matrix\.arch \}\}"/,
   );
-  assert.match(platform, /npm run package:deb --workspace @slapgene\/desktop/);
+  for (const command of [
+    'npm run package:deb --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"',
+    'npm run package:rpm --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"',
+    'npm run package:appimage --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"',
+  ]) {
+    assert.ok(platform.includes(command), command);
+  }
   for (const marker of [
     "apt-get install -y --no-install-recommends rpm",
     "rpmbuild --version",
-    "npm run package:rpm --workspace @slapgene/desktop",
-    'tool="$RUNNER_TEMP/appimagetool-x86_64.AppImage"',
     "11d54c9acc7f246df1398050a4b880314ac76862",
     "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage",
+    "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-aarch64.AppImage",
     "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03",
+    "d6a061996de690434996c2a523eafedd0a23780aaf02d69ce364537e71607e94",
+    "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64",
+    "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-aarch64",
+    "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46",
+    "9a72a744d221576c9347ec074243acc5c3c7568896b12714e0e82e9f0bf47900",
     "sha256sum --check -",
     "APPIMAGE_TOOL: ${{ steps.appimage_tool.outputs.tool }}",
-    "npm run package:appimage --workspace @slapgene/desktop",
     "apps/desktop/dist/package/*.rpm",
     "apps/desktop/dist/package/*.AppImage",
     "Ensure NSIS installer tooling",
@@ -221,12 +234,20 @@ test("CI platform package matrix validates and builds installables on all three 
   assert.match(platform, /Install Linux Electron runtime libraries, Xvfb and AppArmor profile/);
   assert.match(platform, /slapgene-appimage-ci/);
   assert.match(platform, /Run packaged native smoke on matching runner architecture/);
+  assert.match(
+    platform,
+    /if: \(matrix\.arch == 'x64' && runner\.arch == 'X64'\) \|\| \(matrix\.arch == 'arm64' && runner\.arch == 'ARM64'\)/,
+  );
   assert.match(platform, /runner\.arch == 'X64'/);
   assert.match(platform, /runner\.arch == 'ARM64'/);
   assert.match(platform, /SLAPGENE_PACKAGED_BINARY=/);
+  assert.match(platform, /actual_arch=\$\(node -p 'process\.arch'\)/);
+  assert.match(platform, /if \[ "\$actual_arch" != "\$\{\{ matrix\.arch \}\}" \]; then/);
+  assert.match(platform, /appimage_arch=x86_64/);
+  assert.match(platform, /appimage_arch=aarch64/);
+  assert.match(platform, /SlapGene-0\.1\.0-\$\{appimage_arch\}\.AppImage/);
   assert.match(platform, /APPIMAGE_EXTRACT_AND_RUN=1/);
   assert.match(platform, /export TMPDIR=\/tmp/);
-  assert.match(platform, /SlapGene-0\.1\.0-x86_64\.AppImage/);
   assert.match(platform, /SlapGene-win32-x64\/slapgene\.exe/);
   assert.match(
     platform,
@@ -286,6 +307,7 @@ const REQUIRED_COMPREHENSIVE_STEPS = [
 const REQUIRED_PLATFORM_JOBS = [
   "platform package (darwin/arm64)",
   "platform package (darwin/x64)",
+  "platform package (linux/arm64)",
   "platform package (linux/x64)",
   "platform package (win32/x64)",
 ];
@@ -345,29 +367,50 @@ test("release builds native installables and stages a checksum-verified candidat
   const build = release.slice(release.indexOf("  build:"), release.indexOf("  candidate:"));
   const candidate = release.slice(release.indexOf("  candidate:"), release.indexOf("  publish:"));
   const publish = release.slice(release.indexOf("  publish:"));
-  for (const os of ["ubuntu-24.04", "windows-latest", "macos-latest"]) {
+  for (const os of ["ubuntu-24.04", "ubuntu-24.04-arm", "windows-latest", "macos-latest"]) {
     assert.match(build, new RegExp(`os: ${os.replace(/\./g, "\\.")}`), os);
   }
   for (const platformTarget of ["linux", "win32", "darwin"]) {
     assert.match(build, new RegExp(`platform: ${platformTarget}`), platformTarget);
   }
+  assert.match(build, /artifact: linux-x64/);
+  assert.match(build, /artifact: linux-arm64/);
   assert.match(build, /artifact: darwin-x64/);
   assert.match(build, /artifact: darwin-arm64/);
+  assert.match(
+    build,
+    /- os: ubuntu-24\.04-arm\n\s+artifact: linux-arm64\n\s+platform: linux\n\s+arch: arm64/,
+  );
   assert.match(build, /Build Debian package from verified Linux artifact/);
-  assert.match(build, /npm run package:deb --workspace @slapgene\/desktop/);
+  for (const command of [
+    'npm run package:deb --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"',
+    'npm run package:rpm --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"',
+    'npm run package:appimage --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"',
+  ]) {
+    assert.ok(build.includes(command), command);
+  }
   for (const marker of [
     "apt-get install -y --no-install-recommends rpm",
     "rpmbuild --version",
-    "npm run package:rpm --workspace @slapgene/desktop",
-    'tool="$RUNNER_TEMP/appimagetool-x86_64.AppImage"',
     "11d54c9acc7f246df1398050a4b880314ac76862",
     "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage",
+    "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-aarch64.AppImage",
     "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03",
+    "d6a061996de690434996c2a523eafedd0a23780aaf02d69ce364537e71607e94",
+    "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64",
+    "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-aarch64",
+    "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46",
+    "9a72a744d221576c9347ec074243acc5c3c7568896b12714e0e82e9f0bf47900",
     "sha256sum --check -",
     "APPIMAGE_TOOL: ${{ steps.appimage_tool.outputs.tool }}",
-    "npm run package:appimage --workspace @slapgene/desktop",
-    "rpms=(apps/desktop/dist/package/slapgene-*-1.x86_64.rpm)",
-    "appimages=(apps/desktop/dist/package/SlapGene-*-x86_64.AppImage)",
+    "deb_arch=amd64; rpm_arch=x86_64; appimage_arch=x86_64",
+    "deb_arch=arm64; rpm_arch=aarch64; appimage_arch=aarch64",
+    'package_dir="$PWD/apps/desktop/dist/package"',
+    'debs=("$package_dir"/slapgene_*_"${deb_arch}".deb)',
+    'rpms=("$package_dir"/slapgene-*-1."${rpm_arch}".rpm)',
+    'appimages=("$package_dir"/SlapGene-*_"${appimage_arch}".AppImage)',
+    'linux_artifact="SlapGene-${{ matrix.artifact }}"',
+    'tar -czf "$stage/${linux_artifact}.tar.gz" -C apps/desktop/dist/package "$linux_artifact"',
     "expected one Linux .deb, one RPM and one AppImage",
     "Ensure NSIS installer tooling",
     "choco install nsis --no-progress -y",
@@ -381,7 +424,7 @@ test("release builds native installables and stages a checksum-verified candidat
     build,
     /npm run package:dmg --workspace @slapgene\/desktop -- --arch "\$\{\{ matrix\.arch \}\}"/,
   );
-  assert.match(build, /for debs in|debs=\(apps\/desktop\/dist\/package\/slapgene_\*_amd64\.deb\)/);
+  assert.match(build, /debs=\("\$package_dir"\/slapgene_\*_"\$\{deb_arch\}"\.deb\)/);
   assert.match(build, /SlapGene-\*-win32-x64-portable\.zip/);
   assert.match(build, /SlapGene-\*-win32-x64-setup\.exe/);
   assert.match(build, /SlapGene-\*-\$\{\{ matrix\.arch \}\}\.dmg/);
@@ -397,19 +440,27 @@ test("release builds native installables and stages a checksum-verified candidat
   assert.match(candidate, /SlapGene-\*-x64\.dmg/);
   assert.match(candidate, /SlapGene-\*-arm64\.dmg/);
   for (const marker of [
-    'linux_tar=("$downloaded"/SlapGene-linux-x64.tar.gz)',
-    'debs=("$downloaded"/slapgene_*_amd64.deb)',
-    'rpms=("$downloaded"/slapgene-*-1.x86_64.rpm)',
-    'appimages=("$downloaded"/SlapGene-*-x86_64.AppImage)',
+    'linux_tar_x64=("$downloaded"/SlapGene-linux-x64.tar.gz)',
+    'linux_tar_arm64=("$downloaded"/SlapGene-linux-arm64.tar.gz)',
+    'debs_x64=("$downloaded"/slapgene_*_amd64.deb)',
+    'debs_arm64=("$downloaded"/slapgene_*_arm64.deb)',
+    'rpms_x64=("$downloaded"/slapgene-*-1.x86_64.rpm)',
+    'rpms_arm64=("$downloaded"/slapgene-*-1.aarch64.rpm)',
+    'appimages_x64=("$downloaded"/SlapGene-*-x86_64.AppImage)',
+    'appimages_arm64=("$downloaded"/SlapGene-*-aarch64.AppImage)',
     'win_portable=("$downloaded"/SlapGene-*-win32-x64-portable.zip)',
     'win_setup=("$downloaded"/SlapGene-*-win32-x64-setup.exe)',
     'dmg_x64=("$downloaded"/SlapGene-*-x64.dmg)',
     'dmg_arm64=("$downloaded"/SlapGene-*-arm64.dmg)',
     'downloaded_files=("$downloaded"/*)',
-    'if [ "${#downloaded_files[@]}" -ne 8 ]; then',
-    "candidate allowlist expected exactly 8 packaged artifacts",
-    '"${rpms[0]}"',
-    '"${appimages[0]}"',
+    'if [ "${#downloaded_files[@]}" -ne 12 ]; then',
+    "candidate allowlist expected exactly 12 packaged artifacts",
+    '"${linux_tar_arm64[0]}"',
+    '"${debs_arm64[0]}"',
+    '"${rpms_arm64[0]}"',
+    '"${appimages_arm64[0]}"',
+    '"${rpms_x64[0]}"',
+    '"${appimages_x64[0]}"',
   ]) {
     assert.ok(candidate.includes(marker), marker);
   }
@@ -426,57 +477,96 @@ test("release builds native installables and stages a checksum-verified candidat
   assert.match(publish, /name: slapgene-rc-candidate/);
 });
 
-test("AppImage jobs verify the tool and Type 2 runtime before building", () => {
-  const toolUrl =
-    "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage";
+test("AppImage jobs verify pinned x86_64 and aarch64 tools and Type 2 runtimes before building", () => {
   const toolCommit = "11d54c9acc7f246df1398050a4b880314ac76862";
-  const toolDigest = "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03";
-  const runtimeUrl =
-    "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64";
   const runtimeCommit = "fedfad51acc2860b2916a1eef32ba4a500ff31ef";
-  const runtimeDigest = "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46";
+  const assets = [
+    {
+      arch: "x86_64",
+      toolUrl:
+        "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage",
+      toolDigest: "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03",
+      runtimeUrl:
+        "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64",
+      runtimeDigest: "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46",
+    },
+    {
+      arch: "aarch64",
+      toolUrl:
+        "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-aarch64.AppImage",
+      toolDigest: "d6a061996de690434996c2a523eafedd0a23780aaf02d69ce364537e71607e94",
+      runtimeUrl:
+        "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-aarch64",
+      runtimeDigest: "9a72a744d221576c9347ec074243acc5c3c7568896b12714e0e82e9f0bf47900",
+    },
+  ];
   for (const [file, text] of [
     ["ci.yml", read(CI)],
     ["release.yml", read(RELEASE)],
   ]) {
+    for (const asset of assets) {
+      for (const marker of [
+        asset.toolUrl,
+        asset.toolDigest,
+        asset.runtimeUrl,
+        asset.runtimeDigest,
+      ]) {
+        assert.ok(text.includes(marker), `${file} must contain ${marker}`);
+      }
+      assert.equal(
+        text.split(asset.runtimeUrl).length - 1,
+        1,
+        `${file} has one ${asset.arch} runtime source URL`,
+      );
+      assert.equal(
+        text.split(asset.toolUrl).length - 1,
+        1,
+        `${file} has one ${asset.arch} tool source URL`,
+      );
+    }
     for (const marker of [
-      toolUrl,
       toolCommit,
-      toolDigest,
-      runtimeUrl,
       runtimeCommit,
-      runtimeDigest,
+      'tool="$RUNNER_TEMP/appimagetool-${appimage_arch}.AppImage"',
+      'runtime="$RUNNER_TEMP/appimage-type2-runtime-${appimage_arch}"',
+      "tool_url=",
+      "tool_sha256=",
+      "runtime_url=",
+      "runtime_sha256=",
+      '"$tool_url"',
+      '"$runtime_url"',
+      '"$tool_sha256" "$tool" | sha256sum --check -',
+      '"$runtime_sha256" "$runtime" | sha256sum --check -',
+      'echo "tool=$tool" >> "$GITHUB_OUTPUT"',
+      'echo "runtime=$runtime" >> "$GITHUB_OUTPUT"',
+      "APPIMAGE_TOOL: ${{ steps.appimage_tool.outputs.tool }}",
+      "APPIMAGETOOL_RUNTIME_FILE: ${{ steps.appimage_tool.outputs.runtime }}",
     ]) {
       assert.ok(text.includes(marker), `${file} must contain ${marker}`);
     }
-    assert.equal(text.split(runtimeUrl).length - 1, 1, `${file} has one runtime source URL`);
-    assert.match(text, /runtime="\$RUNNER_TEMP\/[^"]+"/);
     assert.match(
       text,
-      /AppImage\/type2-runtime\/releases\/download\/continuous\/runtime-x86_64 \\\n\s+--output "\$runtime"/,
+      /--location \\\n\s+"\$tool_url" \\\n\s+--output "\$tool"/,
+      `${file} downloads the pinned tool URL`,
     );
     assert.match(
       text,
-      /617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46" \\\n\s+"\$runtime" \| sha256sum --check -/,
+      /--location \\\n\s+"\$runtime_url" \\\n\s+--output "\$runtime"/,
+      `${file} downloads the pinned runtime URL`,
     );
-    assert.match(
-      text,
-      /e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03" \\\n\s+"\$tool" \| sha256sum --check -/,
-    );
-    assert.match(text, /echo "runtime=\$runtime" >> "\$GITHUB_OUTPUT"/);
     assert.match(
       text,
       /if \[ ! -x "\$APPIMAGE_TOOL" \] \|\| \[ ! -s "\$APPIMAGETOOL_RUNTIME_FILE" \]; then/,
-    );
-    assert.match(
-      text,
-      /APPIMAGE_TOOL: \$\{\{ steps\.appimage_tool\.outputs\.tool \}\}\n\s+APPIMAGETOOL_RUNTIME_FILE: \$\{\{ steps\.appimage_tool\.outputs\.runtime \}\}/,
     );
   }
   const appImageScript = read(path.join(REPO_ROOT, "apps/desktop/scripts/package-appimage.mjs"));
   assert.match(
     appImageScript,
-    /env: \{ \.\.\.process\.env, ARCH: "x86_64", APPIMAGE_EXTRACT_AND_RUN: "1" \}/,
+    /const APPIMAGE_ARCHITECTURES = \{ x64: "x86_64", arm64: "aarch64" \};/,
+  );
+  assert.match(
+    appImageScript,
+    /env: \{ \.\.\.process\.env, ARCH: appImageArch, APPIMAGE_EXTRACT_AND_RUN: "1" \}/,
   );
   assert.doesNotMatch(
     appImageScript,
@@ -509,9 +599,9 @@ test("release builds Linux package formats only after verified Linux packaging",
   assert.doesNotMatch(validate, /package:deb/);
   const ciPlatform = ci.slice(ci.indexOf("  platform-package:"));
   for (const command of [
-    "npm run package:deb --workspace @slapgene/desktop",
-    "npm run package:rpm --workspace @slapgene/desktop",
-    "npm run package:appimage --workspace @slapgene/desktop",
+    'npm run package:deb --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"',
+    'npm run package:rpm --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"',
+    'npm run package:appimage --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"',
   ]) {
     assert.ok(ciPlatform.includes(command), command);
   }
@@ -524,10 +614,10 @@ test("release builds Linux package formats only after verified Linux packaging",
     "existing Debian packager script is preserved",
   );
   assert.ok(existsSync(path.join(REPO_ROOT, "apps/desktop/scripts/package-deb.mjs")));
+  const rpmScript = read(path.join(REPO_ROOT, "apps/desktop/scripts/package-rpm.mjs"));
+  assert.match(rpmScript, /const RPM_ARCHITECTURES = \{ x64: "x86_64", arm64: "aarch64" \};/);
   assert.ok(
-    read(path.join(REPO_ROOT, "apps/desktop/scripts/package-rpm.mjs")).includes(
-      "slapgene-${version}-1.x86_64.rpm",
-    ),
+    rpmScript.includes("`slapgene-${version}-1.${rpmArch}.rpm`"),
     "RPM output name must match the release candidate glob",
   );
   assert.equal(desktopScripts["package:rpm"], "node scripts/package-rpm.mjs");

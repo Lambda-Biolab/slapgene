@@ -43,7 +43,7 @@ checks run from the repository root or through `make`:
 | `npm run lint`      | `node scripts/lint.mjs`                             | Run the partitioned ESLint check                                      |
 | `npm run typecheck` | `npm run typecheck --workspaces --if-present`       | Typecheck the maintained workspaces                                   |
 | `npm run build`     | `npm run build --workspace @slapgene/desktop`       | Build the Electron main, preload and renderer bundles                 |
-| `npm run package`   | `npm run package:all --workspace @slapgene/desktop` | Package and verify all four platform/architecture directory artifacts |
+| `npm run package`   | `npm run package:all --workspace @slapgene/desktop` | Package and verify all five platform/architecture directory artifacts |
 
 `npm run check` is the existing combined gate: lint, formatting check,
 typecheck and workspace tests. `make check` runs it from the `Makefile`. The
@@ -59,18 +59,26 @@ evidence.
 
 ## Packaging and qualification
 
-`npm run package` creates and verifies the four directory artifacts:
-`linux/x64`, `win32/x64`, `darwin/x64` and `darwin/arm64`. Additional platform
-targets are exposed as workspace scripts:
+`npm run package` creates and verifies the five directory artifacts:
+`linux/x64`, `linux/arm64`, `win32/x64`, `darwin/x64` and `darwin/arm64`.
+Additional platform targets are exposed as workspace scripts:
 
 ```sh
-npm run package:deb --workspace @slapgene/desktop
-npm run package:rpm --workspace @slapgene/desktop
-npm run package:appimage --workspace @slapgene/desktop
+npm run package:deb --workspace @slapgene/desktop -- --arch x64
+npm run package:deb --workspace @slapgene/desktop -- --arch arm64
+npm run package:rpm --workspace @slapgene/desktop -- --arch arm64
+npm run package:appimage --workspace @slapgene/desktop -- --arch arm64
 npm run package:flatpak --workspace @slapgene/desktop
 npm run package:windows --workspace @slapgene/desktop
 npm run package:dmg --workspace @slapgene/desktop
 ```
+
+The Linux `.deb`, RPM and AppImage builders accept `--arch x64` (the existing
+default) or `--arch arm64`, and use architecture-specific metadata and output
+names: `Architecture: amd64` or `arm64` for `.deb`, `BuildArch: x86_64` or
+`aarch64` for RPM, and `ARCH=x86_64` or `aarch64` for AppImage. 32-bit ARM is
+not a target. Flatpak packaging remains x64-only and is not part of the release
+candidate.
 
 Some commands depend on host tools: Debian packaging uses `dpkg-deb`, RPM uses
 `rpmbuild`, AppImage uses `appimagetool`, Flatpak uses the Flatpak CLI, Windows
@@ -78,7 +86,8 @@ installer creation uses NSIS `makensis`, and DMG creation requires macOS
 `hdiutil`. Windows and macOS packaging cannot be treated as native runtime tests
 when built on Linux. Cross-target Electron archives may need a first-time
 download through `@electron/get`; macOS packaging on Linux cannot sign or
-notarize the bundle.
+notarize the bundle. A local cross-built Linux arm64 artifact is not a native
+ARM64 runtime test.
 
 Packaging and qualification evidence, the OS-open association policy, signing
 limits and per-target gaps are recorded in
@@ -88,21 +97,25 @@ content check or Xvfb run is not a blanket native-platform qualification.
 ## Release-candidate workflow
 
 The `Release` workflow is started manually from a commit on `main`. Its
-preflight requires a successful comprehensive CI gate and all four native
-platform package entries for that exact commit. Ubuntu, Windows and macOS build
-jobs then build and verify the portable Linux archive, `.deb`, RPM, AppImage,
+preflight requires a successful comprehensive CI gate and all five native
+platform package entries for that exact commit (Linux x64 and arm64, Windows x64,
+macOS x64 and arm64). Ubuntu x64/arm64, Windows and macOS build jobs then build
+and verify the portable Linux archives, `.deb`, RPM and AppImage packages,
 Windows portable ZIP and NSIS installer, and macOS x64 and arm64 DMGs on their
-native runners. The Ubuntu job installs `rpmbuild` tooling and downloads the
-official AppImage project x86_64 tool and AppImage Type 2 runtime only after
-checking both pinned SHA-256 digests, then sets `APPIMAGE_TOOL` and
-`APPIMAGETOOL_RUNTIME_FILE` so the tool does not fetch an unpinned runtime. A
-private candidate job stages the allowlisted
-eight packages with the licence and notice files, CycloneDX SBOMs and
-`SHA256SUMS`, verifies the checksums, and uploads a short-lived workflow
-artifact. With the default `create_draft: false`, it does
-not create a GitHub Release or tag. Draft creation is a separate opt-in: the
-requested existing `v`-prefixed tag must already point at the validated commit,
-and the `release-draft` environment must be configured with owner-side required
-reviewers. Even that path creates a draft release only. Hosted build, content
-and checksum checks are not native install or launch qualification, and none of
-this authorizes a public release or signing credentials.
+native runners. The Ubuntu jobs install `rpmbuild` tooling and download the
+official AppImage project x86_64 or aarch64 tool and matching AppImage Type 2
+runtime only after checking both pinned SHA-256 digests, then set
+`APPIMAGE_TOOL` and `APPIMAGETOOL_RUNTIME_FILE` so the tool does not fetch an
+unpinned runtime. A private candidate job stages the allowlisted twelve packages
+with the licence and notice files, CycloneDX SBOMs and `SHA256SUMS`, verifies
+the checksums, and uploads a short-lived workflow artifact. The Linux arm64 jobs
+target `ubuntu-24.04-arm`; native execution requires confirmed included
+GitHub-hosted ARM quota, which is currently unverified, so do not launch those
+jobs or claim native ARM64 qualification until quota is confirmed. With the
+default `create_draft: false`, it does not create a GitHub Release or tag. Draft
+creation is a separate opt-in: the requested existing `v`-prefixed tag must
+already point at the validated commit, and the `release-draft` environment must
+be configured with owner-side required reviewers. Even that path creates a draft
+release only. Hosted build, content and checksum checks are not native install or
+launch qualification, and none of this authorizes a public release or signing
+credentials.

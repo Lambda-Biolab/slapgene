@@ -54,8 +54,9 @@ On a headless Linux host, use `make e2e` or wrap the command with `xvfb-run`.
 
 ## Platform status
 
-The source includes Windows, macOS and Linux packaging targets, but packaging is
-not the same as platform qualification. The current evidence and limits are in
+The source includes Windows x64, macOS x64/arm64 and Linux x64/arm64 packaging
+targets, but packaging is not the same as platform qualification. The current
+evidence and limits are in
 [`docs/platform-support.md`](./docs/platform-support.md). No 0.1.0 binaries have
 been released.
 

@@ -413,6 +413,9 @@ jobs:
           - os: ubuntu-24.04
             platform: linux
             arch: x64
+          - os: ubuntu-24.04-arm
+            platform: linux
+            arch: arm64
           - os: windows-latest
             platform: win32
             arch: x64
@@ -459,7 +462,7 @@ jobs:
       - name: Build Debian package
         if: matrix.platform == 'linux'
         shell: bash
-        run: npm run package:deb --workspace @slapgene/desktop
+        run: npm run package:deb --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"
 
       - name: Ensure RPM build tooling
         if: matrix.platform == 'linux'
@@ -473,7 +476,7 @@ jobs:
       - name: Build RPM package
         if: matrix.platform == 'linux'
         shell: bash
-        run: npm run package:rpm --workspace @slapgene/desktop
+        run: npm run package:rpm --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"
 
       - name: Download and verify AppImage tool and runtime
         id: appimage_tool
@@ -481,23 +484,39 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          tool="$RUNNER_TEMP/appimagetool-x86_64.AppImage"
-          runtime="$RUNNER_TEMP/appimage-type2-runtime-x86_64"
-          # Official AppImage project x86_64 assets; release API target commits
-          # 11d54c9acc7f246df1398050a4b880314ac76862 and
+          case "${{ matrix.arch }}" in
+            x64)
+              appimage_arch=x86_64
+              tool_url=https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+              tool_sha256=e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03
+              runtime_url=https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64
+              runtime_sha256=617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46
+              ;;
+            arm64)
+              appimage_arch=aarch64
+              tool_url=https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-aarch64.AppImage
+              tool_sha256=d6a061996de690434996c2a523eafedd0a23780aaf02d69ce364537e71607e94
+              runtime_url=https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-aarch64
+              runtime_sha256=9a72a744d221576c9347ec074243acc5c3c7568896b12714e0e82e9f0bf47900
+              ;;
+            *)
+              echo "::error::Unsupported Linux architecture for AppImage packaging: ${{ matrix.arch }}"
+              exit 1
+              ;;
+          esac
+          tool="$RUNNER_TEMP/appimagetool-${appimage_arch}.AppImage"
+          runtime="$RUNNER_TEMP/appimage-type2-runtime-${appimage_arch}"
+          # Official AppImage project x86_64 and aarch64 assets; release API target
+          # commits 11d54c9acc7f246df1398050a4b880314ac76862 and
           # fedfad51acc2860b2916a1eef32ba4a500ff31ef at pin time.
           curl --fail --silent --show-error --location \
-            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage \
+            "$tool_url" \
             --output "$tool"
-          printf '%s  %s\n' \
-            "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03" \
-            "$tool" | sha256sum --check -
+          printf '%s  %s\n' "$tool_sha256" "$tool" | sha256sum --check -
           curl --fail --silent --show-error --location \
-            https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64 \
+            "$runtime_url" \
             --output "$runtime"
-          printf '%s  %s\n' \
-            "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46" \
-            "$runtime" | sha256sum --check -
+          printf '%s  %s\n' "$runtime_sha256" "$runtime" | sha256sum --check -
           chmod 0755 "$tool"
           chmod 0644 "$runtime"
           echo "tool=$tool" >> "$GITHUB_OUTPUT"
@@ -515,7 +534,7 @@ jobs:
             echo "::error::Verified AppImage tool or Type 2 runtime is unavailable"
             exit 1
           fi
-          npm run package:appimage --workspace @slapgene/desktop
+          npm run package:appimage --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"
 
       - name: Ensure NSIS installer tooling
         if: matrix.platform == 'win32'
@@ -586,16 +605,29 @@ jobs:
           sudo apparmor_parser -r /etc/apparmor.d/slapgene-appimage-ci
 
       - name: Run packaged native smoke on matching runner architecture
-        if: matrix.platform != 'darwin' || (matrix.arch == 'x64' && runner.arch == 'X64') || (matrix.arch == 'arm64' && runner.arch == 'ARM64')
+        if: (matrix.arch == 'x64' && runner.arch == 'X64') || (matrix.arch == 'arm64' && runner.arch == 'ARM64')
         timeout-minutes: 15
         shell: bash
         env:
           SLAPGENE_BUILD_ID: ci-packaged-${{ matrix.platform }}-${{ matrix.arch }}-${{ github.sha }}
         run: |
           set -euo pipefail
+          actual_arch=$(node -p 'process.arch')
+          if [ "$actual_arch" != "${{ matrix.arch }}" ]; then
+            echo "::error::Packaged smoke architecture mismatch: runner process is ${actual_arch}, matrix expects ${{ matrix.arch }}"
+            exit 1
+          fi
           case "${{ matrix.platform }}" in
             linux)
-              export SLAPGENE_PACKAGED_BINARY="$GITHUB_WORKSPACE/apps/desktop/dist/package/SlapGene-0.1.0-x86_64.AppImage"
+              case "${{ matrix.arch }}" in
+                x64) appimage_arch=x86_64 ;;
+                arm64) appimage_arch=aarch64 ;;
+                *)
+                  echo "::error::Unsupported Linux architecture for packaged smoke: ${{ matrix.arch }}"
+                  exit 1
+                  ;;
+              esac
+              export SLAPGENE_PACKAGED_BINARY="$GITHUB_WORKSPACE/apps/desktop/dist/package/SlapGene-0.1.0-${appimage_arch}.AppImage"
               export APPIMAGE_EXTRACT_AND_RUN=1
               export TMPDIR=/tmp
               ;;

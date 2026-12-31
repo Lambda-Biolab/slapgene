@@ -60,12 +60,14 @@ change is broad, plus mapped Electron smoke and Linux package verification when
 packaging inputs change. A pull request labelled `ci:comprehensive`, a push to
 `main`, or a manual dispatch runs the explicit comprehensive gate and the
 native OS package matrix. The matrix validates and builds installables on
-Ubuntu (portable archive, `.deb`, RPM and AppImage), Windows (portable ZIP and
-NSIS installer) and macOS (DMG) and uploads short-lived workflow artifacts. The
-Ubuntu job installs RPM tooling and verifies SHA-256-pinned official AppImage
-tool and Type 2 runtime assets before use. A hosted build, content check or
-checksum is not native install
-or launch qualification.
+Ubuntu x64 and arm64 (portable archive, `.deb`, RPM and AppImage), Windows
+(portable ZIP and NSIS installer) and macOS (DMG) and uploads short-lived
+workflow artifacts. The Ubuntu jobs install RPM tooling and verify
+SHA-256-pinned official AppImage x86_64/aarch64 tool and matching Type 2
+runtime assets before use. The Linux arm64 entry uses `ubuntu-24.04-arm`; its
+GitHub-hosted Actions ARM quota is unverified, so do not launch that job until
+an owner confirms included quota and no extra billing. A hosted build, content
+check or checksum is not native install or launch qualification.
 
 Contributors may optionally install the local pre-commit hooks documented in
 [`.pre-commit-config.yaml`](./.pre-commit-config.yaml). They require Python
@@ -83,11 +85,12 @@ public issue, pull request or discussion; use the private channel in
 Only maintainers with explicit owner authorization may create a release tag or
 publish a release. The [`Release`](./.github/workflows/release.yml) workflow is
 manual and nonpublishing by default: its preflight requires the comprehensive
-gate and all four platform package entries from `main` CI, then native Ubuntu,
-Windows and macOS jobs build and verify installables, including Debian `.deb`,
-RPM and AppImage packages from the Ubuntu job. A private candidate workflow
-artifact carries the eight packaged artifacts plus licence and notice files,
-SBOMs and a checksum-verified `SHA256SUMS`; it is not a release. Draft creation is a
-separate opt-in that requires an existing tag at the validated commit and the
-configured `release-draft` environment. Do not treat a successful workflow
-artifact or draft as a published release.
+gate and all five platform package entries from `main` CI (Linux x64 and arm64,
+Windows x64, macOS x64 and arm64), then native Ubuntu x64/arm64, Windows and
+macOS jobs build and verify installables, including Debian `.deb`, RPM and
+AppImage packages from the Ubuntu jobs. A private candidate workflow artifact
+carries the twelve packaged artifacts plus licence and notice files, SBOMs and a
+checksum-verified `SHA256SUMS`; it is not a release. Draft creation is a separate
+opt-in that requires an existing tag at the validated commit and the configured
+`release-draft` environment. Do not treat a successful workflow artifact or
+draft as a published release.

@@ -8,6 +8,7 @@ select([.jobs[] | select(.name == "validate")] | length == 1 and all(.[]; passed
 | select(($platforms | map(.name) | sort) == [
     "platform package (darwin/arm64)",
     "platform package (darwin/x64)",
+    "platform package (linux/arm64)",
     "platform package (linux/x64)",
     "platform package (win32/x64)"
   ])

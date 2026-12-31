@@ -55,6 +55,10 @@ jobs:
             artifact: linux-x64
             platform: linux
             arch: x64
+          - os: ubuntu-24.04-arm
+            artifact: linux-arm64
+            platform: linux
+            arch: arm64
           - os: windows-latest
             artifact: windows-x64
             platform: win32
@@ -92,7 +96,7 @@ jobs:
       - name: Build Debian package from verified Linux artifact
         if: matrix.platform == 'linux'
         shell: bash
-        run: npm run package:deb --workspace @slapgene/desktop
+        run: npm run package:deb --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"
       - name: Ensure RPM build tooling on Linux runner
         if: matrix.platform == 'linux'
         shell: bash
@@ -104,30 +108,46 @@ jobs:
       - name: Build RPM package from verified Linux artifact
         if: matrix.platform == 'linux'
         shell: bash
-        run: npm run package:rpm --workspace @slapgene/desktop
+        run: npm run package:rpm --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"
       - name: Download and verify AppImage tool and runtime
         id: appimage_tool
         if: matrix.platform == 'linux'
         shell: bash
         run: |
           set -euo pipefail
-          tool="$RUNNER_TEMP/appimagetool-x86_64.AppImage"
-          runtime="$RUNNER_TEMP/appimage-type2-runtime-x86_64"
-          # Official AppImage project x86_64 assets; release API target commits
-          # 11d54c9acc7f246df1398050a4b880314ac76862 and
+          case "${{ matrix.arch }}" in
+            x64)
+              appimage_arch=x86_64
+              tool_url=https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+              tool_sha256=e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03
+              runtime_url=https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64
+              runtime_sha256=617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46
+              ;;
+            arm64)
+              appimage_arch=aarch64
+              tool_url=https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-aarch64.AppImage
+              tool_sha256=d6a061996de690434996c2a523eafedd0a23780aaf02d69ce364537e71607e94
+              runtime_url=https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-aarch64
+              runtime_sha256=9a72a744d221576c9347ec074243acc5c3c7568896b12714e0e82e9f0bf47900
+              ;;
+            *)
+              echo "::error::Unsupported Linux architecture for AppImage packaging: ${{ matrix.arch }}"
+              exit 1
+              ;;
+          esac
+          tool="$RUNNER_TEMP/appimagetool-${appimage_arch}.AppImage"
+          runtime="$RUNNER_TEMP/appimage-type2-runtime-${appimage_arch}"
+          # Official AppImage project x86_64 and aarch64 assets; release API target
+          # commits 11d54c9acc7f246df1398050a4b880314ac76862 and
           # fedfad51acc2860b2916a1eef32ba4a500ff31ef at pin time.
           curl --fail --silent --show-error --location \
-            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage \
+            "$tool_url" \
             --output "$tool"
-          printf '%s  %s\n' \
-            "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03" \
-            "$tool" | sha256sum --check -
+          printf '%s  %s\n' "$tool_sha256" "$tool" | sha256sum --check -
           curl --fail --silent --show-error --location \
-            https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64 \
+            "$runtime_url" \
             --output "$runtime"
-          printf '%s  %s\n' \
-            "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46" \
-            "$runtime" | sha256sum --check -
+          printf '%s  %s\n' "$runtime_sha256" "$runtime" | sha256sum --check -
           chmod 0755 "$tool"
           chmod 0644 "$runtime"
           echo "tool=$tool" >> "$GITHUB_OUTPUT"
@@ -144,7 +164,7 @@ jobs:
             echo "::error::Verified AppImage tool or Type 2 runtime is unavailable"
             exit 1
           fi
-          npm run package:appimage --workspace @slapgene/desktop
+          npm run package:appimage --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"
       - name: Ensure NSIS installer tooling
         if: matrix.platform == 'win32'
         shell: pwsh
@@ -200,12 +220,22 @@ jobs:
           mkdir -p "$stage"
           case "${{ matrix.platform }}" in
             linux)
-              tar -czf "$stage/SlapGene-linux-x64.tar.gz" -C apps/desktop/dist/package SlapGene-linux-x64
-              debs=(apps/desktop/dist/package/slapgene_*_amd64.deb)
-              rpms=(apps/desktop/dist/package/slapgene-*-1.x86_64.rpm)
-              appimages=(apps/desktop/dist/package/SlapGene-*-x86_64.AppImage)
+              linux_artifact="SlapGene-${{ matrix.artifact }}"
+              tar -czf "$stage/${linux_artifact}.tar.gz" -C apps/desktop/dist/package "$linux_artifact"
+              case "${{ matrix.arch }}" in
+                x64) deb_arch=amd64; rpm_arch=x86_64; appimage_arch=x86_64 ;;
+                arm64) deb_arch=arm64; rpm_arch=aarch64; appimage_arch=aarch64 ;;
+                *)
+                  echo "::error::Unsupported Linux architecture: ${{ matrix.arch }}"
+                  exit 1
+                  ;;
+              esac
+              package_dir="$PWD/apps/desktop/dist/package"
+              debs=("$package_dir"/slapgene_*_"${deb_arch}".deb)
+              rpms=("$package_dir"/slapgene-*-1."${rpm_arch}".rpm)
+              appimages=("$package_dir"/SlapGene-*_"${appimage_arch}".AppImage)
               if [ "${#debs[@]}" -ne 1 ] || [ "${#rpms[@]}" -ne 1 ] || [ "${#appimages[@]}" -ne 1 ]; then
-                echo "::error::expected one Linux .deb, one RPM and one AppImage under apps/desktop/dist/package, found deb=${#debs[@]} rpm=${#rpms[@]} appimage=${#appimages[@]}"
+                echo "::error::expected one Linux .deb, one RPM and one AppImage for ${{ matrix.artifact }} under apps/desktop/dist/package, found deb=${#debs[@]} rpm=${#rpms[@]} appimage=${#appimages[@]}"
                 exit 1
               fi
               cp "${debs[0]}" "${rpms[0]}" "${appimages[0]}" "$stage/"
@@ -265,28 +295,36 @@ jobs:
             exit 1
           fi
           mkdir "$stage"
-          linux_tar=("$downloaded"/SlapGene-linux-x64.tar.gz)
-          debs=("$downloaded"/slapgene_*_amd64.deb)
-          rpms=("$downloaded"/slapgene-*-1.x86_64.rpm)
-          appimages=("$downloaded"/SlapGene-*-x86_64.AppImage)
+          linux_tar_x64=("$downloaded"/SlapGene-linux-x64.tar.gz)
+          linux_tar_arm64=("$downloaded"/SlapGene-linux-arm64.tar.gz)
+          debs_x64=("$downloaded"/slapgene_*_amd64.deb)
+          debs_arm64=("$downloaded"/slapgene_*_arm64.deb)
+          rpms_x64=("$downloaded"/slapgene-*-1.x86_64.rpm)
+          rpms_arm64=("$downloaded"/slapgene-*-1.aarch64.rpm)
+          appimages_x64=("$downloaded"/SlapGene-*-x86_64.AppImage)
+          appimages_arm64=("$downloaded"/SlapGene-*-aarch64.AppImage)
           win_portable=("$downloaded"/SlapGene-*-win32-x64-portable.zip)
           win_setup=("$downloaded"/SlapGene-*-win32-x64-setup.exe)
           dmg_x64=("$downloaded"/SlapGene-*-x64.dmg)
           dmg_arm64=("$downloaded"/SlapGene-*-arm64.dmg)
-          if [ "${#linux_tar[@]}" -ne 1 ] || [ "${#debs[@]}" -ne 1 ] || [ "${#rpms[@]}" -ne 1 ] || [ "${#appimages[@]}" -ne 1 ] || [ "${#win_portable[@]}" -ne 1 ] || [ "${#win_setup[@]}" -ne 1 ] || [ "${#dmg_x64[@]}" -ne 1 ] || [ "${#dmg_arm64[@]}" -ne 1 ]; then
-            echo "::error::candidate set is incomplete: linux-tar=${#linux_tar[@]} deb=${#debs[@]} rpm=${#rpms[@]} appimage=${#appimages[@]} win-portable=${#win_portable[@]} win-nsis=${#win_setup[@]} dmg-x64=${#dmg_x64[@]} dmg-arm64=${#dmg_arm64[@]}"
+          if [ "${#linux_tar_x64[@]}" -ne 1 ] || [ "${#linux_tar_arm64[@]}" -ne 1 ] || [ "${#debs_x64[@]}" -ne 1 ] || [ "${#debs_arm64[@]}" -ne 1 ] || [ "${#rpms_x64[@]}" -ne 1 ] || [ "${#rpms_arm64[@]}" -ne 1 ] || [ "${#appimages_x64[@]}" -ne 1 ] || [ "${#appimages_arm64[@]}" -ne 1 ] || [ "${#win_portable[@]}" -ne 1 ] || [ "${#win_setup[@]}" -ne 1 ] || [ "${#dmg_x64[@]}" -ne 1 ] || [ "${#dmg_arm64[@]}" -ne 1 ]; then
+            echo "::error::candidate set is incomplete: linux-tar-x64=${#linux_tar_x64[@]} linux-tar-arm64=${#linux_tar_arm64[@]} deb-x64=${#debs_x64[@]} deb-arm64=${#debs_arm64[@]} rpm-x64=${#rpms_x64[@]} rpm-arm64=${#rpms_arm64[@]} appimage-x64=${#appimages_x64[@]} appimage-arm64=${#appimages_arm64[@]} win-portable=${#win_portable[@]} win-nsis=${#win_setup[@]} dmg-x64=${#dmg_x64[@]} dmg-arm64=${#dmg_arm64[@]}"
             exit 1
           fi
           downloaded_files=("$downloaded"/*)
-          if [ "${#downloaded_files[@]}" -ne 8 ]; then
-            echo "::error::candidate allowlist expected exactly 8 packaged artifacts, found ${#downloaded_files[@]}: ${downloaded_files[*]}"
+          if [ "${#downloaded_files[@]}" -ne 12 ]; then
+            echo "::error::candidate allowlist expected exactly 12 packaged artifacts, found ${#downloaded_files[@]}: ${downloaded_files[*]}"
             exit 1
           fi
           cp \
-            "${linux_tar[0]}" \
-            "${debs[0]}" \
-            "${rpms[0]}" \
-            "${appimages[0]}" \
+            "${linux_tar_x64[0]}" \
+            "${linux_tar_arm64[0]}" \
+            "${debs_x64[0]}" \
+            "${debs_arm64[0]}" \
+            "${rpms_x64[0]}" \
+            "${rpms_arm64[0]}" \
+            "${appimages_x64[0]}" \
+            "${appimages_arm64[0]}" \
             "${win_portable[0]}" \
             "${win_setup[0]}" \
             "${dmg_x64[0]}" \

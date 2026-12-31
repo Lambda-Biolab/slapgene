@@ -95,7 +95,8 @@ gh() {
           else "candidate 12 "+env.tested end),
           (job("comprehensive") + {steps:(env.steps|fromjson)}),
           job("platform package (darwin/x64)"),job("platform package (darwin/arm64)"),
-          job("platform package (linux/x64)"),job("platform package (win32/x64)")]}
+          job("platform package (linux/arm64)"),job("platform package (linux/x64)"),
+          job("platform package (win32/x64)")]}
         | if env.CASE=="missing" then del(.jobs[-1])
           elif env.CASE=="duplicate" then .jobs += [.jobs[-1]]
           elif env.CASE=="skip" then .jobs[2].steps[0].conclusion="skipped"
