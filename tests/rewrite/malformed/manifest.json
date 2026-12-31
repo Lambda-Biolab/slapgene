@@ -105,7 +105,7 @@
     {
       "id": "genbank-nul-byte",
       "codec": "genbank",
-      "file": "genbank/nul.gb",
+      "file": "genbank/nul-byte.gb",
       "code": "codec.genbank.invalid-residues",
       "maxMilliseconds": 3000,
       "description": "NUL byte in the sequence block",
@@ -145,7 +145,7 @@
     {
       "id": "fasta-nul-byte",
       "codec": "fasta",
-      "file": "fasta/nul.fasta",
+      "file": "fasta/nul-byte.fasta",
       "code": "codec.fasta.invalid-residues",
       "maxMilliseconds": 3000,
       "description": "NUL byte inside residues",
@@ -195,7 +195,7 @@
     {
       "id": "fastq-nul-quality",
       "codec": "fastq",
-      "file": "fastq/nul.fastq",
+      "file": "fastq/nul-byte.fastq",
       "code": "codec.fastq.quality-out-of-range",
       "maxMilliseconds": 3000,
       "description": "NUL in the quality block",
@@ -245,7 +245,7 @@
     {
       "id": "embl-nul-byte",
       "codec": "embl",
-      "file": "embl/nul.embl",
+      "file": "embl/nul-byte.embl",
       "code": "codec.embl.invalid-residues",
       "maxMilliseconds": 3000,
       "description": "NUL byte inside the sequence block",

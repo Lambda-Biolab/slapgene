@@ -7,6 +7,7 @@
 // least-privilege permissions, gated publication and no stale rewrite
 // workflows.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
@@ -23,6 +24,26 @@ const NODE_SETUP = path.join(REPO_ROOT, ".github/actions/node-setup/action.yml")
 function read(file) {
   return readFileSync(file, "utf8");
 }
+
+const WINDOWS_RESERVED_DEVICE = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/iu;
+
+test("tracked paths avoid Windows reserved device names and trailing dot/space", () => {
+  const listed = execFileSync("git", ["ls-files", "-z"], {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+  });
+  const offenders = listed
+    .split("\0")
+    .filter(Boolean)
+    .filter((file) =>
+      file.split(/[\\/]/u).some((segment) => {
+        if (/[ .]$/u.test(segment)) return true;
+        const stem = segment.split(".")[0] ?? "";
+        return WINDOWS_RESERVED_DEVICE.test(stem);
+      }),
+    );
+  assert.deepEqual(offenders, []);
+});
 
 test("workflow set retires stale rewrite workflows and keeps four focused workflows", () => {
   const files = readdirSync(WORKFLOW_DIR).sort();

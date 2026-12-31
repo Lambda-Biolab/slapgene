@@ -318,7 +318,7 @@ function buildCases() {
     "codec.genbank.length-mismatch",
     { description: "LOCUS declares 1,000 bp; ORIGIN carries 10" },
   );
-  add("genbank-nul-byte", "genbank", "genbank/nul.gb", "codec.genbank.invalid-residues", {
+  add("genbank-nul-byte", "genbank", "genbank/nul-byte.gb", "codec.genbank.invalid-residues", {
     description: "NUL byte in the sequence block",
   });
   add(
@@ -334,7 +334,7 @@ function buildCases() {
   add("fasta-truncated-header", "fasta", "fasta/truncated-header.fasta", "codec.fasta.missing-id", {
     description: "bare '>' with no identifier",
   });
-  add("fasta-nul-byte", "fasta", "fasta/nul.fasta", "codec.fasta.invalid-residues", {
+  add("fasta-nul-byte", "fasta", "fasta/nul-byte.fasta", "codec.fasta.invalid-residues", {
     description: "NUL byte inside residues",
   });
   add("fasta-oversized-record", "fasta", "fasta/oversized.fasta", "codec.fasta.residues-too-long");
@@ -351,7 +351,7 @@ function buildCases() {
     "codec.fastq.quality-length-mismatch",
     { description: "8 residues with a 4-character quality string" },
   );
-  add("fastq-nul-quality", "fastq", "fastq/nul.fastq", "codec.fastq.quality-out-of-range", {
+  add("fastq-nul-quality", "fastq", "fastq/nul-byte.fastq", "codec.fastq.quality-out-of-range", {
     description: "NUL in the quality block",
   });
   add("fastq-oversized-record", "fastq", "fastq/oversized.fastq", "codec.fastq.residues-too-long");
@@ -374,7 +374,7 @@ function buildCases() {
     "codec.embl.length-mismatch",
     { description: "ID declares 1,000 BP; SQ carries 10" },
   );
-  add("embl-nul-byte", "embl", "embl/nul.embl", "codec.embl.invalid-residues", {
+  add("embl-nul-byte", "embl", "embl/nul-byte.embl", "codec.embl.invalid-residues", {
     description: "NUL byte inside the sequence block",
   });
   add("embl-oversized-record", "embl", "embl/oversized.embl", "codec.embl.residues-too-long");
@@ -539,7 +539,7 @@ function buildCases() {
     ),
   );
   files.set(
-    "genbank/nul.gb",
+    "genbank/nul-byte.gb",
     concat([
       encoder.encode(
         [
@@ -558,7 +558,7 @@ function buildCases() {
   files.set("fasta/empty.fasta", new Uint8Array(0));
   files.set("fasta/truncated-header.fasta", encoder.encode(">\nACGT\n"));
   files.set(
-    "fasta/nul.fasta",
+    "fasta/nul-byte.fasta",
     concat([encoder.encode(">nul dna\nACGT"), Uint8Array.of(0x00), encoder.encode("ACGT\n")]),
   );
   files.set("fasta/oversized.fasta", encoder.encode(fastaOversized()));
@@ -567,7 +567,7 @@ function buildCases() {
   files.set("fastq/truncated.fastq", encoder.encode("@read\nACGT\n+\n"));
   files.set("fastq/quality-length-lie.fastq", encoder.encode("@read\nACGTACGT\n+\nIIIIIIIIIIII\n"));
   files.set(
-    "fastq/nul.fastq",
+    "fastq/nul-byte.fastq",
     concat([encoder.encode("@read\nACGT\n+\nII"), Uint8Array.of(0x00), encoder.encode("I\n")]),
   );
   files.set("fastq/oversized.fastq", encoder.encode(fastqOversized()));
@@ -591,7 +591,7 @@ function buildCases() {
     ),
   );
   files.set(
-    "embl/nul.embl",
+    "embl/nul-byte.embl",
     concat([
       encoder.encode(
         [
