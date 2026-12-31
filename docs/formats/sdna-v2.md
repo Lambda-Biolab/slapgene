@@ -12,13 +12,11 @@ round-trip and malformed-input contracts are tested in
 
 - The file extension is `.sdna`.
 - The binary container is a ZIP archive containing UTF-8 JSON entries.
-- The serialized format ID remains `opengene-project` for compatibility. This
-  wire ID is not a product label and is not the file extension.
+- Use [`PROJECT_FORMAT_ID`](../../packages/formats/src/project.ts) for the
+  save point's `formatId`. The [identifier table](../../packages/formats/src/capabilities.ts)
+  defines its exact value. Never derive it from the product name or extension.
 - `schemaVersion` is `1`; `formatVersion` is `2`. Readers reject unsupported
   versions rather than guessing or rewriting them.
-- `.opengene` names are not accepted as SlapGene project files. Renaming an old
-  file does not convert it. Keep original legacy projects with their original
-  application.
 - Edit markers are canonical document fields inside the document entry, not a
   parallel file.
 

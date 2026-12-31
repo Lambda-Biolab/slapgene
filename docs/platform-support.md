@@ -1,71 +1,62 @@
-# Platform packaging and qualification
+# Platform checks for maintainers
 
-SlapGene 0.1.0 binaries have not been released. Packaging targets and test
-evidence are not the same as native operating-system qualification. Hosted CI
-workflow definitions build native Ubuntu (portable archive, `.deb`, RPM and
-AppImage), Windows and macOS candidates and stage a private checksum-verified
-workflow artifact. The Linux package jobs download the official AppImage
-project x86_64 `appimagetool` and AppImage Type 2 runtime to runner temp and
-verify both pinned SHA-256 digests before setting `APPIMAGE_TOOL` and
-`APPIMAGETOOL_RUNTIME_FILE`. Hosted execution has not run and a hosted build, content
-check or checksum is not native install or launch qualification. Rebuild and
-rerun the applicable checks on the final combined candidate before making a
-release-support claim.
+For downloads and build options, see [Installation](installation.md).
 
-## Targets
+## Packaging baseline
 
-| Platform target              | Packaging target                    | Current evidence                                                                                                                                                                                                            | Remaining qualification                                                                                                                  |
-| ---------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Linux x64                    | Portable directory                  | Final packaged Electron smoke passed under Xvfb. OS-open tests passed in the earlier packaging lane; the final-candidate OS-open rerun could not start Xvfb on the host.                                                    | Native desktop-session behavior has not been separately qualified. Re-run OS-open under a working Xvfb session.                          |
-| Debian / Ubuntu x64          | `.deb`                              | Final `.deb` built in a Debian 12 container; dependency alternatives were verified by install/remove in Debian 12 and Ubuntu 24.04 containers. Earlier extracted-payload smoke passed under Xvfb.                           | No native host GUI launch or AppArmor enforcement. Container install is package-manager validation, not desktop runtime qualification.   |
-| Fedora / RHEL-compatible x64 | `.rpm`                              | Final RPM built on Fedora 44; container install/remove passed in a disposable Fedora 44 rootless container after installing declared runtime dependencies. Earlier lane extracted payload passed packaged smoke under Xvfb. | No native host install or launch; extracted-payload and container checks do not replace native host testing.                             |
-| General Linux x64            | AppImage                            | Final AppImage built with `appimagetool`; earlier lane launched it with `APPIMAGE_EXTRACT_AND_RUN=1` and passed packaged smoke under Xvfb.                                                                                  | Final-candidate launch after the last integration was not rerun; FUSE mount behavior and signing have not been tested.                   |
-| Sandboxed Linux x64          | Flatpak                             | Bundle built with Electron BaseApp 25.08 and the Zypak wrapper; installed with `flatpak install --user` and launched under Xvfb. The SlapGene window opened and the Chromium renderer reported `--enable-sandbox`; no `--no-sandbox` switch was used. | Native desktop-session launch (X11/Wayland) has not been separately tested; re-run on the final combined candidate.                      |
-| Windows x64                  | Portable ZIP and per-user installer | Final portable ZIP built and archive integrity passed; NSIS installer script and per-user association helpers are present. The NSIS installer was not built (`makensis` absent).                                            | No Windows host, PowerShell or `makensis` was available. Install, launch, association and uninstall have not been run natively.          |
-| macOS x64 / arm64            | Application bundles and DMG         | Final bundles and association metadata were content-checked; DMG was staged on Linux but not created.                                                                                                                       | No macOS launch, system menu or install test. DMG creation needs `hdiutil`; signing, notarization and Gatekeeper checks remain separate. |
+For current package results, see the
+[CI runs](https://github.com/Lambda-Biolab/slapgene/actions/workflows/ci.yml)
+for your commit.
 
-The Linux smoke results are automated payload executions, not native desktop
-session evidence. Windows and macOS are content checks only. RPM
-extracted-payload and container checks do not replace native host installation
-and launch testing.
+The Linux jobs download the official x86_64 AppImage tool and Type 2
+runtime. They check both SHA-256 digests before setting `APPIMAGE_TOOL`
+and `APPIMAGETOOL_RUNTIME_FILE`. Keep both pins current when updating
+the toolchain.
+
+## What to verify on a release candidate
+
+Record each package hash, OS version, CPU, test method and outcome.
+Keep the results with the candidate. Repeat affected checks when a package changes.
+
+| Target | Test on the installed application |
+| --- | --- |
+| Windows x64 | Install NSIS as a regular user. Launch from Start, open a project, uninstall and check registration cleanup. Test the portable ZIP separately. |
+| macOS Intel and Apple silicon | Install each DMG on the matching architecture. Launch from Finder, check the menu bar, Command shortcuts and full-screen entry and exit. |
+| Debian and Ubuntu x64 | Install and remove the `.deb` with normal dependency resolution. Launch from the desktop and check file opening. |
+| Fedora x64 | Install and remove the RPM. Check launch and file opening in a desktop session. |
+| Linux x64 AppImage | Launch the downloaded file directly, close and relaunch. Record whether FUSE or extraction was used. |
+
+For every target, open a project with the app closed and again with it running.
+Try a path containing spaces and Unicode. Edit and save a copy, reopen it and
+verify the changes and history. Check the unsaved-changes prompt. Open a
+project saved on another operating system.
 
 ## File associations
 
-`.sdna` is the native owned association. The current packaging metadata offers
-other supported standalone formats through Open With, without replacing their
-default handlers. Windows per-user registration is intended for the installer;
-portable users may register manually. Uninstall removes only SlapGene-owned
-registration. Details on file-format behavior and preservation limits are in
-the [compatibility guide](formats/compatibility.md).
+Check that the installer registers `.sdna` for SlapGene. Offer other supported documents
+through **Open With** without taking over existing defaults. Windows portable
+users can register manually. Uninstall should remove only SlapGene registrations.
+[File compatibility](formats/compatibility.md) describes what each format keeps.
 
-## Flatpak sandbox
+## Automated checks and their limits
 
-The Flatpak build uses the original Chromium sandbox rather than `--no-sandbox`.
-The manifest pins `org.electronjs.Electron2.BaseApp` `25.08` and launches
-`/app/bin/slapgene` through that base app's `zypak-wrapper`; the packaged
-`chrome-sandbox` helper is removed because the Zypak path replaces it. The
-wrapper is generated by both the manifest and the CLI fallback in
-`package-flatpak.mjs`. A packaged bundle installed to a temporary user
-installation launched under Xvfb, opened the SlapGene window, and showed the
-Chromium renderer running with `--enable-sandbox`. Native desktop-session launch
-(X11/Wayland) and the final combined-candidate rerun remain to be checked; do
-not claim broader Flatpak qualification beyond that evidence.
+The packaged smoke test exercises the Linux AppImage, Windows executable
+and matching macOS bundle. It checks startup, identity, security settings
+and the application shell. It cannot establish installer behavior or native
+menu, shortcut and full-screen behavior.
 
-## Hosted packaged smoke
+The initial checks covered Debian 12 and Ubuntu 24.04 container installs
+and removals, a Fedora 44 container, Linux virtual-display tests, Windows
+ZIP integrity and macOS bundle contents. Record native results separately.
 
-The private CI platform matrix runs `packaged.spec.ts` against the Linux
-AppImage, Windows packaged executable and macOS bundle that matches the native
-runner architecture. This validates launch, packaged identity, security posture,
-and the app shell from the artifact rather than the development checkout. The
-workflow change is not yet hosted, so no passing Windows/macOS smoke is claimed.
-These checks do not install or uninstall the NSIS installer or DMG, activate
-installed file associations, or prove native menu/full-screen and desktop
-session behavior.
+## Flatpak
+
+The experimental build uses Electron BaseApp 25.08 and its Zypak wrapper.
+Keep Chromium sandboxing enabled. Check launch under X11 and Wayland before
+advertising support. A virtual-display test alone cannot confirm either.
 
 ## Signing and release
 
-No Windows Authenticode or Apple Developer ID signing, macOS notarization,
-Gatekeeper verification, or updater qualification is claimed. These require
-separate platform credentials and owner authorization. The manual release
-workflow is nonpublishing by default; repository visibility and release
-publication remain owner-controlled.
+Record Windows Authenticode, Apple Developer ID, notarization and Gatekeeper
+results separately. Do not infer signing or update support from an archive
+check. Follow the [release checklist](development/checks-and-releases.md#prepare-a-release).

@@ -1,12 +1,9 @@
-# Offline remote-response fixtures (R6c-3)
+# Offline response fixtures
 
-**Capture status: representative samples, not network captures.** This slice ran
-on a machine where the test and build contract forbids network access, so no
-fixture below was downloaded. Each file was authored on 2026-11-12 from the
-public response schema named in its row, with a deliberately small payload. No
-credentials, cookies, personal data or real submitter identity are present.
-Every value is plausible but does not reproduce a specific live query, and the
-HTTP status is therefore "not captured".
+These are representative samples, not network captures. Each file was written
+on 2026-11-12 from the public schema in the table. No requests were made, so
+the HTTP status is unknown. The examples contain no real credentials, cookies,
+personal data or submitter identities.
 
 `manifest.json` records the exact bytes and SHA-256 of each file. The unit test
 `apps/desktop/test/unit/remote-fixtures.test.ts` recomputes them and fails on
@@ -21,9 +18,9 @@ drift, and checks that each hash in this table matches.
 | `ensembl-sequence.fasta` | `ensembl-sequence`, `https://rest.ensembl.org/sequence/id/...?content-type=text/x-fasta` | not captured | Ensembl REST `sequence/id` FASTA response | `911ee460afb1a8c4ac0326aecc2030fc2b839cc5b7903aa5f7121a65bb3f07eb` |
 | `addgene-plasmid.gbk` | `addgene-sequence`, `https://rest.addgene.org/plasmid/....gbk` | not captured | Addgene REST `.gbk` download, GenBank flat-file layout | `9f412dcb89d724e5db742e9ed135b907c4e9c7970c1cb32e29c0d3cfe23492c3` |
 
-Shared content: a 120 bp circular DNA molecule (`pOpenGene-Reporter` /
-`REPRESENTATIVE` / `ENST00000646891.1` depending on the file) with one `CDS`
-feature at 1..90. The BLAST files describe two hits against a 2,686 bp subject.
+The sequence files describe a 120 bp circular molecule with one CDS at
+positions 1–90. The record identifiers vary by format. The BLAST examples
+describe two hits against a 2,686 bp subject.
 
 When replacing these with real captures, keep the file name, update
 `manifest.json` and the hash column here, and record the capture date, exact
