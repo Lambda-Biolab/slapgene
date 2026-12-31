@@ -28,77 +28,21 @@ jobs:
     name: preflight (validate the tagged commit)
     permissions:
       contents: read
-      # Reason: the release-evidence step reads CI workflow runs and their jobs
-      # for the tagged commit; `gh run list` and `gh run view` need actions: read.
-      # Job-scoped so build/publish keep the workflow-level permissions only.
       actions: read
+      pull-requests: read
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - name: Require a main branch dispatch
+        run: test "$GITHUB_REF" = refs/heads/main
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Verify the validated commit passed the comprehensive CI gate
         shell: bash
         env:
-          # Workflow file is the single source of truth for the CI gate.
-          REQUIRED_WORKFLOW: "ci.yml"
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          runs=$(gh run list \
-            --workflow "$REQUIRED_WORKFLOW" \
-            --commit "$GITHUB_SHA" \
-            --event push \
-            --branch main \
-            --status completed \
-            --limit 20 \
-            --json databaseId,conclusion,headSha,status \
-            --jq '.[] | select(.status == "completed" and .conclusion == "success" and .headSha == env.GITHUB_SHA) | .databaseId') || {
-            echo "::error::Could not query '$REQUIRED_WORKFLOW' runs for commit ${GITHUB_SHA}. Check that preflight grants actions: read and that GITHUB_TOKEN is valid."
-            exit 1
-          }
-          if [ -z "$runs" ]; then
-            echo "::error::No successful push-to-main '$REQUIRED_WORKFLOW' run exists for commit ${GITHUB_SHA}. Land the commit on main with a green comprehensive CI gate, then tag it."
-            exit 1
-          fi
-          while IFS= read -r run_id; do
-            [ -n "$run_id" ] || continue
-            # shellcheck disable=SC2016  # jq variables inside the single-quoted filter
-            if gh run view "$run_id" --json jobs --jq '
-              [.jobs[] | select(.name == "comprehensive")] as $comprehensive
-              | [.jobs[] | select(.name | startswith("platform package ("))] as $platforms
-              | select(($comprehensive | length) == 1)
-              | select(($platforms | map(.name) | sort) == [
-                  "platform package (darwin/arm64)",
-                  "platform package (darwin/x64)",
-                  "platform package (linux/x64)",
-                  "platform package (win32/x64)"
-                ])
-              | select(all($platforms[]; .status == "completed" and .conclusion == "success"))
-              | $comprehensive[0] as $job
-              | select($job.status == "completed" and $job.conclusion == "success")
-              | select([
-                  "Run CI workflow and classifier tests",
-                  "Validate full product (comprehensive gate)",
-                  "Audit dependencies and production runtime",
-                  "Verify generated SBOMs, licence texts and notices",
-                  "Install Electron runtime libraries and Xvfb",
-                  "Install AppArmor profile for the checkout Electron",
-                  "Install Electron binary",
-                  "Build formats and desktop bundles",
-                  "Run full Electron regression",
-                  "Verify Linux package (comprehensive gate)",
-                  "Install AppArmor profile for the packaged Electron",
-                  "Run packaged Electron smoke (comprehensive gate)"
-                ] as $required
-                | all($required[]; . as $name | any($job.steps[]?; .name == $name and .conclusion == "success")))
-              | "ok"
-            ' | grep -qx "ok"; then
-              echo "'$REQUIRED_WORKFLOW' comprehensive gate and native platform packages for ${GITHUB_SHA} passed the complete required step set (run ${run_id}); release evidence satisfied."
-              exit 0
-            fi
-          done <<< "$runs"
-          echo "::error::'$REQUIRED_WORKFLOW' has a successful conclusion for ${GITHUB_SHA}, but no run proves that the complete comprehensive gate and all four platform package entries executed and succeeded. Fix main CI, then tag a commit with a complete green comprehensive run."
-          exit 1
+        run: bash scripts/ci/release-evidence.sh
 
   build:
     name: build and package (${{ matrix.platform }}/${{ matrix.arch }})

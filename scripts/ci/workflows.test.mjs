@@ -40,22 +40,24 @@ test("CI keeps one PR validate job, no path filters and an explicit comprehensiv
   const text = read(CI);
   const onBlock = text.slice(text.indexOf("\non:"), text.indexOf("\npermissions:"));
   assert.doesNotMatch(onBlock, /^\s+paths:/m);
-  assert.match(onBlock, /push:\s*\n {4}branches: \[main\]/);
+  assert.doesNotMatch(onBlock, /push:\s*\n {4}branches: \[main\]/);
   assert.match(onBlock, /pull_request:\s*\n {4}branches: \[main\]/);
   assert.match(
     onBlock,
-    /pull_request:\s*\n {4}branches: \[main\]\n {4}types: \[[^\]]*\blabeled\b[^\]]*\]/,
+    /pull_request:\s*\n {4}branches: \[main\]\n {4}types: \[[^\]]*\bready_for_review\b[^\]]*\]/,
   );
   assert.match(onBlock, /workflow_dispatch:/);
   const jobsBlock = text.slice(text.indexOf("\njobs:"));
   const jobs = [...jobsBlock.matchAll(/^ {2}([A-Za-z0-9_-]+):$/gm)].map((match) => match[1]);
-  assert.deepEqual(jobs, ["validate", "comprehensive", "platform-package"]);
-  assert.match(jobsBlock, /^ {2}validate:\n {4}name: validate$/m);
-  assert.match(jobsBlock, /^ {4}if: github\.event_name == 'pull_request'$/m);
+  assert.deepEqual(jobs, ["scope", "focused", "comprehensive", "platform-package", "gate"]);
+  assert.match(onBlock, /converted_to_draft/);
+  assert.match(text, /name: candidate .*github\.event\.number.*github\.sha/);
+  assert.match(text, /name: .*draft && 'draft summary' \|\| 'validate'/);
   assert.match(
     text,
-    /if: github\.event_name != 'pull_request' \|\| contains\(github\.event\.pull_request\.labels\.\*\.name, 'ci:comprehensive'\)/,
+    /needs: \[scope, focused, comprehensive, platform-package\]\n    if: always\(\)/,
   );
+  assert.match(text, /if: github\.event\.pull_request\.draft && needs\.scope\.outputs\.docs_only/);
   assert.match(text, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
 });
 
@@ -67,10 +69,6 @@ test("CI classifies before setup and docs-only runs explicit docs checks and ski
   assert.match(text, /git diff --check "\$BASE_SHA" HEAD/);
   assert.match(text, /scripts\/ci\/check-docs\.mjs --base "\$BASE_SHA" --head HEAD/);
   assert.match(text, /Record intentionally skipped gates for docs-only change/);
-  assert.match(
-    text,
-    /uses: \.\/\.github\/actions\/node-setup\n\s+if: github\.event_name != 'pull_request' \|\| steps\.scope\.outputs\.docs_only != 'true'/,
-  );
   assert.match(
     text,
     /uses: \.\/\.github\/actions\/node-setup[\s\S]*?Run CI workflow and classifier tests[\s\S]*?node --test scripts\/ci\/classify\.test\.mjs scripts\/ci\/docs\.test\.mjs scripts\/ci\/workflows\.test\.mjs/,
@@ -90,7 +88,7 @@ test("CI classifies before setup and docs-only runs explicit docs checks and ski
 
 test("CI gates PR code with affected checks, broad validation and mapped Electron smoke", () => {
   const text = read(CI);
-  const validate = text.slice(text.indexOf("  validate:"), text.indexOf("  comprehensive:"));
+  const validate = text.slice(text.indexOf("  focused:"), text.indexOf("  comprehensive:"));
   assert.match(validate, /Validate full product \(broad pull request\)/);
   assert.match(validate, /run: make check/);
   assert.match(validate, /Validate affected workspaces/);
@@ -105,7 +103,7 @@ test("CI gates PR code with affected checks, broad validation and mapped Electro
   assert.match(validate, /Verify Linux package \(affected pull request\)/);
   assert.match(validate, /Install AppArmor profile for the packaged Electron/);
   assert.match(validate, /Run packaged Electron smoke \(affected pull request\)/);
-  assert.match(validate, /steps\.scope\.outputs\.package_verify == 'true'/);
+  assert.match(validate, /needs\.scope\.outputs\.package_verify == 'true'/);
   assert.match(validate, /steps\.desktop_build\.outcome == 'success'/);
   assert.match(validate, /Fresh desktop build output is missing; refusing --skip-build/);
   assert.doesNotMatch(validate, /Run full Electron regression/);
@@ -118,10 +116,7 @@ test("CI comprehensive gate runs full Linux validation and packaged smoke", () =
     text.indexOf("  comprehensive:"),
     text.indexOf("  platform-package:"),
   );
-  assert.match(
-    comprehensive,
-    /if: github\.event_name != 'pull_request' \|\| contains\(github\.event\.pull_request\.labels\.\*\.name, 'ci:comprehensive'\)/,
-  );
+  assert.match(comprehensive, /needs: scope\n    if: needs\.scope\.outputs\.full == 'true'/);
   for (const marker of [
     "Run CI workflow and classifier tests",
     "Validate full product (comprehensive gate)",
@@ -155,10 +150,7 @@ test("CI comprehensive gate runs full Linux validation and packaged smoke", () =
 test("CI platform package matrix validates and builds installables on all three OSes", () => {
   const text = read(CI);
   const platform = text.slice(text.indexOf("  platform-package:"));
-  assert.match(
-    platform,
-    /if: github\.event_name != 'pull_request' \|\| contains\(github\.event\.pull_request\.labels\.\*\.name, 'ci:comprehensive'\)/,
-  );
+  assert.match(platform, /needs: scope\n    if: needs\.scope\.outputs\.full == 'true'/);
   for (const os of ["ubuntu-24.04", "windows-latest", "macos-latest"]) {
     assert.match(platform, new RegExp(`os: ${os.replace(/\./g, "\\.")}`), os);
   }
@@ -236,8 +228,9 @@ test("maintenance uses one bounded Linux job plus one setup per OS matrix runner
   const text = read(MAINTENANCE);
   assert.match(text, /schedule:\s*\n\s+- cron:/);
   assert.match(text, /workflow_dispatch:/);
-  assert.match(text, /name: Linux maintenance \(Electron, adapter, performance, mutation\)/);
-  assert.match(text, /Run full Electron suite/);
+  assert.match(text, /name: Linux maintenance \(adapter, performance, mutation\)/);
+  assert.doesNotMatch(text, /Run full Electron suite/);
+  assert.match(text, /npm audit --omit=dev/);
   assert.match(text, /npm run verify --workspace @slapgene\/ove-adapter/);
   assert.match(text, /os: \[ubuntu-24\.04, macos-latest, windows-latest\]/);
   assert.match(text, /apps\/desktop\/test\/perf\/app-budget\.bench\.ts/);
@@ -279,30 +272,30 @@ const REQUIRED_PLATFORM_JOBS = [
 test("release preflight proves comprehensive gate and platform packages ran", () => {
   const text = read(RELEASE);
   const ciText = read(CI);
-  assert.match(text, /--workflow "\$REQUIRED_WORKFLOW"/);
-  assert.match(text, /REQUIRED_WORKFLOW: "ci\.yml"/);
-  assert.match(text, /--commit "\$GITHUB_SHA"/);
-  assert.match(text, /--event push/);
-  assert.match(text, /--branch main/);
-  assert.match(
-    text,
-    /select\(\.status == "completed" and \.conclusion == "success" and \.headSha == env\.GITHUB_SHA\)/,
-  );
-  assert.match(text, /select\(\.name == "comprehensive"\)/);
-  assert.match(text, /select\(\.name \| startswith\("platform package \("\)\)/);
+  const lookup = read(path.join(REPO_ROOT, "scripts/ci/release-evidence.sh"));
+  const rules = read(path.join(REPO_ROOT, "scripts/ci/complete-run.jq"));
+  assert.match(text, /run: bash scripts\/ci\/release-evidence\.sh/);
+  assert.match(text, /pull-requests: read/);
+  assert.match(lookup, /actions\/workflows\/ci\.yml\/runs/);
+  assert.match(lookup, /verify_runs workflow_dispatch/);
+  assert.match(lookup, /verify_runs pull_request/);
+  assert.match(lookup, /complete-run\.jq/);
+  assert.match(rules, /select\(\.name == "validate"\)/);
+  assert.match(rules, /select\(\.name == "comprehensive"\)/);
+  assert.match(rules, /select\(\.name \| startswith\("platform package \("\)\)/);
   for (const jobName of REQUIRED_PLATFORM_JOBS) {
-    assert.ok(text.includes(`"${jobName}"`), jobName);
+    assert.ok(rules.includes(`"${jobName}"`), jobName);
   }
   assert.match(
-    text,
+    rules,
     /all\(\$platforms\[\]; \.status == "completed" and \.conclusion == "success"\)/,
   );
   assert.match(
-    text,
+    rules,
     /all\(\$required\[\]; \. as \$name \| any\(\$job\.steps\[\]\?; \.name == \$name and \.conclusion == "success"\)\)/,
   );
   for (const stepName of REQUIRED_COMPREHENSIVE_STEPS) {
-    assert.ok(text.includes(stepName), stepName);
+    assert.ok(rules.includes(stepName), stepName);
     assert.ok(ciText.includes(`- name: ${stepName}`), stepName);
   }
   assert.match(text, /THIRD-PARTY-LICENSE-TEXTS\.txt/);
@@ -432,7 +425,7 @@ test("release builds Linux package formats only after verified Linux packaging",
     /Package and verify target artifact[\s\S]*?npm run package --workspace @slapgene\/desktop[\s\S]*?npm run package:verify --workspace @slapgene\/desktop[\s\S]*?Build Debian package from verified Linux artifact/,
   );
   assert.doesNotMatch(maintenance, /package:deb/);
-  const validate = ci.slice(ci.indexOf("  validate:"), ci.indexOf("  comprehensive:"));
+  const validate = ci.slice(ci.indexOf("  focused:"), ci.indexOf("  comprehensive:"));
   assert.doesNotMatch(validate, /package:deb/);
   const ciPlatform = ci.slice(ci.indexOf("  platform-package:"));
   for (const command of [
