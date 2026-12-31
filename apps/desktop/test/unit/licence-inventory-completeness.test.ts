@@ -795,6 +795,41 @@ function assertBuildTimeOnlyEntries(
   for (const entry of entries) assertBuildTimeOnlyEntry(entry, context);
 }
 
+function collectPlatformLockEntries(lock: LockFile): ReadonlyMap<string, LockEntry> {
+  const result = new Map<string, LockEntry>();
+  for (const [key, entry] of Object.entries(lock.packages)) {
+    if (!key.includes("node_modules/") || entry.link === true) continue;
+    if (entry.os === undefined && entry.cpu === undefined) continue;
+    const ref = lockEntryRef(key, entry);
+    const existing = result.get(ref);
+    if (existing !== undefined && existing.license !== entry.license) {
+      throw new Error(`conflicting lock licenses for platform package ${ref}`);
+    }
+    result.set(ref, entry);
+  }
+  return result;
+}
+
+function assertPlatformLockPackage(
+  ref: string,
+  lockEntry: LockEntry,
+  components: ReadonlyMap<string, CycloneComponent>,
+  buildTimeEvidence: ReadonlyMap<string, BuildTimeOnlyEvidenceEntry>,
+): void {
+  const component = components.get(ref);
+  expect(component, `${ref} missing from npm SBOM`).toBeDefined();
+  expect(lockEntry.license, `${ref} lockfile license`).toBeTruthy();
+  expect(licenseSubject(component ?? {}), `${ref} license subject`).toBe(lockEntry.license);
+  const verdict = propertyValue(component ?? {}, "slapgene:license-verdict");
+  expect(VERDICTS.has(verdict ?? ""), `${ref} verdict`).toBe(true);
+  expect(verdict, `${ref} must not remain an open owner decision`).not.toBe("needs-owner-decision");
+  if (verdict === "build-time-only") {
+    const evidence = buildTimeEvidence.get(ref);
+    expect(evidence, `${ref} build-time-only evidence entry`).toBeDefined();
+    expect(evidence?.license, `${ref} evidence license`).toBe(lockEntry.license);
+  }
+}
+
 describe("licence inventory completeness", () => {
   it("covers every package in the resolved lockfile graph and resolves every dependency ref", () => {
     const lock = readJson<LockFile>("package-lock.json");
@@ -918,35 +953,12 @@ describe("licence inventory completeness", () => {
     const buildTimeEvidence = new Map(
       manifest.buildTimeOnlyPackages.map((entry) => [entry.ref, entry]),
     );
-    const platformLockEntries = new Map<string, LockEntry>();
-    for (const [key, entry] of Object.entries(lock.packages)) {
-      if (!key.includes("node_modules/") || entry.link === true) continue;
-      if (entry.os === undefined && entry.cpu === undefined) continue;
-      const ref = lockEntryRef(key, entry);
-      const existing = platformLockEntries.get(ref);
-      if (existing !== undefined && existing.license !== entry.license) {
-        throw new Error(`conflicting lock licenses for platform package ${ref}`);
-      }
-      platformLockEntries.set(ref, entry);
-    }
+    const platformLockEntries = collectPlatformLockEntries(lock);
     expect(platformLockEntries.size).toBeGreaterThan(0);
     for (const [ref, lockEntry] of [...platformLockEntries].sort(([left], [right]) =>
       left < right ? -1 : left > right ? 1 : 0,
     )) {
-      const component = components.get(ref);
-      expect(component, `${ref} missing from npm SBOM`).toBeDefined();
-      expect(lockEntry.license, `${ref} lockfile license`).toBeTruthy();
-      expect(licenseSubject(component ?? {}), `${ref} license subject`).toBe(lockEntry.license);
-      const verdict = propertyValue(component ?? {}, "slapgene:license-verdict");
-      expect(VERDICTS.has(verdict ?? ""), `${ref} verdict`).toBe(true);
-      expect(verdict, `${ref} must not remain an open owner decision`).not.toBe(
-        "needs-owner-decision",
-      );
-      if (verdict === "build-time-only") {
-        const evidence = buildTimeEvidence.get(ref);
-        expect(evidence, `${ref} build-time-only evidence entry`).toBeDefined();
-        expect(evidence?.license, `${ref} evidence license`).toBe(lockEntry.license);
-      }
+      assertPlatformLockPackage(ref, lockEntry, components, buildTimeEvidence);
     }
   });
 
