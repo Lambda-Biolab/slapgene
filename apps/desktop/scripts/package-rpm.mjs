@@ -43,23 +43,41 @@ export function parseArgs(argv, defaults = {}) {
     keepRoot: false,
     stageOnly: false,
   };
+  const handlers = new Map([
+    ["--arch", (args, values, index) => setValue(args, "arch", values, index, "--arch")],
+    ["--payload", (args, values, index) => setPath(args, "payload", values, index, "--payload")],
+    ["--out", (args, values, index) => setPath(args, "out", values, index, "--out")],
+    ["--version", (args, values, index) => setValue(args, "version", values, index, "--version")],
+    ["--root", (args, values, index) => setPath(args, "root", values, index, "--root")],
+    ["--keep-root", (args) => setFlag(args, "keepRoot")],
+    ["--stage-only", (args) => setFlag(args, "stageOnly")],
+  ]);
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
-    if (arg === "--arch") state.arch = requireValue(argv, ++index, "--arch");
-    else if (arg === "--payload")
-      state.payload = path.resolve(requireValue(argv, ++index, "--payload"));
-    else if (arg === "--out") state.out = path.resolve(requireValue(argv, ++index, "--out"));
-    else if (arg === "--version") state.version = requireValue(argv, ++index, "--version");
-    else if (arg === "--root") state.root = path.resolve(requireValue(argv, ++index, "--root"));
-    else if (arg === "--keep-root") state.keepRoot = true;
-    else if (arg === "--stage-only") state.stageOnly = true;
-    else throw new Error(`unexpected argument ${arg}`);
+    const handler = handlers.get(arg);
+    if (handler === undefined) throw new Error(`unexpected argument ${arg}`);
+    index += handler(state, argv, index);
   }
   if (!Object.hasOwn(RPM_ARCHITECTURES, state.arch)) {
     throw new Error(`unsupported Linux architecture ${state.arch}; expected x64 or arm64`);
   }
   state.payload ??= path.join(appRoot, "dist", "package", `SlapGene-linux-${state.arch}`);
   return state;
+}
+
+function setValue(state, field, argv, index, flag) {
+  state[field] = requireValue(argv, index + 1, flag);
+  return 1;
+}
+
+function setPath(state, field, argv, index, flag) {
+  state[field] = path.resolve(requireValue(argv, index + 1, flag));
+  return 1;
+}
+
+function setFlag(state, field) {
+  state[field] = true;
+  return 0;
 }
 
 function requireValue(argv, index, flag) {

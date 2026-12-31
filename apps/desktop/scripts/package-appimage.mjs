@@ -46,18 +46,20 @@ export function parseArgs(argv) {
     tool: process.env.APPIMAGE_TOOL,
     skipImage: false,
   };
+  const handlers = new Map([
+    ["--arch", (args, values, index) => setValue(args, "arch", values, index, "--arch")],
+    ["--payload", (args, values, index) => setPath(args, "payload", values, index, "--payload")],
+    ["--appdir", (args, values, index) => setPath(args, "appDir", values, index, "--appdir")],
+    ["--out", (args, values, index) => setPath(args, "out", values, index, "--out")],
+    ["--version", (args, values, index) => setValue(args, "version", values, index, "--version")],
+    ["--tool", (args, values, index) => setPath(args, "tool", values, index, "--tool")],
+    ["--skip-image", (args) => setFlag(args, "skipImage")],
+  ]);
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
-    if (arg === "--arch") state.arch = requireValue(argv, ++index, "--arch");
-    else if (arg === "--payload")
-      state.payload = path.resolve(requireValue(argv, ++index, "--payload"));
-    else if (arg === "--appdir")
-      state.appDir = path.resolve(requireValue(argv, ++index, "--appdir"));
-    else if (arg === "--out") state.out = path.resolve(requireValue(argv, ++index, "--out"));
-    else if (arg === "--version") state.version = requireValue(argv, ++index, "--version");
-    else if (arg === "--tool") state.tool = path.resolve(requireValue(argv, ++index, "--tool"));
-    else if (arg === "--skip-image") state.skipImage = true;
-    else throw new Error(`unexpected argument ${arg}`);
+    const handler = handlers.get(arg);
+    if (handler === undefined) throw new Error(`unexpected argument ${arg}`);
+    index += handler(state, argv, index);
   }
   if (!Object.hasOwn(APPIMAGE_ARCHITECTURES, state.arch)) {
     throw new Error(`unsupported Linux architecture ${state.arch}; expected x64 or arm64`);
@@ -70,6 +72,21 @@ export function parseArgs(argv) {
     state.arch === "x64" ? "SlapGene.AppDir" : `SlapGene-${state.arch}.AppDir`,
   );
   return state;
+}
+
+function setValue(state, field, argv, index, flag) {
+  state[field] = requireValue(argv, index + 1, flag);
+  return 1;
+}
+
+function setPath(state, field, argv, index, flag) {
+  state[field] = path.resolve(requireValue(argv, index + 1, flag));
+  return 1;
+}
+
+function setFlag(state, field) {
+  state[field] = true;
+  return 0;
 }
 
 function versionFromManifest() {

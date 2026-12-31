@@ -756,9 +756,7 @@ test("workflow actions are pinned to Node 24-compatible releases", () => {
   for (const file of [CI, MAINTENANCE, RELEASE, SECURITY, NODE_SETUP]) {
     const text = read(file);
     const relative = path.relative(REPO_ROOT, file);
-    for (const match of text.matchAll(
-      /^\s*-?\s*uses:\s*([^\s#@]+)@([^\s#]+)(?:\s+#\s*(.*))?$/gm,
-    )) {
+    for (const match of text.matchAll(/^\s*-?\s*uses:\s*([^\s#@]+)@([^\s#]+)(?:\s+#\s*(.*))?$/gm)) {
       const [, action, ref, comment] = match;
       const expected = expectedActions[action];
       if (!expected) continue;
