@@ -53,14 +53,16 @@ tested revision, relevant commands and any platform gaps. Do not claim that
 queued CI, cross-platform compilation or artifact inspection is a native launch
 or installation test.
 
-Pull request checks use one required `validate` job: a docs-only change runs
-whitespace and local Markdown link checks without installing dependencies; code
-changes run affected workspace checks, or the full `make check` gate when the
-change is broad, plus mapped Electron smoke and Linux package verification when
-packaging inputs change. A pull request labelled `ci:comprehensive`, a push to
-`main`, or a manual dispatch runs the explicit comprehensive gate and the
-native OS package matrix. The matrix validates and builds installables on
-Ubuntu x64 and arm64 (portable archive, `.deb`, RPM and AppImage), Windows
+Pull request checks gate on one required `validate` check: a docs-only change
+runs whitespace and local Markdown link checks without installing dependencies;
+a draft code change runs affected workspace checks, or the full `make check`
+gate when the change is broad, plus mapped Electron smoke and Linux package
+verification when packaging inputs change. A ready code pull request or a manual
+dispatch runs the explicit comprehensive gate and the native OS package matrix;
+a draft does not supply a passing `validate` check, and ready-for-review or
+draft conversions retrigger validation. No label is required. The matrix
+validates and builds installables on Ubuntu x64 and arm64 (portable archive,
+`.deb`, RPM and AppImage), Windows
 (portable ZIP and NSIS installer) and macOS (DMG) and uploads short-lived
 workflow artifacts. The Ubuntu jobs install RPM tooling and verify
 SHA-256-pinned official AppImage x86_64/aarch64 tool and matching Type 2

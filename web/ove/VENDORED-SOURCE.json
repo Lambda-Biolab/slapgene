@@ -22,7 +22,8 @@
     "remove proprietary, private and unattributed example or fixture files and replace the desktop dense-vector and Geneious fixtures with authored synthetic fixtures",
     "record bio-parser fixture provenance and remove stale local paths",
     "replace remaining lab and Addgene SnapGene parser fixtures with authored synthetic fixtures and prune unused sample records",
-    "fix stale README links in the vendored OVE packages"
+    "fix stale README links in the vendored OVE packages",
+    "recompute the row-view scroll frame after programmatic jumps so focused sequence rows mount"
   ],
   "excludedPatterns": [
     "example-demos/**",
@@ -276,7 +277,7 @@
     "packages/ove/src/RowItem/utils.js": "5ee964b752fdf7dd5cb174867377c779cf2845d4965d9fc813edd75f4781e157",
     "packages/ove/src/RowView/estimateRowHeight.js": "38a00e324ad96b9db8b0e131f81e173f062247e8285aedab2909135235d50e6c",
     "packages/ove/src/RowView/index.d.ts": "e4614fc3af0def956c4cdb04e72bde4e7c912d632b906679600edfdfe6834fbf",
-    "packages/ove/src/RowView/index.js": "6ea7529aa33e0f0163a1e96252a01a48249c30b6eb8df0747e46a340776b25a0",
+    "packages/ove/src/RowView/index.js": "222441512658b7e11880b707a98af45bbbf54baa39f5f7f67cae3f472d2bed77",
     "packages/ove/src/RowView/style.css": "3975d720571f091f388d002ca3bfbff6ab51c0adf611ad0450a10a829a00d018",
     "packages/ove/src/SimpleCircularOrLinearView.js": "0d41a7a915847ade1c5a617a91481603a92b30137cbb743dad2ec4ac1bb371fb",
     "packages/ove/src/SimpleOligoPreview.js": "46eef5b82d71fc3bcc0e0dabe3b72ed9e44abdafcbc9c9e104b9633795a1ca2e",
