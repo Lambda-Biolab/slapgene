@@ -23,10 +23,10 @@ groups.
 
 | Inventory | SBOM | Components | Third-party | First-party | SHA-256 of the SBOM |
 |---|---|---:|---:|---:|---|
-| npm workspaces | `docs/sbom-npm.cdx.json` | 743 | 737 | 6 | `c6f7d05904d81953b4e01c2c221769ff446953ade3a1d72689feb7b1c7c18db8` |
-| vendored OVE workspaces | `docs/sbom-ove.cdx.json` | 353 | 347 | 6 | `a640f840bc90526e584eb67e066e84ac28f4a2aaceb19ce55faf131a94513cf3` |
+| npm workspaces | `docs/sbom-npm.cdx.json` | 822 | 816 | 6 | `1def098ad8e549dc1266719d4645c7e785a6cfcff65f59e2c28de4febe315454` |
+| vendored OVE workspaces | `docs/sbom-ove.cdx.json` | 353 | 347 | 6 | `33f8e95f8b324e7c0c8342b59fd639e156fe0e28f7b9efa269dc7672ff46c303` |
 
-Totals: **1084** third-party packages; 9 allowed, 1068 allowed-with-attribution, 7 build-time-only/not redistributed, 0 needs-owner-decision, 0 blocked.
+Totals: **1163** third-party packages; 9 allowed, 1138 allowed-with-attribution, 16 build-time-only/not redistributed, 0 needs-owner-decision, 0 blocked.
 
 ## 2. Obligations at a glance
 
@@ -34,7 +34,7 @@ Totals: **1084** third-party packages; 9 allowed, 1068 allowed-with-attribution,
 |---|---:|---|
 | Attribution required | 371 | Shipped permissive licences. Retain the copyright and permission text in the artifact's notices surface. |
 | Notice required | 14 | Shipped Apache-2.0 or open verdicts. Retain a `NOTICE` file where upstream ships one, or record the owner decision before release. |
-| Build-time only | 699 | Development, build and test dependencies declared in the public manifest and lockfile; their package code is not compiled into or shipped by SlapGene. No artifact obligation today; exact licenses remain in the SBOM and notice rows. |
+| Build-time only | 778 | Development, build and test dependencies declared in the public manifest and lockfile; their package code is not compiled into or shipped by SlapGene. No artifact obligation today; exact licenses remain in the SBOM and notice rows. |
 | Reference only | 0 | Legacy environment inventory, not part of the Electron artifact; no reference rows are present in the current npm and OVE inventories. |
 | First-party | 12 | `@slapgene/*` workspaces and the vendored OVE packages, covered by their recorded license terms. |
 
@@ -559,8 +559,60 @@ is also the vulnerability-response inventory.
 | `@electron/packager` | 20.3.0 | BSD-2-Clause | not shipped | package-lock.json |
 | `@electron/universal` | 3.0.6 | MIT | not shipped | package-lock.json |
 | `@electron/windows-sign` | 2.1.0 | BSD-2-Clause | not shipped | package-lock.json |
+| `@emnapi/core` | 2.0.0-beta.2 | MIT | not shipped | package-lock.json |
+| `@emnapi/runtime` | 2.0.0-beta.2 | MIT | not shipped | package-lock.json |
+| `@emnapi/wasi-threads` | 2.2.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/aix-ppc64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/aix-ppc64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/android-arm` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/android-arm` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/android-arm64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/android-arm64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/android-x64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/android-x64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/darwin-arm64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/darwin-arm64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/darwin-x64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/darwin-x64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/freebsd-arm64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/freebsd-arm64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/freebsd-x64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/freebsd-x64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-arm` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-arm` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-arm64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-arm64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-ia32` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-ia32` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-loong64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-loong64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-mips64el` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-mips64el` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-ppc64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-ppc64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-riscv64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-riscv64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-s390x` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/linux-s390x` | 0.28.2 | MIT | not shipped | package-lock.json |
 | `@esbuild/linux-x64` | 0.25.0 | MIT | not shipped | package-lock.json |
 | `@esbuild/linux-x64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/netbsd-arm64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/netbsd-arm64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/netbsd-x64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/netbsd-x64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/openbsd-arm64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/openbsd-arm64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/openbsd-x64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/openbsd-x64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/openharmony-arm64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/sunos-x64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/sunos-x64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/win32-arm64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/win32-arm64` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/win32-ia32` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/win32-ia32` | 0.28.2 | MIT | not shipped | package-lock.json |
+| `@esbuild/win32-x64` | 0.25.0 | MIT | not shipped | package-lock.json |
+| `@esbuild/win32-x64` | 0.28.2 | MIT | not shipped | package-lock.json |
 | `@eslint-community/eslint-utils` | 4.10.1 | MIT | not shipped | package-lock.json |
 | `@eslint-community/regexpp` | 4.12.3 | MIT | not shipped | package-lock.json |
 | `@eslint/config-array` | 0.23.6 | Apache-2.0 | not shipped | package-lock.json |
@@ -605,14 +657,29 @@ is also the vulnerability-response inventory.
 | `@keyv/bigmap` | 1.3.1 | MIT | not shipped | package-lock.json |
 | `@keyv/serialize` | 1.1.1 | MIT | not shipped | package-lock.json |
 | `@malept/cross-spawn-promise` | 2.0.0 | Apache-2.0 | not shipped | package-lock.json |
+| `@napi-rs/wasm-runtime` | 1.2.6 | MIT | not shipped | package-lock.json |
 | `@nx-js/observer-util` | 4.2.2 | MIT | not shipped | package-lock.json |
 | `@oxc-project/types` | 0.156.0 | MIT | not shipped | package-lock.json |
 | `@playwright/test` | 1.62.1 | Apache-2.0 | not shipped | package-lock.json |
 | `@playwright/test` | 1.65.0 | Apache-2.0 | not shipped | package-lock.json |
 | `@popperjs/core` | 2.11.8 | MIT | not shipped | package-lock.json |
 | `@risingstack/react-easy-state` | 6.3.0 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-android-arm-eabi` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-android-arm64` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-darwin-arm64` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-darwin-x64` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-freebsd-x64` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-linux-arm-gnueabihf` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-linux-arm64-gnu` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-linux-arm64-musl` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-linux-ppc64-gnu` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-linux-s390x-gnu` | 1.2.19 | MIT | not shipped | package-lock.json |
 | `@rolldown/binding-linux-x64-gnu` | 1.2.19 | MIT | not shipped | package-lock.json |
 | `@rolldown/binding-linux-x64-musl` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-openharmony-arm64` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-wasm32-wasi` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-win32-arm64-msvc` | 1.2.19 | MIT | not shipped | package-lock.json |
+| `@rolldown/binding-win32-x64-msvc` | 1.2.19 | MIT | not shipped | package-lock.json |
 | `@rolldown/pluginutils` | 1.1.0 | MIT | not shipped | package-lock.json |
 | `@sec-ant/readable-stream` | 0.4.1 | MIT | not shipped | package-lock.json |
 | `@sindresorhus/merge-streams` | 4.0.0 | MIT | not shipped | package-lock.json |
@@ -632,6 +699,7 @@ is also the vulnerability-response inventory.
 | `@teselagen/react-table` | 6.10.18 | MIT | not shipped | package-lock.json |
 | `@teselagen/sequence-utils` | 0.3.42 | MIT | not shipped | package-lock.json |
 | `@teselagen/ui` | 0.10.24 | MIT | not shipped | package-lock.json |
+| `@tybys/wasm-util` | 0.10.4 | MIT | not shipped | package-lock.json |
 | `@types/chai` | 5.2.3 | MIT | not shipped | package-lock.json |
 | `@types/debug` | 4.1.13 | MIT | not shipped | package-lock.json |
 | `@types/deep-eql` | 4.0.2 | MIT | not shipped | package-lock.json |
@@ -816,6 +884,8 @@ is also the vulnerability-response inventory.
 | `flru` | 1.0.2 | MIT | not shipped | package-lock.json |
 | `fs-constants` | 1.0.0 | MIT | not shipped | package-lock.json |
 | `fs.realpath` | 1.0.0 | ISC | not shipped | package-lock.json |
+| `fsevents` | 2.3.2 | MIT | not shipped | package-lock.json |
+| `fsevents` | 2.3.3 | MIT | not shipped | package-lock.json |
 | `function-bind` | 1.1.2 | MIT | not shipped | package-lock.json |
 | `functional-red-black-tree` | 1.0.1 | MIT | not shipped | package-lock.json |
 | `functions-have-names` | 1.2.3 | MIT | not shipped | package-lock.json |
@@ -904,8 +974,17 @@ is also the vulnerability-response inventory.
 | `levn` | 0.4.1 | MIT | not shipped | package-lock.json |
 | `lie` | 3.3.0 | MIT | not shipped | package-lock.json |
 | `lightningcss` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
+| `lightningcss-android-arm64` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
+| `lightningcss-darwin-arm64` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
+| `lightningcss-darwin-x64` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
+| `lightningcss-freebsd-x64` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
+| `lightningcss-linux-arm-gnueabihf` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
+| `lightningcss-linux-arm64-gnu` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
+| `lightningcss-linux-arm64-musl` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
 | `lightningcss-linux-x64-gnu` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
 | `lightningcss-linux-x64-musl` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
+| `lightningcss-win32-arm64-msvc` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
+| `lightningcss-win32-x64-msvc` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
 | `locate-path` | 6.0.0 | MIT | not shipped | package-lock.json |
 | `lodash` | 4.18.1 | MIT | not shipped | package-lock.json |
 | `lodash.defaults` | 4.2.0 | MIT | not shipped | package-lock.json |

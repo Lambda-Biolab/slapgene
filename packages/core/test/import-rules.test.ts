@@ -134,7 +134,21 @@ const SUPPORTED_CASES: readonly ImportCase[] = [
 ];
 
 const probeFile = (key: ProbeKey): string => join(REPO_ROOT, PROBE_PATHS[key]);
-const eslint = new ESLint({ cwd: REPO_ROOT });
+// Reason: with CI=true, typescript-eslint automatically infers a single-run
+// project program. The first lintText() probe then reads the on-disk source
+// path instead of the supplied virtual text, so the unused-vars regression
+// probe silently observes no diagnostic. Disable only that heuristic for this
+// probe instance; the repository lint run keeps its default behaviour.
+const eslint = new ESLint({
+  cwd: REPO_ROOT,
+  overrideConfig: {
+    languageOptions: {
+      parserOptions: {
+        disallowAutomaticSingleRunInference: true,
+      },
+    },
+  },
+});
 
 async function lintProbe(key: ProbeKey, code: string) {
   const [result] = await eslint.lintText(code, { filePath: probeFile(key) });

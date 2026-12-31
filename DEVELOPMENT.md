@@ -93,8 +93,10 @@ platform package entries for that exact commit. Ubuntu, Windows and macOS build
 jobs then build and verify the portable Linux archive, `.deb`, RPM, AppImage,
 Windows portable ZIP and NSIS installer, and macOS x64 and arm64 DMGs on their
 native runners. The Ubuntu job installs `rpmbuild` tooling and downloads the
-official AppImage project x86_64 tool only after checking its pinned SHA-256
-before setting `APPIMAGE_TOOL`. A private candidate job stages the allowlisted
+official AppImage project x86_64 tool and AppImage Type 2 runtime only after
+checking both pinned SHA-256 digests, then sets `APPIMAGE_TOOL` and
+`APPIMAGETOOL_RUNTIME_FILE` so the tool does not fetch an unpinned runtime. A
+private candidate job stages the allowlisted
 eight packages with the licence and notice files, CycloneDX SBOMs and
 `SHA256SUMS`, verifies the checksums, and uploads a short-lived workflow
 artifact. With the default `create_draft: false`, it does
