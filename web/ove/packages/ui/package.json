@@ -49,7 +49,7 @@
     "remark-gfm": "^4.0.0",
     "reselect": "^4.1.7",
     "tippy.js": "^6.3.7",
-    "url-join": "^4.0.1",
+    "url-join": "^6.0.1",
     "use-deep-compare-effect": "^1.6.1",
     "write-excel-file": "^1.4.25",
     "@dnd-kit/utilities": "3.2.2",
