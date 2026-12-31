@@ -127,7 +127,7 @@ function validateStringList(value, label) {
   for (const item of value) assertString(item, label);
 }
 
-function validateLicenseFile(file, ref) {
+function validateLicenseFilePath(file, ref) {
   assertString(file?.path, `${ref} license file path`);
   if (path.isAbsolute(file.path) || file.path.split(/[\\/]/u).includes("..")) {
     fail(`${ref} license file path escapes the repository: ${file.path}`);
@@ -139,19 +139,26 @@ function validateLicenseFile(file, ref) {
       `${ref} license file path must be under node_modules/ or ${EVIDENCE_TEXT_DIRECTORY}: ${file.path}`,
     );
   }
+  return checkedIn;
+}
+
+function verifyCheckedInLicenseEvidence(file, ref) {
+  const absolute = path.join(REPO_ROOT, file.path);
+  if (!existsSync(absolute)) fail(`${ref} checked-in license evidence is missing: ${file.path}`);
+  const actual = sha256(readFileSync(absolute));
+  if (actual !== file.sha256) {
+    fail(
+      `${ref} checked-in license evidence hash mismatch for ${file.path} ` +
+        `(manifest ${file.sha256}, file ${actual})`,
+    );
+  }
+}
+
+function validateLicenseFile(file, ref) {
+  const checkedIn = validateLicenseFilePath(file, ref);
   assertString(file?.role, `${ref} license file role`);
   assertSha256(file?.sha256, `${ref} license file ${file.path} SHA-256`);
-  if (checkedIn) {
-    const absolute = path.join(REPO_ROOT, file.path);
-    if (!existsSync(absolute)) fail(`${ref} checked-in license evidence is missing: ${file.path}`);
-    const actual = sha256(readFileSync(absolute));
-    if (actual !== file.sha256) {
-      fail(
-        `${ref} checked-in license evidence hash mismatch for ${file.path} ` +
-          `(manifest ${file.sha256}, file ${actual})`,
-      );
-    }
-  }
+  if (checkedIn) verifyCheckedInLicenseEvidence(file, ref);
 }
 
 function buildTimeOnlySummary(entry) {
