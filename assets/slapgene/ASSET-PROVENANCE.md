@@ -1,5 +1,8 @@
-# SlapGene brand assets
+# SlapGene artwork
 
-These files were supplied by the SlapGene product owner through Google Drive and are the approved artwork for this product. `USAGE.md` records the intended placements and platform icon formats. The exact downloaded file bytes were verified against the Drive SHA-256 metadata before copying into this workspace.
+The project owner supplied these logos and icons for SlapGene. Their SHA-256
+checksums were verified against the original Google Drive files. Run
+`make assets-check` from the repository root to check the local copies.
 
-Do not reuse these marks as OpenGene branding. Preserve their artwork separately from source-code licensing.
+The Apache license for the source code excludes these marks. See the
+[artwork guide](USAGE.md) for placement and file formats.

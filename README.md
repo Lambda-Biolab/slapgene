@@ -57,8 +57,8 @@ On a headless Linux host, use `make e2e` or wrap the command with `xvfb-run`.
 The source includes Windows x64, macOS x64/arm64 and Linux x64/arm64 packaging
 targets, but packaging is not the same as platform qualification. The current
 evidence and limits are in
-[`docs/platform-support.md`](./docs/platform-support.md). No 0.1.0 binaries have
-been released.
+[`docs/platform-support.md`](./docs/platform-support.md). No official 0.1.0
+release has been published.
 
 ## Documentation
 
@@ -67,12 +67,19 @@ been released.
 - [`ARCHITECTURE.md`](./ARCHITECTURE.md): workspace boundaries, process model
   and data flow.
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md): change, test and review requirements.
-- [`SECURITY.md`](./SECURITY.md): private vulnerability reporting.
+- [`SECURITY.md`](./SECURITY.md): vulnerability reporting instructions.
 - [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md): community expectations.
 - [`CHANGELOG.md`](./CHANGELOG.md): notable product changes.
+- [`docs/README.md`](./docs/README.md): documentation index.
+- [`docs/installation.md`](./docs/installation.md): install and launch guidance.
+- [`docs/user-guide.md`](./docs/user-guide.md): user documentation.
 - [`docs/adr/`](./docs/adr/): architecture decisions.
-- [`docs/migration-provenance.md`](./docs/migration-provenance.md): source
-  baseline, editor provenance and the native project contract.
+- [`docs/formats/sdna-v2.md`](./docs/formats/sdna-v2.md): native project format.
+- [`web/ove/VENDORED-SOURCE.json`](./web/ove/VENDORED-SOURCE.json): vendored
+  editor source revision, patch inventory and file hashes.
+- [`docs/ci.md`](./docs/ci.md) and
+  [`docs/development/checks-and-releases.md`](./docs/development/checks-and-releases.md):
+  CI and release workflow details.
 
 ## Data safety
 
@@ -89,8 +96,3 @@ own MIT license. See [`LICENSE`](./LICENSE), [`NOTICE`](./NOTICE),
 [`docs/attribution.md`](./docs/attribution.md), and
 [`assets/slapgene/USAGE.md`](./assets/slapgene/USAGE.md). SlapGene artwork is
 product branding and is not covered by the source-code license.
-
-## Provenance
-
-See [`docs/migration-provenance.md`](./docs/migration-provenance.md) for the
-source baseline, editor provenance and native project contract.

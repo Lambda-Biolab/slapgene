@@ -1,12 +1,13 @@
 # Developer setup
 
-This guide covers a clean checkout of the current SlapGene development tree.
-The product is still a private development preview: no release artifacts are
-published and no platform is qualified for users. For project conventions and
-contribution boundaries, read [CONTRIBUTING.md](./CONTRIBUTING.md), the
-[README](./README.md), [ARCHITECTURE.md](./ARCHITECTURE.md), the
-[`.sdna` format specification](./docs/formats/sdna-v2.md) and the
-[provenance record](./docs/migration-provenance.md).
+This guide covers a clean checkout of the public SlapGene development tree.
+No GitHub Release has been published and no platform is qualified for users.
+For project conventions and contribution boundaries, read
+[CONTRIBUTING.md](./CONTRIBUTING.md), [README](./README.md),
+[ARCHITECTURE.md](./ARCHITECTURE.md), the
+[`.sdna` format specification](./docs/formats/sdna-v2.md), and the vendored
+editor's upstream revision and patch hashes in
+[`web/ove/VENDORED-SOURCE.json`](./web/ove/VENDORED-SOURCE.json).
 
 ## Prerequisites
 
@@ -106,16 +107,17 @@ native runners. The Ubuntu jobs install `rpmbuild` tooling and download the
 official AppImage project x86_64 or aarch64 tool and matching AppImage Type 2
 runtime only after checking both pinned SHA-256 digests, then set
 `APPIMAGE_TOOL` and `APPIMAGETOOL_RUNTIME_FILE` so the tool does not fetch an
-unpinned runtime. A private candidate job stages the allowlisted twelve packages
-with the licence and notice files, CycloneDX SBOMs and `SHA256SUMS`, verifies
-the checksums, and uploads a short-lived workflow artifact. The Linux arm64 jobs
-target `ubuntu-24.04-arm`; native execution requires confirmed included
-GitHub-hosted ARM quota, which is currently unverified, so do not launch those
-jobs or claim native ARM64 qualification until quota is confirmed. With the
-default `create_draft: false`, it does not create a GitHub Release or tag. Draft
+unpinned runtime. The candidate job stages the allowlisted twelve packages with
+the licence and notice files, CycloneDX SBOMs and `SHA256SUMS`, verifies the
+checksums, and uploads a short-lived workflow artifact. With the default
+`create_draft: false`, it does not create a GitHub Release or tag. Draft
 creation is a separate opt-in: the requested existing `v`-prefixed tag must
 already point at the validated commit, and the `release-draft` environment must
 be configured with owner-side required reviewers. Even that path creates a draft
 release only. Hosted build, content and checksum checks are not native install or
 launch qualification, and none of this authorizes a public release or signing
 credentials.
+
+For CI workflow details and release checks, see
+[`docs/ci.md`](./docs/ci.md) and
+[`docs/development/checks-and-releases.md`](./docs/development/checks-and-releases.md).

@@ -6,15 +6,15 @@ documentation and review corrections on that branch.
 
 ## Choose when to run the full suite
 
-| State | What runs |
-| --- | --- |
-| Working branch without a PR | Local checks only. |
-| Draft PR | Change-based checks, including focused smoke tests where relevant. |
-| Ready code PR | Full Electron tests, audits, workspace checks and five platform matrix entries. |
-| Ordinary Markdown only | Whitespace and link checks, including when ready. Security policy, packaging and other sensitive paths can require broader checks. |
-| Merge to main | No automatic second run. |
-| Manual CI dispatch | Full suite and platform matrix. |
-| Weekly maintenance | Dependency audit, adapter tests, performance, mutation and platform checks. |
+| State                       | What runs                                                                                                                          |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Working branch without a PR | Local checks only.                                                                                                                 |
+| Draft PR                    | Change-based checks, including focused smoke tests where relevant.                                                                 |
+| Ready code PR               | Full Electron tests, audits, workspace checks and five platform matrix entries.                                                    |
+| Ordinary Markdown only      | Whitespace and link checks, including when ready. Security policy, packaging and other sensitive paths can require broader checks. |
+| Merge to main               | No automatic second run.                                                                                                           |
+| Manual CI dispatch          | Full suite and platform matrix.                                                                                                    |
+| Weekly maintenance          | Dependency audit, adapter tests, performance, mutation and platform checks.                                                        |
 
 Opening a non-draft PR signals that the change is ready. For several rounds
 of edits, convert it to a draft first. Each push to a ready PR tests a new
@@ -55,9 +55,8 @@ The gate requires a successful validation, comprehensive Linux steps and
 all five platform jobs (Linux x64 and arm64, Windows x64, macOS x64 and arm64)
 from one completed attempt. It never downloads executable PR artifacts. Release
 packages are built again from the selected commit. The Linux arm64 matrix entry
-uses `ubuntu-24.04-arm`; its GitHub-hosted Actions ARM quota is unverified, so
-confirm included quota and no extra billing before dispatching a run that
-executes it.
+uses the standard public `ubuntu-24.04-arm` runner. Require its packaged smoke
+to pass before claiming native ARM64 qualification.
 
 If the PR ran only documentation checks, the tree differs, the synthetic
 merge commit expired or a partial retry lacks evidence, run **CI → Run

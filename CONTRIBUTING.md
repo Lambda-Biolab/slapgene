@@ -48,6 +48,13 @@ limits.
 
 ## Pull requests
 
+### Before merge
+
+Keep `main` working. Resolve review findings, update the branch against the
+latest base and confirm required checks passed on the final candidate. See
+[CI details](./docs/ci.md) and
+[checks and releases](./docs/development/checks-and-releases.md).
+
 Use short-lived branches and focused pull requests against `main`. Include the
 tested revision, relevant commands and any platform gaps. Do not claim that
 queued CI, cross-platform compilation or artifact inspection is a native launch
@@ -67,9 +74,9 @@ validates and builds installables on Ubuntu x64 and arm64 (portable archive,
 workflow artifacts. The Ubuntu jobs install RPM tooling and verify
 SHA-256-pinned official AppImage x86_64/aarch64 tool and matching Type 2
 runtime assets before use. The Linux arm64 entry uses `ubuntu-24.04-arm`; its
-GitHub-hosted Actions ARM quota is unverified, so do not launch that job until
-an owner confirms included quota and no extra billing. A hosted build, content
-check or checksum is not native install or launch qualification.
+native packaged smoke must pass before claiming native ARM64 qualification. A
+hosted build, content check or checksum is not native install or launch
+qualification.
 
 Contributors may optionally install the local pre-commit hooks documented in
 [`.pre-commit-config.yaml`](./.pre-commit-config.yaml). They require Python
@@ -77,10 +84,9 @@ Contributors may optionally install the local pre-commit hooks documented in
 
 ## Community and security
 
-Read [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) for participation and
-confidential reporting expectations. Do not disclose vulnerability details in a
-public issue, pull request or discussion; use the private channel in
-[`SECURITY.md`](./SECURITY.md).
+Read [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) for participation
+expectations. Do not disclose vulnerability details in a public issue, pull
+request or discussion; follow the reporting instructions in [`SECURITY.md`](./SECURITY.md).
 
 ## Releases and distribution
 
@@ -90,8 +96,8 @@ manual and nonpublishing by default: its preflight requires the comprehensive
 gate and all five platform package entries from `main` CI (Linux x64 and arm64,
 Windows x64, macOS x64 and arm64), then native Ubuntu x64/arm64, Windows and
 macOS jobs build and verify installables, including Debian `.deb`, RPM and
-AppImage packages from the Ubuntu jobs. A private candidate workflow artifact
-carries the twelve packaged artifacts plus licence and notice files, SBOMs and a
+AppImage packages from the Ubuntu jobs. A workflow candidate artifact carries
+the twelve packaged artifacts plus licence and notice files, SBOMs and a
 checksum-verified `SHA256SUMS`; it is not a release. Draft creation is a separate
 opt-in that requires an existing tag at the validated commit and the configured
 `release-draft` environment. Do not treat a successful workflow artifact or
