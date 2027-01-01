@@ -259,6 +259,11 @@ function clearShowFallback(): void {
 function maybeShowWindow(): void {
   const window = mainWindow;
   if (window === null || window.isDestroyed()) return;
+  // Reason: the show gate only owns the first reveal. Once the window has been
+  // revealed, a hidden window was hidden deliberately (an OS-open/second-
+  // instance restore must be the thing that shows it), so a late or duplicate
+  // startup theme acknowledgement must not bring it back.
+  if (windowRevealed) return;
   if (!rendererReadyToShow || window.isVisible()) return;
   if (acknowledgedTheme !== themeSnapshot.resolved) return;
   clearShowFallback();

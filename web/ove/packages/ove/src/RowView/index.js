@@ -31,6 +31,37 @@ const rowJumpButtonStyle = {
 };
 
 const bounds = { top: 0, left: 0, right: 0, bottom: 0 };
+/**
+ * Reason: ReactList's componentDidUpdate caches freshly mounted row heights
+ * after each render, but only re-renders when its visible range changes. In
+ * an auto-height row view the wrapper therefore keeps the pre-measurement
+ * min-height and row offset, and the mounted rows overflow their view. Mark a
+ * measurement change and render once more until the measurements settle.
+ */
+class MeasuredReactList extends ReactList {
+  measuredChanged = false;
+  cacheSizes() {
+    if (!this.items) return;
+    const itemEls = this.items.children;
+    const cache = this.cache;
+    const from = this.state.from;
+    for (let i = 0; i < itemEls.length; i++) {
+      const height = itemEls[i].offsetHeight;
+      if (cache[from + i] !== height) {
+        cache[from + i] = height;
+        this.measuredChanged = true;
+      }
+    }
+  }
+  componentDidUpdate(prevProps, prevState) {
+    this.measuredChanged = false;
+    super.componentDidUpdate(prevProps, prevState);
+    if (this.measuredChanged && !this.unstable) {
+      this.measuredChanged = false;
+      this.forceUpdate();
+    }
+  }
+}
 class _RowView extends React.Component {
   static defaultProps = {
     sequenceData: { sequence: "" },
@@ -495,7 +526,7 @@ class _RowView extends React.Component {
           onScroll={onScroll}
           onClick={this.onClick}
         >
-          <ReactList
+          <MeasuredReactList
             clearCache
             ref={this.getReactListRef}
             itemRenderer={this.renderItem}

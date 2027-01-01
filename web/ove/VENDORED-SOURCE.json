@@ -24,7 +24,9 @@
     "replace remaining lab and Addgene SnapGene parser fixtures with authored synthetic fixtures and prune unused sample records",
     "fix stale README links in the vendored OVE packages",
     "recompute the row-view scroll frame after programmatic jumps so focused sequence rows mount",
-    "modernize the example XLSX export for write-excel-file 4 and add regression coverage"
+    "re-render the row-view list when measured row heights update its wrapper geometry",
+    "modernize the example XLSX export for write-excel-file 4 and add regression coverage",
+    "make circular annotation label text a bounding-box pointer target so letter gaps select the annotation"
   ],
   "excludedPatterns": [
     "example-demos/**",
@@ -166,7 +168,7 @@
     "packages/ove/src/CircularView/Cutsites.js": "faea3483caf155f69b02e577fa6ca628a8947c2227b665c014839e347ff67f4d",
     "packages/ove/src/CircularView/DeletionLayer.js": "b3bfbea679818f56f6e2c94fe22e4dabe06c2d3bf6c9a56ef255c4a8c31139be",
     "packages/ove/src/CircularView/Feature.js": "ccc210a07e5cdf5b434bdcee98e697eb31d7bf92e641e9013e913dd3ba429904",
-    "packages/ove/src/CircularView/Labels/index.js": "c1a53bce6afc073d23cb2e4325bd15d02332716efce871cfa4b66f4235891e86",
+    "packages/ove/src/CircularView/Labels/index.js": "207c74455a7825bdec670475833b6a14057cf3949b8423f7d8838aacdd658579",
     "packages/ove/src/CircularView/Labels/relaxLabelAngles.js": "d2112fcb8681c473c4c6a42fefa24eb6554e5299b8a39cfebe2174c229c11a51",
     "packages/ove/src/CircularView/Labels/relaxLabels_DEPRECATED.js": "473bcfb3ff47417a69960f4be7aeba75cc977a72f8dc7b02c21de9b2dd44b0b2",
     "packages/ove/src/CircularView/Labels/style.css": "006ad5f67672c10d58d34d496f4ff48b493fc924c648e56d289d63467464d8b0",
@@ -278,7 +280,7 @@
     "packages/ove/src/RowItem/utils.js": "5ee964b752fdf7dd5cb174867377c779cf2845d4965d9fc813edd75f4781e157",
     "packages/ove/src/RowView/estimateRowHeight.js": "38a00e324ad96b9db8b0e131f81e173f062247e8285aedab2909135235d50e6c",
     "packages/ove/src/RowView/index.d.ts": "e4614fc3af0def956c4cdb04e72bde4e7c912d632b906679600edfdfe6834fbf",
-    "packages/ove/src/RowView/index.js": "222441512658b7e11880b707a98af45bbbf54baa39f5f7f67cae3f472d2bed77",
+    "packages/ove/src/RowView/index.js": "08df79814d0cec5e1f2aa2c5926ac10939b1c4424a34c0c29cbc3ec98b86e876",
     "packages/ove/src/RowView/style.css": "3975d720571f091f388d002ca3bfbff6ab51c0adf611ad0450a10a829a00d018",
     "packages/ove/src/SimpleCircularOrLinearView.js": "0d41a7a915847ade1c5a617a91481603a92b30137cbb743dad2ec4ac1bb371fb",
     "packages/ove/src/SimpleOligoPreview.js": "46eef5b82d71fc3bcc0e0dabe3b72ed9e44abdafcbc9c9e104b9633795a1ca2e",

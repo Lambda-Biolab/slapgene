@@ -42,7 +42,7 @@
         },
         {
           "name": "slapgene:patch-inventory",
-          "value": "19"
+          "value": "21"
         }
       ],
       "externalReferences": [
