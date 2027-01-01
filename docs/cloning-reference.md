@@ -101,4 +101,4 @@ belongs to that row alone.
   [History](user-guide.md#review-a-one-insert-gibson-assembly-project).
   An exported record may lack the original events.
 
-[All guides](README.md) · [Report a problem](../CONTRIBUTING.md)
+[Manual](README.md) · [Next — Files and recovery](files.md) · [Report a problem](../CONTRIBUTING.md)

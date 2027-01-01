@@ -5,6 +5,8 @@ You can follow the tour without editing anything. Already working in a project?
 [Read the wizard](#inside-the-gibson-assembly-wizard), [recover a version](#revisit-an-earlier-version)
 or [choose what to share](#share-a-copy).
 
+[Manual chapters](README.md) · [Workspace controls](workspace.md) · [Tables](tables.md) · [Files and recovery](files.md)
+
 ## Start a project
 
 Choose **File → Open Files…** for an existing file. If a GenBank, FASTA or
@@ -91,7 +93,7 @@ Check for **2686 bp**, **Circular** and **8 of 8 rows** with the filter clear.
 
 - To keep a region separately, select it in **Sequence** and choose
   **File → New File from Selection…**. Save the new document under its own name.
-- Open a supported AB1 or SCF file to inspect its trace. Keep the original
+- [Inspect an AB1 or SCF trace](tables.md#inspect-a-trace) in the trace viewer. Keep the original
   trace file for future use.
 
 ## Inside the Gibson Assembly wizard
@@ -135,7 +137,7 @@ Open a saved `.sdna` project that contains an assembly event. Saving the
 tour file as a project won't add that event.
 
 1. Check the active document's name, length and topology in **Map**.
-2. Select **History** and find the Gibson Assembly event. Use **Fit Entire History**
+2. Select **History**, turn on **Graphical history** and find the Gibson Assembly event. Use **Fit Entire History**
    to locate the branches and **Zoom in** to read them. Switch to the table
    if labels overlap.
 3. Follow the two incoming branches. Compare the vector and fragment names
@@ -150,7 +152,7 @@ history, ask for a shareable project copy.
 
 ## Revisit an earlier version
 
-Select an event in the **History** graph. An event describes a change.
+Open **History**, switch on **Graphical history** and select an event. An event describes a change.
 A snapshot holds a version you can reopen.
 
 1. If the event lists several outputs, select the one you want.

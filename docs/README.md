@@ -1,9 +1,22 @@
-# SlapGene guide
+# SlapGene illustrated manual
 
 New to SlapGene? [Install or run the app](installation.md), then
 [open the example file](user-guide.md#example-inspect-an-annotated-plasmid).
 Follow one record through Map, Sequence and Features, then save and reopen
 a project copy. The tour leaves the original file unchanged.
+
+If you already use SnapGene, start with [opening a .dna file](files.md#coming-from-snapgene).
+The walkthrough and chapters below assume no experience with either app.
+
+## Manual chapters
+
+| Chapter | What you will learn |
+| --- | --- |
+| 1. [First project](user-guide.md) | Open an example, follow one record through three views and verify a saved copy. |
+| 2. [Workspace](workspace.md) | Identify the active document, use display controls, split panes, find text and change preferences. |
+| 3. [Tables and annotations](tables.md) | Read Enzymes, Features and Primers, check coordinates, inspect traces and find tools. |
+| 4. [Actions and cloning windows](cloning-reference.md) | Identify commands with similar names and [read a wizard preview](user-guide.md#preview-or-created-document). |
+| 5. [Files, History and recovery](files.md) | Choose a format, export a copy, compare versions and recover unsaved work. |
 
 ## Find your way around
 
@@ -16,9 +29,15 @@ a project copy. The tour leaves the original file unchanged.
 | Find a command under Actions | [Compare cloning and assembly menus](cloning-reference.md) |
 | Tell which source the wizard is showing | [Read the Gibson Assembly tabs](user-guide.md#inside-the-gibson-assembly-wizard) |
 | Check whether a result has its own tab | [Compare a plan, preview and document](user-guide.md#preview-or-created-document) |
+| Compare documents side by side | [Split the workspace](workspace.md#compare-panes-and-documents) |
+| Find text anywhere in the active document | [Use Find](workspace.md#find-text-and-navigate-matches) |
+| Understand an empty table | [Check the filter and record count](tables.md#read-a-table) |
+| Change colours or default visibility | [Appearance and preferences](workspace.md#appearance-and-preferences) |
 
 ## Work with saved files
 
+- [Respond to a recovery prompt](files.md#recover-unsaved-work)
+- [Check an export before sending it](files.md#export-and-verify-a-copy)
 - [Review a recorded Gibson Assembly event](user-guide.md#review-a-one-insert-gibson-assembly-project)
 - [Open an earlier version in its own tab](user-guide.md#revisit-an-earlier-version)
 - [Share a copy](user-guide.md#share-a-copy) or [compare supported formats](formats/compatibility.md)
