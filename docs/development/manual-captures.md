@@ -1,9 +1,7 @@
-# Local handoff for SlapGene manual screenshots
+# Refresh the manual screenshots
 
-Continue on the existing PR branch `docs/guide-ui-tour` (PR #20). Fetch its
-latest head and check for other edits first. Keep the PR in draft for visual
-review. The goal is to show the running interface in states absent from the
-current screenshot gallery. Keep the existing overview and introductory tour.
+Use these steps when a control or layout changes. Compare the current figures
+with the running desktop app and replace only the affected images.
 
 ## Run the capture pass
 
@@ -11,7 +9,9 @@ Use a clean checkout with Node 24.13.1, npm 11.8.0 and an Electron desktop
 session. Follow [development setup](../../DEVELOPMENT.md). Run these commands
 from the repository root in Bash. The temporary spec uses the repository's
 isolated Electron fixture and file chooser. It reads only checked-in examples.
-The History suite has its own output directory. On headless Linux prefix
+The History suite has its own output directory and a six-minute test timeout.
+If it times out, check which images finished and report the incomplete run
+separately from any figures you reviewed. On headless Linux prefix
 each Playwright invocation with `xvfb-run -a`.
 
 ```bash
@@ -123,11 +123,11 @@ provide descriptive alt text. Never redraw a state or stage a mock dialog.
 
 | Raw image or local source | Placement and acceptance check |
 | --- | --- |
-| filtered-features | [Tour](../user-guide.md#find-a-feature-by-name). Replace the current two crops with the real filter, count and three locations together. |
+| filtered-features | [Tour](../user-guide.md#find-a-feature-by-name). Keep the filter, count and three locations together. |
 | feature-editor | [Features](../tables.md#add-or-correct-a-label). Show Name, Type and the controls for applying or cancelling. |
-| find, split, preferences | [Workspace](../workspace.md). Pair Find with its count. Show both pane headers. Show a working preference with the Save button. |
+| find, split, preferences | [Workspace](../workspace.md). Pair Find with its count. Show both view tabs and the different row counts. Show a working preference with the Save button. |
 | numbers, lines | [Enzymes](../tables.md#enzymes). Pair the same rows in the two modes. Keep the Sites heading and visibility control. |
-| primer-table | [Primers](../tables.md#primers). Include the selected row and inspector. Identify this as a different example from the tour. |
+| primer-table | [Primers](../tables.md#primers). Keep the selected row and selection label visible. Include the inspector if the caption mentions it. Identify this as a different example from the tour. |
 | export | [Export](../files.md#export-and-verify-a-copy). Show Range, Target format and the preservation summary. |
 | History evidence suite | [History](../files.md#read-history). Pick a legible graph and selected event. Show an available recovery action. Use the graph and table cases in history-graph.spec.ts if more context is needed. |
 | Extra captures | Use the isolated examples in trace.spec.ts and close-recovery.spec.ts under apps/desktop/test/e2e. Capture the trace readout and the recovery choices for the relevant sections. Never use a personal session. |
@@ -148,4 +148,4 @@ node scripts/ci/check-docs.mjs --base origin/main --head HEAD
 ```
 
 Report the tested commit, OS, display scale, screenshots replaced and any
-remaining gaps on the existing PR. Leave application code and tests unchanged.
+remaining gaps on the documentation PR. Leave application code and tests unchanged.

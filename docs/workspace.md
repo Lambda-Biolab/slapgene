@@ -92,7 +92,11 @@ Topology…** changes how the document records its ends.
 4. Use **View → Close Pane** to return to one pane. **File → Close Tab**
    closes a document and can prompt you about unsaved work.
 
-![Two side-by-side panes showing their document headers and selected views](media/guide-split.png)
+To compare two records, choose the same view in both panes. Here the left
+document has two primer entries and the right has none. Both **Primers**
+tabs are active, so you can compare the row counts directly.
+
+![Split view with two primer rows on the left and an empty Primers table on the right](media/guide-split.png)
 
 For an overview of open files, choose **View → Multifile Map** or the third
 layout icon. Clicking a map makes that document the active edit target.
@@ -105,7 +109,7 @@ Choose **Edit → Find…** (Ctrl+F). In **Name or sequence** mode, try
 `pBR322` in the tour file. Check the match count and the **Both strands** option in the Find bar. A text-only
 hint means SlapGene is searching feature and primer text.
 
-![Find bar with the pBR322 query and match count above highlighted sequence matches](media/guide-find.png)
+![Find bar above Sequence with pBR322, the counter at 1 of 3 and the previous and next arrows](media/guide-find.png)
 
 - Press **Enter** for the next match and **Shift+Enter** for the previous one.
   The arrow buttons beside the count do the same thing. **Escape** closes Find.

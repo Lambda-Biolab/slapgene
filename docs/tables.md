@@ -85,6 +85,12 @@ filter if the renamed row disappears. Verify the row and save the project.
 
 ![Edit Feature dialog showing the name, type, location preview, qualifiers, Apply Changes and Cancel controls](media/guide-feature-editor.png)
 
+Compare the first `pBR322` entry in the [tour table](user-guide.md#find-a-feature-by-name)
+with the editor above. The table shows `447–547`. **Edit Feature** counts
+from one and includes both ends, so **Start** reads `448` and **End** reads
+`547`. Both describe the same 100 bases. Leave the numbers alone if you
+only want to change the label.
+
 **Feature Color…** changes the selected annotation's appearance.
 **Remove Feature** removes the annotation from the record. For a temporary
 change, use the [display strip](workspace.md#control-what-appears-on-the-map).
@@ -104,7 +110,11 @@ coexist with entries in that library.
 - **Added** can say **not recorded** when a date is missing. **Notes** may
   help distinguish entries with similar names.
 
-![Selected primer row in the Primers table with its details visible in Info](media/guide-primers-table.png)
+The tour file has no primer entries. This example uses a different record.
+The selected row is shaded blue and its name appears below the table.
+Choose **Info** to see details for that selection.
+
+![Primers table with fwd primer selected above rev primer and a count of 2 of 2 rows](media/guide-primers-table.png)
 
 With a row selected, **Primers → Edit Primer…** opens the editor. Check the
 document name in its title. For a description correction, review the field,

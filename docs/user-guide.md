@@ -79,8 +79,6 @@ and seven region annotations.
 3. Clear the box to see all eight rows again. If your count differs, check
    the active tab and the example file version.
 
-The filtered rows remain in the table. The filter does not edit the document.
-
 The table counts from zero and excludes the end position. For example,
 `447–547` corresponds to GenBank positions `448..547`, a span of 100 bases.
 Read direction separately in **Strand**.

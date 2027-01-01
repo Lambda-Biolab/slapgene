@@ -57,7 +57,7 @@ Use **Export** when the recipient needs another representation of the data.
    quality information the recipient needs. Check project metadata and
    earlier versions for private information before sharing a project.
 
-![Export dialog showing the range, target format and preservation summary](media/guide-export.png)
+![Export Document with Whole document selected for Range and GenBank (.gb) as the target format](media/guide-export.png)
 
 For several files, **File → Batch Convert File Format…** offers **Source
 format**, **Target format** and a choice for existing outputs. Use **Preview**
@@ -74,14 +74,19 @@ snapshot is missing.
 | --- | --- |
 | **Graphical history** on | Follow branches from earlier inputs to later outputs. **Fit Entire History** brings the graph into view. **Zoom in** makes individual labels easier to read. |
 | **Graphical history** off | Compare the table's revision, event, author, timestamp and inputs or outputs. |
-| **History as text** | Read the tree as text when the graphical labels are crowded. |
-| **Print History…** or **File → Export History…** | Review or share the history separately. Keep the project for recoverable versions. |
+| **Text** | Read the tree as text when the graphical labels are crowded. |
+| **Print** in History or **File → Export History…** | Review or share the history separately. Keep the project for recoverable versions. |
 
 Select an event and check the output name. If the same name occurs more
 than once, compare its revision and branch. See the
 [worked project review](user-guide.md#review-a-one-insert-gibson-assembly-project).
 
 ![History graph with a selected event and the Open snapshot control available](media/guide-history.png)
+
+Read this example from the bottom up. **INITIAL** shows 240 bp. The arrow
+leads to **DELETE**, where the length is 239 bp. The blue outline marks
+the selected event. **Open snapshot** appears because the current event
+is selected. Select **INITIAL** to check whether **Open ancestor** is available.
 
 ### Recover an earlier state
 
