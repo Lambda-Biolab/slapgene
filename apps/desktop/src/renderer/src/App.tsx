@@ -122,6 +122,10 @@ function workspaceClassName(railOpen: boolean): string {
   return railOpen ? "workspace" : "workspace workspace--rail-closed";
 }
 
+function shellClassName(nativeMenu: boolean): string {
+  return nativeMenu ? "shell shell--native-menu" : "shell";
+}
+
 interface ProjectRailAreaProps {
   readonly open: boolean;
   readonly documents: readonly DocumentSummary[];
@@ -1006,7 +1010,7 @@ export function App(): JSX.Element {
   });
 
   return (
-    <div className="shell">
+    <div className={shellClassName(isMacOS)}>
       {!isMacOS && <MenuBar menus={menus} onAction={handleMenuAction} onOpenChange={setMenuOpen} />}
       <div
         className={workspaceClassName(shellState.railOpen)}

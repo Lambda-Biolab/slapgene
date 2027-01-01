@@ -114,6 +114,24 @@ test("exposes the platform native menu and toggles full screen from its role acc
   await expect.poll(() => isFullScreen(electronApp)).toBe(false);
 });
 
+test("sizes the macOS workspace across the full window height without an in-window menu bar", async ({
+  appWindow,
+}) => {
+  test.skip(process.platform !== "darwin", "macOS native menu bar only");
+  await expect(appWindow.getByRole("heading", { name: "Map view" })).toBeVisible();
+  const layout = await appWindow.evaluate(() => {
+    const shell = document.querySelector<HTMLElement>(".shell");
+    const workspace = document.querySelector<HTMLElement>(".workspace");
+    return {
+      gridRows: shell === null ? [] : getComputedStyle(shell).gridTemplateRows.split(" "),
+      workspaceHeight: workspace?.getBoundingClientRect().height ?? 0,
+      viewportHeight: window.innerHeight,
+    };
+  });
+  expect(layout.gridRows).toHaveLength(2);
+  expect(layout.workspaceHeight).toBeGreaterThan(layout.viewportHeight - 120);
+});
+
 test("routes a macOS menu bar command to the renderer", async ({ electronApp, appWindow }) => {
   test.skip(process.platform !== "darwin", "macOS native menu bar only");
   await expect(appWindow.getByRole("tab", { name: "Map" })).toHaveAttribute(
