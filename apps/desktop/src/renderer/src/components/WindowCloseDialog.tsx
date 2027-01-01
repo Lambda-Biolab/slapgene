@@ -5,7 +5,10 @@ interface WindowCloseDialogProps {
   readonly dirtyCount: number;
   readonly busy: boolean;
   readonly error: string | null;
+  readonly recoveryAvailable: boolean;
+  readonly recoveryUnavailableReason: string | null;
   readonly onSaveAll: () => void;
+  readonly onDontSave: () => void;
   readonly onCloseWithRecovery: () => void;
   readonly onCancel: () => void;
 }
@@ -17,17 +20,23 @@ function dirtySummary(dirtyCount: number): string {
 }
 
 /**
- * Whole-window close prompt: Save All, Close with Recovery, or Cancel.
+ * Whole-window close prompt: Save All, Don't Save, Close with Recovery when
+ * every dirty document can journal, or Cancel.
  *
  * The shell confirms the close only after every action succeeds. A refusal is
  * shown here and keeps the entire window open; cancelling never edits a
- * document or writes a journal.
+ * document or writes a journal. Don't Save is explicit, never the default
+ * action, and discards only unsaved in-memory changes without touching saved
+ * files or recovery journals.
  */
 export function WindowCloseDialog({
   dirtyCount,
   busy,
   error,
+  recoveryAvailable,
+  recoveryUnavailableReason,
   onSaveAll,
+  onDontSave,
   onCloseWithRecovery,
   onCancel,
 }: WindowCloseDialogProps): JSX.Element {
@@ -52,12 +61,16 @@ export function WindowCloseDialog({
         </header>
         <div className="modal__body">
           <p className="modal__hint" id="window-close-message">
-            {dirtySummary(dirtyCount)} Save all documents, close with recovery journals, or keep the
-            window open.
+            {dirtySummary(dirtyCount)}{" "}
+            {recoveryAvailable
+              ? "Save all documents, close with recovery journals, close without saving, or keep the window open."
+              : "Save all documents, close without saving, or keep the window open."}
           </p>
           <p className="modal__hint">
-            Close with Recovery writes a recovery journal beside every dirty saved file without
-            writing the saved file or closing when a document has no saved location.
+            {recoveryAvailable
+              ? "Close with Recovery writes a recovery journal beside every dirty saved file without writing the saved file."
+              : (recoveryUnavailableReason ??
+                "Close with Recovery is unavailable because a dirty document has no saved file location yet. Don't Save discards these unsaved changes.")}
           </p>
           {error !== null && (
             <p className="modal__error" role="alert" data-testid="window-close-dialog-error">
@@ -77,12 +90,23 @@ export function WindowCloseDialog({
             <button
               type="button"
               className="secondary-button"
-              data-testid="window-close-dialog-recovery"
-              onClick={onCloseWithRecovery}
+              data-testid="window-close-dialog-dont-save"
+              onClick={onDontSave}
               disabled={busy}
             >
-              Close with Recovery
+              Don't Save
             </button>
+            {recoveryAvailable && (
+              <button
+                type="button"
+                className="secondary-button"
+                data-testid="window-close-dialog-recovery"
+                onClick={onCloseWithRecovery}
+                disabled={busy}
+              >
+                Close with Recovery
+              </button>
+            )}
             <button
               type="button"
               className="link-button"

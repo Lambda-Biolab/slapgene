@@ -104,7 +104,7 @@ export interface DialogEntry {
 /** Which dialogs are open. Owned by `use-dialog-state.ts`; read here to build the entries. */
 export interface OpenDialogs {
   readonly fileDialog: "export" | "batch" | "new-document" | "new-from-selection" | null;
-  /** A dirty document waiting for Save, Close with Recovery, or Cancel. */
+  /** A dirty document waiting for Save, Don't Save, Close with Recovery, or Cancel. */
   readonly closeRequest: PendingCloseDocument | null;
   /** Startup recovery entries while the recovery modal is open; null when closed. */
   readonly recovery: readonly RecoveryEntry[] | null;
@@ -1191,8 +1191,12 @@ export function buildDialogEntries(context: DialogContext): readonly DialogEntry
             documentName={request.documentName}
             busy={request.busy}
             error={request.error}
+            canCloseWithRecovery={request.canCloseWithRecovery}
             onSave={() => {
               void store.saveAndClosePending();
+            }}
+            onDontSave={() => {
+              void store.dontSaveAndClosePending();
             }}
             onCloseWithRecovery={() => {
               void store.closeWithRecoveryPending();
