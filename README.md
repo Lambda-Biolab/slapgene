@@ -46,9 +46,9 @@ for importing history from SnapGene `.dna` files.
    your edits and project history together.
 
 **Opening a SnapGene file?** Keep the original `.dna`. SlapGene can read
-supported history entries but cannot write updated history back to that format.
+supported history entries but cannot write updated history back to that format yet.
 
-[Watch the 20-second pUC19 tour](./docs/media/puc19-tour.mp4) · [Inside the cloning wizards](./docs/cloning-reference.md)
+[Inside the cloning wizards](./docs/cloning-reference.md)
 
 ## File formats
 
@@ -66,6 +66,8 @@ supported history entries but cannot write updated history back to that format.
 
 ## Quality & Validation
 
+SlapGene is developed primarily through human-in-the-loop, specification-driven agentic coding. 90% of this entire codebase was built using open weight models and local models like Deepseek-V4.1-Flash, GLM 5.3, Qwen4-35B-A3B through either local LLM use or an OpenCode Go Plus subscription. For ambiguous architectural decisions or complex implementation, GPT-6.3 Astra was occassionally used as an agent orchestrator through a ChatGPT Plus Subscription.
+
 - **Data integrity.** Tests check what survives editing, saving, reopening
   and recovery. See [what each file format preserves](docs/formats/compatibility.md).
 - **Sequence operations.** Tests compare results with reference fixtures.
@@ -75,6 +77,9 @@ supported history entries but cannot write updated history back to that format.
   settings. See [platform support](docs/platform-support.md) for manual checks.
 - **Code and dependencies.** Checks include linting, type checking, CodeQL,
   dependency audits, and verification of software bills of materials and licenses.
+= **Human review.** Where practically possible, a human reviews the code's behavior
+  and UI to identify bugs and revisions, and to evaluate whether the agent's
+  implementation matches the architecture planning.
 
 [Explore CI and release checks](docs/development/checks-and-releases.md) or
 [run the tests locally](DEVELOPMENT.md).
