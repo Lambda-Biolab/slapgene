@@ -733,6 +733,43 @@ test("the workspace shares Display controls, toggles features and primers indepe
     // change; the toolbar must not replace the dialog's selection.
     await canvas.locator(".veLabelText", { hasText: "rev join" }).first().click();
     await expect(workspacePanel).toHaveAttribute("data-selected-kind", "range");
+    // The label's whole text box is a click target, including the gap in its
+    // word space; a click there selects the feature instead of falling through
+    // to the map background.
+    const labelGap = await canvas
+      .locator(".veLabelText", { hasText: "rev join" })
+      .first()
+      .evaluate((element) => {
+        const text = element as SVGTextElement;
+        const matrix = text.getScreenCTM();
+        if (matrix === null) return null;
+        const box = text.getBBox();
+        const pointAt = (tx: number, ty: number): { x: number; y: number } => {
+          const point = new DOMPoint(
+            box.x + box.width * tx,
+            box.y + box.height * ty,
+          ).matrixTransform(matrix);
+          return { x: point.x, y: point.y };
+        };
+        for (let ix = 1; ix < 10; ix += 1) {
+          for (let iy = 1; iy < 4; iy += 1) {
+            const point = pointAt(ix / 10, iy / 4);
+            const hit = document.elementFromPoint(point.x, point.y);
+            if (hit === null) continue;
+            if (hit.closest(".veLabels") === null) return point;
+          }
+        }
+        const spaceStart = text.getStartPositionOfChar(3);
+        const spaceEnd = text.getEndPositionOfChar(3);
+        const point = new DOMPoint(
+          (spaceStart.x + spaceEnd.x) / 2,
+          box.y + box.height / 2,
+        ).matrixTransform(matrix);
+        return { x: point.x, y: point.y };
+      });
+    expect(labelGap).not.toBeNull();
+    if (labelGap !== null) await page.mouse.click(labelGap.x, labelGap.y);
+    await expect(workspacePanel).toHaveAttribute("data-selected-kind", "range");
     const selectedBefore = await workspacePanel.getAttribute("data-selected-text");
 
     // Display is the shared keyboard menu: the first enabled item is now the

@@ -121,6 +121,22 @@
   overflow: visible !important;
 }
 
+/* Map chrome is not a pointer target: OVE paints the invisible click-area
+ * circle first and the ruler numerals after the selection layers, so without
+ * this an opaque map click can be intercepted by the hidden circle and a
+ * marker or label hit can be taken by a numeral drawn above it. */
+.static-map-preview .veCircularView .veHiddenAxis,
+.assembly-workspace .veCircularView .veHiddenAxis,
+.ove-surface[data-panel="map"] .veCircularView .veHiddenAxis,
+.static-map-preview .veCircularView .veAnnotations-axisNumbers,
+.static-map-preview .veCircularView .veAnnotations-axisNumbers *,
+.assembly-workspace .veCircularView .veAnnotations-axisNumbers,
+.assembly-workspace .veCircularView .veAnnotations-axisNumbers *,
+.ove-surface[data-panel="map"] .veCircularView .veAnnotations-axisNumbers,
+.ove-surface[data-panel="map"] .veCircularView .veAnnotations-axisNumbers * {
+  pointer-events: none;
+}
+
 /* Fit scaling moves the drawing SVG only, never the interactive circular
  * controls: OVE places its rotate/zoom sliders as absolute siblings of the
  * SVG, so scaling the wrapper clipped them at compact sizes. */

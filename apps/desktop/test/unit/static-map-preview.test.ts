@@ -729,6 +729,15 @@ describe("VR01 map fit and label integrity", () => {
     );
     expect(VIEWER_CSS).toMatch(/\.ove-surface\s+\.veLinearView\s+\.veLabelText/u);
     expect(VIEWER_CSS).toContain(".circularViewSvg");
+    // The hidden click-area circle and ruler numerals are map chrome, never
+    // pointer targets that can intercept a marker or label gesture.
+    const chromeRules = VIEWER_CSS.slice(
+      VIEWER_CSS.indexOf("/* Map chrome is not a pointer target"),
+      VIEWER_CSS.indexOf("/* Fit scaling moves the drawing SVG"),
+    );
+    expect(chromeRules).toContain(".veHiddenAxis");
+    expect(chromeRules).toContain(".veAnnotations-axisNumbers");
+    expect(chromeRules).toContain("pointer-events: none;");
     expect(VIEWER_CSS).not.toContain(
       ".assembly-workspace__canvas .veCircularView {\n  transform: scale(",
     );

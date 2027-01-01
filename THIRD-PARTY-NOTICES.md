@@ -24,7 +24,7 @@ groups.
 | Inventory | SBOM | Components | Third-party | First-party | SHA-256 of the SBOM |
 |---|---|---:|---:|---:|---|
 | npm workspaces | `docs/sbom-npm.cdx.json` | 819 | 813 | 6 | `d25c832fc1c9fe633a0c52e1e5ac78e00f0234788ca60183c19c853417817055` |
-| vendored OVE workspaces | `docs/sbom-ove.cdx.json` | 355 | 349 | 6 | `1d1bb5cc39f53ca6835f1525bf18f55053e806f280f11c87d69f3c7f5e38512c` |
+| vendored OVE workspaces | `docs/sbom-ove.cdx.json` | 355 | 349 | 6 | `061aeb81184734da52dabb697cdbe7306b49b30aebb614b5b543a5f8f890db8c` |
 
 Totals: **1162** third-party packages; 9 allowed, 1137 allowed-with-attribution, 16 build-time-only/not redistributed, 0 needs-owner-decision, 0 blocked.
 
