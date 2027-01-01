@@ -82,6 +82,8 @@ original `.gb` alongside the project so you can compare them later.
 
 ## Inside the Gibson Assembly wizard
 
+Looking for the result? [Compare a Product preview with the created document](#preview-or-created-document).
+
 ![Gibson Assembly wizard showing pUC19, with the step tabs and viewer tabs outlined separately](media/wizard-gibson.png)
 
 The two blue underlines answer different questions. **Vector** tells you
@@ -98,6 +100,45 @@ beside the viewer tabs still reads **SYNPUC19V**. You haven't moved to
 These crops show the wizard's viewer, not its settings or a completed product.
 The title identifies the method; **How this step works** expands the built-in
 help. For other layouts, [compare the cloning workspaces](cloning-reference.md).
+
+### Vector, Fragment and Product
+
+In the next three screenshots, follow the blue underline across the top.
+These are three views of **one synthetic software example**, not edits to pUC19.
+
+![Three wizard views: Vector shows Example Vector, Fragment shows Example Insert, and Product shows a circular preview bearing both names](media/gibson-three-tabs.png)
+
+| Selected tab | What the viewer identifies |
+| --- | --- |
+| **Vector** | The first source, `Example Vector`. |
+| **Fragment** | The other source, `Example Insert`. The lower tab still says **Map**. |
+| **Product** | A preview named `Gibson Assembly of Example Vector + Example Insert`. The viewer now includes **Provenance**. |
+
+The third tab is called **Product**, not **Assembly**. The wizard title is
+still visible, so this picture alone does not show that a new document exists.
+
+### Preview or created document?
+
+Here is a **completed example** from SlapGene's synthetic linear test project.
+Both pictures below show the same 3,400 bp record. This is a separate project
+from the small circular preview above.
+
+**Before: inside the wizard.** The **Product** tab is underlined. The title
+above the map names `GLIN_VEC_ann` and `GLIN_INS_ann`. The yellow annotation
+notice flags a partial feature. It is not a save confirmation.
+
+![Product preview of the linear test record, with the wizard step tabs and annotation notice visible](media/gibson-linear-preview.png)
+
+**After: back in the document workspace.** The two source tabs are still open.
+The outlined third tab is the newly created document. Its map has the same
+name, length and feature labels as the preview. The wizard steps have gone;
+the document toolbar now includes **Save** and **History**.
+
+![SlapGene workspace with the two source tabs and the created Gibson Assembly document highlighted as the active third tab](media/gibson-linear-document.png)
+
+**Created** means the result is open in its own tab. **Saved** means it has
+a file on disk. To keep a separate project, use **File → Save As…** on the
+new tab, choose `.sdna`, then reopen that file and check its **History**.
 
 ## Review a one-insert Gibson Assembly project
 

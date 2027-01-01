@@ -62,6 +62,12 @@ it doesn't indicate compatibility. [See the Gateway menu](media/actions-gateway.
 
 ## Gibson Assembly
 
+[See the three wizard tabs and a completed example](user-guide.md#vector-fragment-and-product).
+The result opens as a third document alongside the two sources, as shown
+here in a synthetic test project.
+
+![Created linear example in the active document tab beside both source tabs](media/gibson-linear-document.png)
+
 There are three entries. Two start with **Insert** and the third starts with
 **Assemble**. Both of the longer labels end in **Multiple Fragments…**, so
 the first word matters. The tutorial entry is unavailable in this build.
