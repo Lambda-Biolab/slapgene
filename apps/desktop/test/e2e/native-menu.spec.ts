@@ -160,6 +160,36 @@ test("routes a macOS menu bar command to the renderer", async ({ electronApp, ap
   );
 });
 
+test("routes the macOS About item to the SlapGene About dialog", async ({
+  electronApp,
+  appWindow,
+}) => {
+  test.skip(process.platform !== "darwin", "macOS native menu bar only");
+  await expect
+    .poll(() =>
+      electronApp.evaluate(({ Menu }) => {
+        const slapgene = Menu.getApplicationMenu()?.items.find((item) => item.label === "SlapGene");
+        return slapgene?.submenu?.items.some((item) => item.label === "About SlapGene") ?? false;
+      }),
+    )
+    .toBe(true);
+
+  await electronApp.evaluate(({ Menu }) => {
+    const slapgene = Menu.getApplicationMenu()?.items.find((item) => item.label === "SlapGene");
+    const about = slapgene?.submenu?.items.find((item) => item.label === "About SlapGene");
+    if (about === undefined) throw new Error("SlapGene > About SlapGene is missing from the menu");
+    about.click();
+  });
+
+  const dialog = appWindow.getByTestId("about-dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByTestId("about-credits")).toContainText("Antonio Lamb");
+  await expect(dialog.getByTestId("about-lambda-biolab-logo")).toBeVisible();
+
+  await appWindow.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
+
 test("keeps the openFilesFullScreen startup preference while toggling full screen natively", async () => {
   const userDataDir = mkdtempSync(path.join(tmpdir(), "slapgene-native-menu-"));
   mkdirSync(userDataDir, { recursive: true });

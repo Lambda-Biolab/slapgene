@@ -3850,15 +3850,60 @@ html[data-theme="dark"] .assembly-modal .modal__footer .primary-button:disabled 
   font-size: var(--og-font-size-sm);
 }
 
+.about-dialog__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--og-space-3) var(--og-space-6);
+}
+
+.about-dialog__logo-frame {
+  flex: 0 1 260px;
+  min-width: 0;
+}
+
+.about-dialog__identity-text {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: var(--og-space-1);
+  min-width: 0;
+}
+
+.about-dialog__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--og-space-4) var(--og-space-6);
+  align-items: start;
+}
+
+.about-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-space-2);
+  min-width: 0;
+  padding: var(--og-space-3) var(--og-space-4);
+  border: 1px solid var(--og-color-border-subtle);
+  border-radius: var(--og-radius-md);
+  background: var(--og-color-surface-sunken);
+}
+
+.about-dialog__panel h4 {
+  margin: 0;
+  color: var(--og-color-text-muted);
+  font-size: var(--og-font-size-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .about-dialog__product {
   font-size: var(--og-font-size-lg);
 }
 
 .about-dialog__logo {
   display: block;
-  width: min(340px, 100%);
+  width: 100%;
   height: auto;
-  margin-inline: auto;
 }
 
 .about-dialog__logo--dark {
@@ -3875,14 +3920,12 @@ html[data-theme="dark"] .about-dialog__logo--dark {
 
 .about-dialog__tagline {
   margin: 0;
-  text-align: center;
 }
 
 .about-dialog__brands {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
   gap: var(--og-space-2) var(--og-space-5);
 }
 
@@ -3934,12 +3977,22 @@ html[data-theme="dark"] .about-dialog__logo--dark {
   font-variant-numeric: tabular-nums;
 }
 
+.about-dialog__licence-details {
+  font-size: var(--og-font-size-sm);
+}
+
+.about-dialog__licence-details summary {
+  color: var(--og-color-accent);
+  cursor: pointer;
+  font-weight: var(--og-font-weight-semibold);
+}
+
 .about-dialog__licence-text {
-  margin: 0;
+  margin: var(--og-space-2) 0 0;
   padding: var(--og-space-3);
   border: 1px solid var(--og-color-border-subtle);
   border-radius: var(--og-radius-md);
-  background: var(--og-color-surface-sunken);
+  background: var(--og-color-surface);
   font-size: var(--og-font-size-xs);
   white-space: pre-wrap;
 }

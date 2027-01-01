@@ -187,7 +187,7 @@ export function buildNativeMenuTemplate(
   menus: readonly NativeMenuDefinition[] = [],
   onAction?: (action: string) => void,
 ): MenuItemConstructorOptions[] {
-  const shellMenu = buildNativeShellMenuTemplate(platform);
+  const shellMenu = buildNativeShellMenuTemplate(platform, onAction);
   if (platform !== "darwin") return shellMenu;
   return [
     ...shellMenu,
@@ -201,18 +201,27 @@ export function buildNativeMenuTemplate(
 
 /**
  * The native shell menu for one platform. macOS gets the standard application
- * menu roles (About, Services, Hide, Quit) plus the full-screen toggle;
- * Windows and Linux get the shell menu with full-screen, window and quit roles.
+ * menu roles (Services, Hide, Quit) plus the full-screen toggle and an About
+ * item that routes to the renderer's About dialog; Windows and Linux get the
+ * shell menu with full-screen, window and quit roles.
  */
 export function buildNativeShellMenuTemplate(
   platform: NodeJS.Platform,
+  onAction?: (action: string) => void,
 ): MenuItemConstructorOptions[] {
   if (platform === "darwin") {
     return [
       {
         label: NATIVE_SHELL_MENU_LABEL,
         submenu: [
-          { role: "about" },
+          // Reason: the native `about` role opens Electron's default panel
+          // (Electron logo and version), not SlapGene's About dialog with the
+          // release notices and credits.
+          {
+            id: "shell:about",
+            label: "About SlapGene",
+            click: () => onAction?.("help:about"),
+          },
           { type: "separator" },
           { role: "togglefullscreen" },
           { type: "separator" },
