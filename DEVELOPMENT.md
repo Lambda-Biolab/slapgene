@@ -1,42 +1,123 @@
-# Run SlapGene from source
+# Developer setup
 
-Install Git, Node.js `24.13.1` and npm `11.8.0`. Run these commands in a
-desktop session with a display.
+This guide covers a clean checkout of the public SlapGene development tree.
+No GitHub Release has been published and no platform is qualified for users.
+For project conventions and contribution boundaries, read
+[CONTRIBUTING.md](./CONTRIBUTING.md), [README](./README.md),
+[ARCHITECTURE.md](./ARCHITECTURE.md), the
+[`.sdna` format specification](./docs/formats/sdna-v2.md), and the vendored
+editor's upstream revision and patch hashes in
+[`web/ove/VENDORED-SOURCE.json`](./web/ove/VENDORED-SOURCE.json).
+
+## Prerequisites
+
+- Node.js `24.13.1` and npm `11.8.0`. The root manifest pins npm `11.8.0`
+  through `devEngines` and declares `node >=24.13.1` and `npm >=11.8.0`.
+- Git and a checkout of this repository. The vendored `web/ove` tree is tracked
+  in the checkout; no separate submodule initialization is part of this
+  sequence.
+- A local display session to launch the Electron desktop shell. On a headless
+  Linux host, Electron tests can run under `xvfb-run`; the `Makefile` `e2e`
+  target selects it when `DISPLAY` is unset and `xvfb-run` is available.
+
+## Install from a clean checkout
 
 ```sh
-git clone https://github.com/Lambda-Biolab/slapgene.git
-cd slapgene
 npm ci --legacy-peer-deps
-npm run dev
 ```
 
-The last command builds the desktop app and opens a window. If you already
-have a checkout, start with `npm ci` and include the flag shown above.
+Use the `legacy-peer-deps` flag. A pinned vendored OVE dependency carries an
+inherited Blueprint 3 peer declaration that does not declare React 18
+compatibility, and npm otherwise refuses to install from the lockfile. The flag
+does not change the locked versions. Do not use `npm audit fix` as an install
+step and do not replace `npm ci` with a plain `npm install`.
 
-The editor source is included in the repository. One of its dependencies
-declares an older React peer range. The install flag keeps the locked versions
-while allowing that combination. Avoid changing the lockfile during setup.
+## Common commands
 
-## Everyday commands
+The root `package.json` aliases the existing workspace commands, so the same
+checks run from the repository root or through `make`:
 
-Run these from the repository root.
+| Root command        | Maps to                                             | Purpose                                                               |
+| ------------------- | --------------------------------------------------- | --------------------------------------------------------------------- |
+| `npm run dev`       | `npm run start --workspace @slapgene/desktop`       | Build the desktop bundles and launch the local Electron app           |
+| `npm test`          | `npm run test --workspaces --if-present`            | Run workspace unit tests                                              |
+| `npm run lint`      | `node scripts/lint.mjs`                             | Run the partitioned ESLint check                                      |
+| `npm run typecheck` | `npm run typecheck --workspaces --if-present`       | Typecheck the maintained workspaces                                   |
+| `npm run build`     | `npm run build --workspace @slapgene/desktop`       | Build the Electron main, preload and renderer bundles                 |
+| `npm run package`   | `npm run package:all --workspace @slapgene/desktop` | Package and verify all five platform/architecture directory artifacts |
 
-| Task | Command |
-| --- | --- |
-| Start the app | `npm run dev` |
-| Run workspace unit tests | `npm test` |
-| Check a workspace, for example Formats | `npm run formats:check` |
-| Check lint, formatting, types and unit tests | `npm run check` |
-| Build the desktop bundles | `npm run build` |
-| Build and run the Electron suite | `npm run desktop:e2e` |
-| Verify vendored editor files | `make vendor-check` |
-| Verify artwork | `make assets-check` |
+`npm run check` is the existing combined gate: lint, formatting check,
+typecheck and workspace tests. `make check` runs it from the `Makefile`. The
+Electron acceptance suite is separate:
 
-With Make installed, `make e2e` builds and runs the Electron suite. On Linux
-without a display it uses `xvfb-run` if available. The optional
-[pre-commit hooks](.pre-commit-config.yaml) use Python's `pre-commit`.
+```sh
+npm run test:e2e --workspace @slapgene/desktop
+```
 
-Read [Contributing](CONTRIBUTING.md) before opening a PR. See the
-[architecture](ARCHITECTURE.md) for where to change code and
-[checks and releases](docs/development/checks-and-releases.md) for CI and
-packaging commands.
+On a headless Linux host, use `make e2e` or wrap the command with `xvfb-run`.
+A successful build or test run is not platform qualification or installer
+evidence.
+
+## Packaging and qualification
+
+`npm run package` creates and verifies the five directory artifacts:
+`linux/x64`, `linux/arm64`, `win32/x64`, `darwin/x64` and `darwin/arm64`.
+Additional platform targets are exposed as workspace scripts:
+
+```sh
+npm run package:deb --workspace @slapgene/desktop -- --arch x64
+npm run package:deb --workspace @slapgene/desktop -- --arch arm64
+npm run package:rpm --workspace @slapgene/desktop -- --arch arm64
+npm run package:appimage --workspace @slapgene/desktop -- --arch arm64
+npm run package:flatpak --workspace @slapgene/desktop
+npm run package:windows --workspace @slapgene/desktop
+npm run package:dmg --workspace @slapgene/desktop
+```
+
+The Linux `.deb`, RPM and AppImage builders accept `--arch x64` (the existing
+default) or `--arch arm64`, and use architecture-specific metadata and output
+names: `Architecture: amd64` or `arm64` for `.deb`, `BuildArch: x86_64` or
+`aarch64` for RPM, and `ARCH=x86_64` or `aarch64` for AppImage. 32-bit ARM is
+not a target. Flatpak packaging remains x64-only and is not part of the release
+candidate.
+
+Some commands depend on host tools: Debian packaging uses `dpkg-deb`, RPM uses
+`rpmbuild`, AppImage uses `appimagetool`, Flatpak uses the Flatpak CLI, Windows
+installer creation uses NSIS `makensis`, and DMG creation requires macOS
+`hdiutil`. Windows and macOS packaging cannot be treated as native runtime tests
+when built on Linux. Cross-target Electron archives may need a first-time
+download through `@electron/get`; macOS packaging on Linux cannot sign or
+notarize the bundle. A local cross-built Linux arm64 artifact is not a native
+ARM64 runtime test.
+
+Packaging and qualification evidence, the OS-open association policy, signing
+limits and per-target gaps are recorded in
+[`docs/platform-support.md`](./docs/platform-support.md). A successful build,
+content check or Xvfb run is not a blanket native-platform qualification.
+
+## Release-candidate workflow
+
+The `Release` workflow is started manually from a commit on `main`. Its
+preflight requires a successful comprehensive CI gate and all five native
+platform package entries for that exact commit (Linux x64 and arm64, Windows x64,
+macOS x64 and arm64). Ubuntu x64/arm64, Windows and macOS build jobs then build
+and verify the portable Linux archives, `.deb`, RPM and AppImage packages,
+Windows portable ZIP and NSIS installer, and macOS x64 and arm64 DMGs on their
+native runners. The Ubuntu jobs install `rpmbuild` tooling and download the
+official AppImage project x86_64 or aarch64 tool and matching AppImage Type 2
+runtime only after checking both pinned SHA-256 digests, then set
+`APPIMAGE_TOOL` and `APPIMAGETOOL_RUNTIME_FILE` so the tool does not fetch an
+unpinned runtime. The candidate job stages the allowlisted twelve packages with
+the licence and notice files, CycloneDX SBOMs and `SHA256SUMS`, verifies the
+checksums, and uploads a short-lived workflow artifact. With the default
+`create_draft: false`, it does not create a GitHub Release or tag. Draft
+creation is a separate opt-in: the requested existing `v`-prefixed tag must
+already point at the validated commit, and the `release-draft` environment must
+be configured with owner-side required reviewers. Even that path creates a draft
+release only. Hosted build, content and checksum checks are not native install or
+launch qualification, and none of this authorizes a public release or signing
+credentials.
+
+For CI workflow details and release checks, see
+[`docs/ci.md`](./docs/ci.md) and
+[`docs/development/checks-and-releases.md`](./docs/development/checks-and-releases.md).

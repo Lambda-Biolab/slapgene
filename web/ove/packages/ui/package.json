@@ -11,6 +11,10 @@
     },
     "./style.css": "./style.css"
   },
+  "scripts": {
+    "test": "npm run test:xlsx",
+    "test:xlsx": "vitest run --config vitest.xlsx.config.mjs"
+  },
   "dependencies": {
     "@blueprintjs/core": "3.54.0",
     "@blueprintjs/datetime": "^3.24.1",
@@ -51,7 +55,7 @@
     "tippy.js": "^6.3.7",
     "url-join": "^4.0.1",
     "use-deep-compare-effect": "^1.6.1",
-    "write-excel-file": "^1.4.25",
+    "write-excel-file": "^4.1.24",
     "@dnd-kit/utilities": "3.2.2",
     "@teselagen/file-utils": "0.3.23",
     "@blueprintjs/icons": "3.33.0"

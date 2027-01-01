@@ -2716,10 +2716,9 @@ async function runP1302FirstProcess(input: P1302FirstProcessInput): Promise<void
     await page.getByTestId("document-close").click();
     const closeDialog = page.getByTestId("close-document-dialog");
     await expect(closeDialog).toBeVisible();
-    await closeDialog.getByTestId("close-document-dialog-recovery").click();
-    await expect(closeDialog.getByTestId("close-document-dialog-error")).toContainText(
-      "no saved file location",
-    );
+    await expect(closeDialog.getByTestId("close-document-dialog-recovery")).toHaveCount(0);
+    await expect(closeDialog).toContainText("no saved file location");
+    await expect(closeDialog.getByTestId("close-document-dialog-dont-save")).toBeVisible();
     await closeDialog.getByTestId("close-document-dialog-cancel").click();
     await expect(closeDialog).toHaveCount(0);
     await expect(tabs).toHaveCount(2);

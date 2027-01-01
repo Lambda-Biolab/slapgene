@@ -1003,27 +1003,25 @@ describe("licence inventory completeness", () => {
     assertBuildTimeOnlyEntries(entries, context);
   });
 
-  it("keeps all generated inventories reproducible", () => {
-    const generators = [
-      { script: "scripts/rewrite/generate-sbom.mjs", expected: "SBOM up to date" },
-      {
-        script: "scripts/rewrite/generate-ove-sbom.mjs",
-        expected: "OVE workspace SBOM up to date",
-      },
-      { script: "scripts/rewrite/generate-notices.mjs", expected: "Notices up to date" },
-      {
-        script: "scripts/rewrite/generate-license-texts.mjs",
-        expected: "License texts up to date",
-      },
-    ];
-    for (const generator of generators) {
-      const result = spawnSync(
-        process.execPath,
-        [path.join(REPO_ROOT, generator.script), "--check"],
-        { cwd: REPO_ROOT, encoding: "utf8" },
-      );
-      expect(result.status, `${generator.script}\n${result.stdout}${result.stderr}`).toBe(0);
-      expect(result.stdout).toContain(generator.expected);
-    }
+  // Each generator starts a separate Node process. Keep each assertion under
+  // its own normal test timeout, especially on Windows runners.
+  it.each([
+    { script: "scripts/rewrite/generate-sbom.mjs", expected: "SBOM up to date" },
+    {
+      script: "scripts/rewrite/generate-ove-sbom.mjs",
+      expected: "OVE workspace SBOM up to date",
+    },
+    { script: "scripts/rewrite/generate-notices.mjs", expected: "Notices up to date" },
+    {
+      script: "scripts/rewrite/generate-license-texts.mjs",
+      expected: "License texts up to date",
+    },
+  ])("keeps $script reproducible", ({ script, expected }) => {
+    const result = spawnSync(process.execPath, [path.join(REPO_ROOT, script), "--check"], {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+    });
+    expect(result.status, `${script}\n${result.stdout}${result.stderr}`).toBe(0);
+    expect(result.stdout).toContain(expected);
   });
 });

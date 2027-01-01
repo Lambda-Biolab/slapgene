@@ -14,7 +14,7 @@ release, evidence source URL and SHA-256, and the license and copyright text
 established from that source (scripts/rewrite/license-evidence.json).
 
 ================================================================================
-License text 1 of 214
+License text 1 of 212
 Applies to:
   - @babel/runtime@7.29.20 (node_modules/@babel/runtime/LICENSE)
 ================================================================================
@@ -43,7 +43,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 2 of 214
+License text 2 of 212
 Applies to:
   - @blueprintjs/colors@4.2.1 (node_modules/@blueprintjs/colors/LICENSE)
   - @blueprintjs/core@3.54.0 (node_modules/@blueprintjs/core/LICENSE)
@@ -230,7 +230,7 @@ Applies to:
    END OF TERMS AND CONDITIONS
 
 ================================================================================
-License text 3 of 214
+License text 3 of 212
 Applies to:
   - @dmsnell/diff-match-patch@1.1.0 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/dmsnell-diff-match-patch-1.1.0.txt sha256 2ad76897d63c6e86b3d6ed7aef7a33db0f33e0d72de0613bb196227550e5e722)
 ================================================================================
@@ -451,7 +451,7 @@ Apache License
    limitations under the License.
 
 ================================================================================
-License text 4 of 214
+License text 4 of 212
 Applies to:
   - @dnd-kit/accessibility@3.1.1 (node_modules/@dnd-kit/accessibility/LICENSE)
   - @dnd-kit/core@6.3.1 (node_modules/@dnd-kit/core/LICENSE)
@@ -483,7 +483,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 5 of 214
+License text 5 of 212
 Applies to:
   - @gmod/gff@1.3.0 (node_modules/@gmod/gff/LICENSE)
 ================================================================================
@@ -511,7 +511,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 6 of 214
+License text 6 of 212
 Applies to:
   - @hello-pangea/dnd@16.2.0 (node_modules/@hello-pangea/dnd/LICENSE)
 ================================================================================
@@ -533,7 +533,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ================================================================================
-License text 7 of 214
+License text 7 of 212
 Applies to:
   - @hypnosphi/create-react-context@0.3.1 (node_modules/@hypnosphi/create-react-context/LICENSE)
 ================================================================================
@@ -559,7 +559,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 8 of 214
+License text 8 of 212
 Applies to:
   - @icons/material@0.2.4 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/icons-material-0.2.4.txt sha256 6d9db034b7b3b9507bce677df09e3571a531f67f366530243b03619e576ca4e5)
 ================================================================================
@@ -595,7 +595,69 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 9 of 214
+License text 9 of 212
+Applies to:
+  - @isaacs/nonrecursive-glob-match@1.1.13 (node_modules/@isaacs/nonrecursive-glob-match/LICENSE.md)
+================================================================================
+
+# Blue Oak Model License
+
+Version 1.0.0
+
+## Purpose
+
+This license gives everyone as much permission to work with
+this software as possible, while protecting contributors
+from liability.
+
+## Acceptance
+
+In order to receive this license, you must agree to its
+rules.  The rules of this license are both obligations
+under that agreement and conditions to your license.
+You must not do anything with this software that triggers
+a rule that you cannot or will not follow.
+
+## Copyright
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe that contributor's
+copyright in it.
+
+## Notices
+
+You must ensure that everyone who gets a copy of
+any part of this software from you, with or without
+changes, also gets the text of this license or a link to
+<https://blueoakcouncil.org/license/1.0.0>.
+
+## Excuse
+
+If anyone notifies you in writing that you have not
+complied with [Notices](#notices), you can keep your
+license by taking all practical steps to comply within 30
+days after the notice.  If you do not do so, your license
+ends immediately.
+
+## Patent
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe any patent claims
+they can license or become able to license.
+
+## Reliability
+
+No contributor can revoke this license.
+
+## No Liability
+
+***As far as the law allows, this software comes as is,
+without any warranty or condition, and no contributor
+will be liable to anyone for any damages related to this
+software or this license, under any kind of legal claim.***
+
+================================================================================
+License text 10 of 212
 Applies to:
   - @juggle/resize-observer@3.4.0 (node_modules/@juggle/resize-observer/LICENSE)
 ================================================================================
@@ -803,7 +865,7 @@ Applies to:
    limitations under the License.
 
 ================================================================================
-License text 10 of 214
+License text 11 of 212
 Applies to:
   - @nodable/entities@3.1.0 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/nodable-entities-3.1.0.txt sha256 881877e094ba81c0dc90ceb6ea79775b57d1bfb91dfb099a8b5c9bde892d8e39)
 ================================================================================
@@ -839,7 +901,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 11 of 214
+License text 12 of 212
 Applies to:
   - @nx-js/observer-util@4.2.2 (node_modules/@nx-js/observer-util/LICENSE.md)
 ================================================================================
@@ -867,7 +929,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 12 of 214
+License text 13 of 212
 Applies to:
   - @popperjs/core@2.11.8 (node_modules/@popperjs/core/LICENSE.md)
 ================================================================================
@@ -894,7 +956,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 13 of 214
+License text 14 of 212
 Applies to:
   - @risingstack/react-easy-state@6.3.0 (node_modules/@risingstack/react-easy-state/LICENSE)
 ================================================================================
@@ -922,7 +984,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 14 of 214
+License text 15 of 212
 Applies to:
   - @teselagen/bio-parsers@0.4.38 (web/ove/LICENSE)
   - @teselagen/file-utils@0.3.23 (web/ove/LICENSE)
@@ -955,7 +1017,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 15 of 214
+License text 16 of 212
 Applies to:
   - @teselagen/react-list@0.8.18 (node_modules/@teselagen/react-list/LICENSE)
 ================================================================================
@@ -982,7 +1044,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 16 of 214
+License text 17 of 212
 Applies to:
   - @teselagen/react-table@6.10.18 (node_modules/@teselagen/react-table/LICENSE)
 ================================================================================
@@ -1010,7 +1072,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 17 of 214
+License text 18 of 212
 Applies to:
   - @types/debug@4.1.13 (node_modules/@types/debug/LICENSE)
   - @types/dom4@2.0.4 (node_modules/@types/dom4/LICENSE)
@@ -1048,7 +1110,7 @@ Applies to:
     SOFTWARE
 
 ================================================================================
-License text 18 of 214
+License text 19 of 212
 Applies to:
   - @ungap/structured-clone@1.4.1 (node_modules/@ungap/structured-clone/LICENSE)
 ================================================================================
@@ -1070,7 +1132,7 @@ OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 
 ================================================================================
-License text 19 of 214
+License text 20 of 212
 Applies to:
   - @use-gesture/core@10.3.0 (node_modules/@use-gesture/core/LICENSE)
   - @use-gesture/react@10.3.0 (node_modules/@use-gesture/react/LICENSE)
@@ -1097,7 +1159,35 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 20 of 214
+License text 21 of 212
+Applies to:
+  - abort-controller@3.0.0 (node_modules/abort-controller/LICENSE)
+================================================================================
+
+MIT License
+
+Copyright (c) 2017 Toru Nagashima
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+License text 22 of 212
 Applies to:
   - anynum@1.0.1 (node_modules/anynum/LICENSE)
   - fast-xml-builder@1.3.4 (node_modules/fast-xml-builder/LICENSE)
@@ -1128,39 +1218,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 21 of 214
+License text 23 of 212
 Applies to:
-  - archiver-utils@2.1.0 (node_modules/archiver-utils/LICENSE)
-  - archiver-utils@3.0.4 (node_modules/zip-stream/node_modules/archiver-utils/LICENSE)
-================================================================================
-
-Copyright (c) 2015 Chris Talkington.
-
-Permission is hereby granted, free of charge, to any person
-obtaining a copy of this software and associated documentation
-files (the "Software"), to deal in the Software without
-restriction, including without limitation the rights to use,
-copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the
-Software is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
-OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
-
-================================================================================
-License text 22 of 214
-Applies to:
-  - archiver@5.3.2 (node_modules/archiver/LICENSE)
+  - archiver-node@9.0.1 (node_modules/archiver-node/LICENSE)
 ================================================================================
 
 Copyright (c) 2012-2014 Chris Talkington, contributors.
@@ -1187,7 +1247,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 23 of 214
+License text 24 of 212
 Applies to:
   - async@3.2.6 (node_modules/async/LICENSE)
 ================================================================================
@@ -1213,7 +1273,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 24 of 214
+License text 25 of 212
 Applies to:
   - attr-accept@2.2.5 (node_modules/attr-accept/LICENSE)
 ================================================================================
@@ -1241,7 +1301,223 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 25 of 214
+License text 26 of 212
+Applies to:
+  - b4a@1.9.1 (node_modules/b4a/LICENSE)
+  - bare-buffer@3.7.4 (node_modules/bare-buffer/LICENSE)
+  - bare-events@2.10.3 (node_modules/bare-events/LICENSE)
+  - bare-fs@4.10.0 (node_modules/bare-fs/LICENSE)
+  - bare-path@3.1.3 (node_modules/bare-path/LICENSE)
+  - bare-stream@2.13.5 (node_modules/bare-stream/LICENSE)
+  - bare-url@2.7.0 (node_modules/bare-url/LICENSE)
+  - events-universal@1.0.1 (node_modules/events-universal/LICENSE)
+  - text-decoder@1.2.7 (node_modules/text-decoder/LICENSE)
+================================================================================
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+================================================================================
+License text 27 of 212
 Applies to:
   - bail@2.0.2 (node_modules/bail/license)
   - ccount@2.0.1 (node_modules/ccount/license)
@@ -1277,14 +1553,16 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 26 of 214
+License text 28 of 212
 Applies to:
-  - balanced-match@1.0.2 (node_modules/archiver-utils/node_modules/balanced-match/LICENSE.md)
+  - balanced-match@4.0.4 (node_modules/balanced-match/LICENSE.md)
 ================================================================================
 
 (MIT)
 
-Copyright (c) 2013 Julian Gruber &lt;julian@juliangruber.com&gt;
+Original code Copyright Julian Gruber <julian@juliangruber.com>
+
+Port to TypeScript Copyright Isaac Z. Schlueter <i@izs.me>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in
@@ -1305,7 +1583,42 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 27 of 214
+License text 29 of 212
+Applies to:
+  - bare-path@3.1.3 (node_modules/bare-path/NOTICE)
+================================================================================
+
+Copyright 2023 Holepunch Inc
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---
+
+Copyright Joyent, Inc. and other Node contributors.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+================================================================================
+License text 30 of 212
 Applies to:
   - base64-arraybuffer@1.0.2 (node_modules/base64-arraybuffer/LICENSE)
   - html2canvas@1.4.1 (node_modules/html2canvas/LICENSE)
@@ -1335,7 +1648,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 28 of 214
+License text 31 of 212
 Applies to:
   - base64-js@1.5.1 (node_modules/base64-js/LICENSE)
 ================================================================================
@@ -1363,7 +1676,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 29 of 214
+License text 32 of 212
 Applies to:
   - batch-processor@1.0.0 (node_modules/batch-processor/LICENSE)
 ================================================================================
@@ -1391,35 +1704,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 30 of 214
+License text 33 of 212
 Applies to:
-  - bl@4.1.0 (node_modules/bl/LICENSE.md)
-================================================================================
-
-The MIT License (MIT)
-=====================
-
-Copyright (c) 2013-2019 bl contributors
-----------------------------------
-
-*bl contributors listed at <https://github.com/rvagg/bl#contributors>*
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-================================================================================
-License text 31 of 214
-Applies to:
-  - brace-expansion@1.1.22 (node_modules/archiver-utils/node_modules/brace-expansion/LICENSE)
-  - brace-expansion@2.1.8 (node_modules/readdir-glob/node_modules/brace-expansion/LICENSE)
+  - brace-expansion@5.1.6 (node_modules/brace-expansion/LICENSE)
 ================================================================================
 
 MIT License
 
-Copyright (c) 2013 Julian Gruber <julian@juliangruber.com>
+Copyright Julian Gruber <julian@juliangruber.com>
+
+TypeScript port Copyright Isaac Z. Schlueter <i@izs.me>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1440,14 +1734,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 32 of 214
+License text 34 of 212
 Applies to:
-  - buffer-crc32@0.2.13 (node_modules/buffer-crc32/LICENSE)
+  - buffer-crc32@1.0.0 (node_modules/buffer-crc32/LICENSE)
 ================================================================================
 
 The MIT License
 
-Copyright (c) 2013 Brian J. Brennan
+Copyright (c) 2013-2024 Brian J. Brennan
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal in
@@ -1466,7 +1760,7 @@ FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TOR
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 33 of 214
+License text 35 of 212
 Applies to:
   - buffer@5.7.1 (node_modules/buffer/AUTHORS.md)
 ================================================================================
@@ -1543,9 +1837,10 @@ Applies to:
 #### Generated by bin/update-authors.sh.
 
 ================================================================================
-License text 34 of 214
+License text 36 of 212
 Applies to:
   - buffer@5.7.1 (node_modules/buffer/LICENSE)
+  - buffer@6.0.3 (node_modules/archiver-node/node_modules/buffer/LICENSE)
 ================================================================================
 
 The MIT License (MIT)
@@ -1571,7 +1866,87 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 35 of 214
+License text 37 of 212
+Applies to:
+  - buffer@6.0.3 (node_modules/archiver-node/node_modules/buffer/AUTHORS.md)
+================================================================================
+
+# Authors
+
+#### Ordered by first contribution.
+
+- Romain Beauxis (toots@rastageeks.org)
+- Tobias Koppers (tobias.koppers@googlemail.com)
+- Janus (ysangkok@gmail.com)
+- Rainer Dreyer (rdrey1@gmail.com)
+- Tõnis Tiigi (tonistiigi@gmail.com)
+- James Halliday (mail@substack.net)
+- Michael Williamson (mike@zwobble.org)
+- elliottcable (github@elliottcable.name)
+- rafael (rvalle@livelens.net)
+- Andrew Kelley (superjoe30@gmail.com)
+- Andreas Madsen (amwebdk@gmail.com)
+- Mike Brevoort (mike.brevoort@pearson.com)
+- Brian White (mscdex@mscdex.net)
+- Feross Aboukhadijeh (feross@feross.org)
+- Ruben Verborgh (ruben@verborgh.org)
+- eliang (eliang.cs@gmail.com)
+- Jesse Tane (jesse.tane@gmail.com)
+- Alfonso Boza (alfonso@cloud.com)
+- Mathias Buus (mathiasbuus@gmail.com)
+- Devon Govett (devongovett@gmail.com)
+- Daniel Cousens (github@dcousens.com)
+- Joseph Dykstra (josephdykstra@gmail.com)
+- Parsha Pourkhomami (parshap+git@gmail.com)
+- Damjan Košir (damjan.kosir@gmail.com)
+- daverayment (dave.rayment@gmail.com)
+- kawanet (u-suke@kawa.net)
+- Linus Unnebäck (linus@folkdatorn.se)
+- Nolan Lawson (nolan.lawson@gmail.com)
+- Calvin Metcalf (calvin.metcalf@gmail.com)
+- Koki Takahashi (hakatasiloving@gmail.com)
+- Guy Bedford (guybedford@gmail.com)
+- Jan Schär (jscissr@gmail.com)
+- RaulTsc (tomescu.raul@gmail.com)
+- Matthieu Monsch (monsch@alum.mit.edu)
+- Dan Ehrenberg (littledan@chromium.org)
+- Kirill Fomichev (fanatid@ya.ru)
+- Yusuke Kawasaki (u-suke@kawa.net)
+- DC (dcposch@dcpos.ch)
+- John-David Dalton (john.david.dalton@gmail.com)
+- adventure-yunfei (adventure030@gmail.com)
+- Emil Bay (github@tixz.dk)
+- Sam Sudar (sudar.sam@gmail.com)
+- Volker Mische (volker.mische@gmail.com)
+- David Walton (support@geekstocks.com)
+- Сковорода Никита Андреевич (chalkerx@gmail.com)
+- greenkeeper[bot] (greenkeeper[bot]@users.noreply.github.com)
+- ukstv (sergey.ukustov@machinomy.com)
+- Renée Kooi (renee@kooi.me)
+- ranbochen (ranbochen@qq.com)
+- Vladimir Borovik (bobahbdb@gmail.com)
+- greenkeeper[bot] (23040076+greenkeeper[bot]@users.noreply.github.com)
+- kumavis (aaron@kumavis.me)
+- Sergey Ukustov (sergey.ukustov@machinomy.com)
+- Fei Liu (liu.feiwood@gmail.com)
+- Blaine Bublitz (blaine.bublitz@gmail.com)
+- clement (clement@seald.io)
+- Koushik Dutta (koushd@gmail.com)
+- Jordan Harband (ljharb@gmail.com)
+- Niklas Mischkulnig (mischnic@users.noreply.github.com)
+- Nikolai Vavilov (vvnicholas@gmail.com)
+- Fedor Nezhivoi (gyzerok@users.noreply.github.com)
+- shuse2 (shus.toda@gmail.com)
+- Peter Newman (peternewman@users.noreply.github.com)
+- mathmakgakpak (44949126+mathmakgakpak@users.noreply.github.com)
+- jkkang (jkkang@smartauth.kr)
+- Deklan Webster (deklanw@gmail.com)
+- Martin Heidegger (martin.heidegger@gmail.com)
+
+#### Generated by bin/update-authors.sh.
+
+================================================================================
+License text 38 of 212
 Applies to:
   - bufferpack@0.0.6 (node_modules/bufferpack/LICENSE)
 ================================================================================
@@ -1604,7 +1979,7 @@ STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
 THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-License text 36 of 214
+License text 39 of 212
 Applies to:
   - call-bind-apply-helpers@1.0.2 (node_modules/call-bind-apply-helpers/LICENSE)
   - call-bound@1.0.4 (node_modules/call-bound/LICENSE)
@@ -1638,7 +2013,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 37 of 214
+License text 40 of 212
 Applies to:
   - call-bind@1.0.9 (node_modules/call-bind/LICENSE)
   - get-intrinsic@1.3.0 (node_modules/get-intrinsic/LICENSE)
@@ -1667,7 +2042,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 38 of 214
+License text 41 of 212
 Applies to:
   - change-emitter@0.1.6 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/change-emitter-0.1.6.txt sha256 490fbceaa2ab21529b0d0c9885cf23e05499d005f99afdfe77cc94c516a4aadc)
 ================================================================================
@@ -1703,7 +2078,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 39 of 214
+License text 42 of 212
 Applies to:
   - classnames@2.5.1 (node_modules/classnames/LICENSE)
 ================================================================================
@@ -1731,7 +2106,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 40 of 214
+License text 43 of 212
 Applies to:
   - clipboard@2.0.11 (node_modules/clipboard/LICENSE)
 ================================================================================
@@ -1759,7 +2134,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 41 of 214
+License text 44 of 212
 Applies to:
   - clsx@1.2.1 (node_modules/clsx/license)
 ================================================================================
@@ -1775,7 +2150,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 42 of 214
+License text 45 of 212
 Applies to:
   - color-convert@1.9.3 (node_modules/color-convert/LICENSE)
 ================================================================================
@@ -1802,7 +2177,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 43 of 214
+License text 46 of 212
 Applies to:
   - color-name@1.1.3 (node_modules/color-name/LICENSE)
 ================================================================================
@@ -1817,7 +2192,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 44 of 214
+License text 47 of 212
 Applies to:
   - color-string@1.9.1 (node_modules/color-string/LICENSE)
 ================================================================================
@@ -1844,7 +2219,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 45 of 214
+License text 48 of 212
 Applies to:
   - color@3.2.1 (node_modules/color/LICENSE)
 ================================================================================
@@ -1871,7 +2246,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 46 of 214
+License text 49 of 212
 Applies to:
   - combokeys@3.0.1 (node_modules/combokeys/COPYRIGHT)
 ================================================================================
@@ -1891,7 +2266,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ================================================================================
-License text 47 of 214
+License text 50 of 212
 Applies to:
   - combokeys@3.0.1 (node_modules/combokeys/LICENSE.txt)
 ================================================================================
@@ -2100,7 +2475,7 @@ Applies to:
    limitations under the License.
 
 ================================================================================
-License text 48 of 214
+License text 51 of 212
 Applies to:
   - comma-separated-tokens@2.0.3 (node_modules/comma-separated-tokens/license)
   - hast-util-whitespace@3.0.0 (node_modules/hast-util-whitespace/license)
@@ -2137,11 +2512,11 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 49 of 214
+License text 52 of 212
 Applies to:
-  - compress-commons@4.1.2 (node_modules/compress-commons/LICENSE)
-  - crc32-stream@4.0.3 (node_modules/crc32-stream/LICENSE)
-  - zip-stream@4.1.1 (node_modules/zip-stream/LICENSE)
+  - compress-commons@7.0.1 (node_modules/compress-commons/LICENSE)
+  - crc32-stream@7.0.1 (node_modules/crc32-stream/LICENSE)
+  - zip-stream@7.0.5 (node_modules/zip-stream/LICENSE)
 ================================================================================
 
 Copyright (c) 2014 Chris Talkington, contributors.
@@ -2168,32 +2543,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 50 of 214
-Applies to:
-  - concat-map@0.0.1 (node_modules/concat-map/LICENSE)
-================================================================================
-
-This software is released under the MIT license:
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files (the "Software"), to deal in
-the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software is furnished to do so,
-subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-================================================================================
-License text 51 of 214
+License text 53 of 212
 Applies to:
   - copy-to-clipboard@3.3.3 (node_modules/copy-to-clipboard/LICENSE)
 ================================================================================
@@ -2221,7 +2571,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 52 of 214
+License text 54 of 212
 Applies to:
   - core-util-is@1.0.3 (node_modules/core-util-is/LICENSE)
 ================================================================================
@@ -2247,7 +2597,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
 IN THE SOFTWARE.
 
 ================================================================================
-License text 53 of 214
+License text 55 of 212
 Applies to:
   - crc-32@1.2.2 (node_modules/crc-32/LICENSE)
 ================================================================================
@@ -2455,7 +2805,7 @@ Applies to:
    limitations under the License.
 
 ================================================================================
-License text 54 of 214
+License text 56 of 212
 Applies to:
   - css-box-model@1.2.1 (node_modules/css-box-model/LICENSE)
 ================================================================================
@@ -2483,7 +2833,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 55 of 214
+License text 57 of 212
 Applies to:
   - css-line-break@2.1.0 (node_modules/css-line-break/LICENSE)
 ================================================================================
@@ -2512,7 +2862,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 56 of 214
+License text 58 of 212
 Applies to:
   - dayjs@1.11.23 (node_modules/dayjs/LICENSE)
 ================================================================================
@@ -2540,7 +2890,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 57 of 214
+License text 59 of 212
 Applies to:
   - debug@4.4.3 (node_modules/debug/LICENSE)
 ================================================================================
@@ -2566,7 +2916,7 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN 
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 58 of 214
+License text 60 of 212
 Applies to:
   - decode-named-character-reference@1.3.0 (node_modules/decode-named-character-reference/license)
   - hast-util-to-jsx-runtime@2.3.7 (node_modules/hast-util-to-jsx-runtime/license)
@@ -2636,7 +2986,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 59 of 214
+License text 61 of 212
 Applies to:
   - deep-equal@1.1.2 (node_modules/deep-equal/LICENSE)
 ================================================================================
@@ -2664,7 +3014,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 60 of 214
+License text 62 of 212
 Applies to:
   - define-data-property@1.1.4 (node_modules/define-data-property/LICENSE)
 ================================================================================
@@ -2692,7 +3042,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 61 of 214
+License text 63 of 212
 Applies to:
   - define-properties@1.2.1 (node_modules/define-properties/LICENSE)
 ================================================================================
@@ -2720,7 +3070,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 62 of 214
+License text 64 of 212
 Applies to:
   - delegate@3.2.0 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/delegate-3.2.0.txt sha256 140d5588caee4a8af454d641ab5d1defd070ebf041da1dce795edb418b0928d6)
 ================================================================================
@@ -2757,7 +3107,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 63 of 214
+License text 65 of 212
 Applies to:
   - dequal@2.0.3 (node_modules/dequal/license)
 ================================================================================
@@ -2785,7 +3135,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 64 of 214
+License text 66 of 212
 Applies to:
   - devlop@1.1.0 (node_modules/devlop/license)
 ================================================================================
@@ -2814,7 +3164,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 65 of 214
+License text 67 of 212
 Applies to:
   - dom-helpers@3.4.0 (node_modules/dom-helpers/LICENSE)
 ================================================================================
@@ -2842,7 +3192,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 66 of 214
+License text 68 of 212
 Applies to:
   - dom-scroll-into-view@2.0.1 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/dom-scroll-into-view-2.0.1.txt sha256 fb6e924af1b14e3583991497c9a935e60af3018ccafd3182546e1e37af491d08)
 ================================================================================
@@ -2879,7 +3229,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 67 of 214
+License text 69 of 212
 Applies to:
   - dom-to-image@2.6.0 (node_modules/dom-to-image/LICENSE)
 ================================================================================
@@ -2912,7 +3262,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 68 of 214
+License text 70 of 212
 Applies to:
   - dom4@2.1.6 (node_modules/dom4/LICENSE.txt)
 ================================================================================
@@ -2938,7 +3288,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 69 of 214
+License text 71 of 212
 Applies to:
   - downloadjs@1.4.7 (node_modules/downloadjs/LICENSE.md)
 ================================================================================
@@ -2966,7 +3316,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 70 of 214
+License text 72 of 212
 Applies to:
   - dunder-proto@1.0.1 (node_modules/dunder-proto/LICENSE)
   - math-intrinsics@1.1.0 (node_modules/math-intrinsics/LICENSE)
@@ -2995,7 +3345,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 71 of 214
+License text 73 of 212
 Applies to:
   - element-resize-detector@1.2.4 (node_modules/element-resize-detector/LICENSE)
 ================================================================================
@@ -3023,36 +3373,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 72 of 214
-Applies to:
-  - end-of-stream@1.4.5 (node_modules/end-of-stream/LICENSE)
-  - tar-stream@2.2.0 (node_modules/tar-stream/LICENSE)
-================================================================================
-
-The MIT License (MIT)
-
-Copyright (c) 2014 Mathias Buus
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-================================================================================
-License text 73 of 214
+License text 74 of 212
 Applies to:
   - es6-error@4.1.1 (node_modules/es6-error/LICENSE.md)
 ================================================================================
@@ -3080,10 +3401,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 74 of 214
+License text 75 of 212
 Applies to:
   - escape-string-regexp@5.0.0 (node_modules/mdast-util-find-and-replace/node_modules/escape-string-regexp/license)
   - is-plain-obj@4.1.0 (node_modules/is-plain-obj/license)
+  - is-stream@4.0.1 (node_modules/is-stream/license)
 ================================================================================
 
 MIT License
@@ -3097,7 +3419,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 75 of 214
+License text 76 of 212
 Applies to:
   - estree-util-is-identifier-name@3.0.0 (node_modules/estree-util-is-identifier-name/license)
   - mdast-util-mdx-expression@2.0.1 (node_modules/mdast-util-mdx-expression/license)
@@ -3133,9 +3455,37 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 76 of 214
+License text 77 of 212
 Applies to:
-  - events@3.3.0 (packages/ove-adapter/node_modules/events/LICENSE)
+  - event-target-shim@5.0.1 (node_modules/event-target-shim/LICENSE)
+================================================================================
+
+The MIT License (MIT)
+
+Copyright (c) 2015 Toru Nagashima
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+License text 78 of 212
+Applies to:
+  - events@3.3.0 (node_modules/events/LICENSE)
 ================================================================================
 
 MIT
@@ -3162,7 +3512,7 @@ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
 USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 77 of 214
+License text 79 of 212
 Applies to:
   - extend@3.0.2 (node_modules/extend/LICENSE)
 ================================================================================
@@ -3191,7 +3541,36 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 78 of 214
+License text 80 of 212
+Applies to:
+  - fast-fifo@1.3.2 (node_modules/fast-fifo/LICENSE)
+  - streamx@2.28.1 (node_modules/streamx/LICENSE)
+================================================================================
+
+The MIT License (MIT)
+
+Copyright (c) 2019 Mathias Buus
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+================================================================================
+License text 81 of 212
 Applies to:
   - fast-xml-parser@5.12.2 (node_modules/fast-xml-parser/LICENSE)
 ================================================================================
@@ -3219,9 +3598,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 79 of 214
+License text 82 of 212
 Applies to:
   - fflate@0.8.3 (node_modules/fflate/LICENSE)
+  - fflate@0.8.4 (node_modules/write-excel-file/node_modules/fflate/LICENSE)
 ================================================================================
 
 MIT License
@@ -3247,7 +3627,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 80 of 214
+License text 83 of 212
 Applies to:
   - file-saver@2.0.5 (node_modules/file-saver/LICENSE.md)
 ================================================================================
@@ -3265,7 +3645,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   [1]: http://eligrey.com
 
 ================================================================================
-License text 81 of 214
+License text 84 of 212
 Applies to:
   - file-selector@0.4.0 (node_modules/file-selector/LICENSE)
 ================================================================================
@@ -3293,85 +3673,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 82 of 214
-Applies to:
-  - fs-constants@1.0.0 (node_modules/fs-constants/LICENSE)
-================================================================================
-
-The MIT License (MIT)
-
-Copyright (c) 2018 Mathias Buus
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-================================================================================
-License text 83 of 214
-Applies to:
-  - fs.realpath@1.0.0 (node_modules/fs.realpath/LICENSE)
-================================================================================
-
-The ISC License
-
-Copyright (c) Isaac Z. Schlueter and Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-----
-
-This library bundles a version of the `fs.realpath` and `fs.realpathSync`
-methods from Node.js v0.10 under the terms of the Node.js MIT license.
-
-Node's license follows, also included at the header of `old.js` which contains
-the licensed code:
-
-  Copyright Joyent, Inc. and other Node contributors.
-
-  Permission is hereby granted, free of charge, to any person obtaining a
-  copy of this software and associated documentation files (the "Software"),
-  to deal in the Software without restriction, including without limitation
-  the rights to use, copy, modify, merge, publish, distribute, sublicense,
-  and/or sell copies of the Software, and to permit persons to whom the
-  Software is furnished to do so, subject to the following conditions:
-
-  The above copyright notice and this permission notice shall be included in
-  all copies or substantial portions of the Software.
-
-  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-  DEALINGS IN THE SOFTWARE.
-
-================================================================================
-License text 84 of 214
+License text 85 of 212
 Applies to:
   - function-bind@1.1.2 (node_modules/function-bind/LICENSE)
 ================================================================================
@@ -3397,7 +3699,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 85 of 214
+License text 86 of 212
 Applies to:
   - functions-have-names@1.2.3 (node_modules/functions-have-names/LICENSE)
   - side-channel-weakmap@1.0.2 (node_modules/side-channel-weakmap/LICENSE)
@@ -3427,7 +3729,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 86 of 214
+License text 87 of 212
 Applies to:
   - fuse.js@6.6.2 (node_modules/fuse.js/LICENSE)
 ================================================================================
@@ -3635,7 +3937,7 @@ Applies to:
    limitations under the License.
 
 ================================================================================
-License text 87 of 214
+License text 88 of 212
 Applies to:
   - fuzzysearch@1.0.3 (node_modules/fuzzysearch/LICENSE)
 ================================================================================
@@ -3662,7 +3964,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 88 of 214
+License text 89 of 212
 Applies to:
   - get-node-dimensions@1.2.1 (node_modules/get-node-dimensions/LICENSE)
 ================================================================================
@@ -3690,7 +3992,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 89 of 214
+License text 90 of 212
 Applies to:
   - get-proto@1.0.1 (node_modules/get-proto/LICENSE)
 ================================================================================
@@ -3718,35 +4020,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 90 of 214
-Applies to:
-  - glob@7.2.3 (node_modules/archiver-utils/node_modules/glob/LICENSE)
-================================================================================
-
-The ISC License
-
-Copyright (c) Isaac Z. Schlueter and Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-## Glob Logo
-
-Glob's logo created by Tanya Brassie <http://tanyabrassie.com/>, licensed
-under a Creative Commons Attribution-ShareAlike 4.0 International License
-https://creativecommons.org/licenses/by-sa/4.0/
-
-================================================================================
-License text 91 of 214
+License text 91 of 212
 Applies to:
   - good-listener@1.2.2 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/good-listener-1.2.2.txt sha256 77537c259e89ab08a2c3e3594fa4f18b0135ec594ed89952734e461fcbfa1fb8)
 ================================================================================
@@ -3783,7 +4057,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 92 of 214
+License text 92 of 212
 Applies to:
   - gopd@1.2.0 (node_modules/gopd/LICENSE)
 ================================================================================
@@ -3811,29 +4085,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 93 of 214
-Applies to:
-  - graceful-fs@4.2.11 (node_modules/graceful-fs/LICENSE)
-================================================================================
-
-The ISC License
-
-Copyright (c) 2011-2022 Isaac Z. Schlueter, Ben Noordhuis, and Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-================================================================================
-License text 94 of 214
+License text 93 of 212
 Applies to:
   - gud@1.0.0 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/gud-1.0.0.txt sha256 52edcd5dc5df35de7881f6c74c902c8c79a613ca8dc38c673ddc87c5f2423ad4)
 ================================================================================
@@ -3872,7 +4124,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 95 of 214
+License text 94 of 212
 Applies to:
   - has-property-descriptors@1.0.2 (node_modules/has-property-descriptors/LICENSE)
 ================================================================================
@@ -3900,7 +4152,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 96 of 214
+License text 95 of 212
 Applies to:
   - has-symbols@1.1.0 (node_modules/has-symbols/LICENSE)
 ================================================================================
@@ -3928,7 +4180,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 97 of 214
+License text 96 of 212
 Applies to:
   - has-tostringtag@1.0.2 (node_modules/has-tostringtag/LICENSE)
 ================================================================================
@@ -3956,7 +4208,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 98 of 214
+License text 97 of 212
 Applies to:
   - hasown@2.0.4 (node_modules/hasown/LICENSE)
   - set-function-length@1.2.2 (node_modules/set-function-length/LICENSE)
@@ -3986,7 +4238,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 99 of 214
+License text 98 of 212
 Applies to:
   - history@4.10.1 (node_modules/history/LICENSE)
 ================================================================================
@@ -4014,7 +4266,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 100 of 214
+License text 99 of 212
 Applies to:
   - hoist-non-react-statics@2.5.5 (node_modules/recompose/node_modules/hoist-non-react-statics/LICENSE.md)
   - hoist-non-react-statics@3.3.2 (node_modules/hoist-non-react-statics/LICENSE.md)
@@ -4051,7 +4303,7 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-License text 101 of 214
+License text 100 of 212
 Applies to:
   - html-url-attributes@3.0.1 (node_modules/html-url-attributes/license)
 ================================================================================
@@ -4079,7 +4331,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 102 of 214
+License text 101 of 212
 Applies to:
   - ieee754@1.2.1 (node_modules/ieee754/LICENSE)
 ================================================================================
@@ -4097,7 +4349,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-License text 103 of 214
+License text 102 of 212
 Applies to:
   - immediate@3.0.6 (node_modules/immediate/LICENSE.txt)
 ================================================================================
@@ -4124,7 +4376,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 104 of 214
+License text 103 of 212
 Applies to:
   - immer@9.0.21 (node_modules/immer/LICENSE)
 ================================================================================
@@ -4152,29 +4404,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 105 of 214
-Applies to:
-  - inflight@1.0.6 (node_modules/inflight/LICENSE)
-================================================================================
-
-The ISC License
-
-Copyright (c) Isaac Z. Schlueter
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-================================================================================
-License text 106 of 214
+License text 104 of 212
 Applies to:
   - inherits@2.0.4 (node_modules/inherits/LICENSE)
 ================================================================================
@@ -4196,7 +4426,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 
 ================================================================================
-License text 107 of 214
+License text 105 of 212
 Applies to:
   - inline-style-parser@0.2.11 (node_modules/inline-style-parser/LICENSE)
 ================================================================================
@@ -4212,7 +4442,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 108 of 214
+License text 106 of 212
 Applies to:
   - invariant@2.2.4 (node_modules/invariant/LICENSE)
   - prop-types@15.8.1 (node_modules/prop-types/LICENSE)
@@ -4243,7 +4473,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 109 of 214
+License text 107 of 212
 Applies to:
   - is-arguments@1.2.0 (node_modules/is-arguments/LICENSE)
   - is-regex@1.2.1 (node_modules/is-regex/LICENSE)
@@ -4272,7 +4502,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 110 of 214
+License text 108 of 212
 Applies to:
   - is-arrayish@0.3.4 (node_modules/is-arrayish/LICENSE)
 ================================================================================
@@ -4300,7 +4530,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 111 of 214
+License text 109 of 212
 Applies to:
   - is-date-object@1.1.0 (node_modules/is-date-object/LICENSE)
 ================================================================================
@@ -4328,7 +4558,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 112 of 214
+License text 110 of 212
 Applies to:
   - is-mobile@3.1.1 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/is-mobile-3.1.1.txt sha256 692d0adabd287284ea4f034461c254147d783089080a9946eb7e323e96b93a99)
 ================================================================================
@@ -4366,7 +4596,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 113 of 214
+License text 111 of 212
 Applies to:
   - is-promise@2.2.2 (node_modules/is-promise/LICENSE)
 ================================================================================
@@ -4392,7 +4622,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 114 of 214
+License text 112 of 212
 Applies to:
   - isarray@0.0.1 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/isarray-0.0.1.txt sha256 36ae650d6cafa384c78c62bfe2571bc09bdd9d1116f28cd4ddb1b9aa8641bc0a)
 ================================================================================
@@ -4430,7 +4660,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 115 of 214
+License text 113 of 212
 Applies to:
   - isarray@1.0.0 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/isarray-1.0.0.txt sha256 a337860fac78425899a9d6ae9255c12804be0294d6363c910e8dea3089d6624c)
 ================================================================================
@@ -4468,7 +4698,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 116 of 214
+License text 114 of 212
 Applies to:
   - js-tokens@4.0.0 (node_modules/js-tokens/LICENSE)
 ================================================================================
@@ -4496,7 +4726,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 117 of 214
+License text 115 of 212
 Applies to:
   - jsondiffpatch@0.7.7 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/jsondiffpatch-0.7.7.txt sha256 c72ea053feacaa63762ab3b47e461068362e6ec8cd9c6b334f4560cf493bf46c)
 ================================================================================
@@ -4532,7 +4762,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 118 of 214
+License text 116 of 212
 Applies to:
   - jszip@3.10.2 (node_modules/jszip/LICENSE.markdown)
 ================================================================================
@@ -5190,36 +5420,7 @@ copy of the Program in return for a fee.
                      END OF TERMS AND CONDITIONS
 
 ================================================================================
-License text 119 of 214
-Applies to:
-  - lazystream@1.0.1 (node_modules/lazystream/LICENSE)
-================================================================================
-
-Copyright (c) 2013 J. Pommerening, contributors.
-
-Permission is hereby granted, free of charge, to any person
-obtaining a copy of this software and associated documentation
-files (the "Software"), to deal in the Software without
-restriction, including without limitation the rights to use,
-copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the
-Software is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
-OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
-
-================================================================================
-License text 120 of 214
+License text 117 of 212
 Applies to:
   - lie@3.3.0 (node_modules/lie/license.md)
 ================================================================================
@@ -5233,7 +5434,7 @@ The above copyright notice and this permission notice shall be included in all c
 **THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.**
 
 ================================================================================
-License text 121 of 214
+License text 118 of 212
 Applies to:
   - lodash-es@4.18.1 (node_modules/lodash-es/LICENSE)
   - lodash@4.18.1 (node_modules/lodash/LICENSE)
@@ -5288,65 +5489,7 @@ licenses; we recommend you read them, as their terms may differ from the
 terms above.
 
 ================================================================================
-License text 122 of 214
-Applies to:
-  - lodash.defaults@4.2.0 (node_modules/lodash.defaults/LICENSE)
-  - lodash.difference@4.5.0 (node_modules/lodash.difference/LICENSE)
-  - lodash.flatten@4.4.0 (node_modules/lodash.flatten/LICENSE)
-  - lodash.isplainobject@4.0.6 (node_modules/lodash.isplainobject/LICENSE)
-  - lodash.union@4.6.0 (node_modules/lodash.union/LICENSE)
-================================================================================
-
-Copyright jQuery Foundation and other contributors <https://jquery.org/>
-
-Based on Underscore.js, copyright Jeremy Ashkenas,
-DocumentCloud and Investigative Reporters & Editors <http://underscorejs.org/>
-
-This software consists of voluntary contributions made by many
-individuals. For exact contribution history, see the revision history
-available at https://github.com/lodash/lodash
-
-The following license applies to all parts of this software except as
-documented below:
-
-====
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-"Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
-LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-====
-
-Copyright and related rights for sample code are waived via CC0. Sample
-code is defined as all source code displayed within the prose of the
-documentation.
-
-CC0: http://creativecommons.org/publicdomain/zero/1.0/
-
-====
-
-Files located in the node_modules and vendor directories are externally
-maintained libraries used by this software which have their own
-licenses; we recommend you read them, as their terms may differ from the
-terms above.
-
-================================================================================
-License text 123 of 214
+License text 119 of 212
 Applies to:
   - longest-streak@3.1.0 (node_modules/longest-streak/license)
   - trim-lines@3.0.1 (node_modules/trim-lines/license)
@@ -5376,7 +5519,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 124 of 214
+License text 120 of 212
 Applies to:
   - loose-envify@1.4.0 (node_modules/loose-envify/LICENSE)
 ================================================================================
@@ -5404,7 +5547,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 125 of 214
+License text 121 of 212
 Applies to:
   - lzma-wasm@1.0.7 (node_modules/lzma-wasm/LICENSE-APACHE)
 ================================================================================
@@ -5612,7 +5755,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ================================================================================
-License text 126 of 214
+License text 122 of 212
 Applies to:
   - lzma-wasm@1.0.7 (node_modules/lzma-wasm/LICENSE-MIT)
 ================================================================================
@@ -5626,7 +5769,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 127 of 214
+License text 123 of 212
 Applies to:
   - material-colors@1.2.6 (node_modules/material-colors/LICENSE)
 ================================================================================
@@ -5640,7 +5783,7 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ================================================================================
-License text 128 of 214
+License text 124 of 212
 Applies to:
   - math-expression-evaluator@1.4.0 (node_modules/math-expression-evaluator/LICENSE)
 ================================================================================
@@ -5668,7 +5811,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 129 of 214
+License text 125 of 212
 Applies to:
   - mdast-util-phrasing@4.1.0 (node_modules/mdast-util-phrasing/license)
 ================================================================================
@@ -5698,7 +5841,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 130 of 214
+License text 126 of 212
 Applies to:
   - memoize-one@6.0.0 (node_modules/memoize-one/LICENSE)
   - tiny-invariant@1.3.3 (node_modules/tiny-invariant/LICENSE)
@@ -5729,7 +5872,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 131 of 214
+License text 127 of 212
 Applies to:
   - micromark-extension-gfm-footnote@2.1.0 (node_modules/micromark-extension-gfm-footnote/license)
 ================================================================================
@@ -5758,53 +5901,69 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 132 of 214
+License text 128 of 212
 Applies to:
-  - minimatch@3.1.5 (node_modules/archiver-utils/node_modules/minimatch/LICENSE)
-  - once@1.4.0 (node_modules/once/LICENSE)
-  - wrappy@1.0.2 (node_modules/wrappy/LICENSE)
+  - minimatch@11.0.27 (node_modules/minimatch/LICENSE.md)
 ================================================================================
 
-The ISC License
+# Blue Oak Model License
 
-Copyright (c) Isaac Z. Schlueter and Contributors
+Version 1.0.0
 
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
+## Purpose
 
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+This license gives everyone as much permission to work with
+this software as possible, while protecting contributors
+from liability.
+
+## Acceptance
+
+In order to receive this license, you must agree to its
+rules. The rules of this license are both obligations
+under that agreement and conditions to your license.
+You must not do anything with this software that triggers
+a rule that you cannot or will not follow.
+
+## Copyright
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe that contributor's
+copyright in it.
+
+## Notices
+
+You must ensure that everyone who gets a copy of
+any part of this software from you, with or without
+changes, also gets the text of this license or a link to
+<https://blueoakcouncil.org/license/1.0.0>.
+
+## Excuse
+
+If anyone notifies you in writing that you have not
+complied with [Notices](#notices), you can keep your
+license by taking all practical steps to comply within 30
+days after the notice. If you do not do so, your license
+ends immediately.
+
+## Patent
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe any patent claims
+they can license or become able to license.
+
+## Reliability
+
+No contributor can revoke this license.
+
+## No Liability
+
+**_As far as the law allows, this software comes as is,
+without any warranty or condition, and no contributor
+will be liable to anyone for any damages related to this
+software or this license, under any kind of legal claim._**
 
 ================================================================================
-License text 133 of 214
-Applies to:
-  - minimatch@5.1.9 (node_modules/readdir-glob/node_modules/minimatch/LICENSE)
-================================================================================
-
-The ISC License
-
-Copyright (c) 2011-2023 Isaac Z. Schlueter and Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-================================================================================
-License text 134 of 214
+License text 129 of 212
 Applies to:
   - mobx@6.16.1 (node_modules/mobx/LICENSE)
 ================================================================================
@@ -5832,7 +5991,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 135 of 214
+License text 130 of 212
 Applies to:
   - ms@2.1.3 (node_modules/ms/license.md)
 ================================================================================
@@ -5860,7 +6019,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 136 of 214
+License text 131 of 212
 Applies to:
   - nanoid@3.3.20 (node_modules/nanoid/LICENSE)
 ================================================================================
@@ -5887,7 +6046,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 137 of 214
+License text 132 of 212
 Applies to:
   - nanoid@5.1.16 (web/ove/packages/ui/node_modules/nanoid/LICENSE)
 ================================================================================
@@ -5914,7 +6073,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 138 of 214
+License text 133 of 212
 Applies to:
   - node-interval-tree@1.3.3 (node_modules/node-interval-tree/LICENSE)
 ================================================================================
@@ -5942,7 +6101,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 139 of 214
+License text 134 of 212
 Applies to:
   - normalize-path@3.0.0 (node_modules/normalize-path/LICENSE)
 ================================================================================
@@ -5970,7 +6129,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 140 of 214
+License text 135 of 212
 Applies to:
   - normalize.css@8.0.1 (node_modules/normalize.css/LICENSE.md)
 ================================================================================
@@ -5998,10 +6157,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 141 of 214
+License text 136 of 212
 Applies to:
   - object-assign@4.1.1 (node_modules/object-assign/license)
-  - path-is-absolute@1.0.1 (node_modules/path-is-absolute/license)
 ================================================================================
 
 The MIT License (MIT)
@@ -6027,7 +6185,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 142 of 214
+License text 137 of 212
 Applies to:
   - object-inspect@1.13.4 (node_modules/object-inspect/LICENSE)
 ================================================================================
@@ -6055,7 +6213,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 143 of 214
+License text 138 of 212
 Applies to:
   - object-keys@1.1.1 (node_modules/object-keys/LICENSE)
 ================================================================================
@@ -6083,7 +6241,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 144 of 214
+License text 139 of 212
 Applies to:
   - pako@1.0.11 (node_modules/pako/LICENSE)
 ================================================================================
@@ -6111,7 +6269,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 145 of 214
+License text 140 of 212
 Applies to:
   - papaparse@5.7.2 (node_modules/papaparse/LICENSE)
 ================================================================================
@@ -6138,7 +6296,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 146 of 214
+License text 141 of 212
 Applies to:
   - parse-entities@4.0.2 (node_modules/parse-entities/license)
   - property-information@7.2.0 (node_modules/property-information/license)
@@ -6169,7 +6327,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 147 of 214
+License text 142 of 212
 Applies to:
   - path-expression-matcher@1.6.2 (node_modules/path-expression-matcher/LICENSE)
 ================================================================================
@@ -6197,7 +6355,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 148 of 214
+License text 143 of 212
 Applies to:
   - path-to-regexp@1.9.0 (node_modules/path-to-regexp/LICENSE)
 ================================================================================
@@ -6225,7 +6383,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 149 of 214
+License text 144 of 212
 Applies to:
   - paths-js@0.4.11 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/paths-js-0.4.11.txt sha256 c082b94ba7f524732e71bda989909c744ba753087b0679498bee28963c7fcbc7)
 ================================================================================
@@ -6420,7 +6578,7 @@ Apache License
    END OF TERMS AND CONDITIONS
 
 ================================================================================
-License text 150 of 214
+License text 145 of 212
 Applies to:
   - pluralize@7.0.0 (node_modules/pluralize/LICENSE)
 ================================================================================
@@ -6448,7 +6606,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 151 of 214
+License text 146 of 212
 Applies to:
   - popper.js@1.16.1 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/popper.js-1.16.1.txt sha256 52f354a42eadef9692719972d3c20f9c9765785069d484b776f36821d369294f)
 ================================================================================
@@ -6488,7 +6646,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 152 of 214
+License text 147 of 212
 Applies to:
   - process-nextick-args@2.0.1 (node_modules/process-nextick-args/license.md)
 ================================================================================
@@ -6514,7 +6672,36 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.**
 
 ================================================================================
-License text 153 of 214
+License text 148 of 212
+Applies to:
+  - process@0.11.10 (node_modules/process/LICENSE)
+================================================================================
+
+(The MIT License)
+
+Copyright (c) 2013 Roman Shtylman <shtylman@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+================================================================================
+License text 149 of 212
 Applies to:
   - qs@6.16.1 (web/ove/packages/ui/node_modules/qs/LICENSE.md)
 ================================================================================
@@ -6550,7 +6737,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-License text 154 of 214
+License text 150 of 212
 Applies to:
   - raf-schd@4.0.3 (node_modules/raf-schd/LICENSE)
 ================================================================================
@@ -6578,7 +6765,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 155 of 214
+License text 151 of 212
 Applies to:
   - re-resizable@6.11.3 (node_modules/re-resizable/LICENSE)
 ================================================================================
@@ -6606,7 +6793,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 156 of 214
+License text 152 of 212
 Applies to:
   - react-color@2.19.3 (node_modules/react-color/LICENSE)
   - reactcss@1.2.3 (node_modules/reactcss/LICENSE)
@@ -6635,7 +6822,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 157 of 214
+License text 153 of 212
 Applies to:
   - react-day-picker@7.4.9 (node_modules/react-day-picker/LICENSE)
 ================================================================================
@@ -6663,7 +6850,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 158 of 214
+License text 154 of 212
 Applies to:
   - react-dom@18.3.1 (node_modules/react-dom/LICENSE)
   - react-is@16.13.1 (node_modules/react-is/LICENSE)
@@ -6695,7 +6882,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 159 of 214
+License text 155 of 212
 Applies to:
   - react-draggable@4.4.5 (node_modules/react-draggable/LICENSE)
 ================================================================================
@@ -6723,7 +6910,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 160 of 214
+License text 156 of 212
 Applies to:
   - react-dropzone@11.7.1 (node_modules/react-dropzone/LICENSE)
 ================================================================================
@@ -6751,7 +6938,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 161 of 214
+License text 157 of 212
 Applies to:
   - react-markdown@9.0.1 (node_modules/react-markdown/license)
 ================================================================================
@@ -6779,7 +6966,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 162 of 214
+License text 158 of 212
 Applies to:
   - react-measure@2.5.2 (node_modules/react-measure/LICENSE)
 ================================================================================
@@ -6807,7 +6994,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 163 of 214
+License text 159 of 212
 Applies to:
   - react-popper@1.3.11 (node_modules/react-popper/LICENSE)
 ================================================================================
@@ -6835,7 +7022,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 164 of 214
+License text 160 of 212
 Applies to:
   - react-redux@8.1.3 (node_modules/react-redux/LICENSE.md)
   - redux-thunk@2.4.1 (node_modules/redux-thunk/LICENSE.md)
@@ -6865,7 +7052,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 165 of 214
+License text 161 of 212
 Applies to:
   - react-rnd@10.5.6 (node_modules/react-rnd/LICENSE)
 ================================================================================
@@ -6893,7 +7080,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 166 of 214
+License text 162 of 212
 Applies to:
   - react-rnd@10.5.6 (node_modules/react-rnd/THIRD_PARTY_NOTICES)
 ================================================================================
@@ -6937,7 +7124,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 167 of 214
+License text 163 of 212
 Applies to:
   - react-router-dom@5.3.4 (node_modules/react-router-dom/LICENSE)
   - react-router@5.3.4 (node_modules/react-router/LICENSE)
@@ -6967,7 +7154,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 168 of 214
+License text 164 of 212
 Applies to:
   - react-sizeme@2.6.12 (node_modules/react-sizeme/LICENSE)
 ================================================================================
@@ -6995,7 +7182,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 169 of 214
+License text 165 of 212
 Applies to:
   - react-transition-group@2.9.0 (node_modules/react-transition-group/LICENSE)
 ================================================================================
@@ -7032,11 +7219,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-License text 170 of 214
+License text 166 of 212
 Applies to:
   - readable-stream@2.3.8 (node_modules/readable-stream/LICENSE)
-  - readable-stream@3.6.2 (node_modules/archiver/node_modules/readable-stream/LICENSE)
+  - readable-stream@3.6.2 (node_modules/stream-browserify/node_modules/readable-stream/LICENSE)
+  - readable-stream@4.8.0 (node_modules/archiver-node/node_modules/readable-stream/LICENSE)
   - string_decoder@1.1.1 (node_modules/string_decoder/LICENSE)
+  - string_decoder@1.4.0 (node_modules/archiver-node/node_modules/string_decoder/LICENSE)
 ================================================================================
 
 Node.js is licensed for use as follows:
@@ -7088,9 +7277,9 @@ IN THE SOFTWARE.
 """
 
 ================================================================================
-License text 171 of 214
+License text 167 of 212
 Applies to:
-  - readdir-glob@1.1.3 (node_modules/readdir-glob/LICENSE)
+  - readdir-glob@4.0.1 (node_modules/readdir-glob/LICENSE)
 ================================================================================
 
                                  Apache License
@@ -7296,7 +7485,7 @@ Applies to:
    limitations under the License.
 
 ================================================================================
-License text 172 of 214
+License text 168 of 212
 Applies to:
   - recompose@0.31.1 (node_modules/recompose/LICENSE.md)
 ================================================================================
@@ -7464,7 +7653,7 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-License text 173 of 214
+License text 169 of 212
 Applies to:
   - redux-act@1.8.0 (node_modules/redux-act/LICENSE)
 ================================================================================
@@ -7648,7 +7837,7 @@ Applies to:
    END OF TERMS AND CONDITIONS
 
 ================================================================================
-License text 174 of 214
+License text 170 of 212
 Applies to:
   - redux-form@8.3.10 (node_modules/redux-form/LICENSE)
 ================================================================================
@@ -7676,7 +7865,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 175 of 214
+License text 171 of 212
 Applies to:
   - regexp.prototype.flags@1.5.4 (node_modules/regexp.prototype.flags/LICENSE)
 ================================================================================
@@ -7704,7 +7893,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 176 of 214
+License text 172 of 212
 Applies to:
   - remark-parse@11.0.0 (node_modules/remark-parse/license)
   - remark-stringify@11.0.0 (node_modules/remark-stringify/license)
@@ -7733,7 +7922,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 177 of 214
+License text 173 of 212
 Applies to:
   - reselect@4.1.8 (node_modules/reselect/LICENSE)
 ================================================================================
@@ -7761,7 +7950,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 178 of 214
+License text 174 of 212
 Applies to:
   - resize-observer-polyfill@1.5.1 (node_modules/resize-observer-polyfill/LICENSE)
 ================================================================================
@@ -7789,7 +7978,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 179 of 214
+License text 175 of 212
 Applies to:
   - resolve-pathname@3.0.0 (node_modules/resolve-pathname/LICENSE)
   - value-equal@1.0.1 (node_modules/value-equal/LICENSE)
@@ -7818,9 +8007,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 180 of 214
+License text 176 of 212
 Applies to:
   - safe-buffer@5.1.2 (node_modules/safe-buffer/LICENSE)
+  - safe-buffer@5.2.1 (node_modules/archiver-node/node_modules/safe-buffer/LICENSE)
 ================================================================================
 
 The MIT License (MIT)
@@ -7846,7 +8036,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 181 of 214
+License text 177 of 212
 Applies to:
   - select@1.1.2 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/select-1.1.2.txt sha256 c33e9cf9bb1ff8a78d09f233f38b6cb98251e9598a6d884ac9df3d5f3e62918e)
 ================================================================================
@@ -7883,7 +8073,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 182 of 214
+License text 178 of 212
 Applies to:
   - setimmediate@1.0.5 (node_modules/setimmediate/LICENSE.txt)
 ================================================================================
@@ -7910,7 +8100,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 183 of 214
+License text 179 of 212
 Applies to:
   - shallowequal@1.1.0 (node_modules/shallowequal/LICENSE)
 ================================================================================
@@ -7938,7 +8128,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 184 of 214
+License text 180 of 212
 Applies to:
   - shortid@2.2.17 (node_modules/shortid/LICENSE)
 ================================================================================
@@ -7979,7 +8169,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 185 of 214
+License text 181 of 212
 Applies to:
   - simple-swizzle@0.2.4 (node_modules/simple-swizzle/LICENSE)
 ================================================================================
@@ -8007,7 +8197,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 186 of 214
+License text 182 of 212
 Applies to:
   - stream-browserify@3.0.0 (node_modules/stream-browserify/LICENSE)
 ================================================================================
@@ -8034,7 +8224,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 187 of 214
+License text 183 of 212
 Applies to:
   - string-splice@1.3.0 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/string-splice-1.3.0.txt sha256 0d70ae3367479e0a285600884cc97e9c2584f2e56fb039647759ef9f8c8824fa)
 ================================================================================
@@ -8067,7 +8257,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 
 ================================================================================
-License text 188 of 214
+License text 184 of 212
 Applies to:
   - strnum@2.5.1 (node_modules/strnum/LICENSE)
 ================================================================================
@@ -8095,7 +8285,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 189 of 214
+License text 185 of 212
 Applies to:
   - style-to-object@2.0.4 (node_modules/style-to-object/LICENSE)
 ================================================================================
@@ -8124,7 +8314,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 190 of 214
+License text 186 of 212
 Applies to:
   - symbol-observable@1.2.0 (node_modules/symbol-observable/license)
 ================================================================================
@@ -8153,7 +8343,63 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 191 of 214
+License text 187 of 212
+Applies to:
+  - tar-stream@3.3.0 (node_modules/tar-stream/LICENSE)
+================================================================================
+
+The MIT License (MIT)
+
+Copyright (c) 2014 Mathias Buus
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+================================================================================
+License text 188 of 212
+Applies to:
+  - teex@1.0.1 (node_modules/teex/LICENSE)
+================================================================================
+
+The MIT License (MIT)
+
+Copyright (c) 2020 Mathias Buus
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+================================================================================
+License text 189 of 212
 Applies to:
   - text-segmentation@1.0.3 (node_modules/text-segmentation/LICENSE)
   - utrie@1.0.2 (node_modules/utrie/LICENSE)
@@ -8183,7 +8429,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 192 of 214
+License text 190 of 212
 Applies to:
   - tg-use-local-storage-state@16.0.3 (node_modules/tg-use-local-storage-state/license)
 ================================================================================
@@ -8199,7 +8445,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 193 of 214
+License text 191 of 212
 Applies to:
   - throttle-debounce@2.3.0 (node_modules/throttle-debounce/LICENSE.md)
 ================================================================================
@@ -8531,7 +8777,7 @@ PROGRAMS), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGES.
 
 ================================================================================
-License text 194 of 214
+License text 192 of 212
 Applies to:
   - tiny-emitter@2.1.0 (node_modules/tiny-emitter/LICENSE)
 ================================================================================
@@ -8559,7 +8805,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 195 of 214
+License text 193 of 212
 Applies to:
   - tinycolor2@1.6.0 (node_modules/tinycolor2/LICENSE)
 ================================================================================
@@ -8586,7 +8832,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 196 of 214
+License text 194 of 212
 Applies to:
   - tippy.js@6.3.7 (node_modules/tippy.js/LICENSE)
 ================================================================================
@@ -8614,7 +8860,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 197 of 214
+License text 195 of 212
 Applies to:
   - toggle-selection@1.0.6 (fallback evidence: published package omits a LICENSE file; scripts/rewrite/license-evidence/toggle-selection-1.0.6.txt sha256 9e11a36a24a567ae702a419e3db42a36f0cbb80474e1a6cf3db9412c0e43b131)
 ================================================================================
@@ -8653,7 +8899,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 198 of 214
+License text 196 of 212
 Applies to:
   - trough@2.2.0 (node_modules/trough/license)
 ================================================================================
@@ -8681,7 +8927,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 199 of 214
+License text 197 of 212
 Applies to:
   - tslib@1.13.0 (node_modules/@blueprintjs/select/node_modules/tslib/CopyrightNotice.txt)
   - tslib@2.3.1 (node_modules/@blueprintjs/core/node_modules/tslib/CopyrightNotice.txt)
@@ -8703,7 +8949,7 @@ PERFORMANCE OF THIS SOFTWARE.
 ***************************************************************************** */
 
 ================================================================================
-License text 200 of 214
+License text 198 of 212
 Applies to:
   - tslib@1.13.0 (node_modules/@blueprintjs/select/node_modules/tslib/LICENSE.txt)
   - tslib@2.3.1 (node_modules/@blueprintjs/core/node_modules/tslib/LICENSE.txt)
@@ -8725,7 +8971,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 
 ================================================================================
-License text 201 of 214
+License text 199 of 212
 Applies to:
   - tslib@2.5.3 (node_modules/@blueprintjs/colors/node_modules/tslib/CopyrightNotice.txt)
   - tslib@2.9.1 (node_modules/tslib/CopyrightNotice.txt)
@@ -8747,7 +8993,7 @@ PERFORMANCE OF THIS SOFTWARE.
 ***************************************************************************** */
 
 ================================================================================
-License text 202 of 214
+License text 200 of 212
 Applies to:
   - typed-styles@0.0.7 (node_modules/typed-styles/LICENSE)
 ================================================================================
@@ -8775,7 +9021,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 203 of 214
+License text 201 of 212
 Applies to:
   - unified@11.0.6 (node_modules/unified/license)
   - vfile@6.0.4 (node_modules/vfile/license)
@@ -8804,7 +9050,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-License text 204 of 214
+License text 202 of 212
 Applies to:
   - unist-util-is@6.0.2 (node_modules/unist-util-is/license)
 ================================================================================
@@ -8833,7 +9079,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 205 of 214
+License text 203 of 212
 Applies to:
   - url-join@4.0.1 (node_modules/url-join/LICENSE)
 ================================================================================
@@ -8861,7 +9107,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 206 of 214
+License text 204 of 212
 Applies to:
   - use-debounce@8.0.4 (node_modules/use-debounce/LICENSE)
 ================================================================================
@@ -8889,7 +9135,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 207 of 214
+License text 205 of 212
 Applies to:
   - use-deep-compare-effect@1.8.1 (node_modules/use-deep-compare-effect/LICENSE)
 ================================================================================
@@ -8916,7 +9162,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 208 of 214
+License text 206 of 212
 Applies to:
   - use-sync-external-store@1.7.0 (node_modules/use-sync-external-store/LICENSE)
 ================================================================================
@@ -8944,7 +9190,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 209 of 214
+License text 207 of 212
 Applies to:
   - util-deprecate@1.0.2 (node_modules/util-deprecate/LICENSE)
 ================================================================================
@@ -8975,7 +9221,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-License text 210 of 214
+License text 208 of 212
 Applies to:
   - validate.io-array@1.0.6 (node_modules/validate.io-array/LICENSE)
 ================================================================================
@@ -9003,7 +9249,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 211 of 214
+License text 209 of 212
 Applies to:
   - validate.io-integer@1.0.5 (node_modules/validate.io-integer/LICENSE)
   - validate.io-number@1.0.3 (node_modules/validate.io-number/LICENSE)
@@ -9032,7 +9278,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 212 of 214
+License text 210 of 212
 Applies to:
   - validate.io-nonnegative-integer-array@1.0.1 (node_modules/validate.io-nonnegative-integer-array/LICENSE)
   - validate.io-nonnegative-integer@1.0.0 (node_modules/validate.io-nonnegative-integer/LICENSE)
@@ -9061,9 +9307,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 213 of 214
+License text 211 of 212
 Applies to:
-  - write-excel-file@1.4.30 (node_modules/write-excel-file/LICENSE)
+  - write-excel-file@4.1.24 (node_modules/write-excel-file/LICENSE)
 ================================================================================
 
 MIT License
@@ -9089,7 +9335,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-License text 214 of 214
+License text 212 of 212
 Applies to:
   - zod@4.6.7 (node_modules/zod/LICENSE)
 ================================================================================

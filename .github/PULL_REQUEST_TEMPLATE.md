@@ -2,6 +2,10 @@
 
 <!-- What does this PR change and why? Link an issue or status record when relevant. -->
 
+Keep related commits on one branch and one PR. Use a draft while iterating.
+Mark it ready for the [final validation](https://github.com/Lambda-Biolab/slapgene/blob/main/docs/ci.md)
+before merging.
+
 ## Scope
 
 <!-- One branch, one focused change. List the included work and anything explicitly left out. -->

@@ -196,8 +196,36 @@ test("delivers a second-instance .sdna path to the primary window and restores i
   await createProjectFile(workspace, projectPath);
   const { app, page } = await launch(workspace);
   try {
+    // Wait for the startup theme gate to reveal the window before hiding it,
+    // so the hide is a deliberate post-reveal hide and the duplicate
+    // acknowledgement cannot be the first reveal.
+    await expect
+      .poll(() =>
+        app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.isVisible() ?? false),
+      )
+      .toBe(true);
+
     await app.evaluate(({ BrowserWindow }) => {
       BrowserWindow.getAllWindows()[0]?.hide();
+    });
+    await expect
+      .poll(() =>
+        app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.isVisible() ?? true),
+      )
+      .toBe(false);
+
+    // A duplicate startup theme acknowledgement must not reveal a window the
+    // test just hid; only the second instance may restore it.
+    await page.evaluate(async () => {
+      const bridge = (
+        window as unknown as {
+          slapgene: {
+            initialTheme: "light" | "dark";
+            reportThemeApplied(theme: "light" | "dark"): Promise<unknown>;
+          };
+        }
+      ).slapgene;
+      await bridge.reportThemeApplied(bridge.initialTheme);
     });
     await expect
       .poll(() =>

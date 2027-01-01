@@ -12,6 +12,12 @@
 - Import plain sequences and view supported AB1 and SCF traces.
 - Switch between light and dark themes.
 
+### Fixed
+
+- Closing a dirty document or the window now offers an explicit, non-default
+  Don't Save action. Documents with no saved file location no longer offer an
+  impossible recovery journal action.
+
 ### Known limitations
 
 - SnapGene history is read-only. Use `.sdna` to keep changes to your project.

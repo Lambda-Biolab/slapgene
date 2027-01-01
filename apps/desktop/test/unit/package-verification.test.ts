@@ -19,6 +19,7 @@ import { NATIVE_ASSOCIATION, macosExtendInfo } from "../../scripts/platform-asso
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const verifier = path.join(appRoot, "scripts", "verify-package.mjs");
 const packageRoot = path.join(appRoot, "dist", "package");
+const packageScript = path.join(appRoot, "scripts", "package.mjs");
 
 const temporaryDirectories: string[] = [];
 
@@ -71,6 +72,14 @@ function writeElectronLicences(artifact: string): void {
 function writeBinaryHeader(filePath: string, bytes: readonly number[]): void {
   mkdirSync(path.dirname(filePath), { recursive: true });
   writeFileSync(filePath, Buffer.from(bytes));
+}
+
+function elfHeader(machine: number): number[] {
+  const header = Buffer.alloc(20);
+  header.set([0x7f, 0x45, 0x4c, 0x46, 0x02, 0x01, 0x01, 0x00], 0);
+  header.writeUInt16LE(3, 16);
+  header.writeUInt16LE(machine, 18);
+  return Array.from(header);
 }
 
 /** A minimal but structurally valid app payload that satisfies the verifier. */
@@ -154,8 +163,12 @@ function writeLicenceInventory(resourcesDir: string): void {
   writeText(path.join(root, "sbom-ove.cdx.json"), sbom("slapgene:upstream-revision"));
 }
 
-function writeLinuxArtifact(root: string): string {
-  const artifact = path.join(root, "SlapGene-linux-x64");
+function writeLinuxArtifact(
+  root: string,
+  arch: "x64" | "arm64" = "x64",
+  machine = arch === "arm64" ? 183 : 62,
+): string {
+  const artifact = path.join(root, `SlapGene-linux-${arch}`);
   writeRuntimeFiles(artifact, [
     "slapgene",
     "resources.pak",
@@ -170,10 +183,7 @@ function writeLinuxArtifact(root: string): string {
   writeAppPayload(path.join(artifact, "resources", "app"));
   writeLicenceInventory(path.join(artifact, "resources"));
   writeElectronLicences(artifact);
-  writeBinaryHeader(
-    path.join(artifact, "slapgene"),
-    [0x7f, 0x45, 0x4c, 0x46, 0x02, 0x01, 0x01, 0x00],
-  );
+  writeBinaryHeader(path.join(artifact, "slapgene"), elfHeader(machine));
   return artifact;
 }
 
@@ -338,6 +348,62 @@ describe("packaged artifact verification", () => {
     expect(check(report, "platform-layout").passed).toBe(true);
     expect(check(report, "linux-document-association-metadata").passed).toBe(true);
     expect(report.forbiddenMatches).toEqual([]);
+  });
+
+  it("accepts the Linux arm64 directory layout with an AArch64 ELF executable", () => {
+    const artifact = writeLinuxArtifact(temporaryDirectory(), "arm64");
+    const { status, report } = runVerifier([artifact, "--platform", "linux", "--arch", "arm64"]);
+
+    expect(status).toBe(0);
+    expect(report.passed).toBe(true);
+    expect(report.platform).toBe("linux");
+    expect(report.arch).toBe("arm64");
+    expect(report.executable.endsWith(path.join("SlapGene-linux-arm64", "slapgene"))).toBe(true);
+    expect(check(report, "platform-layout").passed).toBe(true);
+    expect(check(report, "binary-format").detail).toContain("ELF arm64");
+    expect(check(report, "linux-document-association-metadata").passed).toBe(true);
+    expect(report.forbiddenMatches).toEqual([]);
+  });
+
+  it("rejects a Linux artifact whose ELF architecture does not match the target", () => {
+    const artifact = writeLinuxArtifact(temporaryDirectory(), "arm64", 62);
+    const { status, report } = runVerifier([artifact, "--platform", "linux", "--arch", "arm64"]);
+
+    expect(status).toBe(1);
+    expect(report.passed).toBe(false);
+    expect(check(report, "binary-format").passed).toBe(false);
+    expect(check(report, "binary-format").detail).toContain("does not match arm64");
+  });
+
+  it("advertises linux/arm64 and rejects unsupported 32-bit ARM targets", () => {
+    const packageHelp = spawnSync(process.execPath, [packageScript, "--help"], {
+      cwd: appRoot,
+      encoding: "utf8",
+    });
+    expect(packageHelp.status).toBe(0);
+    expect(packageHelp.stdout).toContain("linux/x64, linux/arm64");
+
+    const verifierHelp = spawnSync(process.execPath, [verifier, "--help"], {
+      cwd: appRoot,
+      encoding: "utf8",
+    });
+    expect(verifierHelp.status).toBe(0);
+    expect(verifierHelp.stdout).toContain("linux/x64, linux/arm64");
+
+    const rejectedPackage = spawnSync(
+      process.execPath,
+      [packageScript, "--target", "linux/armv7l"],
+      { cwd: appRoot, encoding: "utf8" },
+    );
+    expect(rejectedPackage.status).toBe(1);
+    expect(rejectedPackage.stderr).toContain("unsupported target linux/armv7l");
+
+    const rejectedVerifier = spawnSync(process.execPath, [verifier, "--target", "linux/armv7l"], {
+      cwd: appRoot,
+      encoding: "utf8",
+    });
+    expect(rejectedVerifier.status).toBe(1);
+    expect(rejectedVerifier.stderr).toContain("unsupported target linux/armv7l");
   });
 
   it("accepts the Windows directory layout and reports zero forbidden payloads", () => {
@@ -603,6 +669,7 @@ describe("packaged artifact verification", () => {
 
   const artifactCases = [
     { platform: "linux", arch: "x64" },
+    { platform: "linux", arch: "arm64" },
     { platform: "win32", arch: "x64" },
     { platform: "darwin", arch: "x64" },
     { platform: "darwin", arch: "arm64" },

@@ -185,6 +185,7 @@ test("discovers the committed maintained product workspaces", () => {
     "packages/ove-adapter",
     "packages/science",
     "packages/ui",
+    "web/ove/packages/ui",
   ]);
 });
 

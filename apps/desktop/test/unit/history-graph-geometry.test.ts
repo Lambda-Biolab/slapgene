@@ -207,6 +207,45 @@ describe("history graph stacked captions", () => {
     expect(rowOneNode.top).toBeGreaterThanOrEqual(product.top + product.height);
   });
 
+  it("gives a three-row tree the wide caption band and reserves its measured captions", () => {
+    const events = [0, 1, 2].map((revision) =>
+      denseEvent(
+        `three-row-${String(revision)}`,
+        revision,
+        revision === 0 ? [] : [`three-row-${String(revision - 1)}`],
+      ),
+    );
+    const model = buildHistoryGraphModel(denseGraph(events, "three-row-2"));
+    expect(model.maxRow).toBe(2);
+    const liveDocument = circularDocument(2, "three-row product");
+    const area = { width: 338, height: 323 };
+    const probe = graphGeometry(model, area, liveDocument, new Map(), new Map(), true);
+    const probeRoot = assertDefined(probe.boxes.get("three-row-0"), "three-row probe root");
+    // A three-row tree can spend on a wide caption without losing the readable
+    // map floor; 960x640 long labels need that width to avoid an extra wrap.
+    expect(probeRoot.captionWidth).toBe(220);
+    expect(probeRoot.mapWidth).toBeGreaterThanOrEqual(75);
+    const measuredHeights = new Map([
+      ["three-row-0", 106.4],
+      ["three-row-1", 79.2],
+      ["three-row-2", 87.7],
+    ]);
+    const captionSizes = new Map(
+      model.nodes.map((node) => [
+        captionSizeKey(node.event.id, true),
+        { width: probeRoot.captionWidth, height: measuredHeights.get(node.event.id) ?? 0 },
+      ]),
+    );
+    const geometry = graphGeometry(model, area, liveDocument, new Map(), captionSizes, true);
+    for (const node of model.nodes) {
+      const box = assertDefined(geometry.boxes.get(node.event.id), `${node.event.id} box`);
+      expect(
+        box.height,
+        `${node.event.id} row reserves its measured caption height`,
+      ).toBeGreaterThanOrEqual(measuredHeights.get(node.event.id) ?? 0);
+    }
+  });
+
   it("reserves measured linear frames and dense annotated captions across ten rows and five columns", () => {
     const events = P1302_PARENTS.map((parents, index) =>
       denseEvent(

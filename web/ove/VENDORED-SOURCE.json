@@ -22,7 +22,12 @@
     "remove proprietary, private and unattributed example or fixture files and replace the desktop dense-vector and Geneious fixtures with authored synthetic fixtures",
     "record bio-parser fixture provenance and remove stale local paths",
     "replace remaining lab and Addgene SnapGene parser fixtures with authored synthetic fixtures and prune unused sample records",
-    "fix stale README links in the vendored OVE packages"
+    "fix stale README links in the vendored OVE packages",
+    "recompute the row-view scroll frame after programmatic jumps so focused sequence rows mount",
+    "re-render the row-view list when measured row heights update its wrapper geometry",
+    "jump the row view to its selected row when the virtualized list has no computed visible bounds",
+    "modernize the example XLSX export for write-excel-file 4 and add regression coverage",
+    "make circular annotation label text a bounding-box pointer target so letter gaps select the annotation"
   ],
   "excludedPatterns": [
     "example-demos/**",
@@ -164,7 +169,7 @@
     "packages/ove/src/CircularView/Cutsites.js": "faea3483caf155f69b02e577fa6ca628a8947c2227b665c014839e347ff67f4d",
     "packages/ove/src/CircularView/DeletionLayer.js": "b3bfbea679818f56f6e2c94fe22e4dabe06c2d3bf6c9a56ef255c4a8c31139be",
     "packages/ove/src/CircularView/Feature.js": "ccc210a07e5cdf5b434bdcee98e697eb31d7bf92e641e9013e913dd3ba429904",
-    "packages/ove/src/CircularView/Labels/index.js": "c1a53bce6afc073d23cb2e4325bd15d02332716efce871cfa4b66f4235891e86",
+    "packages/ove/src/CircularView/Labels/index.js": "207c74455a7825bdec670475833b6a14057cf3949b8423f7d8838aacdd658579",
     "packages/ove/src/CircularView/Labels/relaxLabelAngles.js": "d2112fcb8681c473c4c6a42fefa24eb6554e5299b8a39cfebe2174c229c11a51",
     "packages/ove/src/CircularView/Labels/relaxLabels_DEPRECATED.js": "473bcfb3ff47417a69960f4be7aeba75cc977a72f8dc7b02c21de9b2dd44b0b2",
     "packages/ove/src/CircularView/Labels/style.css": "006ad5f67672c10d58d34d496f4ff48b493fc924c648e56d289d63467464d8b0",
@@ -276,7 +281,7 @@
     "packages/ove/src/RowItem/utils.js": "5ee964b752fdf7dd5cb174867377c779cf2845d4965d9fc813edd75f4781e157",
     "packages/ove/src/RowView/estimateRowHeight.js": "38a00e324ad96b9db8b0e131f81e173f062247e8285aedab2909135235d50e6c",
     "packages/ove/src/RowView/index.d.ts": "e4614fc3af0def956c4cdb04e72bde4e7c912d632b906679600edfdfe6834fbf",
-    "packages/ove/src/RowView/index.js": "6ea7529aa33e0f0163a1e96252a01a48249c30b6eb8df0747e46a340776b25a0",
+    "packages/ove/src/RowView/index.js": "56d326b54a04b0c19f01585c71ef1211910b2f2f87fe95621e12d936ea20c078",
     "packages/ove/src/RowView/style.css": "3975d720571f091f388d002ca3bfbff6ab51c0adf611ad0450a10a829a00d018",
     "packages/ove/src/SimpleCircularOrLinearView.js": "0d41a7a915847ade1c5a617a91481603a92b30137cbb743dad2ec4ac1bb371fb",
     "packages/ove/src/SimpleOligoPreview.js": "46eef5b82d71fc3bcc0e0dabe3b72ed9e44abdafcbc9c9e104b9633795a1ca2e",
@@ -745,7 +750,7 @@
     "packages/ui/README.md": "c02179ec1b4a07e0ed59b806eeab038be6062900b61f638591d5ff44e2c9e432",
     "packages/ui/cypress.config.ts": "dbbf5ae1c58bbaab99551a834e297c77b610d0c9b7aa83b5c4236a037bbcc9aa",
     "packages/ui/index.html": "a2ae72a7e452e82239f44016071b0ab25b08ca881bc50dad6b894b104f0f0785",
-    "packages/ui/package.json": "6140cc33e9ff12136e3d179cde1d575ed078819e1fc9e93cfa8b6ce16cb12908",
+    "packages/ui/package.json": "9e537180083a0b003a913d7ce4a9b1f58dcda139dea3fcf808f5d4d0bd69f0b1",
     "packages/ui/src/AdvancedOptions.js": "1bc7a25286da649c9df71eef64096fe2f660bfb9d434e4699ad0e207f7ccb1e1",
     "packages/ui/src/AdvancedOptions.spec.js": "eb4bcec1e2ee28268b57de70df4905c1a757a49ff0b8a9e2fef0c8f1da1e2482",
     "packages/ui/src/AssignDefaultsModeContext.js": "af1b94139e09996773c32863798d9bb1af1d9f111b671d5bd87b85f6c8bc0886",
@@ -829,7 +834,7 @@
     "packages/ui/src/FillWindow.js": "712dc62169e641bb7ba25d06a18efb589bbff4bb2c7e3d72540cdc9387b1189c",
     "packages/ui/src/FormComponents/FormSeparator.js": "3cea45e0dd48d8b72142be83a987af9aaba9efff44ef4aad07a383a8450b6d30",
     "packages/ui/src/FormComponents/LoadingDots.js": "693309b5b7098820d5e151c806ddc53fdf5cf07002f7d97c16fa094baa61881e",
-    "packages/ui/src/FormComponents/Uploader.js": "f4a1de62227425233db022b5991a09de7a88c4afe1a44801c8a0ee5592d2dc7c",
+    "packages/ui/src/FormComponents/Uploader.js": "5d6fffdf067185fb0278d0ebef41254cbb30f23285a67fe72eb192a71f4e795f",
     "packages/ui/src/FormComponents/getNewName.js": "46a67f42598c80e7c53017d57f478fdcdd42547e74c53d0c8df9c9e42d7039de",
     "packages/ui/src/FormComponents/index.js": "87a427a242211ad752ee66fb29cea24223ace057b2c12eddfbe1a7f27378c664",
     "packages/ui/src/FormComponents/itemUpload.js": "bb9ac51dcf19f502e960a5e0b2fa78e556780c077598ab9b831e4f5e08b141f7",
@@ -918,6 +923,9 @@
     "tsconfig.base.json": "715461216bc7b8223cfdd38862723c9a4cc92a8f3dbc9342a724504bb271bceb",
     "tsconfig.react.json": "0c27dd5804ae165c5aef66733a9ea5a8f3c2a093503ed35d633fc7db6138ea9e",
     "vite.config.ts": "434997842bdd694272940eb67bde5fadf4eab659551ef120cef35be1c9345933",
-    "vite.react.config.ts": "74c44d219b7407a4cb2cba942cec2f9d8ffbd48f6229b8a6e0c7861e4b74506a"
+    "vite.react.config.ts": "74c44d219b7407a4cb2cba942cec2f9d8ffbd48f6229b8a6e0c7861e4b74506a",
+    "packages/ui/src/FormComponents/exampleXlsxExport.js": "809e71ffd7d2a4312c0e722b36aac89e08dcd287204276c8dfdae22de8307f0c",
+    "packages/ui/src/FormComponents/exampleXlsxExport.test.js": "7443161b2ffb3ab71954373ce79824df440ab3285bffb0d9ecb2fec2c4d7a600",
+    "packages/ui/vitest.xlsx.config.mjs": "1390eb4375031d5261766c2f6ce0239a4abea04623b834824837c371df69d788"
   }
 }

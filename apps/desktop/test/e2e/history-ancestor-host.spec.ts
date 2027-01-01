@@ -485,15 +485,14 @@ test("HV09/HV12 ancestor recovery and event-time primer links stay independent o
     ).toHaveCount(0);
     expect(sha256File(workspace.source)).toBe(workspace.sourceSha256);
 
-    // Existing dirty/pathless close safeguard remains: recovery cannot journal
-    // a tab with no saved target and the tab stays open.
+    // Dirty/pathless close safeguard: recovery cannot journal a tab with no
+    // saved target, so it is not offered and Cancel keeps the tab open.
     await page.getByRole("button", { name: "Close Primer ancestor" }).click();
     const closeDialog = page.getByTestId("close-document-dialog");
     await expect(closeDialog).toBeVisible();
-    await closeDialog.getByTestId("close-document-dialog-recovery").click();
-    await expect(closeDialog.getByTestId("close-document-dialog-error")).toContainText(
-      "no saved file location",
-    );
+    await expect(closeDialog.getByTestId("close-document-dialog-recovery")).toHaveCount(0);
+    await expect(closeDialog).toContainText("no saved file location");
+    await expect(closeDialog.getByTestId("close-document-dialog-dont-save")).toBeVisible();
     await closeDialog.getByTestId("close-document-dialog-cancel").click();
     await expect(closeDialog).toHaveCount(0);
     await expect(page.getByTestId("document-tab")).toHaveCount(2);

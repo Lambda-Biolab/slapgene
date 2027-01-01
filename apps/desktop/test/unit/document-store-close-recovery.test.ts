@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import {
   appendSnapshotEvent,
   createRootHistory,
@@ -7,11 +8,14 @@ import {
   type StableId,
   type Timestamp,
 } from "@slapgene/core";
+import { parseSnapGeneDna } from "@slapgene/formats";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { CloseDocumentDialog } from "../../src/renderer/src/components/CloseDocumentDialog";
 import { ViewPanel } from "../../src/renderer/src/components/ViewPanel";
+import { WindowCloseDialog } from "../../src/renderer/src/components/WindowCloseDialog";
 import { DocumentStore, type PendingCloseDocument } from "../../src/renderer/src/document-store";
 import {
   emptyHistoryDisplayState,
@@ -473,11 +477,132 @@ describe("DocumentStore automatic recovery journals", () => {
   });
 });
 
+describe("Close dialog actions", () => {
+  it("offers explicit non-default Don't Save and omits impossible recovery for a pathless tab", () => {
+    const markup = renderToStaticMarkup(
+      createElement(CloseDocumentDialog, {
+        documentName: "Pathless document",
+        busy: false,
+        error: null,
+        canCloseWithRecovery: false,
+        onSave: noop,
+        onDontSave: noop,
+        onCloseWithRecovery: noop,
+        onCancel: noop,
+      }),
+    );
+    expect(markup).toContain('class="primary-button" data-testid="close-document-dialog-save"');
+    expect(markup).toContain(
+      'class="secondary-button" data-testid="close-document-dialog-dont-save"',
+    );
+    expect(markup).toMatch(
+      /data-testid="close-document-dialog-dont-save">Don(?:&#x27;|')t Save<\/button>/,
+    );
+    expect(markup).not.toContain("close-document-dialog-recovery");
+    expect(markup).toContain("no saved file location");
+    expect(markup).toContain("Save them, close without saving, or keep the document open.");
+  });
+
+  it("keeps Close with Recovery available beside Don't Save for a saved dirty tab", () => {
+    const markup = renderToStaticMarkup(
+      createElement(CloseDocumentDialog, {
+        documentName: "Saved dirty document",
+        busy: false,
+        error: null,
+        canCloseWithRecovery: true,
+        onSave: noop,
+        onDontSave: noop,
+        onCloseWithRecovery: noop,
+        onCancel: noop,
+      }),
+    );
+    expect(markup).toContain("close-document-dialog-dont-save");
+    expect(markup).toContain("close-document-dialog-recovery");
+    expect(markup).toContain("Close with Recovery writes a recovery journal");
+    expect(markup).not.toContain("no saved file location");
+  });
+
+  it("offers explicit non-default Don't Save in the window close dialog and hides impossible recovery", () => {
+    const pathless = renderToStaticMarkup(
+      createElement(WindowCloseDialog, {
+        dirtyCount: 1,
+        busy: false,
+        error: null,
+        recoveryAvailable: false,
+        recoveryUnavailableReason:
+          "Close with Recovery is unavailable because a dirty document has no saved file location yet. Save it first or close without saving.",
+        onSaveAll: noop,
+        onDontSave: noop,
+        onCloseWithRecovery: noop,
+        onCancel: noop,
+      }),
+    );
+    expect(pathless).toContain('class="primary-button" data-testid="window-close-dialog-save-all"');
+    expect(pathless).toContain(
+      'class="secondary-button" data-testid="window-close-dialog-dont-save"',
+    );
+    expect(pathless).toMatch(
+      /data-testid="window-close-dialog-dont-save">Don(?:&#x27;|')t Save<\/button>/,
+    );
+    expect(pathless).not.toContain("window-close-dialog-recovery");
+    expect(pathless).toContain("no saved file location");
+
+    const available = renderToStaticMarkup(
+      createElement(WindowCloseDialog, {
+        dirtyCount: 1,
+        busy: false,
+        error: null,
+        recoveryAvailable: true,
+        recoveryUnavailableReason: null,
+        onSaveAll: noop,
+        onDontSave: noop,
+        onCloseWithRecovery: noop,
+        onCancel: noop,
+      }),
+    );
+    expect(available).toContain("window-close-dialog-dont-save");
+    expect(available).toContain("window-close-dialog-recovery");
+    expect(available).toContain("Close with Recovery writes a recovery journal");
+  });
+});
+
 describe("DocumentStore close prompts", () => {
   it("closes a clean document directly without a prompt", async () => {
     const document = baseDocument();
     const doubles = makeBridge(descriptor("genbank", document, null, 0, null));
     const store = await openStore(doubles);
+
+    await store.closeDocument(DOCUMENT_ID);
+
+    expect(doubles.closeDocument).toHaveBeenCalledWith({ documentId: TOKEN });
+    expect(store.pendingClose()).toBeNull();
+    expect(store.getSnapshot().documents).toEqual([]);
+  });
+
+  it("closes a clean opened .dna fixture copy without a prompt", async () => {
+    const fixture = new URL(
+      "../../../../packages/formats/test/fixtures/annotated_preservation.dna",
+      import.meta.url,
+    );
+    const parsed = parseSnapGeneDna(new Uint8Array(readFileSync(fixture)), {
+      documentId: DOCUMENT_ID,
+      revision: 0,
+      name: "annotated_preservation.dna",
+    });
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    const doubles = makeBridge(
+      descriptor(
+        "snapgene-dna",
+        parsed.value,
+        null,
+        parsed.value.revision,
+        null,
+        parsed.diagnostics,
+      ),
+    );
+    const store = await openStore(doubles);
+    expect(summaryOf(store)?.dirty).toBe(false);
 
     await store.closeDocument(DOCUMENT_ID);
 
@@ -497,6 +622,7 @@ describe("DocumentStore close prompts", () => {
       documentName: "Close recovery plasmid",
       busy: false,
       error: null,
+      canCloseWithRecovery: true,
     });
     expect(summaryOf(store)?.dirty).toBe(true);
     expect(workspaceOf(store).document(DOCUMENT_ID).residues).toBe(`GG${RESIDUES}`);
@@ -736,6 +862,7 @@ describe("DocumentStore close prompts", () => {
     const store = await openStore(pathless);
     insertAtStart(store, "GG");
     await store.closeDocument(DOCUMENT_ID);
+    expect(store.pendingClose()).toMatchObject({ canCloseWithRecovery: false });
 
     await store.closeWithRecoveryPending();
 
@@ -746,6 +873,42 @@ describe("DocumentStore close prompts", () => {
     expect(request?.error).toContain("no saved file location");
     expect(summaryOf(store)?.documentId).toBe(DOCUMENT_ID);
     expect(workspaceOf(store).document(DOCUMENT_ID).residues).toBe(`GG${RESIDUES}`);
+  });
+
+  it("closes a dirty pathless tab without saving or journaling when Don't Save is chosen", async () => {
+    const document = baseDocument();
+    const pathless = makeBridge(descriptor("plain-text", document, null, null, null));
+    const store = await openStore(pathless);
+    insertAtStart(store, "GG");
+    await store.closeDocument(DOCUMENT_ID);
+    expect(store.pendingClose()).toMatchObject({
+      documentId: DOCUMENT_ID,
+      canCloseWithRecovery: false,
+    });
+
+    await store.dontSaveAndClosePending();
+
+    expect(pathless.saveDocument).not.toHaveBeenCalled();
+    expect(pathless.saveDocumentAs).not.toHaveBeenCalled();
+    expect(pathless.autosaveDocument).not.toHaveBeenCalled();
+    expect(pathless.closeDocument).toHaveBeenCalledWith({ documentId: TOKEN });
+    expect(store.pendingClose()).toBeNull();
+    expect(store.getSnapshot().documents).toEqual([]);
+  });
+
+  it("closes a dirty saved tab without saving or journaling when Don't Save is chosen", async () => {
+    const { store, doubles } = await openEditedSavedStore();
+    await store.closeDocument(DOCUMENT_ID);
+
+    await store.dontSaveAndClosePending();
+    await vi.advanceTimersByTimeAsync(AUTOSAVE_WAIT_MS);
+
+    expect(doubles.saveDocument).not.toHaveBeenCalled();
+    expect(doubles.saveDocumentAs).not.toHaveBeenCalled();
+    expect(doubles.autosaveDocument).not.toHaveBeenCalled();
+    expect(doubles.closeDocument).toHaveBeenCalledWith({ documentId: TOKEN });
+    expect(store.pendingClose()).toBeNull();
+    expect(store.getSnapshot().documents).toEqual([]);
   });
 
   it("keeps a stale or refused target open with the explanation", async () => {
@@ -901,6 +1064,33 @@ describe("DocumentStore whole-window close decisions", () => {
     if (outcome.ok) return;
     expect(outcome.message).toContain("no saved file location");
     expect(doubles.autosaveDocument).not.toHaveBeenCalled();
+  });
+
+  it("reports saved-location eligibility for whole-window recovery", async () => {
+    const { store } = await openTwoDirtySavedDocs();
+    expect(store.canCloseDirtyDocumentsWithRecovery()).toBe(true);
+
+    const savedDoc = baseDocument();
+    const pathlessDoc: MoleculeDocument = {
+      ...baseDocument(),
+      documentId: SECOND_DOCUMENT_ID,
+      name: "Pathless plasmid",
+    };
+    const firstOpened = descriptor("genbank", savedDoc, null, 0, null);
+    const secondOpened: DocumentOpenSuccess = {
+      ...descriptor("plain-text", pathlessDoc, null, null, null),
+      documentId: SECOND_TOKEN,
+    };
+    let opens = 0;
+    const doubles = makeBridge(null, {
+      inspectRecords: vi.fn(async () => (opens++ === 0 ? firstOpened : secondOpened)),
+    });
+    const pathlessStore = await openStore(doubles);
+    await pathlessStore.openDocument();
+    editDocument(pathlessStore, DOCUMENT_ID);
+    editDocument(pathlessStore, SECOND_DOCUMENT_ID);
+
+    expect(pathlessStore.canCloseDirtyDocumentsWithRecovery()).toBe(false);
   });
 
   it("Close with Recovery keeps the window open on a journal refusal", async () => {

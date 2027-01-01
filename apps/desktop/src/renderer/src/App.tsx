@@ -143,11 +143,14 @@ interface WindowClosePrompt {
   readonly dirtyCount: number;
   readonly busy: boolean;
   readonly error: string | null;
+  readonly recoveryAvailable: boolean;
+  readonly recoveryUnavailableReason: string | null;
 }
 
 interface WindowCloseController {
   readonly prompt: WindowClosePrompt | null;
   readonly saveAll: () => void;
+  readonly dontSave: () => void;
   readonly recovery: () => void;
   readonly cancel: () => void;
 }
@@ -164,11 +167,13 @@ function anyDialogOpenFor(
 function WindowCloseHost({
   prompt,
   onSaveAll,
+  onDontSave,
   onCloseWithRecovery,
   onCancel,
 }: {
   readonly prompt: WindowClosePrompt | null;
   readonly onSaveAll: () => void;
+  readonly onDontSave: () => void;
   readonly onCloseWithRecovery: () => void;
   readonly onCancel: () => void;
 }): JSX.Element | null {
@@ -178,11 +183,57 @@ function WindowCloseHost({
       dirtyCount={prompt.dirtyCount}
       busy={prompt.busy}
       error={prompt.error}
+      recoveryAvailable={prompt.recoveryAvailable}
+      recoveryUnavailableReason={prompt.recoveryUnavailableReason}
       onSaveAll={onSaveAll}
+      onDontSave={onDontSave}
       onCloseWithRecovery={onCloseWithRecovery}
       onCancel={onCancel}
     />
   );
+}
+
+/** Whether the whole-window prompt can offer recovery journals, and why not. */
+function windowRecoveryAvailability(
+  store: DocumentStore,
+  dirtyGelCount: number,
+): { readonly available: boolean; readonly unavailableReason: string | null } {
+  if (dirtyGelCount > 0) {
+    return {
+      available: false,
+      unavailableReason:
+        "Close with Recovery is unavailable because a dirty gel document cannot have a recovery journal. Save it first or close without saving.",
+    };
+  }
+  if (!store.canCloseDirtyDocumentsWithRecovery()) {
+    return {
+      available: false,
+      unavailableReason:
+        "Close with Recovery is unavailable because a dirty document has no saved file location yet. Save it first or close without saving.",
+    };
+  }
+  return { available: true, unavailableReason: null };
+}
+
+/** Run one durable whole-window action other than the explicit Don't Save. */
+async function runWindowCloseAction(
+  kind: "save-all" | "recovery",
+  store: DocumentStore,
+  saveDirtyGels: () => Promise<WindowCloseBulkOutcome>,
+  gelTabs: readonly GelTab[],
+): Promise<WindowCloseBulkOutcome> {
+  if (kind === "save-all") {
+    const saved = await store.saveAllForWindowClose();
+    return saved.ok ? await saveDirtyGels() : saved;
+  }
+  if (gelTabs.some((tab) => gelTabDirty(tab))) {
+    return {
+      ok: false,
+      message:
+        "A dirty gel document cannot be closed with a recovery journal; save it first. The window remains open.",
+    };
+  }
+  return store.closeWithRecoveryForWindow();
 }
 
 /**
@@ -250,23 +301,17 @@ function useWindowCloseController(
   }, [store]);
 
   const resolveWindowCloseAction = useCallback(
-    async (request: WindowClosePrompt, kind: "save-all" | "recovery"): Promise<void> => {
+    async (
+      request: WindowClosePrompt,
+      kind: "save-all" | "dont-save" | "recovery",
+    ): Promise<void> => {
       if (request.busy) return;
       const pending: WindowClosePrompt = { ...request, busy: true, error: null };
       updateWindowClose(pending);
-      let outcome: WindowCloseBulkOutcome;
-      if (kind === "save-all") {
-        outcome = await store.saveAllForWindowClose();
-        if (outcome.ok) outcome = await saveDirtyGels();
-      } else if (gelTabsRef.current.some((tab) => gelTabDirty(tab))) {
-        outcome = {
-          ok: false,
-          message:
-            "A dirty gel document cannot be closed with a recovery journal; save it first. The window remains open.",
-        };
-      } else {
-        outcome = await store.closeWithRecoveryForWindow();
-      }
+      const outcome: WindowCloseBulkOutcome =
+        kind === "dont-save"
+          ? { ok: true }
+          : await runWindowCloseAction(kind, store, saveDirtyGels, gelTabsRef.current);
       if (windowCloseActiveRef.current !== request.requestId) return;
       if (!outcome.ok) {
         updateWindowClose({ ...pending, busy: false, error: outcome.message });
@@ -308,8 +353,8 @@ function useWindowCloseController(
       if (windowCloseActiveRef.current !== null) return;
       const requestId = request.requestId;
       windowCloseActiveRef.current = requestId;
-      const dirtyCount =
-        store.dirtyDocumentCount() + gelTabsRef.current.filter((tab) => gelTabDirty(tab)).length;
+      const dirtyGelCount = gelTabsRef.current.filter((tab) => gelTabDirty(tab)).length;
+      const dirtyCount = store.dirtyDocumentCount() + dirtyGelCount;
       if (dirtyCount === 0) {
         void confirmWindowClose(requestId, "allow").then((result) => {
           if (result.ok) {
@@ -320,13 +365,25 @@ function useWindowCloseController(
         });
         return;
       }
-      updateWindowClose({ requestId, dirtyCount, busy: false, error: null });
+      const recovery = windowRecoveryAvailability(store, dirtyGelCount);
+      updateWindowClose({
+        requestId,
+        dirtyCount,
+        busy: false,
+        error: null,
+        recoveryAvailable: recovery.available,
+        recoveryUnavailableReason: recovery.unavailableReason,
+      });
     });
   }, [confirmWindowClose, store, updateWindowClose]);
 
   const saveAll = useCallback((): void => {
     const current = windowCloseRef.current;
     if (current !== null) void resolveWindowCloseAction(current, "save-all");
+  }, [resolveWindowCloseAction]);
+  const dontSave = useCallback((): void => {
+    const current = windowCloseRef.current;
+    if (current !== null) void resolveWindowCloseAction(current, "dont-save");
   }, [resolveWindowCloseAction]);
   const recovery = useCallback((): void => {
     const current = windowCloseRef.current;
@@ -336,7 +393,7 @@ function useWindowCloseController(
     void cancelWindowClose();
   }, [cancelWindowClose]);
 
-  return { prompt: windowClose, saveAll, recovery, cancel };
+  return { prompt: windowClose, saveAll, dontSave, recovery, cancel };
 }
 
 /** The resizable project rail keeps its width state while collapsed. */
@@ -1198,6 +1255,7 @@ export function App(): JSX.Element {
       <WindowCloseHost
         prompt={windowClose.prompt}
         onSaveAll={windowClose.saveAll}
+        onDontSave={windowClose.dontSave}
         onCloseWithRecovery={windowClose.recovery}
         onCancel={windowClose.cancel}
       />

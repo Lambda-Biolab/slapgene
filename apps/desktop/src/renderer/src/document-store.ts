@@ -333,6 +333,8 @@ export interface PendingCloseDocument {
   readonly documentName: string;
   readonly busy: boolean;
   readonly error: string | null;
+  /** True only when the document has a saved target a recovery journal can bind to. */
+  readonly canCloseWithRecovery: boolean;
 }
 
 /** One bulk window-close decision's result; failures carry a path-free reason. */
@@ -642,7 +644,7 @@ export class DocumentStore {
   private releaseViewObserver: (() => void) | null = null;
   /** True while `refresh` is reading and writing; see the guard there. */
   private refreshing = false;
-  /** The dirty document awaiting Save, Close with Recovery, or Cancel. */
+  /** The dirty document awaiting Save, Don't Save, Close with Recovery, or Cancel. */
   private closeRequest: PendingCloseDocument | null = null;
   /** Per-document debounce timers for automatic recovery journals. */
   private readonly autosaveTimers = new Map<string, number>();
@@ -1765,6 +1767,16 @@ export class DocumentStore {
   }
 
   /**
+   * True when every dirty molecule document has a saved target that a recovery
+   * journal can bind to. A pathless dirty document makes recovery impossible.
+   */
+  canCloseDirtyDocumentsWithRecovery(): boolean {
+    return this.dirtyDocumentIds().every(
+      (documentId) => this.documentContext(documentId)?.runtime.savedRevision !== null,
+    );
+  }
+
+  /**
    * Save every dirty molecule document for a whole-window close. The caller
    * closes only after this returns ok, so a failed or superseded save keeps the
    * entire window open with no partial clean state published as success.
@@ -1909,8 +1921,8 @@ export class DocumentStore {
 
   /**
    * Close a document tab. A clean document closes directly; a dirty one first
-   * asks the shell to choose Save, Close with Recovery, or Cancel without
-   * changing its bytes.
+   * asks the shell to choose Save, Don't Save, Close with Recovery when a
+   * saved target exists, or Cancel without changing its bytes.
    */
   async closeDocument(documentId: string): Promise<void> {
     const context = this.documentContext(documentId);
@@ -1939,6 +1951,25 @@ export class DocumentStore {
     if (before === null) return false;
     const current = this.documentContext(documentId);
     return current !== null && current.runtime === before.runtime && !current.dirty;
+  }
+
+  /**
+   * Close the prompted document without saving or journaling. The choice is
+   * explicit in the dialog; the saved file bytes and any existing recovery
+   * journal are untouched, and unrelated tabs stay open.
+   */
+  async dontSaveAndClosePending(): Promise<void> {
+    const request = this.closeRequest;
+    if (request === null || request.busy) return;
+    const documentId = request.documentId;
+    this.updateCloseRequest({ ...request, busy: true, error: null });
+    const closed = await this.closeDocumentNow(documentId);
+    if (!closed.closed) {
+      this.failCloseRequest(
+        documentId,
+        closed.message ?? "The document could not be closed; it remains open.",
+      );
+    }
   }
 
   /** Save the prompted document, then close only after durable save success. */
@@ -2081,6 +2112,7 @@ export class DocumentStore {
       documentName: context.document.name,
       busy: false,
       error: null,
+      canCloseWithRecovery: context.runtime.savedRevision !== null,
     });
   }
 

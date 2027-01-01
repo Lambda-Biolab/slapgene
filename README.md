@@ -48,6 +48,8 @@ for importing history from SnapGene `.dna` files.
 **Opening a SnapGene file?** Keep the original `.dna`. SlapGene can read
 supported history entries but cannot write updated history back to that format.
 
+[Watch the 20-second pUC19 tour](./docs/media/puc19-tour.mp4) · [Inside the cloning wizards](./docs/cloning-reference.md)
+
 ## File formats
 
 | Format | Open | Save or export |

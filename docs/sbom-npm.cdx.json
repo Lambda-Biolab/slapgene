@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:44359ebf-5d37-52f2-87b1-3cbddb6fc4d8",
+  "serialNumber": "urn:uuid:ffa36211-7bd9-5495-acdb-2669ee2c042b",
   "version": 1,
   "metadata": {
     "lifecycles": [
@@ -5131,13 +5131,9 @@
       "type": "library",
       "name": "@isaacs/nonrecursive-glob-match",
       "version": "1.1.13",
-      "scope": "optional",
+      "scope": "required",
       "purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.13",
       "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
         {
           "name": "slapgene:license-verdict",
           "value": "allowed-with-attribution"
@@ -6458,7 +6454,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license LGPL-3.0-only preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Transitive dependency of the root devDependency eslint-plugin-sonarjs; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/@sonarsource/analyzer-commons-configurations/package.json. Manifest: scripts/rewrite/license-evidence.json#@sonarsource/analyzer-commons-configurations@2.31.0-5284. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license LGPL-3.0-only preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Transitive dependency of the root devDependency eslint-plugin-sonarjs; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/@sonarsource/analyzer-commons-configurations/package.json. Manifest: scripts/rewrite/license-evidence.json#@sonarsource/analyzer-commons-configurations@2.31.0-5284. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -8209,6 +8205,33 @@
       ]
     },
     {
+      "bom-ref": "abort-controller@3.0.0",
+      "type": "library",
+      "name": "abort-controller",
+      "version": "3.0.0",
+      "scope": "required",
+      "purl": "pkg:npm/abort-controller@3.0.0",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/abort-controller/-/abort-controller-3.0.0.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "acorn@8.19.0",
       "type": "library",
       "name": "acorn",
@@ -8391,12 +8414,12 @@
       ]
     },
     {
-      "bom-ref": "archiver@5.3.2",
+      "bom-ref": "archiver-node@9.0.1",
       "type": "library",
-      "name": "archiver",
-      "version": "5.3.2",
+      "name": "archiver-node",
+      "version": "9.0.1",
       "scope": "required",
-      "purl": "pkg:npm/archiver@5.3.2",
+      "purl": "pkg:npm/archiver-node@9.0.1",
       "properties": [
         {
           "name": "slapgene:license-verdict",
@@ -8406,61 +8429,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/archiver/-/archiver-5.3.2.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "archiver-utils@2.1.0",
-      "type": "library",
-      "name": "archiver-utils",
-      "version": "2.1.0",
-      "scope": "required",
-      "purl": "pkg:npm/archiver-utils@2.1.0",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/archiver-utils/-/archiver-utils-2.1.0.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "archiver-utils@3.0.4",
-      "type": "library",
-      "name": "archiver-utils",
-      "version": "3.0.4",
-      "scope": "required",
-      "purl": "pkg:npm/archiver-utils@3.0.4",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/archiver-utils/-/archiver-utils-3.0.4.tgz"
+          "url": "https://registry.npmjs.org/archiver-node/-/archiver-node-9.0.1.tgz"
         }
       ],
       "licenses": [
@@ -8596,7 +8565,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Declared under @slapgene/desktop devDependencies; no exported app source import/require; Read only by Playwright E2E accessibility harnesses from node_modules/axe-core/axe.min.js; not imported by app source or bundled; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/axe-core/LICENSE; node_modules/axe-core/LICENSE-3RD-PARTY.txt. Manifest: scripts/rewrite/license-evidence.json#axe-core@4.14.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Declared under @slapgene/desktop devDependencies; no exported app source import/require; Read only by Playwright E2E accessibility harnesses from node_modules/axe-core/axe.min.js; not imported by app source or bundled; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/axe-core/LICENSE; node_modules/axe-core/LICENSE-3RD-PARTY.txt. Manifest: scripts/rewrite/license-evidence.json#axe-core@4.14.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -8613,6 +8582,33 @@
         {
           "license": {
             "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "b4a@1.9.1",
+      "type": "library",
+      "name": "b4a",
+      "version": "1.9.1",
+      "scope": "required",
+      "purl": "pkg:npm/b4a@1.9.1",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/b4a/-/b4a-1.9.1.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
           }
         }
       ]
@@ -8645,44 +8641,13 @@
       ]
     },
     {
-      "bom-ref": "balanced-match@1.0.2",
-      "type": "library",
-      "name": "balanced-match",
-      "version": "1.0.2",
-      "scope": "required",
-      "purl": "pkg:npm/balanced-match@1.0.2",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "balanced-match@4.0.4",
       "type": "library",
       "name": "balanced-match",
       "version": "4.0.4",
-      "scope": "optional",
+      "scope": "required",
       "purl": "pkg:npm/balanced-match@4.0.4",
       "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
         {
           "name": "slapgene:license-verdict",
           "value": "allowed-with-attribution"
@@ -8698,6 +8663,168 @@
         {
           "license": {
             "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bare-buffer@3.7.4",
+      "type": "library",
+      "name": "bare-buffer",
+      "version": "3.7.4",
+      "scope": "required",
+      "purl": "pkg:npm/bare-buffer@3.7.4",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bare-buffer/-/bare-buffer-3.7.4.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bare-events@2.10.3",
+      "type": "library",
+      "name": "bare-events",
+      "version": "2.10.3",
+      "scope": "required",
+      "purl": "pkg:npm/bare-events@2.10.3",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bare-events/-/bare-events-2.10.3.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bare-fs@4.10.0",
+      "type": "library",
+      "name": "bare-fs",
+      "version": "4.10.0",
+      "scope": "required",
+      "purl": "pkg:npm/bare-fs@4.10.0",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bare-fs/-/bare-fs-4.10.0.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bare-path@3.1.3",
+      "type": "library",
+      "name": "bare-path",
+      "version": "3.1.3",
+      "scope": "required",
+      "purl": "pkg:npm/bare-path@3.1.3",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bare-path/-/bare-path-3.1.3.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bare-stream@2.13.5",
+      "type": "library",
+      "name": "bare-stream",
+      "version": "2.13.5",
+      "scope": "required",
+      "purl": "pkg:npm/bare-stream@2.13.5",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bare-stream/-/bare-stream-2.13.5.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bare-url@2.7.0",
+      "type": "library",
+      "name": "bare-url",
+      "version": "2.7.0",
+      "scope": "required",
+      "purl": "pkg:npm/bare-url@2.7.0",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bare-url/-/bare-url-2.7.0.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
           }
         }
       ]
@@ -8846,98 +8973,13 @@
       ]
     },
     {
-      "bom-ref": "bl@4.1.0",
-      "type": "library",
-      "name": "bl",
-      "version": "4.1.0",
-      "scope": "required",
-      "purl": "pkg:npm/bl@4.1.0",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/bl/-/bl-4.1.0.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "brace-expansion@1.1.22",
-      "type": "library",
-      "name": "brace-expansion",
-      "version": "1.1.22",
-      "scope": "required",
-      "purl": "pkg:npm/brace-expansion@1.1.22",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "brace-expansion@2.1.8",
-      "type": "library",
-      "name": "brace-expansion",
-      "version": "2.1.8",
-      "scope": "required",
-      "purl": "pkg:npm/brace-expansion@2.1.8",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.8.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "brace-expansion@5.1.6",
       "type": "library",
       "name": "brace-expansion",
       "version": "5.1.6",
-      "scope": "optional",
+      "scope": "required",
       "purl": "pkg:npm/brace-expansion@5.1.6",
       "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
         {
           "name": "slapgene:license-verdict",
           "value": "allowed-with-attribution"
@@ -9016,12 +9058,12 @@
       ]
     },
     {
-      "bom-ref": "buffer-crc32@0.2.13",
+      "bom-ref": "buffer@6.0.3",
       "type": "library",
-      "name": "buffer-crc32",
-      "version": "0.2.13",
+      "name": "buffer",
+      "version": "6.0.3",
       "scope": "required",
-      "purl": "pkg:npm/buffer-crc32@0.2.13",
+      "purl": "pkg:npm/buffer@6.0.3",
       "properties": [
         {
           "name": "slapgene:license-verdict",
@@ -9031,7 +9073,34 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-0.2.13.tgz"
+          "url": "https://registry.npmjs.org/buffer/-/buffer-6.0.3.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "buffer-crc32@1.0.0",
+      "type": "library",
+      "name": "buffer-crc32",
+      "version": "1.0.0",
+      "scope": "required",
+      "purl": "pkg:npm/buffer-crc32@1.0.0",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-1.0.0.tgz"
         }
       ],
       "licenses": [
@@ -9261,7 +9330,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license CC-BY-4.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Transitive build dependency of browserslist used for Vite/CSS target resolution; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license CC-BY-4.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/caniuse-lite/LICENSE. Manifest: scripts/rewrite/license-evidence.json#caniuse-lite@1.0.30001826. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license CC-BY-4.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Transitive build dependency of browserslist used for Vite/CSS target resolution; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license CC-BY-4.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/caniuse-lite/LICENSE. Manifest: scripts/rewrite/license-evidence.json#caniuse-lite@1.0.30001826. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -9908,12 +9977,12 @@
       ]
     },
     {
-      "bom-ref": "compress-commons@4.1.2",
+      "bom-ref": "compress-commons@7.0.1",
       "type": "library",
       "name": "compress-commons",
-      "version": "4.1.2",
+      "version": "7.0.1",
       "scope": "required",
-      "purl": "pkg:npm/compress-commons@4.1.2",
+      "purl": "pkg:npm/compress-commons@7.0.1",
       "properties": [
         {
           "name": "slapgene:license-verdict",
@@ -9923,34 +9992,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/compress-commons/-/compress-commons-4.1.2.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "concat-map@0.0.1",
-      "type": "library",
-      "name": "concat-map",
-      "version": "0.0.1",
-      "scope": "required",
-      "purl": "pkg:npm/concat-map@0.0.1",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz"
+          "url": "https://registry.npmjs.org/compress-commons/-/compress-commons-7.0.1.tgz"
         }
       ],
       "licenses": [
@@ -10069,12 +10111,12 @@
       ]
     },
     {
-      "bom-ref": "crc32-stream@4.0.3",
+      "bom-ref": "crc32-stream@7.0.1",
       "type": "library",
       "name": "crc32-stream",
-      "version": "4.0.3",
+      "version": "7.0.1",
       "scope": "required",
-      "purl": "pkg:npm/crc32-stream@4.0.3",
+      "purl": "pkg:npm/crc32-stream@7.0.1",
       "properties": [
         {
           "name": "slapgene:license-verdict",
@@ -10084,7 +10126,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/crc32-stream/-/crc32-stream-4.0.3.tgz"
+          "url": "https://registry.npmjs.org/crc32-stream/-/crc32-stream-7.0.1.tgz"
         }
       ],
       "licenses": [
@@ -10894,33 +10936,6 @@
       ]
     },
     {
-      "bom-ref": "end-of-stream@1.4.5",
-      "type": "library",
-      "name": "end-of-stream",
-      "version": "1.4.5",
-      "scope": "required",
-      "purl": "pkg:npm/end-of-stream@1.4.5",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "env-paths@3.0.0",
       "type": "library",
       "name": "env-paths",
@@ -11338,7 +11353,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license LGPL-3.0-only preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Declared in root devDependencies and imported only by eslint.config.mjs for linting; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/eslint-plugin-sonarjs/LICENSE. Manifest: scripts/rewrite/license-evidence.json#eslint-plugin-sonarjs@4.2.2. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license LGPL-3.0-only preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Declared in root devDependencies and imported only by eslint.config.mjs for linting; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/eslint-plugin-sonarjs/LICENSE. Manifest: scripts/rewrite/license-evidence.json#eslint-plugin-sonarjs@4.2.2. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -11661,27 +11676,82 @@
       ]
     },
     {
-      "bom-ref": "events@3.3.0",
+      "bom-ref": "event-target-shim@5.0.1",
       "type": "library",
-      "name": "events",
-      "version": "3.3.0",
-      "scope": "optional",
-      "purl": "pkg:npm/events@3.3.0",
+      "name": "event-target-shim",
+      "version": "5.0.1",
+      "scope": "required",
+      "purl": "pkg:npm/event-target-shim@5.0.1",
       "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
         {
           "name": "slapgene:license-verdict",
           "value": "allowed-with-attribution"
         }
       ],
-      "externalReferences": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/event-target-shim/-/event-target-shim-5.0.1.tgz"
+        }
+      ],
       "licenses": [
         {
           "license": {
             "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "events@3.3.0",
+      "type": "library",
+      "name": "events",
+      "version": "3.3.0",
+      "scope": "required",
+      "purl": "pkg:npm/events@3.3.0",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/events/-/events-3.3.0.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "events-universal@1.0.1",
+      "type": "library",
+      "name": "events-universal",
+      "version": "1.0.1",
+      "scope": "required",
+      "purl": "pkg:npm/events-universal@1.0.1",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/events-universal/-/events-universal-1.0.1.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
           }
         }
       ]
@@ -11822,6 +11892,33 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "fast-fifo@1.3.2",
+      "type": "library",
+      "name": "fast-fifo",
+      "version": "1.3.2",
+      "scope": "required",
+      "purl": "pkg:npm/fast-fifo@1.3.2",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fast-fifo/-/fast-fifo-1.3.2.tgz"
         }
       ],
       "licenses": [
@@ -12115,6 +12212,33 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/fflate/-/fflate-0.8.3.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "fflate@0.8.4",
+      "type": "library",
+      "name": "fflate",
+      "version": "0.8.4",
+      "scope": "required",
+      "purl": "pkg:npm/fflate@0.8.4",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fflate/-/fflate-0.8.4.tgz"
         }
       ],
       "licenses": [
@@ -12454,60 +12578,6 @@
         {
           "license": {
             "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "fs-constants@1.0.0",
-      "type": "library",
-      "name": "fs-constants",
-      "version": "1.0.0",
-      "scope": "required",
-      "purl": "pkg:npm/fs-constants@1.0.0",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/fs-constants/-/fs-constants-1.0.0.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "fs.realpath@1.0.0",
-      "type": "library",
-      "name": "fs.realpath",
-      "version": "1.0.0",
-      "scope": "required",
-      "purl": "pkg:npm/fs.realpath@1.0.0",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
           }
         }
       ]
@@ -12919,33 +12989,6 @@
       ]
     },
     {
-      "bom-ref": "glob@7.2.3",
-      "type": "library",
-      "name": "glob",
-      "version": "7.2.3",
-      "scope": "required",
-      "purl": "pkg:npm/glob@7.2.3",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/glob/-/glob-7.2.3.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "glob-parent@6.0.2",
       "type": "library",
       "name": "glob-parent",
@@ -13070,9 +13113,13 @@
       "type": "library",
       "name": "graceful-fs",
       "version": "4.2.11",
-      "scope": "required",
+      "scope": "optional",
       "purl": "pkg:npm/graceful-fs@4.2.11",
       "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
         {
           "name": "slapgene:license-verdict",
           "value": "allowed-with-attribution"
@@ -13905,33 +13952,6 @@
       ]
     },
     {
-      "bom-ref": "inflight@1.0.6",
-      "type": "library",
-      "name": "inflight",
-      "version": "1.0.6",
-      "scope": "required",
-      "purl": "pkg:npm/inflight@1.0.6",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/inflight/-/inflight-1.0.6.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "inherits@2.0.4",
       "type": "library",
       "name": "inherits",
@@ -14411,13 +14431,9 @@
       "type": "library",
       "name": "is-stream",
       "version": "4.0.1",
-      "scope": "optional",
+      "scope": "required",
       "purl": "pkg:npm/is-stream@4.0.1",
       "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
         {
           "name": "slapgene:license-verdict",
           "value": "allowed-with-attribution"
@@ -15138,33 +15154,6 @@
       ]
     },
     {
-      "bom-ref": "lazystream@1.0.1",
-      "type": "library",
-      "name": "lazystream",
-      "version": "1.0.1",
-      "scope": "required",
-      "purl": "pkg:npm/lazystream@1.0.1",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/lazystream/-/lazystream-1.0.1.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "levn@0.4.1",
       "type": "library",
       "name": "levn",
@@ -15236,7 +15225,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Vite CSS build/minification dependency; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/lightningcss/LICENSE. Manifest: scripts/rewrite/license-evidence.json#lightningcss@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Vite CSS build/minification dependency; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/lightningcss/LICENSE. Manifest: scripts/rewrite/license-evidence.json#lightningcss@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -15266,7 +15255,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-android-arm64/-/lightningcss-android-arm64-1.33.0.tgz (sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-android-arm64@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-android-arm64/-/lightningcss-android-arm64-1.33.0.tgz (sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-android-arm64@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -15301,7 +15290,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.33.0.tgz (sha512-Sciaz8eenNTKn9b3t7+xr0ipTp9YxKQY4npwQ3mrRuL0BAVHBLyZxofhaKBAVtzmtRZ/zTyo0/to4B1uWG/Djg==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-darwin-arm64@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.33.0.tgz (sha512-Sciaz8eenNTKn9b3t7+xr0ipTp9YxKQY4npwQ3mrRuL0BAVHBLyZxofhaKBAVtzmtRZ/zTyo0/to4B1uWG/Djg==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-darwin-arm64@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -15336,7 +15325,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-darwin-x64/-/lightningcss-darwin-x64-1.33.0.tgz (sha512-Z5UPAxzrjlWNNyGy6i65cJzzvgJ5D3T6wMvs+gWpY9d7qRhANrxqAp6LhxIgZhWEw18RfJTGcRxjuLIBr+m8XQ==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-darwin-x64@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-darwin-x64/-/lightningcss-darwin-x64-1.33.0.tgz (sha512-Z5UPAxzrjlWNNyGy6i65cJzzvgJ5D3T6wMvs+gWpY9d7qRhANrxqAp6LhxIgZhWEw18RfJTGcRxjuLIBr+m8XQ==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-darwin-x64@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -15371,7 +15360,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-freebsd-x64/-/lightningcss-freebsd-x64-1.33.0.tgz (sha512-QQM/Ti/hQajJwCY+RiWuCZ9sdtI/XQk7nDK5vC8kkdwixezOlDgvDx7+RT+QjK6FcFT4MpsuoBnHIo/O3StRRg==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-freebsd-x64@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-freebsd-x64/-/lightningcss-freebsd-x64-1.33.0.tgz (sha512-QQM/Ti/hQajJwCY+RiWuCZ9sdtI/XQk7nDK5vC8kkdwixezOlDgvDx7+RT+QjK6FcFT4MpsuoBnHIo/O3StRRg==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-freebsd-x64@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -15406,7 +15395,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/-/lightningcss-linux-arm-gnueabihf-1.33.0.tgz (sha512-N7FVBe6iS24MlM6R/4RBTxGhQheZGs7tiQ9U32UtF75NzP5Q7xWPRqLBCKxlRQRk3rY1jCIPLzx7WzOhuUIRLQ==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-linux-arm-gnueabihf@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/-/lightningcss-linux-arm-gnueabihf-1.33.0.tgz (sha512-N7FVBe6iS24MlM6R/4RBTxGhQheZGs7tiQ9U32UtF75NzP5Q7xWPRqLBCKxlRQRk3rY1jCIPLzx7WzOhuUIRLQ==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-linux-arm-gnueabihf@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -15441,7 +15430,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.33.0.tgz (sha512-j2v/itmy4HlNxlc6voKXYgBqNi0Ng2LShg4z7GufpEgs05P+2suBVyi9I6YHq5uoVFx9ETin3eCEhLVyXGQnKg==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-linux-arm64-gnu@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.33.0.tgz (sha512-j2v/itmy4HlNxlc6voKXYgBqNi0Ng2LShg4z7GufpEgs05P+2suBVyi9I6YHq5uoVFx9ETin3eCEhLVyXGQnKg==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-linux-arm64-gnu@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -15476,7 +15465,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.33.0.tgz (sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-linux-arm64-musl@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.33.0.tgz (sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-linux-arm64-musl@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -15511,7 +15500,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.33.0.tgz (sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-linux-x64-gnu@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.33.0.tgz (sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-linux-x64-gnu@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -15541,7 +15530,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz (sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-linux-x64-musl@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz (sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-linux-x64-musl@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -15571,7 +15560,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-win32-arm64-msvc/-/lightningcss-win32-arm64-msvc-1.33.0.tgz (sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-win32-arm64-msvc@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-win32-arm64-msvc/-/lightningcss-win32-arm64-msvc-1.33.0.tgz (sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-win32-arm64-msvc@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -15606,7 +15595,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.33.0.tgz (sha512-OlEICDx/Xl0FqSp4bry8zFnCvGpig3Gl4gCquvYwHuqJKEC1+n9NgDniFvqHGmMv1ZkqDJrDqKKSykTDX+ehuA==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-win32-x64-msvc@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license MPL-2.0 preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: scripts/rewrite/license-evidence/lightningcss-1.33.0-LICENSE.txt.  Published tarball: https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.33.0.tgz (sha512-OlEICDx/Xl0FqSp4bry8zFnCvGpig3Gl4gCquvYwHuqJKEC1+n9NgDniFvqHGmMv1ZkqDJrDqKKSykTDX+ehuA==). Manifest: scripts/rewrite/license-evidence.json#lightningcss-win32-x64-msvc@1.33.0. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -15713,87 +15702,6 @@
       ]
     },
     {
-      "bom-ref": "lodash.defaults@4.2.0",
-      "type": "library",
-      "name": "lodash.defaults",
-      "version": "4.2.0",
-      "scope": "required",
-      "purl": "pkg:npm/lodash.defaults@4.2.0",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/lodash.defaults/-/lodash.defaults-4.2.0.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "lodash.difference@4.5.0",
-      "type": "library",
-      "name": "lodash.difference",
-      "version": "4.5.0",
-      "scope": "required",
-      "purl": "pkg:npm/lodash.difference@4.5.0",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/lodash.difference/-/lodash.difference-4.5.0.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "lodash.flatten@4.4.0",
-      "type": "library",
-      "name": "lodash.flatten",
-      "version": "4.4.0",
-      "scope": "required",
-      "purl": "pkg:npm/lodash.flatten@4.4.0",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/lodash.flatten/-/lodash.flatten-4.4.0.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "lodash.groupby@4.6.0",
       "type": "library",
       "name": "lodash.groupby",
@@ -15825,33 +15733,6 @@
       ]
     },
     {
-      "bom-ref": "lodash.isplainobject@4.0.6",
-      "type": "library",
-      "name": "lodash.isplainobject",
-      "version": "4.0.6",
-      "scope": "required",
-      "purl": "pkg:npm/lodash.isplainobject@4.0.6",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/lodash.isplainobject/-/lodash.isplainobject-4.0.6.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "lodash.merge@4.6.2",
       "type": "library",
       "name": "lodash.merge",
@@ -15872,33 +15753,6 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/lodash.merge/-/lodash.merge-4.6.2.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "lodash.union@4.6.0",
-      "type": "library",
-      "name": "lodash.union",
-      "version": "4.6.0",
-      "scope": "required",
-      "purl": "pkg:npm/lodash.union@4.6.0",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/lodash.union/-/lodash.union-4.6.0.tgz"
         }
       ],
       "licenses": [
@@ -17523,13 +17377,9 @@
       "type": "library",
       "name": "minimatch",
       "version": "11.0.27",
-      "scope": "optional",
+      "scope": "required",
       "purl": "pkg:npm/minimatch@11.0.27",
       "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
         {
           "name": "slapgene:license-verdict",
           "value": "allowed-with-attribution"
@@ -17545,60 +17395,6 @@
         {
           "license": {
             "id": "BlueOak-1.0.0"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "minimatch@3.1.5",
-      "type": "library",
-      "name": "minimatch",
-      "version": "3.1.5",
-      "scope": "required",
-      "purl": "pkg:npm/minimatch@3.1.5",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "minimatch@5.1.9",
-      "type": "library",
-      "name": "minimatch",
-      "version": "5.1.9",
-      "scope": "required",
-      "purl": "pkg:npm/minimatch@5.1.9",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/minimatch/-/minimatch-5.1.9.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
           }
         }
       ]
@@ -18232,33 +18028,6 @@
       ]
     },
     {
-      "bom-ref": "once@1.4.0",
-      "type": "library",
-      "name": "once",
-      "version": "1.4.0",
-      "scope": "required",
-      "purl": "pkg:npm/once@1.4.0",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/once/-/once-1.4.0.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "optionator@0.9.4",
       "type": "library",
       "name": "optionator",
@@ -18509,33 +18278,6 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/path-expression-matcher/-/path-expression-matcher-1.6.2.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "path-is-absolute@1.0.1",
-      "type": "library",
-      "name": "path-is-absolute",
-      "version": "1.0.1",
-      "scope": "required",
-      "purl": "pkg:npm/path-is-absolute@1.0.1",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz"
         }
       ],
       "licenses": [
@@ -19149,6 +18891,33 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/pretty-ms/-/pretty-ms-9.3.1.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "process@0.11.10",
+      "type": "library",
+      "name": "process",
+      "version": "0.11.10",
+      "scope": "required",
+      "purl": "pkg:npm/process@0.11.10",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/process/-/process-0.11.10.tgz"
         }
       ],
       "licenses": [
@@ -20065,12 +19834,12 @@
       ]
     },
     {
-      "bom-ref": "readdir-glob@1.1.3",
+      "bom-ref": "readable-stream@4.8.0",
       "type": "library",
-      "name": "readdir-glob",
-      "version": "1.1.3",
+      "name": "readable-stream",
+      "version": "4.8.0",
       "scope": "required",
-      "purl": "pkg:npm/readdir-glob@1.1.3",
+      "purl": "pkg:npm/readable-stream@4.8.0",
       "properties": [
         {
           "name": "slapgene:license-verdict",
@@ -20080,7 +19849,34 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/readdir-glob/-/readdir-glob-1.1.3.tgz"
+          "url": "https://registry.npmjs.org/readable-stream/-/readable-stream-4.8.0.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "readdir-glob@4.0.1",
+      "type": "library",
+      "name": "readdir-glob",
+      "version": "4.0.1",
+      "scope": "required",
+      "purl": "pkg:npm/readdir-glob@4.0.1",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/readdir-glob/-/readdir-glob-4.0.1.tgz"
         }
       ],
       "licenses": [
@@ -20671,6 +20467,33 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "safe-buffer@5.2.1",
+      "type": "library",
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "scope": "required",
+      "purl": "pkg:npm/safe-buffer@5.2.1",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz"
         }
       ],
       "licenses": [
@@ -21411,6 +21234,33 @@
       ]
     },
     {
+      "bom-ref": "streamx@2.28.1",
+      "type": "library",
+      "name": "streamx",
+      "version": "2.28.1",
+      "scope": "required",
+      "purl": "pkg:npm/streamx@2.28.1",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/streamx/-/streamx-2.28.1.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "string-splice@1.3.0",
       "type": "library",
       "name": "string-splice",
@@ -21458,6 +21308,33 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "string_decoder@1.4.0",
+      "type": "library",
+      "name": "string_decoder",
+      "version": "1.4.0",
+      "scope": "required",
+      "purl": "pkg:npm/string_decoder@1.4.0",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.4.0.tgz"
         }
       ],
       "licenses": [
@@ -21670,12 +21547,12 @@
       ]
     },
     {
-      "bom-ref": "tar-stream@2.2.0",
+      "bom-ref": "tar-stream@3.3.0",
       "type": "library",
       "name": "tar-stream",
-      "version": "2.2.0",
+      "version": "3.3.0",
       "scope": "required",
-      "purl": "pkg:npm/tar-stream@2.2.0",
+      "purl": "pkg:npm/tar-stream@3.3.0",
       "properties": [
         {
           "name": "slapgene:license-verdict",
@@ -21685,13 +21562,67 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/tar-stream/-/tar-stream-2.2.0.tgz"
+          "url": "https://registry.npmjs.org/tar-stream/-/tar-stream-3.3.0.tgz"
         }
       ],
       "licenses": [
         {
           "license": {
             "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "teex@1.0.1",
+      "type": "library",
+      "name": "teex",
+      "version": "1.0.1",
+      "scope": "required",
+      "purl": "pkg:npm/teex@1.0.1",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/teex/-/teex-1.0.1.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "text-decoder@1.2.7",
+      "type": "library",
+      "name": "text-decoder",
+      "version": "1.2.7",
+      "scope": "required",
+      "purl": "pkg:npm/text-decoder@1.2.7",
+      "properties": [
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/text-decoder/-/text-decoder-1.2.7.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
           }
         }
       ]
@@ -23535,39 +23466,12 @@
       ]
     },
     {
-      "bom-ref": "wrappy@1.0.2",
-      "type": "library",
-      "name": "wrappy",
-      "version": "1.0.2",
-      "scope": "required",
-      "purl": "pkg:npm/wrappy@1.0.2",
-      "properties": [
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "write-excel-file@1.4.30",
+      "bom-ref": "write-excel-file@4.1.24",
       "type": "library",
       "name": "write-excel-file",
-      "version": "1.4.30",
+      "version": "4.1.24",
       "scope": "required",
-      "purl": "pkg:npm/write-excel-file@1.4.30",
+      "purl": "pkg:npm/write-excel-file@4.1.24",
       "properties": [
         {
           "name": "slapgene:license-verdict",
@@ -23577,7 +23481,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/write-excel-file/-/write-excel-file-1.4.30.tgz"
+          "url": "https://registry.npmjs.org/write-excel-file/-/write-excel-file-4.1.24.tgz"
         }
       ],
       "licenses": [
@@ -23802,12 +23706,12 @@
       ]
     },
     {
-      "bom-ref": "zip-stream@4.1.1",
+      "bom-ref": "zip-stream@7.0.5",
       "type": "library",
       "name": "zip-stream",
-      "version": "4.1.1",
+      "version": "7.0.5",
       "scope": "required",
-      "purl": "pkg:npm/zip-stream@4.1.1",
+      "purl": "pkg:npm/zip-stream@7.0.5",
       "properties": [
         {
           "name": "slapgene:license-verdict",
@@ -23817,7 +23721,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/zip-stream/-/zip-stream-4.1.1.tgz"
+          "url": "https://registry.npmjs.org/zip-stream/-/zip-stream-7.0.5.tgz"
         }
       ],
       "licenses": [
@@ -25476,7 +25380,7 @@
         "tippy.js@6.3.7",
         "url-join@4.0.1",
         "use-deep-compare-effect@1.8.1",
-        "write-excel-file@1.4.30"
+        "write-excel-file@4.1.24"
       ]
     },
     {
@@ -25779,6 +25683,12 @@
       "dependsOn": []
     },
     {
+      "ref": "abort-controller@3.0.0",
+      "dependsOn": [
+        "event-target-shim@5.0.1"
+      ]
+    },
+    {
       "ref": "acorn-jsx@5.3.2",
       "dependsOn": []
     },
@@ -25813,45 +25723,16 @@
       "dependsOn": []
     },
     {
-      "ref": "archiver-utils@2.1.0",
+      "ref": "archiver-node@9.0.1",
       "dependsOn": [
-        "glob@7.2.3",
-        "graceful-fs@4.2.11",
-        "lazystream@1.0.1",
-        "lodash.defaults@4.2.0",
-        "lodash.difference@4.5.0",
-        "lodash.flatten@4.4.0",
-        "lodash.isplainobject@4.0.6",
-        "lodash.union@4.6.0",
-        "normalize-path@3.0.0",
-        "readable-stream@2.3.8"
-      ]
-    },
-    {
-      "ref": "archiver-utils@3.0.4",
-      "dependsOn": [
-        "glob@7.2.3",
-        "graceful-fs@4.2.11",
-        "lazystream@1.0.1",
-        "lodash.defaults@4.2.0",
-        "lodash.difference@4.5.0",
-        "lodash.flatten@4.4.0",
-        "lodash.isplainobject@4.0.6",
-        "lodash.union@4.6.0",
-        "normalize-path@3.0.0",
-        "readable-stream@3.6.2"
-      ]
-    },
-    {
-      "ref": "archiver@5.3.2",
-      "dependsOn": [
-        "archiver-utils@2.1.0",
         "async@3.2.6",
-        "buffer-crc32@0.2.13",
-        "readable-stream@3.6.2",
-        "readdir-glob@1.1.3",
-        "tar-stream@2.2.0",
-        "zip-stream@4.1.1"
+        "buffer-crc32@1.0.0",
+        "is-stream@4.0.1",
+        "normalize-path@3.0.0",
+        "readable-stream@4.8.0",
+        "readdir-glob@4.0.1",
+        "tar-stream@3.3.0",
+        "zip-stream@7.0.5"
       ]
     },
     {
@@ -25879,16 +25760,52 @@
       "dependsOn": []
     },
     {
-      "ref": "bail@2.0.2",
+      "ref": "b4a@1.9.1",
       "dependsOn": []
     },
     {
-      "ref": "balanced-match@1.0.2",
+      "ref": "bail@2.0.2",
       "dependsOn": []
     },
     {
       "ref": "balanced-match@4.0.4",
       "dependsOn": []
+    },
+    {
+      "ref": "bare-buffer@3.7.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "bare-events@2.10.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "bare-fs@4.10.0",
+      "dependsOn": [
+        "bare-events@2.10.3",
+        "bare-path@3.1.3",
+        "bare-stream@2.13.5",
+        "bare-url@2.7.0"
+      ]
+    },
+    {
+      "ref": "bare-path@3.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "bare-stream@2.13.5",
+      "dependsOn": [
+        "b4a@1.9.1",
+        "streamx@2.28.1",
+        "teex@1.0.1"
+      ]
+    },
+    {
+      "ref": "bare-url@2.7.0",
+      "dependsOn": [
+        "bare-buffer@3.7.4",
+        "bare-path@3.1.3"
+      ]
     },
     {
       "ref": "base64-arraybuffer@1.0.2",
@@ -25911,27 +25828,6 @@
       "dependsOn": []
     },
     {
-      "ref": "bl@4.1.0",
-      "dependsOn": [
-        "buffer@5.7.1",
-        "inherits@2.0.4",
-        "readable-stream@3.6.2"
-      ]
-    },
-    {
-      "ref": "brace-expansion@1.1.22",
-      "dependsOn": [
-        "balanced-match@1.0.2",
-        "concat-map@0.0.1"
-      ]
-    },
-    {
-      "ref": "brace-expansion@2.1.8",
-      "dependsOn": [
-        "balanced-match@1.0.2"
-      ]
-    },
-    {
       "ref": "brace-expansion@5.1.6",
       "dependsOn": [
         "balanced-match@4.0.4"
@@ -25948,11 +25844,18 @@
       ]
     },
     {
-      "ref": "buffer-crc32@0.2.13",
+      "ref": "buffer-crc32@1.0.0",
       "dependsOn": []
     },
     {
       "ref": "buffer@5.7.1",
+      "dependsOn": [
+        "base64-js@1.5.1",
+        "ieee754@1.2.1"
+      ]
+    },
+    {
+      "ref": "buffer@6.0.3",
       "dependsOn": [
         "base64-js@1.5.1",
         "ieee754@1.2.1"
@@ -26108,17 +26011,14 @@
       "dependsOn": []
     },
     {
-      "ref": "compress-commons@4.1.2",
+      "ref": "compress-commons@7.0.1",
       "dependsOn": [
-        "buffer-crc32@0.2.13",
-        "crc32-stream@4.0.3",
+        "crc-32@1.2.2",
+        "crc32-stream@7.0.1",
+        "is-stream@4.0.1",
         "normalize-path@3.0.0",
-        "readable-stream@3.6.2"
+        "readable-stream@4.8.0"
       ]
-    },
-    {
-      "ref": "concat-map@0.0.1",
-      "dependsOn": []
     },
     {
       "ref": "convert-source-map@2.0.0",
@@ -26139,10 +26039,10 @@
       "dependsOn": []
     },
     {
-      "ref": "crc32-stream@4.0.3",
+      "ref": "crc32-stream@7.0.1",
       "dependsOn": [
         "crc-32@1.2.2",
-        "readable-stream@3.6.2"
+        "readable-stream@4.8.0"
       ]
     },
     {
@@ -26300,12 +26200,6 @@
     {
       "ref": "empathic@2.1.0",
       "dependsOn": []
-    },
-    {
-      "ref": "end-of-stream@1.4.5",
-      "dependsOn": [
-        "once@1.4.0"
-      ]
     },
     {
       "ref": "env-paths@3.0.0",
@@ -26530,6 +26424,16 @@
       "dependsOn": []
     },
     {
+      "ref": "event-target-shim@5.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "events-universal@1.0.1",
+      "dependsOn": [
+        "bare-events@2.10.3"
+      ]
+    },
+    {
       "ref": "events@3.3.0",
       "dependsOn": []
     },
@@ -26566,6 +26470,10 @@
     },
     {
       "ref": "fast-deep-equal@3.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "fast-fifo@1.3.2",
       "dependsOn": []
     },
     {
@@ -26620,6 +26528,10 @@
     },
     {
       "ref": "fflate@0.8.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "fflate@0.8.4",
       "dependsOn": []
     },
     {
@@ -26681,14 +26593,6 @@
     },
     {
       "ref": "flru@1.0.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "fs-constants@1.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "fs.realpath@1.0.0",
       "dependsOn": []
     },
     {
@@ -26775,17 +26679,6 @@
         "minimatch@11.0.27",
         "minipass@7.1.3",
         "path-scurry@3.0.3"
-      ]
-    },
-    {
-      "ref": "glob@7.2.3",
-      "dependsOn": [
-        "fs.realpath@1.0.0",
-        "inflight@1.0.6",
-        "inherits@2.0.4",
-        "minimatch@3.1.5",
-        "once@1.4.0",
-        "path-is-absolute@1.0.1"
       ]
     },
     {
@@ -26959,13 +26852,6 @@
     {
       "ref": "imurmurhash@0.1.4",
       "dependsOn": []
-    },
-    {
-      "ref": "inflight@1.0.6",
-      "dependsOn": [
-        "once@1.4.0",
-        "wrappy@1.0.2"
-      ]
     },
     {
       "ref": "inherits@2.0.4",
@@ -27166,12 +27052,6 @@
       ]
     },
     {
-      "ref": "lazystream@1.0.1",
-      "dependsOn": [
-        "readable-stream@2.3.8"
-      ]
-    },
-    {
       "ref": "levn@0.4.1",
       "dependsOn": [
         "prelude-ls@1.2.1",
@@ -27256,31 +27136,11 @@
       "dependsOn": []
     },
     {
-      "ref": "lodash.defaults@4.2.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "lodash.difference@4.5.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "lodash.flatten@4.4.0",
-      "dependsOn": []
-    },
-    {
       "ref": "lodash.groupby@4.6.0",
       "dependsOn": []
     },
     {
-      "ref": "lodash.isplainobject@4.0.6",
-      "dependsOn": []
-    },
-    {
       "ref": "lodash.merge@4.6.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "lodash.union@4.6.0",
       "dependsOn": []
     },
     {
@@ -27791,18 +27651,6 @@
       ]
     },
     {
-      "ref": "minimatch@3.1.5",
-      "dependsOn": [
-        "brace-expansion@1.1.22"
-      ]
-    },
-    {
-      "ref": "minimatch@5.1.9",
-      "dependsOn": [
-        "brace-expansion@2.1.8"
-      ]
-    },
-    {
       "ref": "minipass@7.1.3",
       "dependsOn": []
     },
@@ -27903,12 +27751,6 @@
       "dependsOn": []
     },
     {
-      "ref": "once@1.4.0",
-      "dependsOn": [
-        "wrappy@1.0.2"
-      ]
-    },
-    {
       "ref": "optionator@0.9.4",
       "dependsOn": [
         "deep-is@0.1.4",
@@ -27961,10 +27803,6 @@
     },
     {
       "ref": "path-expression-matcher@1.6.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "path-is-absolute@1.0.1",
       "dependsOn": []
     },
     {
@@ -28075,6 +27913,10 @@
     },
     {
       "ref": "process-nextick-args@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "process@0.11.10",
       "dependsOn": []
     },
     {
@@ -28329,9 +28171,19 @@
       ]
     },
     {
-      "ref": "readdir-glob@1.1.3",
+      "ref": "readable-stream@4.8.0",
       "dependsOn": [
-        "minimatch@5.1.9"
+        "abort-controller@3.0.0",
+        "buffer@6.0.3",
+        "events@3.3.0",
+        "process@0.11.10",
+        "string_decoder@1.4.0"
+      ]
+    },
+    {
+      "ref": "readdir-glob@4.0.1",
+      "dependsOn": [
+        "minimatch@11.0.27"
       ]
     },
     {
@@ -28480,6 +28332,10 @@
     },
     {
       "ref": "safe-buffer@5.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "safe-buffer@5.2.1",
       "dependsOn": []
     },
     {
@@ -28666,6 +28522,14 @@
       ]
     },
     {
+      "ref": "streamx@2.28.1",
+      "dependsOn": [
+        "events-universal@1.0.1",
+        "fast-fifo@1.3.2",
+        "text-decoder@1.2.7"
+      ]
+    },
+    {
       "ref": "string-splice@1.3.0",
       "dependsOn": []
     },
@@ -28673,6 +28537,12 @@
       "ref": "string_decoder@1.1.1",
       "dependsOn": [
         "safe-buffer@5.1.2"
+      ]
+    },
+    {
+      "ref": "string_decoder@1.4.0",
+      "dependsOn": [
+        "safe-buffer@5.2.1"
       ]
     },
     {
@@ -28715,13 +28585,24 @@
       "dependsOn": []
     },
     {
-      "ref": "tar-stream@2.2.0",
+      "ref": "tar-stream@3.3.0",
       "dependsOn": [
-        "bl@4.1.0",
-        "end-of-stream@1.4.5",
-        "fs-constants@1.0.0",
-        "inherits@2.0.4",
-        "readable-stream@3.6.2"
+        "b4a@1.9.1",
+        "bare-fs@4.10.0",
+        "fast-fifo@1.3.2",
+        "streamx@2.28.1"
+      ]
+    },
+    {
+      "ref": "teex@1.0.1",
+      "dependsOn": [
+        "streamx@2.28.1"
+      ]
+    },
+    {
+      "ref": "text-decoder@1.2.7",
+      "dependsOn": [
+        "b4a@1.9.1"
       ]
     },
     {
@@ -29086,16 +28967,10 @@
       "dependsOn": []
     },
     {
-      "ref": "wrappy@1.0.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "write-excel-file@1.4.30",
+      "ref": "write-excel-file@4.1.24",
       "dependsOn": [
-        "@babel/runtime@7.29.20",
-        "archiver@5.3.2",
-        "file-saver@2.0.5",
-        "jszip@3.10.2"
+        "archiver-node@9.0.1",
+        "fflate@0.8.4"
       ]
     },
     {
@@ -29127,11 +29002,11 @@
       "dependsOn": []
     },
     {
-      "ref": "zip-stream@4.1.1",
+      "ref": "zip-stream@7.0.5",
       "dependsOn": [
-        "archiver-utils@3.0.4",
-        "compress-commons@4.1.2",
-        "readable-stream@3.6.2"
+        "compress-commons@7.0.1",
+        "normalize-path@3.0.0",
+        "readable-stream@4.8.0"
       ]
     },
     {

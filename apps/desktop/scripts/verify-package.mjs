@@ -38,6 +38,7 @@ const executableName = "slapgene";
 
 const TARGETS = [
   { platform: "linux", arch: "x64" },
+  { platform: "linux", arch: "arm64" },
   { platform: "win32", arch: "x64" },
   { platform: "darwin", arch: "x64" },
   { platform: "darwin", arch: "arm64" },
@@ -459,7 +460,7 @@ function artifactSize(root) {
   return { bytes, files };
 }
 
-function readHeader(filePath, length = 8) {
+function readHeader(filePath, length = 20) {
   const buffer = Buffer.alloc(length);
   const descriptor = openSync(filePath, "r");
   try {
@@ -558,11 +559,29 @@ function matchesMagic(header, magic) {
   return magic.every((byte, index) => header[index] === byte);
 }
 
-function elfFormat(header) {
+const ELF_MACHINES = { x64: 62, arm64: 183 };
+
+function elfFormat(header, arch) {
   if (!matchesMagic(header, ELF_MAGIC)) {
     throw new Error("executable does not start with the ELF magic");
   }
-  return "ELF";
+  if (header[4] !== 2) {
+    throw new Error(`ELF class ${header[4]} is not 64-bit`);
+  }
+  const littleEndian = header[5] === 1;
+  const bigEndian = header[5] === 2;
+  if (!littleEndian && !bigEndian) {
+    throw new Error("ELF header has an invalid data encoding");
+  }
+  const expectedMachine = ELF_MACHINES[arch];
+  if (expectedMachine === undefined) {
+    throw new Error(`unsupported ELF architecture ${arch}`);
+  }
+  const machine = littleEndian ? header.readUInt16LE(18) : header.readUInt16BE(18);
+  if (machine !== expectedMachine) {
+    throw new Error(`ELF machine ${machine} does not match ${arch}`);
+  }
+  return `ELF ${arch}`;
 }
 
 function peFormat(header) {
@@ -858,7 +877,7 @@ function verifyArtifact({ artifact, target }) {
   check("binary-format", layout.executable, () => {
     const header = readHeader(path.join(artifact, layout.executable));
     if (target.platform === "linux") {
-      return elfFormat(header);
+      return elfFormat(header, target.arch);
     }
     if (target.platform === "win32") {
       return peFormat(header);
