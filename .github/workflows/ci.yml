@@ -28,6 +28,7 @@ jobs:
       electron_smoke: ${{ steps.scope.outputs.electron_smoke }}
       electron_specs: ${{ steps.scope.outputs.electron_specs }}
       package_verify: ${{ steps.scope.outputs.package_verify }}
+      platform_targets: ${{ steps.scope.outputs.platform_targets }}
       full: ${{ steps.plan.outputs.full }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,11 +41,17 @@ jobs:
 
       - name: Classify changed paths
         id: scope
-        if: github.event_name == 'pull_request'
         shell: bash
         env:
+          EVENT: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: node scripts/ci/classify.mjs --base "$BASE_SHA" --head HEAD --github-output
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            node scripts/ci/classify.mjs --all-platforms --github-output
+          else
+            node scripts/ci/classify.mjs --base "$BASE_SHA" --head HEAD --github-output
+          fi
 
       - name: Run documentation checks
         if: github.event_name == 'pull_request' && steps.scope.outputs.docs_only == 'true'
@@ -409,22 +416,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-24.04
-            platform: linux
-            arch: x64
-          - os: ubuntu-24.04-arm
-            platform: linux
-            arch: arm64
-          - os: windows-latest
-            platform: win32
-            arch: x64
-          - os: macos-latest
-            platform: darwin
-            arch: x64
-          - os: macos-latest
-            platform: darwin
-            arch: arm64
+        include: ${{ fromJSON(needs.scope.outputs.platform_targets) }}
     steps:
       - name: Use LF line endings for Windows checkouts
         if: runner.os == 'Windows'

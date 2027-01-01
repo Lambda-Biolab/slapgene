@@ -13,6 +13,8 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { BASELINE_PLATFORM_TARGETS, PLATFORM_TARGETS } from "./classify.mjs";
+
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const WORKFLOW_DIR = path.join(REPO_ROOT, ".github/workflows");
 const CI = path.join(WORKFLOW_DIR, "ci.yml");
@@ -102,9 +104,14 @@ test("CI classifies before setup and docs-only runs explicit docs checks and ski
     "electron_smoke",
     "electron_specs",
     "package_verify",
+    "platform_targets",
   ]) {
     assert.match(text, new RegExp(`steps\\.scope\\.outputs\\.${key}`), key);
   }
+  assert.match(
+    text,
+    /if \[ "\$EVENT" = "workflow_dispatch" \]; then\n\s+node scripts\/ci\/classify\.mjs --all-platforms --github-output/,
+  );
 });
 
 test("CI gates PR code with affected checks, broad validation and mapped Electron smoke", () => {
@@ -173,20 +180,47 @@ test("CI comprehensive gate runs full Linux validation and packaged smoke", () =
 
 test("CI platform package matrix validates and builds installables for x64 and arm64 runners", () => {
   const text = read(CI);
+  const scope = text.slice(text.indexOf("  scope:"), text.indexOf("  focused:"));
   const platform = text.slice(text.indexOf("  platform-package:"));
   assert.match(platform, /needs: scope\n {4}if: needs\.scope\.outputs\.full == 'true'/);
-  for (const os of ["ubuntu-24.04", "ubuntu-24.04-arm", "windows-latest", "macos-latest"]) {
-    assert.match(platform, new RegExp(`os: ${os.replace(/\./g, "\\.")}`), os);
-  }
-  for (const platformTarget of ["linux", "win32", "darwin"]) {
-    assert.match(platform, new RegExp(`platform: ${platformTarget}`), platformTarget);
-  }
+  assert.match(scope, /platform_targets: \$\{\{ steps\.scope\.outputs\.platform_targets \}\}/);
   assert.match(
     platform,
-    /- os: ubuntu-24\.04\n\s+platform: linux\n\s+arch: x64\n\s+- os: ubuntu-24\.04-arm\n\s+platform: linux\n\s+arch: arm64/,
+    /include: \$\{\{ fromJSON\(needs\.scope\.outputs\.platform_targets\) \}\}/,
   );
-  assert.match(platform, /arch: x64/);
-  assert.match(platform, /arch: arm64/);
+  assert.doesNotMatch(
+    platform,
+    /include:[ \t]*\n\s+- os:/,
+    "platform matrix targets come from the classifier constants",
+  );
+  assert.match(platform, /runs-on: \$\{\{ matrix\.os \}\}/);
+  assert.deepEqual(
+    PLATFORM_TARGETS.map(({ os: runner, platform: targetPlatform, arch }) => ({
+      os: runner,
+      platform: targetPlatform,
+      arch,
+    })),
+    [
+      { os: "ubuntu-24.04", platform: "linux", arch: "x64" },
+      { os: "ubuntu-24.04-arm", platform: "linux", arch: "arm64" },
+      { os: "windows-latest", platform: "win32", arch: "x64" },
+      { os: "macos-latest", platform: "darwin", arch: "x64" },
+      { os: "macos-latest", platform: "darwin", arch: "arm64" },
+    ],
+  );
+  assert.deepEqual(
+    BASELINE_PLATFORM_TARGETS.map(({ os: runner, platform: targetPlatform, arch }) => ({
+      os: runner,
+      platform: targetPlatform,
+      arch,
+    })),
+    [
+      { os: "ubuntu-24.04", platform: "linux", arch: "x64" },
+      { os: "ubuntu-24.04-arm", platform: "linux", arch: "arm64" },
+      { os: "windows-latest", platform: "win32", arch: "x64" },
+      { os: "macos-latest", platform: "darwin", arch: "arm64" },
+    ],
+  );
   assert.match(platform, /Use LF line endings for Windows checkouts/);
   assert.match(platform, /git config --global core\.autocrlf false/);
   assert.match(platform, /Run workspace checks[\s\S]*?npm run check/);
