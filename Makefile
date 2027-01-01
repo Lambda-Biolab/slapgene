@@ -15,7 +15,7 @@ dev: ## Build the desktop bundles and launch the local Electron app
 
 launch: ## Launch the already-built Electron app (run make build first)
 	@test -f apps/desktop/dist/main/main.mjs || { echo "No build found. Run 'make build' first."; exit 1; }
-	./node_modules/.bin/electron apps/desktop
+	npm exec --workspace @slapgene/desktop -- electron .
 
 check: ## Run lint, format, typecheck and all workspace unit tests
 	npm run check
