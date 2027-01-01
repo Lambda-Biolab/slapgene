@@ -305,6 +305,7 @@ export default tseslint.config(
     ["apps/desktop/test/unit/**/*.ts", "apps/desktop/test/unit/**/*.tsx"],
     ["apps/desktop/tsconfig.test.json", "apps/desktop/tsconfig.test.renderer.json"],
   ),
+  typed(["apps/desktop/test/perf/**/*.ts"], ["apps/desktop/test/perf/tsconfig.json"]),
   // Dependency-direction zones: the declared layering, enforced by lint
   // instead of review. An inverted dependency fails `npm run lint` where every
   // PR already runs it.
