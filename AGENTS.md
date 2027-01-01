@@ -38,6 +38,9 @@ contributors. See [DEVELOPMENT.md](DEVELOPMENT.md) for commands.
 - If a fix approach fails repeatedly, or the same failure repeats with unchanged
   inputs, stop. Report what is known, what remains unknown and options including
   reverting instead of retrying blindly.
+- Fix root causes. Do not implement workarounds or band-aid solutions; diagnose
+  the underlying failure and fix it at the right boundary. If a proper fix is
+  outside the current scope, stop and report it instead of shipping a workaround.
 - Update the affected documentation and `CHANGELOG.md` for user-visible changes.
   Keep the work inside the stated deliverable and do not let edits silently
   expand beyond it.
