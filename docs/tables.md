@@ -39,6 +39,8 @@ one overview row and several rows in the detailed list.
 | **Noncutters** | Selected enzymes with no reported cuts. Expand the list to look up a name with zero sites. |
 | Detailed table | Individual entries with **Cut (1-based)**, **Strand** and **Sites for enzyme**. Read any warning attached to an entry. |
 
+![Numbers and Lines views showing the same enzyme locations, with the Sites column and visibility controls](media/guide-enzymes.png)
+
 To check a missing label, clear **Filter site overview** and any filter in
 the detailed list. Check the visibility circle and the **Show enzymes**
 layer on the map. If the name is absent from the overview, inspect
@@ -81,6 +83,8 @@ Feature…**. Check its location before changing the name, especially if names
 repeat. Review **Qualifiers** and choose **Apply Changes**. Clear the old
 filter if the renamed row disappears. Verify the row and save the project.
 
+![Edit Feature dialog showing the name, type, location preview, qualifiers, Apply Changes and Cancel controls](media/guide-feature-editor.png)
+
 **Feature Color…** changes the selected annotation's appearance.
 **Remove Feature** removes the annotation from the record. For a temporary
 change, use the [display strip](workspace.md#control-what-appears-on-the-map).
@@ -100,7 +104,7 @@ coexist with entries in that library.
 - **Added** can say **not recorded** when a date is missing. **Notes** may
   help distinguish entries with similar names.
 
-![Edit Primer title showing its parent document and the Close and Apply Changes controls](media/guide-primer.png)
+![Selected primer row in the Primers table with its details visible in Info](media/guide-primers-table.png)
 
 With a row selected, **Primers → Edit Primer…** opens the editor. Check the
 document name in its title. For a description correction, review the field,
@@ -131,6 +135,8 @@ A trace plots a recorded signal. Look at the readout while moving the
 pointer across the plot. With the plot focused, use the left and right
 arrows to step between calls. **Home** and **End** move to the first and
 last calls in the visible window.
+
+![Sanger Trace dialog showing imported peaks, base calls and the live base and sample readout](media/guide-trace.png)
 
 Check **Reference document** if a comparison is visible. **No reference**
 means the trace has no reference selected. The viewer doesn't add a document

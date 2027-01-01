@@ -92,6 +92,8 @@ Topology…** changes how the document records its ends.
 4. Use **View → Close Pane** to return to one pane. **File → Close Tab**
    closes a document and can prompt you about unsaved work.
 
+![Two side-by-side panes showing their document headers and selected views](media/guide-split.png)
+
 For an overview of open files, choose **View → Multifile Map** or the third
 layout icon. Clicking a map makes that document the active edit target.
 Use **Close multifile map** to leave the overview. Confirm the active tab
@@ -102,6 +104,8 @@ again before pasting or saving.
 Choose **Edit → Find…** (Ctrl+F). In **Name or sequence** mode, try
 `pBR322` in the tour file. Check the match count and the **Both strands** option in the Find bar. A text-only
 hint means SlapGene is searching feature and primer text.
+
+![Find bar with the pBR322 query and match count above highlighted sequence matches](media/guide-find.png)
 
 - Press **Enter** for the next match and **Shift+Enter** for the previous one.
   The arrow buttons beside the count do the same thing. **Escape** closes Find.
@@ -148,5 +152,7 @@ looking at. Check preferences when the same surprise recurs on opening files.
 Licences…** opens the licence list. Some Help and Window entries are
 unavailable in the developer preview. Use [this index](README.md) for
 documentation and the pane controls above for comparisons.
+
+![Display preferences showing a setting and the Save control](media/guide-preferences.png)
 
 [Next — Tables and annotations](tables.md)

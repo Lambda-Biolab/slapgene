@@ -71,13 +71,15 @@ Select **Features**. Clear any existing filter and look for **8 of 8 rows**
 above the table. That total includes one source entry for the entire record
 and seven region annotations.
 
-![Filter features and the row count above the table, followed by the three reverse-strand pBR322 entries from the bottom of the unfiltered list](media/guide-features.png)
+![The Features table filtered for pBR322, showing three of eight rows and their three distinct locations](media/guide-features-filter.png)
 
 1. Type `pBR322` in **Filter features**. The counter should read **3 of 8 rows**.
 2. Compare **Location**. The three entries cover `447–547`, `547–684` and
    `684–2686`. They share a name and strand but occupy different intervals.
 3. Clear the box to see all eight rows again. If your count differs, check
    the active tab and the example file version.
+
+The filtered rows remain in the table. The filter does not edit the document.
 
 The table counts from zero and excludes the end position. For example,
 `447–547` corresponds to GenBank positions `448..547`, a span of 100 bases.

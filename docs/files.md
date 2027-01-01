@@ -57,6 +57,8 @@ Use **Export** when the recipient needs another representation of the data.
    quality information the recipient needs. Check project metadata and
    earlier versions for private information before sharing a project.
 
+![Export dialog showing the range, target format and preservation summary](media/guide-export.png)
+
 For several files, **File → Batch Convert File Format…** offers **Source
 format**, **Target format** and a choice for existing outputs. Use **Preview**
 and check each source, destination and action before choosing **Convert**.
@@ -78,6 +80,8 @@ snapshot is missing.
 Select an event and check the output name. If the same name occurs more
 than once, compare its revision and branch. See the
 [worked project review](user-guide.md#review-a-one-insert-gibson-assembly-project).
+
+![History graph with a selected event and the Open snapshot control available](media/guide-history.png)
 
 ### Recover an earlier state
 
@@ -122,6 +126,8 @@ versions within a project.
 3. **Preserved** means the entry is being retained. Read the explanation.
    **Discard journal** removes recovery information. Choose it only when
    you're sure you no longer need that entry. **Cancel** leaves the dialog.
+
+![Recover unsaved work dialog listing a recoverable journal with Restore and Cancel choices](media/guide-recovery.png)
 
 If a file moved or changed outside SlapGene, keep the open version under a
 new name before comparing the two. [More troubleshooting](user-guide.md#common-questions).
