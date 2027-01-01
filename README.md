@@ -19,7 +19,7 @@ the document and History v2 together.
 </p>
 <p align="center"><sub>Open a GenBank record to explore its sequence and annotations. Example: <a href="https://www.ncbi.nlm.nih.gov/nuccore/M77789.2">pUC19, NCBI M77789.2</a>.</sub></p>
 
-[Watch the 20-second pUC19 tour](./docs/media/puc19-tour.mp4) · [Explore the cloning menus](./docs/cloning-reference.md)
+[Watch the 20-second pUC19 tour](./docs/media/puc19-tour.mp4) · [Inside the cloning wizards](./docs/cloning-reference.md)
 
 ## Project files and formats
 

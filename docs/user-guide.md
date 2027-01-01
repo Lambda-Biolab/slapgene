@@ -80,6 +80,25 @@ Choose **File → Save As…**, select the SlapGene project format and save as
 Check the length, circular view and unfiltered feature count again. Keep the
 original `.gb` alongside the project so you can compare them later.
 
+## Inside the Gibson Assembly wizard
+
+![Gibson Assembly wizard showing pUC19, with the step tabs and viewer tabs outlined separately](media/wizard-gibson.png)
+
+The two blue underlines answer different questions. **Vector** tells you
+which part of the project you're looking at. **Map** tells you how SlapGene
+is displaying it. The green boxes highlight those two rows of controls.
+
+Switch the lower row to **Sequence**. The circular drawing gives way to
+letters and annotation tracks, but **Vector** stays selected and the name
+beside the viewer tabs still reads **SYNPUC19V**. You haven't moved to
+**Fragment** or **Product**. Select **Map** to return to the drawing.
+
+![The same wizard with Sequence selected and Vector still underlined](media/wizard-gibson-view.png)
+
+These crops show the wizard's viewer, not its settings or a completed product.
+The title identifies the method; **How this step works** expands the built-in
+help. For other layouts, [compare the cloning workspaces](cloning-reference.md).
+
 ## Review a one-insert Gibson Assembly project
 
 Looking for a different method? See the [illustrated cloning and assembly reference](cloning-reference.md).
