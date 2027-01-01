@@ -8,8 +8,10 @@ sensitive changes can trigger additional checks.
 
 `npm run check:cycles` (also run by `npm run check`) verifies that the
 maintained `apps/*/src` and `packages/*/src` runtime import graph has no static
-module cycles. It follows relative imports, package exports and subpaths, and
-reexports, while ignoring type-only and dynamic edges.
+module cycles and runs the cycle-check tests. It follows relative imports,
+package exports and subpaths, and reexports, while ignoring `import type`,
+`export type` and dynamic edges; brace-enclosed type specifiers still emit
+runtime module statements and count as edges.
 
 Follow the [merge checklist](../../CONTRIBUTING.md#before-merge). Confirm
 the exact revision and inspect the job list in [CI](../../.github/workflows/ci.yml).

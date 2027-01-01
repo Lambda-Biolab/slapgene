@@ -33,7 +33,7 @@
     "build": "npm run build --workspace @slapgene/desktop",
     "package": "npm run package:all --workspace @slapgene/desktop",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run check:cycles && npm test",
-    "check:cycles": "node scripts/check-cycles.mjs",
+    "check:cycles": "node --test scripts/check-cycles.test.mjs && node scripts/check-cycles.mjs",
     "check:core": "tsc -p packages/core/tsconfig.json --noEmit && vitest run --root packages/core",
     "formats:check": "npm run check -w @slapgene/formats",
     "formats:build": "npm run build -w @slapgene/formats",

@@ -87,7 +87,7 @@ test("follows cross-workspace imports through package exports and subpaths", () 
   ]);
 });
 
-test("ignores explicit type-only imports, type reexports and dynamic imports", () => {
+test("ignores declaration-level type-only imports, type reexports and dynamic imports", () => {
   const result = withFixture(
     {
       "packages/alpha/package.json": manifest("@fixture/alpha", {
@@ -96,26 +96,62 @@ test("ignores explicit type-only imports, type reexports and dynamic imports", (
       "packages/alpha/src/index.ts": "export const root = 1;",
       "packages/alpha/src/a.ts": [
         'import type { B } from "./b";',
-        'import { type C } from "./c";',
         'export type { D } from "./d";',
-        'export { type E } from "./e";',
         'export type Lazy = typeof import("./b");',
         'export async function lazy() { return import("./b"); }',
         "export const a = 1;",
       ].join("\n"),
       "packages/alpha/src/b.ts":
         'import { a } from "./a";\nexport const b = a;\nexport type B = number;',
-      "packages/alpha/src/c.ts":
-        'import { a } from "./a";\nexport const c = a;\nexport type C = number;',
       "packages/alpha/src/d.ts":
         'import { a } from "./a";\nexport const d = a;\nexport type D = number;',
-      "packages/alpha/src/e.ts":
-        'import { a } from "./a";\nexport const e = a;\nexport type E = number;',
     },
     (root) => analyse(root),
   );
 
   assert.deepEqual(result.cycles, []);
+});
+
+test("keeps brace-enclosed type import specifiers as runtime edges", () => {
+  const result = withFixture(
+    {
+      "packages/alpha/package.json": manifest("@fixture/alpha", {
+        ".": "./src/index.ts",
+      }),
+      "packages/alpha/src/index.ts": 'export * from "./a.js";',
+      "packages/alpha/src/a.ts": 'import { type B } from "./b";\nexport const a = 1;',
+      "packages/alpha/src/b.ts":
+        'import { a } from "./a";\nexport const b = a;\nexport type B = number;',
+    },
+    (root) => analyse(root),
+  );
+
+  assert.equal(result.cycles.length, 1);
+  assert.deepEqual(result.cycles[0].members, [
+    "packages/alpha/src/a.ts",
+    "packages/alpha/src/b.ts",
+  ]);
+});
+
+test("keeps brace-enclosed type export specifiers as runtime edges", () => {
+  const result = withFixture(
+    {
+      "packages/alpha/package.json": manifest("@fixture/alpha", {
+        ".": "./src/index.ts",
+      }),
+      "packages/alpha/src/index.ts": 'export * from "./c.js";',
+      "packages/alpha/src/c.ts": 'export { type D } from "./d";\nexport const c = 1;',
+      "packages/alpha/src/d.ts":
+        'import { c } from "./c";\nexport const d = c;\nexport type D = number;',
+    },
+    (root) => analyse(root),
+  );
+
+  assert.equal(result.cycles.length, 1);
+  assert.deepEqual(result.cycles[0].members, [
+    "packages/alpha/src/c.ts",
+    "packages/alpha/src/d.ts",
+  ]);
 });
 
 test("keeps a mixed value-and-type import as a runtime edge", () => {

@@ -6,9 +6,12 @@
  * `scripts/lint.mjs` so a new workspace is covered without editing this file.
  * The graph contains only runtime static edges: relative imports resolve to
  * source files, and workspace package specifiers resolve through each package's
- * `exports` (including subpaths and runtime conditions). Explicit type-only
- * imports/reexports and dynamic `import()` edges are skipped. Vendored shims,
- * build output and test sources are excluded.
+ * `exports` (including subpaths and runtime conditions). Declaration-level
+ * type-only imports/reexports (`import type`, `export type`) and dynamic
+ * `import()` edges are skipped. Under `verbatimModuleSyntax` with ESNext,
+ * brace-enclosed type specifiers still emit `import {} from "..."` and
+ * `export {} from "..."`, so those remain runtime edges. Vendored shims, build
+ * output and test sources are excluded.
  *
  * Parse with the declared TypeScript dependency; no Program or type-checker is
  * needed. Report every strongly connected component that contains a cycle.
@@ -252,27 +255,20 @@ function resolveSpecifier(specifier, fromFile, index, scanned) {
   return resolvePackage(specifier, index, scanned);
 }
 
-/** Runtime import declaration? Explicit type-only and all-type specifiers skip. */
+/**
+ * Runtime import declaration? Only `import type` is elided. `import { type T }`
+ * emits `import {} from "..."` under `verbatimModuleSyntax`, so it stays an edge.
+ */
 function isRuntimeImport(statement) {
-  const clause = statement.importClause;
-  if (clause === undefined) return true;
-  if (clause.isTypeOnly) return false;
-  if (clause.name !== undefined) return true;
-  const bindings = clause.namedBindings;
-  if (bindings === undefined) return false;
-  if (ts.isNamespaceImport(bindings)) return true;
-  if (bindings.elements.length === 0) return true;
-  return bindings.elements.some((element) => !element.isTypeOnly);
+  return statement.importClause?.isTypeOnly !== true;
 }
 
-/** Runtime reexport declaration? Explicit type-only and all-type specifiers skip. */
+/**
+ * Runtime reexport declaration? Only `export type` is elided. `export { type T }
+ * from "..."` emits `export {} from "..."`, so it stays an edge.
+ */
 function isRuntimeReexport(statement) {
-  if (statement.isTypeOnly) return false;
-  const clause = statement.exportClause;
-  if (clause === undefined) return true;
-  if (ts.isNamespaceExport(clause)) return true;
-  if (clause.elements.length === 0) return true;
-  return clause.elements.some((element) => !element.isTypeOnly);
+  return !statement.isTypeOnly;
 }
 
 function moduleSpecifierText(node) {
