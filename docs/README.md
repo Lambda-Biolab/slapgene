@@ -5,6 +5,7 @@
 - [Install or run SlapGene](installation.md)
 - [Create a project, open a file and review changes](user-guide.md)
 - [Follow the illustrated pUC19 tour](user-guide.md#example-inspect-an-annotated-plasmid)
+- [Compare cloning and assembly menus by method](cloning-reference.md)
 - [Review an existing one-insert Gibson Assembly project](user-guide.md#review-a-one-insert-gibson-assembly-project)
 - [Choose a file format](formats/compatibility.md)
 - [Troubleshoot opening, saving and recovery](user-guide.md#common-questions)

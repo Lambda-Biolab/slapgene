@@ -82,6 +82,8 @@ original `.gb` alongside the project so you can compare them later.
 
 ## Review a one-insert Gibson Assembly project
 
+Looking for a different method? See the [illustrated cloning and assembly reference](cloning-reference.md).
+
 Start with a saved `.sdna` project that already contains a Gibson Assembly
 event. The pUC19 file above illustrates the viewer only. It has no record of
 an assembly, and saving it as a project does not add one.
