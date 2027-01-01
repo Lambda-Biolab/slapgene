@@ -14,15 +14,29 @@
 
 # SlapGene
 
-**Open source sequence editing that slaps.**
+**Open source DNA sequence editing that slaps.**
 
-SlapGene is a desktop editor for DNA and RNA sequences. Explore a plasmid
-map, edit annotations, view sequencing traces and revisit earlier versions
-of your work. Your projects stay on your computer.
+SlapGene is a free, Electron-based desktop editor for DNA and RNA sequences, and is provided as an open source reimplementation of SnapGene. Use this software to open plasmid maps, edit sequences and annotations, and plan cloning experiments _in silico_.
 
-**In development.** The first release is in testing. You can
-[run SlapGene from source](DEVELOPMENT.md) now or watch
+**Developer Preview**
+
+The first release is in alpha. Some features are incomplete, including support
+for importing history from SnapGene `.dna` files.
+
+## How to Install
+
+[Run SlapGene from source](DEVELOPMENT.md) or watch
 [Releases](https://github.com/Lambda-Biolab/slapgene/releases) for installers.
+
+## Inside SlapGene
+
+<p align="center">
+  <img alt="SlapGene map view showing a plasmid with annotated features and enzyme sites" src="./assets/slapgene/screenshots/map-view.png" width="900">
+</p>
+
+| Primer editor | Design overlapping PCR primers | Gibson Assembly: assembled product |
+| :---: | :---: | :---: |
+| ![Primer editor with sequence, enzyme site and reading frame controls](./assets/slapgene/screenshots/primer-editor.png) | ![Choose overlapping PCR primers dialog over a sequence view](./assets/slapgene/screenshots/gibson-assembly-primers.png) | ![Gibson Assembly product view with an assembled plasmid map and junction details](./assets/slapgene/screenshots/gibson-assembly-product.png) |
 
 ## Your first project
 
