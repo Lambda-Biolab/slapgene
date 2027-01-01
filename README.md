@@ -17,6 +17,28 @@ of your work. Your projects stay on your computer.
 [run SlapGene from source](DEVELOPMENT.md) now or watch
 [Releases](https://github.com/Lambda-Biolab/slapgene/releases) for installers.
 
+## Gallery
+
+<p align="center">
+  <img alt="SlapGene map view showing a plasmid with annotated features and enzyme sites" src="./assets/slapgene/screenshots/map-view.png" width="900">
+</p>
+
+| Sequence view | Primer editor |
+| :---: | :---: |
+| ![Sequence view with annotated features and restriction sites](./assets/slapgene/screenshots/sequence-view.png) | ![Primer editor with sequence, enzyme site and reading frame controls](./assets/slapgene/screenshots/primer-editor.png) |
+
+| Gibson Assembly: vector | Gibson Assembly: replacement range |
+| :---: | :---: |
+| ![Gibson Assembly vector step with a plasmid map and linearization options](./assets/slapgene/screenshots/gibson-assembly-vector.png) | ![Gibson Assembly vector step with a replacement range selected](./assets/slapgene/screenshots/gibson-assembly-vector-range.png) |
+
+| Gibson Assembly: fragment | Gibson Assembly: plan |
+| :---: | :---: |
+| ![Gibson Assembly fragment step with an insert range and PCR template options](./assets/slapgene/screenshots/gibson-assembly-fragment.png) | ![Gibson Assembly assembly plan with vector and insert summaries](./assets/slapgene/screenshots/gibson-assembly-plan.png) |
+
+| Design overlapping PCR primers | Gibson Assembly: assembled product |
+| :---: | :---: |
+| ![Choose overlapping PCR primers dialog over a sequence view](./assets/slapgene/screenshots/gibson-assembly-primers.png) | ![Gibson Assembly product view with an assembled plasmid map and junction details](./assets/slapgene/screenshots/gibson-assembly-product.png) |
+
 ## Your first project
 
 1. Choose **File → Open Files…** and select a sequence file.
