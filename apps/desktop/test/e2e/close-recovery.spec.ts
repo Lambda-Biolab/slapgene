@@ -482,6 +482,7 @@ test("autosaves active edits, offers close choices, and Cancel preserves the tab
     const dialog = page.getByTestId("close-document-dialog");
     await expect(dialog).toBeVisible();
     await expect(dialog.getByTestId("close-document-dialog-save")).toHaveText("Save");
+    await expect(dialog.getByTestId("close-document-dialog-dont-save")).toHaveText("Don't Save");
     await expect(dialog.getByTestId("close-document-dialog-recovery")).toHaveText(
       "Close with Recovery",
     );
@@ -502,6 +503,31 @@ test("autosaves active edits, offers close choices, and Cancel preserves the tab
     await expect(page.getByTestId("document-tab")).toHaveCount(0);
     expect(existsSync(journalPath(workspace))).toBe(true);
     expect(fileHash(workspace.target)).toBe(originalHash);
+  } finally {
+    await forceExit(app);
+    removeWorkspace(workspace);
+  }
+});
+
+test("closes a clean opened .dna fixture silently without changing its bytes", async () => {
+  const workspace = createWorkspace(DNA_FIXTURE, "clean-open.dna");
+  const originalHash = fileHash(workspace.target);
+  const sourceHash = fileHash(DNA_FIXTURE);
+  const { app, page } = await launch(workspace);
+  try {
+    await openFile(page, app, workspace.target);
+    await expect(page.getByTestId("info-document-dirty")).toHaveText("saved");
+    await expect(page.locator('[data-testid="document-tab-dirty"][data-dirty="true"]')).toHaveCount(
+      0,
+    );
+
+    await page.getByTestId("document-close").click();
+
+    await expect(page.getByTestId("close-document-dialog")).toHaveCount(0);
+    await expect(page.getByTestId("document-tab")).toHaveCount(0);
+    expect(fileHash(workspace.target)).toBe(originalHash);
+    expect(fileHash(DNA_FIXTURE)).toBe(sourceHash);
+    expect(existsSync(journalPath(workspace))).toBe(false);
   } finally {
     await forceExit(app);
     removeWorkspace(workspace);
@@ -681,10 +707,13 @@ test("discards only the service-approved corrupt journal", async () => {
   }
 });
 
-test("keeps a pathless dirty document open with an explanation instead of journaling", async () => {
-  const workspace = createWorkspace();
+test("closes a dirty pathless document only through explicit Don't Save and keeps unrelated tabs safe", async () => {
+  const workspace = createWorkspace(DNA_FIXTURE, "pathless-close-owner.dna");
+  const originalHash = fileHash(workspace.target);
+  const sourceHash = fileHash(DNA_FIXTURE);
   const { app, page } = await launch(workspace);
   try {
+    await openFile(page, app, workspace.target);
     await menuItem(page, "File", /^New DNA or RNA File/);
     const create = page.getByTestId("new-document-dialog");
     await expect(create).toBeVisible();
@@ -692,22 +721,36 @@ test("keeps a pathless dirty document open with an explanation instead of journa
     await create.getByTestId("new-document-sequence").fill("ACGTACGTACGT");
     await create.getByTestId("new-document-create").click();
     await expect(create).toHaveCount(0);
-    await expect(page.getByTestId("document-tab")).toHaveCount(1);
+    await expect(page.getByTestId("document-tab")).toHaveCount(2);
 
     await page.getByTestId("document-close").click();
     const dialog = page.getByTestId("close-document-dialog");
     await expect(dialog).toBeVisible();
-    await dialog.getByTestId("close-document-dialog-recovery").click();
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByTestId("close-document-dialog-error")).toContainText(
-      "no saved file location",
-    );
-    await expect(page.getByTestId("document-tab")).toHaveCount(1);
-    expect(existsSync(journalPath(workspace))).toBe(false);
+    await expect(dialog.getByTestId("close-document-dialog-save")).toHaveText("Save");
+    await expect(dialog.getByTestId("close-document-dialog-dont-save")).toHaveText("Don't Save");
+    await expect(dialog.getByTestId("close-document-dialog-cancel")).toHaveText("Cancel");
+    await expect(dialog.getByTestId("close-document-dialog-recovery")).toHaveCount(0);
+    await expect(dialog).toContainText("no saved file location");
 
     await dialog.getByTestId("close-document-dialog-cancel").click();
     await expect(dialog).toHaveCount(0);
+    await expect(page.getByTestId("document-tab")).toHaveCount(2);
+
+    await page.getByTestId("document-close").click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByTestId("document-tab")).toHaveCount(2);
+
+    await page.getByTestId("document-close").click();
+    await expect(dialog).toBeVisible();
+    await dialog.getByTestId("close-document-dialog-dont-save").click();
+    await expect(dialog).toHaveCount(0);
     await expect(page.getByTestId("document-tab")).toHaveCount(1);
+    await expect(page.getByTestId("document-tab")).not.toContainText("Pathless recovery check");
+    expect(fileHash(workspace.target)).toBe(originalHash);
+    expect(fileHash(DNA_FIXTURE)).toBe(sourceHash);
+    expect(existsSync(journalPath(workspace))).toBe(false);
   } finally {
     await forceExit(app);
     removeWorkspace(workspace);
@@ -846,9 +889,9 @@ test("keeps the window open when a changed saved target refuses the recovery jou
   }
 });
 
-test("refuses recovery-only window close for a pathless dirty document", async () => {
+test("hides impossible recovery and closes a pathless dirty window only through explicit Don't Save", async () => {
   const workspace = createWorkspace();
-  const { app, page } = await launch(workspace);
+  const { app, page, process } = await launch(workspace);
   try {
     await menuItem(page, "File", /^New DNA or RNA File/);
     const create = page.getByTestId("new-document-dialog");
@@ -862,17 +905,65 @@ test("refuses recovery-only window close for a pathless dirty document", async (
     await requestWindowClose(app);
     const dialog = page.getByTestId("window-close-dialog");
     await expect(dialog).toBeVisible();
-    await dialog.getByTestId("window-close-dialog-recovery").click();
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByTestId("window-close-dialog-error")).toContainText(
-      "no saved file location",
-    );
+    await expect(dialog.getByTestId("window-close-dialog-save-all")).toHaveText("Save All");
+    await expect(dialog.getByTestId("window-close-dialog-dont-save")).toHaveText("Don't Save");
+    await expect(dialog.getByTestId("window-close-dialog-cancel")).toHaveText("Cancel");
+    await expect(dialog.getByTestId("window-close-dialog-recovery")).toHaveCount(0);
+    await expect(dialog).toContainText("no saved file location");
     await expect(page.getByTestId("document-tab")).toHaveCount(1);
     expect(existsSync(journalPath(workspace))).toBe(false);
 
     await dialog.getByTestId("window-close-dialog-cancel").click();
     await expect(dialog).toHaveCount(0);
     await expect(page.getByTestId("document-tab")).toHaveCount(1);
+
+    await requestWindowClose(app);
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByTestId("document-tab")).toHaveCount(1);
+
+    await requestWindowClose(app);
+    await expect(dialog).toBeVisible();
+    const closed = page.waitForEvent("close");
+    await dialog
+      .getByTestId("window-close-dialog-dont-save")
+      .click()
+      .catch(() => undefined);
+    await closed;
+    await waitForWindowClosed(page, process);
+    expect(existsSync(journalPath(workspace))).toBe(false);
+  } finally {
+    await forceExit(app);
+    removeWorkspace(workspace);
+  }
+});
+
+test("Don't Save closes a dirty saved window without writing bytes or deleting its journal", async () => {
+  const workspace = createWorkspace();
+  const originalHash = fileHash(workspace.target);
+  const { app, page, process } = await launch(workspace);
+  try {
+    await openFile(page, app, workspace.target);
+    await addFeature(page, "Window don't save edit");
+    await waitForJournal(workspace);
+    const journalHash = fileHash(journalPath(workspace));
+
+    await requestWindowClose(app);
+    const dialog = page.getByTestId("window-close-dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByTestId("window-close-dialog-recovery")).toBeVisible();
+    const closed = page.waitForEvent("close");
+    await dialog
+      .getByTestId("window-close-dialog-dont-save")
+      .click()
+      .catch(() => undefined);
+    await closed;
+    await waitForWindowClosed(page, process);
+
+    expect(fileHash(workspace.target)).toBe(originalHash);
+    expect(existsSync(journalPath(workspace))).toBe(true);
+    expect(fileHash(journalPath(workspace))).toBe(journalHash);
   } finally {
     await forceExit(app);
     removeWorkspace(workspace);

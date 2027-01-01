@@ -81,6 +81,7 @@ const OPENED: OpenDialogs = {
     documentName: "Dirty document",
     busy: false,
     error: null,
+    canCloseWithRecovery: true,
   },
   recovery: [
     {

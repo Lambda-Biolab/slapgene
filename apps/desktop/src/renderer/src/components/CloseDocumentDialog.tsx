@@ -5,24 +5,30 @@ interface CloseDocumentDialogProps {
   readonly documentName: string;
   readonly busy: boolean;
   readonly error: string | null;
+  readonly canCloseWithRecovery: boolean;
   readonly onSave: () => void;
+  readonly onDontSave: () => void;
   readonly onCloseWithRecovery: () => void;
   readonly onCancel: () => void;
 }
 
 /**
- * Dirty-document close prompt: Save, Close with Recovery, or Cancel.
+ * Dirty-document close prompt: Save, Don't Save, Close with Recovery when the
+ * document has a saved target, or Cancel.
  *
  * The action itself belongs to the document store; this dialog only shows the
  * current pending request, its busy state and any refusal explanation. Closing
  * or cancelling never edits the document, and a Save action closes only after
- * the store has observed durable success.
+ * the store has observed durable success. Don't Save is explicit, never the
+ * default action, and closes only the chosen tab.
  */
 export function CloseDocumentDialog({
   documentName,
   busy,
   error,
+  canCloseWithRecovery,
   onSave,
+  onDontSave,
   onCloseWithRecovery,
   onCancel,
 }: CloseDocumentDialogProps): JSX.Element {
@@ -50,12 +56,15 @@ export function CloseDocumentDialog({
         </header>
         <div className="modal__body">
           <p className="modal__hint" id="close-document-message">
-            {documentName} has unsaved changes. Save them, close with a recovery journal, or keep
-            the document open.
+            {documentName} has unsaved changes.{" "}
+            {canCloseWithRecovery
+              ? "Save them, close with a recovery journal, close without saving, or keep the document open."
+              : "Save them, close without saving, or keep the document open."}
           </p>
           <p className="modal__hint">
-            Close with Recovery writes a recovery journal beside the saved file without changing the
-            saved file.
+            {canCloseWithRecovery
+              ? "Close with Recovery writes a recovery journal beside the saved file without changing the saved file."
+              : "This document has no saved file location yet, so a recovery journal cannot be written. Don't Save discards these unsaved changes."}
           </p>
           {error !== null && (
             <p className="modal__error" role="alert" data-testid="close-document-dialog-error">
@@ -75,12 +84,23 @@ export function CloseDocumentDialog({
             <button
               type="button"
               className="secondary-button"
-              data-testid="close-document-dialog-recovery"
-              onClick={onCloseWithRecovery}
+              data-testid="close-document-dialog-dont-save"
+              onClick={onDontSave}
               disabled={busy}
             >
-              Close with Recovery
+              Don't Save
             </button>
+            {canCloseWithRecovery && (
+              <button
+                type="button"
+                className="secondary-button"
+                data-testid="close-document-dialog-recovery"
+                onClick={onCloseWithRecovery}
+                disabled={busy}
+              >
+                Close with Recovery
+              </button>
+            )}
             <button
               type="button"
               className="link-button"
