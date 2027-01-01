@@ -16,3 +16,28 @@ contributors. See [DEVELOPMENT.md](DEVELOPMENT.md) for commands.
   disable checks, lower thresholds or discard unrelated changes to get green CI.
 - Merge, tag, publish or change repository visibility only with explicit
   authorization. Keep releases separate from routine development.
+
+## Agent operating rules
+
+- SlapGene's main job is reliable local DNA and RNA editing, maps, history and
+  cloning. If a change risks making that workflow slower, less reliable or more
+  confusing, stop and flag it, even when the change was requested.
+- Before non-trivial edits, explain the goal and planned approach in plain
+  language and list the files you expect to change. If the task is broad,
+  ambiguous, security-sensitive or irreversible, propose a split or wait for a
+  go-ahead before editing.
+- Treat file count as a scope signal, not a hard limit. Changes that cross
+  formats, IPC, packaging or documentation may touch several files; explain why
+  the broader change is needed instead of expanding silently.
+- Use the existing stack and workspace boundaries. Do not add libraries,
+  frameworks or services without an explicit reason, license review and
+  lockfile, notice or SBOM updates where required.
+- After a change, report the automated checks that ran and add a short
+  three-step manual verification when UI behavior changed. Never claim a check
+  ran when it did not.
+- If three consecutive fix attempts fail, or the same failure repeats with
+  unchanged inputs, stop. Report what is known, what remains unknown and options
+  including reverting instead of retrying blindly.
+- Update the affected documentation and `CHANGELOG.md` for user-visible changes.
+  Keep the work inside the stated deliverable and do not let edits silently
+  expand beyond it.
