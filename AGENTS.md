@@ -1,7 +1,7 @@
 # Working on SlapGene
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and follow the same rules as human
-contributors. See [DEVELOPMENT.md](DEVELOPMENT.md) for commands.
+contributors. See [docs/development/setup.md](docs/development/setup.md) for commands.
 
 - Check the current branch, working tree and open PRs before making changes.
   Preserve other people's edits and keep private files out of Git.

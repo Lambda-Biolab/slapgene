@@ -1,7 +1,7 @@
 # Install or run SlapGene
 
 SlapGene is in development. There are no public installers yet.
-To try it now, [build and run it from source](../DEVELOPMENT.md).
+To try it now, [build and run it from source](development/setup.md).
 
 ## Which download should I look for?
 
