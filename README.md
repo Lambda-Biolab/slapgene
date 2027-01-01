@@ -7,17 +7,19 @@
 
 # SlapGene
 
-**Open source sequence editing that slaps.**
+**Open source DNA sequence editing that slaps.**
 
-SlapGene is a desktop editor for DNA and RNA sequences. Explore a plasmid
-map, edit annotations, view sequencing traces and revisit earlier versions
-of your work. Your projects stay on your computer.
+SlapGene is a free, Electron-based desktop editor for DNA and RNA sequences, and is provided as an open source reimplementation of SnapGene. Use this software to open plasmid maps, edit sequences and annotations, and plan cloning experiments _in silico_.
 
-**In development.** The first release is in testing. You can
-[run SlapGene from source](DEVELOPMENT.md) now or watch
-[Releases](https://github.com/Lambda-Biolab/slapgene/releases) for installers.
+**Developer Preview** 
 
-## Gallery
+The first release is currently in alpha. Consequently, not all features are validated or implemented completely. While some functionality like primer design and Gibson Assembly are validated, others like complete interoperability between SnapGene's proprietary .dna files are still in progress.
+
+## How to Install
+
+[Run SlapGene from source](DEVELOPMENT.md) or downloaded packaged [releases](https://github.com/Lambda-Biolab/slapgene/releases) for your operating system. I am working to support as many operating systems as possible.
+
+## Inside SlapGene
 
 <p align="center">
   <img alt="SlapGene map view showing a plasmid with annotated features and enzyme sites" src="./assets/slapgene/screenshots/map-view.png" width="900">
