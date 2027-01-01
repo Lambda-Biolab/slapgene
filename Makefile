@@ -8,7 +8,7 @@ check-env: ## Verify the pinned Node.js and npm versions
 	@node -e 'const a=require("node:child_process").execFileSync("npm",["--version"],{encoding:"utf8"}).trim(); if(a!=="11.8.0"){console.error("npm 11.8.0 is required; found "+a+". Run: npm install -g npm@11.8.0");process.exit(1);}'
 
 setup: check-env ## Verify the toolchain and install the pinned npm workspace dependencies
-	npm ci --legacy-peer-deps
+	npm ci
 
 dev: ## Build the desktop bundles and launch the local Electron app
 	npm run dev

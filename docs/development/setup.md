@@ -38,12 +38,12 @@ dependencies. `make dev` builds the desktop bundles and launches the local
 Electron app. Use `make check` to run the full validation gate and `make help`
 to list every target.
 
-When invoking npm directly, use the `legacy-peer-deps` flag with `npm ci`. A
-pinned vendored OVE dependency carries an inherited Blueprint 3 peer
-declaration that does not declare React 18 compatibility, and npm otherwise
-refuses to install from the lockfile. The flag does not change the locked
-versions. Do not use `npm audit fix` as an install step and do not replace
-`npm ci` with a plain `npm install`.
+The project `.npmrc` sets `legacy-peer-deps=true`. A pinned vendored OVE
+dependency carries an inherited Blueprint 3 peer declaration that does not
+declare React 18 compatibility, and npm otherwise refuses to install from the
+lockfile. The setting does not change the locked versions. Do not use
+`npm audit fix` as an install step and do not replace `npm ci` with a plain
+`npm install`.
 
 ## Common commands
 
@@ -52,7 +52,7 @@ commands, so the same checks run from the repository root or through `make`:
 
 | Make target      | npm equivalent                                      | Purpose                                                               |
 | ---------------- | --------------------------------------------------- | --------------------------------------------------------------------- |
-| `make setup`     | `npm ci --legacy-peer-deps`                         | Verify the toolchain and install locked workspace dependencies        |
+| `make setup`     | `npm ci`                                            | Verify the toolchain and install locked workspace dependencies        |
 | `make dev`       | `npm run dev`                                       | Build the desktop bundles and launch the local Electron app           |
 | `make check`     | `npm run check`                                     | Lint, format check, typecheck and all workspace unit tests            |
 | `make lint`      | `npm run lint`                                      | Run the partitioned ESLint check                                      |

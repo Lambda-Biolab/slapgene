@@ -50,6 +50,6 @@ runs:
         node -e "const assert = require('node:assert'); assert.strictEqual(process.version, 'v${{ inputs.node-version }}'); assert.strictEqual(require('node:child_process').execSync('npm --version', {encoding: 'utf8'}).trim(), '${{ inputs.npm-version }}')"
     - name: Install locked dependencies
       shell: bash
-      # The pinned OVE Blueprint peer range predates React 18; the root lock
-      # remains the integrity authority and the flag changes no locked version.
-      run: npm ci --legacy-peer-deps
+      # The root .npmrc enables legacy peer resolution for the pinned OVE
+      # Blueprint peer range; the root lock remains the integrity authority.
+      run: npm ci
