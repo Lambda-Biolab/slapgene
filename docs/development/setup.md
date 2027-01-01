@@ -3,11 +3,11 @@
 This guide covers a clean checkout of the public SlapGene development tree.
 No GitHub Release has been published and no platform is qualified for users.
 For project conventions and contribution boundaries, read
-[CONTRIBUTING.md](./CONTRIBUTING.md), [README](./README.md),
-[ARCHITECTURE.md](./ARCHITECTURE.md), the
-[`.sdna` format specification](./docs/formats/sdna-v2.md), and the vendored
+[CONTRIBUTING.md](../../CONTRIBUTING.md), [README](../../README.md),
+[the architecture guide](../architecture.md), the
+[`.sdna` format specification](../formats/sdna-v2.md), and the vendored
 editor's upstream revision and patch hashes in
-[`web/ove/VENDORED-SOURCE.json`](./web/ove/VENDORED-SOURCE.json).
+[`web/ove/VENDORED-SOURCE.json`](../../web/ove/VENDORED-SOURCE.json).
 
 ## Prerequisites
 
@@ -92,7 +92,7 @@ ARM64 runtime test.
 
 Packaging and qualification evidence, the OS-open association policy, signing
 limits and per-target gaps are recorded in
-[`docs/platform-support.md`](./docs/platform-support.md). A successful build,
+[`docs/platform-support.md`](../platform-support.md). A successful build,
 content check or Xvfb run is not a blanket native-platform qualification.
 
 ## Release-candidate workflow
@@ -119,5 +119,5 @@ launch qualification, and none of this authorizes a public release or signing
 credentials.
 
 For CI workflow details and release checks, see
-[`docs/ci.md`](./docs/ci.md) and
-[`docs/development/checks-and-releases.md`](./docs/development/checks-and-releases.md).
+[`docs/ci.md`](../ci.md) and
+[`docs/development/checks-and-releases.md`](checks-and-releases.md).

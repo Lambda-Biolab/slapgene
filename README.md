@@ -25,7 +25,7 @@ for importing history from SnapGene `.dna` files.
 
 ## How to Install
 
-[Run SlapGene from source](DEVELOPMENT.md) or watch
+[Run SlapGene from source](docs/development/setup.md) or watch
 [Releases](https://github.com/Lambda-Biolab/slapgene/releases) for installers.
 
 ## Inside SlapGene
@@ -81,7 +81,7 @@ SlapGene is developed primarily through human-in-the-loop, specification-driven 
   implementation matches the architecture planning.
 
 [Explore CI and release checks](docs/development/checks-and-releases.md) or
-[run the tests locally](DEVELOPMENT.md).
+[run the tests locally](docs/development/setup.md).
 
 ## Get involved
 

@@ -17,7 +17,7 @@ flowchart LR
 The adapter translates between Open Vector Editor (OVE) coordinates and
 Core spans. Core applies a command as a transaction and updates history.
 Opening a split pane must never create an independent undo stack.
-[ADR 0001](docs/adr/0001-ove-first-desktop.md) explains this choice.
+[ADR 0001](adr/0001-ove-first-desktop.md) explains this choice.
 
 ## Where to make a change
 
@@ -27,13 +27,13 @@ Opening a split pane must never create an independent undo stack.
 | `packages/formats` | Codecs, format capabilities, project serialization, write plans and recovery journals. Works on bytes and records without filesystem access. |
 | `packages/science` | Analysis and trace decoding. Returns values without editing a document. |
 | `packages/ove-adapter` | Editable and read-only views, coordinate conversion and session routing. |
-| `web/ove` | [Vendored editor](docs/attribution.md). Access it through the adapter or documented vendor shims. |
+| `web/ove` | [Vendored editor](attribution.md). Access it through the adapter or documented vendor shims. |
 | `packages/ui` | Design tokens and shared React components. |
 | `apps/desktop` | Electron processes, application menus, dialogs, packaging and end-to-end tests. |
 
-[ESLint rules](eslint.config.mjs) enforce the workspace boundaries.
-Keep [format capabilities](packages/formats/src/capabilities.ts) and the
-[desktop catalogue](apps/desktop/src/shared/format-catalogue.ts) in sync.
+[ESLint rules](../eslint.config.mjs) enforce the workspace boundaries.
+Keep [format capabilities](../packages/formats/src/capabilities.ts) and the
+[desktop catalogue](../apps/desktop/src/shared/format-catalogue.ts) in sync.
 
 ## How a document reaches disk
 
@@ -50,12 +50,12 @@ Keep [format capabilities](packages/formats/src/capabilities.ts) and the
    the saved target still matches before applying the journal. A stale
    journal cannot overwrite a changed file.
 
-See the [project specification](docs/formats/sdna-v2.md) for the archive
-layout and [file compatibility](docs/formats/compatibility.md) for export limits.
+See the [project specification](formats/sdna-v2.md) for the archive
+layout and [file compatibility](formats/compatibility.md) for export limits.
 
 ## Security boundaries
 
-The [window policy](apps/desktop/src/main/window-policy.ts) isolates the
+The [window policy](../apps/desktop/src/main/window-policy.ts) isolates the
 renderer, enables sandboxing and disables Node integration. Packaged UI
 assets load from `app://bundle`. Navigation and network access are restricted.
 Remote requests use an explicit opt-in client in main.
@@ -64,4 +64,4 @@ Treat project bytes, paths from the OS and renderer messages as untrusted.
 Validate types and sizes before use. A path supplied by a renderer does
 not authorize a file operation.
 
-[Developer setup](DEVELOPMENT.md) · [Security reports](SECURITY.md)
+[Developer setup](development/setup.md) · [Security reports](../SECURITY.md)
