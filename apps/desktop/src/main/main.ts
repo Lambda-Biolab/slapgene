@@ -5,6 +5,7 @@ import path from "node:path";
 import {
   CLIPBOARD_CHANNELS,
   CLIPBOARD_TEXT_LIMIT,
+  MENU_CHANNELS,
   SHELL_INFO_CHANNEL,
   OS_OPEN_CHANNELS,
   THEME_CHANNELS,
@@ -16,6 +17,8 @@ import {
   resolveTheme,
   type ClipboardReadResponse,
   type ClipboardWriteResponse,
+  type NativeMenuDefinition,
+  type OperationResponse,
   type ResolvedTheme,
   type SettingsValues,
   type ShellInfo,
@@ -40,7 +43,7 @@ import type { HistoryPrintOptions } from "./history-print";
 import { registerLibraryIpc } from "./library-ipc";
 import { createLicenceInventory, type LicenceInventoryPaths } from "./licence-inventory";
 import { registerLicenceIpc } from "./licence-ipc";
-import { buildNativeShellMenuTemplate } from "./native-menu";
+import { buildNativeMenuTemplate, parseNativeMenus } from "./native-menu";
 import { registerOsOpenIpc } from "./os-open-ipc";
 import {
   OsOpenQueue,
@@ -481,6 +484,43 @@ function createHistoryPrintRenderer(): HistoryPrintOptions["renderer"] {
   };
 }
 
+/** Rebuild the application menu from the validated renderer command tree. */
+function applyNativeMenu(menus: readonly NativeMenuDefinition[]): void {
+  Menu.setApplicationMenu(
+    Menu.buildFromTemplate(
+      buildNativeMenuTemplate(process.platform, menus, (action) => {
+        const window = mainWindow;
+        if (window === null || window.isDestroyed() || window.webContents.isDestroyed()) return;
+        window.webContents.send(MENU_CHANNELS.action, action);
+      }),
+    ),
+  );
+}
+
+/**
+ * The macOS native menu mirror. The renderer owns the menu model, so it sends
+ * the current tree whenever capabilities change; Main validates and rebuilds
+ * the native menu. Selection travels back by action id over the same pair of
+ * trusted, path-free channels.
+ */
+function registerNativeMenuHandlers(): void {
+  ipcMain.handle(MENU_CHANNELS.update, (event, payload: unknown): OperationResponse => {
+    if (!isTrustedSender(event)) {
+      return documentRefusal(
+        "untrusted-sender",
+        "The native menu did not come from the application window",
+      );
+    }
+    if (process.platform !== "darwin") return { ok: true };
+    const menus = parseNativeMenus(payload);
+    if (menus === null) {
+      return documentRefusal("invalid-payload", "The native menu payload is invalid");
+    }
+    applyNativeMenu(menus);
+    return { ok: true };
+  });
+}
+
 function registerShellIpc(): void {
   ipcMain.handle(SHELL_INFO_CHANNEL, (event): ShellInfo => {
     if (!isTrustedSender(event)) throw new Error("slapgene: untrusted IPC sender");
@@ -919,10 +959,11 @@ if (!hasSingleInstanceLock) {
   acceptOsOpenPaths(parseOsOpenArguments(process.argv, osOpenArgumentOptions()));
 
   void app.whenReady().then(async () => {
-    Menu.setApplicationMenu(Menu.buildFromTemplate(buildNativeShellMenuTemplate(process.platform)));
+    applyNativeMenu([]);
     hardenSession();
     registerAppProtocol(path.join(app.getAppPath(), "dist", "renderer"));
     registerShellIpc();
+    registerNativeMenuHandlers();
     registerThemeIpc();
     registerWindowCloseHandlers();
     registerLicenceHandlers();

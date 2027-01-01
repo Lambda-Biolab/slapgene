@@ -60,6 +60,12 @@ button {
   height: 100%;
 }
 
+/* macOS draws the command menus in the system menu bar, so the in-window
+ * menubar row is absent and the workspace takes its track. */
+.shell--native-menu {
+  grid-template-rows: minmax(0, 1fr) var(--og-statusbar-height);
+}
+
 /* Menu bar */
 .menubar {
   display: flex;
@@ -1118,6 +1124,10 @@ html[data-theme="dark"] .assembly-modal .modal__footer .primary-button:disabled 
 @media (max-width: 1099px) {
   .shell {
     grid-template-rows: var(--og-menubar-height) minmax(0, 1fr) auto;
+  }
+
+  .shell--native-menu {
+    grid-template-rows: minmax(0, 1fr) auto;
   }
 
   .status-bar {

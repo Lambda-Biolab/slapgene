@@ -130,6 +130,9 @@ test.describe("renderer security boundary", () => {
         "readLicenceInventory",
         "readSettings",
         "updateSettings",
+        "platform",
+        "updateNativeMenu",
+        "onNativeMenuAction",
       ],
       bridgeFrozen: true,
     });

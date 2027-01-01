@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use SlapGene, please cite it using the metadata below."
+type: software
+title: SlapGene
+abstract: >-
+  An open source desktop editor for DNA and RNA sequences, plasmid maps,
+  annotations, sequencing traces and in silico cloning workflows.
+authors:
+  - name: "Lambda Biolab"
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/Lambda-Biolab/slapgene"
+url: "https://github.com/Lambda-Biolab/slapgene"
+keywords:
+  - DNA
+  - RNA
+  - plasmid
+  - sequence editing
+  - molecular cloning

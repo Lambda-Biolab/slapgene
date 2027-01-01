@@ -104,6 +104,33 @@ const test = base.extend<Record<string, never>, WorkerFixtures>({
   ],
 });
 
+async function openHelpAbout(
+  packagedApp: ElectronApplication,
+  packagedWindow: Page,
+): Promise<void> {
+  if (process.platform === "darwin") {
+    await expect
+      .poll(() =>
+        packagedApp.evaluate(({ Menu }) => {
+          return Menu.getApplicationMenu()?.items.some((item) => item.label === "Help") ?? false;
+        }),
+      )
+      .toBe(true);
+    await packagedApp.evaluate(({ Menu }) => {
+      const help = Menu.getApplicationMenu()?.items.find((item) => item.label === "Help");
+      const about = help?.submenu?.items.find((item) => item.label === "About SlapGene");
+      if (about === undefined) throw new Error("Help > About SlapGene is missing from the menu");
+      about.click();
+    });
+    return;
+  }
+  const helpTrigger = packagedWindow
+    .getByRole("menubar", { name: "Application menu" })
+    .getByRole("menuitem", { name: "Help", exact: true });
+  await helpTrigger.click();
+  await packagedWindow.getByRole("menuitem", { name: "About SlapGene", exact: true }).click();
+}
+
 test.describe("packaged desktop artifact", () => {
   test("runs the packaged app and renders the app://bundle shell", async ({
     packagedApp,
@@ -130,13 +157,10 @@ test.describe("packaged desktop artifact", () => {
   });
 
   test("renders the same About and licence inventory from inside the artifact", async ({
+    packagedApp,
     packagedWindow,
   }) => {
-    const helpTrigger = packagedWindow
-      .getByRole("menubar", { name: "Application menu" })
-      .getByRole("menuitem", { name: "Help", exact: true });
-    await helpTrigger.click();
-    await packagedWindow.getByRole("menuitem", { name: "About SlapGene", exact: true }).click();
+    await openHelpAbout(packagedApp, packagedWindow);
 
     await expect(packagedWindow.getByTestId("about-dialog")).toBeVisible();
     await expect(packagedWindow.getByTestId("about-version")).toHaveText("0.1.0");
@@ -289,6 +313,9 @@ test.describe("packaged desktop artifact", () => {
         "readLicenceInventory",
         "readSettings",
         "updateSettings",
+        "platform",
+        "updateNativeMenu",
+        "onNativeMenuAction",
       ],
       bridgeFrozen: true,
     });

@@ -119,6 +119,9 @@ const BRIDGE_KEYS = [
   "readLicenceInventory",
   "readSettings",
   "updateSettings",
+  "platform",
+  "updateNativeMenu",
+  "onNativeMenuAction",
 ];
 
 interface Workspace {

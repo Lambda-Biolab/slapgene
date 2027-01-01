@@ -89,6 +89,28 @@ SlapGene is developed primarily through human-in-the-loop, specification-driven 
 [contribute a change](CONTRIBUTING.md) or [see what's new](CHANGELOG.md).
 Please [report security issues privately](SECURITY.md).
 
+## How to cite
+
+If you use SlapGene in academic work, please cite the software:
+
+> Lambda Biolab. (2026). *SlapGene* (Version 0.1.0) [Computer software].
+> https://github.com/Lambda-Biolab/slapgene
+
+For reproducibility, include the release tag or commit hash. GitHub also reads
+[CITATION.cff](CITATION.cff) for the repository's "Cite this repository"
+option. If a DOI is minted for a release, cite that DOI.
+
+```bibtex
+@software{slapgene2026,
+  author  = {{Lambda Biolab}},
+  title   = {SlapGene},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/Lambda-Biolab/slapgene},
+  note    = {Open source DNA sequence editing}
+}
+```
+
 ## Acknowledgements
 
 SlapGene thanks TeselaGen for open-sourcing

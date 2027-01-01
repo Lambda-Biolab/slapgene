@@ -23,6 +23,7 @@ import type {
   HistoryPrintResponse,
   HistoryTrimPlanPayload,
   ImportFeaturesPayload,
+  NativeMenuDefinition,
   SlapGeneBridge,
   OpenRecordsPayload,
   OperationResponse,
@@ -147,6 +148,23 @@ const WINDOW_CLOSE_CHANNELS: (typeof import("../shared/ipc"))["WINDOW_CLOSE_CHAN
     request: "slapgene:window-close-request",
     confirm: "slapgene:window-close-confirm",
   });
+
+const MENU_CHANNELS: (typeof import("../shared/ipc"))["MENU_CHANNELS"] = Object.freeze({
+  update: "slapgene:menu-update",
+  action: "slapgene:menu-action",
+});
+
+const MENU_ACTION_LIMIT = 160;
+const MENU_ACTION_PATTERN = /^[a-z][a-z0-9-]*:[A-Za-z0-9_.:-]+$/u;
+
+function isNativeMenuAction(value: unknown): value is string {
+  return (
+    typeof value === "string" &&
+    value.length > 0 &&
+    value.length <= MENU_ACTION_LIMIT &&
+    MENU_ACTION_PATTERN.test(value)
+  );
+}
 
 function isWindowCloseRequestId(value: unknown): value is string {
   return (
@@ -398,6 +416,19 @@ const bridge: SlapGeneBridge = Object.freeze({
   readSettings: () => ipcRenderer.invoke(SETTINGS_CHANNELS.read),
   updateSettings: (payload: SettingsValues) =>
     ipcRenderer.invoke(SETTINGS_CHANNELS.update, payload),
+  platform: process.platform,
+  updateNativeMenu: (menus: readonly NativeMenuDefinition[]) =>
+    ipcRenderer.invoke(MENU_CHANNELS.update, menus),
+  onNativeMenuAction: (listener: (action: string) => void): (() => void) => {
+    const forward = (_event: Electron.IpcRendererEvent, action: unknown): void => {
+      if (!isNativeMenuAction(action)) return;
+      listener(action);
+    };
+    ipcRenderer.on(MENU_CHANNELS.action, forward);
+    return () => {
+      ipcRenderer.removeListener(MENU_CHANNELS.action, forward);
+    };
+  },
 });
 
 contextBridge.exposeInMainWorld("slapgene", bridge);
