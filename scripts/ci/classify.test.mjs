@@ -267,7 +267,7 @@ test("package verification follows desktop, package, licence and asset paths", (
   }
 });
 
-test("ordinary source and test changes select four platform targets without macOS x64", () => {
+test("ordinary source, test and test-tooling changes select four targets without macOS x64", () => {
   for (const file of [
     "apps/desktop/src/main/main.ts",
     "apps/desktop/test/e2e/about.spec.ts",
@@ -275,6 +275,13 @@ test("ordinary source and test changes select four platform targets without macO
     "packages/science/test/cloning.test.ts",
     "packages/core/src/authority.ts",
     "tests/rewrite/science/test_golden.py",
+    "packages/formats/vitest.config.ts",
+    "packages/core/vitest.config.ts",
+    "apps/desktop/vitest.config.mts",
+    "apps/desktop/playwright.config.ts",
+    "eslint.config.mjs",
+    ".prettierrc.json",
+    "stryker.conf.json",
   ]) {
     const result = classifyPaths([file], GRAPH);
     assert.equal(result.docsOnly, false, file);
@@ -295,8 +302,12 @@ test("packaging input changes include the macOS x64 target", () => {
     "apps/desktop/scripts/build-electron.mjs",
     "apps/desktop/packaging/linux/slapgene.apparmor",
     "apps/desktop/package.json",
+    "apps/desktop/tsconfig.node.json",
     "apps/desktop/vite.config.mts",
-    "apps/desktop/playwright.config.ts",
+    "web/ove/vite.config.ts",
+    "web/ove/vite.react.config.ts",
+    "Makefile",
+    "tsconfig.base.json",
     "packages/formats/package.json",
     "package.json",
     "package-lock.json",
@@ -314,6 +325,19 @@ test("packaging input changes include the macOS x64 target", () => {
     const result = classifyPaths([file], GRAPH);
     assert.deepEqual(result.platformTargets, expectedTargets({ includeMacosX64: true }), file);
   }
+});
+
+test("mixed test tooling and a packaging input select all five platform targets", () => {
+  const mixed = classifyPaths(
+    ["packages/formats/vitest.config.ts", "apps/desktop/playwright.config.ts", "package.json"],
+    GRAPH,
+  );
+  assert.deepEqual(mixed.platformTargets, expectedTargets({ includeMacosX64: true }));
+  const testOnlyMixed = classifyPaths(
+    ["packages/formats/vitest.config.ts", "apps/desktop/playwright.config.ts"],
+    GRAPH,
+  );
+  assert.deepEqual(testOnlyMixed.platformTargets, expectedTargets());
 });
 
 test("uncertain and manual classifications select all five platform targets", () => {
