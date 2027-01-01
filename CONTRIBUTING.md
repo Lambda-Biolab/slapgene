@@ -3,11 +3,11 @@
 ## Development setup
 
 Use Node.js `24.13.1` and npm `11.8.0`. OVE's inherited Blueprint 3 peer range
-does not declare React 18 compatibility, so the reproducible npm install uses
-the documented legacy-peer setting. It does not change the locked versions.
+does not declare React 18 compatibility, so the project `.npmrc` enables legacy
+peer resolution. It does not change the locked versions.
 
 ```sh
-npm ci --legacy-peer-deps
+make setup
 make check
 make vendor-check
 make assets-check

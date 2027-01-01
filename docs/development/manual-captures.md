@@ -16,8 +16,8 @@ each Playwright invocation with `xvfb-run -a`.
 
 ```bash
 set -eu
-npm ci --legacy-peer-deps
-npm run build
+make setup
+make build
 export SLAPGENE_ARTIFACTS_DIR="$(mktemp -d)"
 export SLAPGENE_E2E_WINDOW_SIZE=large
 echo "Review captures in $SLAPGENE_ARTIFACTS_DIR"
