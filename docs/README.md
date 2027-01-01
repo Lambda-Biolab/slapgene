@@ -1,15 +1,27 @@
 # SlapGene guide
 
-## Get started
+New to SlapGene? [Install or run the app](installation.md), then
+[open the example file](user-guide.md#example-inspect-an-annotated-plasmid).
+Follow one record through Map, Sequence and Features, then save and reopen
+a project copy. The tour leaves the original file unchanged.
 
-- [Install or run SlapGene](installation.md)
-- [Create a project, open a file and review changes](user-guide.md)
-- [Follow the illustrated pUC19 tour](user-guide.md#example-inspect-an-annotated-plasmid)
-- [Inside the Gibson Assembly wizard: Map and Sequence](user-guide.md#inside-the-gibson-assembly-wizard)
-- [Compare Vector, Fragment and Product with a created document](user-guide.md#vector-fragment-and-product)
-- [Compare cloning and assembly workspaces by method](cloning-reference.md)
-- [Review an existing one-insert Gibson Assembly project](user-guide.md#review-a-one-insert-gibson-assembly-project)
-- [Choose a file format](formats/compatibility.md)
+## Find your way around
+
+| I want to… | Start here |
+| --- | --- |
+| Open my own file or create a document | [Start a project](user-guide.md#start-a-project) |
+| Understand the controls around the drawing | [Read the map](user-guide.md#read-the-map) |
+| Match the visible rows to the whole record | [Read Sequence and Overview](user-guide.md#follow-the-same-record-in-sequence) |
+| Check why a name appears several times | [Filter the feature table](user-guide.md#find-a-feature-by-name) |
+| Find a command under Actions | [Compare cloning and assembly menus](cloning-reference.md) |
+| Tell which source the wizard is showing | [Read the Gibson Assembly tabs](user-guide.md#inside-the-gibson-assembly-wizard) |
+| Check whether a result has its own tab | [Compare a plan, preview and document](user-guide.md#preview-or-created-document) |
+
+## Work with saved files
+
+- [Review a recorded Gibson Assembly event](user-guide.md#review-a-one-insert-gibson-assembly-project)
+- [Open an earlier version in its own tab](user-guide.md#revisit-an-earlier-version)
+- [Share a copy](user-guide.md#share-a-copy) or [compare supported formats](formats/compatibility.md)
 - [Troubleshoot opening, saving and recovery](user-guide.md#common-questions)
 
 ## Work on SlapGene

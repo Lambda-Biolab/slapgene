@@ -1,178 +1,168 @@
 # Working with SlapGene
 
-First time here? [Launch SlapGene](installation.md), then follow the
-[pUC19 tour](#example-inspect-an-annotated-plasmid). You can complete the
-tour without changing a base. If you already have a project, jump to
-[reviewing an assembly](#review-a-one-insert-gibson-assembly-project),
-[recovering a version](#revisit-an-earlier-version) or [sharing a copy](#share-a-copy).
+[Launch SlapGene](installation.md) and try the [sample file](#example-inspect-an-annotated-plasmid).
+You can follow the tour without editing anything. Already working in a project?
+[Read the wizard](#inside-the-gibson-assembly-wizard), [recover a version](#revisit-an-earlier-version)
+or [choose what to share](#share-a-copy).
 
 ## Start a project
 
-Choose **File → New DNA or RNA File…** to start from scratch. If you already
-have a file, choose **File → Open Files…**. For a GenBank, FASTA or EMBL file
-with several records, select the record you want to work on.
+Choose **File → Open Files…** for an existing file. If a GenBank, FASTA or
+EMBL file contains several records, choose one to open. For a blank document,
+choose **File → New DNA or RNA File…**.
 
-Before you start editing, choose **File → Save As…** and save a working copy
-as a SlapGene project. For example, keep `plasmid.dna` and save your copy as
-`plasmid.sdna`. Use **File → Save** for subsequent edits.
+Before editing, use **File → Save As…** and choose the SlapGene project
+format. Keep the original file and give the project its own name, such as
+`plasmid.sdna`. Use **File → Save** for later changes.
 
 ## Explore a sequence
 
-Use **Map** to see where features sit on a molecule. Switch to **Sequence**
-to inspect the bases in a region. To work on just that region, select it in
-the sequence and choose **File → New File from Selection…**. Give the new
-document its own filename when you save it.
-
-To view a sequencing trace, open a supported AB1 or SCF file. You can inspect
-the trace in SlapGene. Keep the original trace file for future use.
+The top tab identifies the open document. The row below the toolbar changes
+what you see in that document. For example, **Map** shows the whole record
+and **Features** lists its annotations.
 
 ### Example: inspect an annotated plasmid
 
-Download the [example GenBank file](media/pUC19-M77789.2.gb). On GitHub,
-use **Download raw file** rather than saving the web page. Choose **Open File…**
-in the Project sidebar and open the `.gb` file. You don't need to open a folder.
+[Open the example GenBank file](media/pUC19-M77789.2.gb) and choose
+**Download raw file** on GitHub. In SlapGene, choose **Open File…** in the
+left **Project** sidebar and select the downloaded file. You can leave
+**No folder opened** on screen.
 
-The tab says **SYNPUC19V**. That's the name inside [NCBI record M77789.2](https://www.ncbi.nlm.nih.gov/nuccore/M77789.2),
-not the filename. Look for **2,686 bp** and **Circular**. Other records called
-pUC19 may have different names and annotations. The numbers in the pictures
-below are guide markers, not buttons.
+![Project and Open File on the left, the SYNPUC19V tab above Map, and Project and Info at the right end of the toolbar](media/guide-workspace.png)
+
+- **Left** — **Project** on the toolbar hides or restores the file sidebar.
+- **Middle** — Look for **SYNPUC19V** above the Save button. This is the name
+  inside [record M77789.2](https://www.ncbi.nlm.nih.gov/nuccore/M77789.2).
+  The blue underline below **Map** tells you which view is active.
+- **Right** — Check the length beside the document name (**2686 bp**).
+  Toggle **Info** to inspect document properties or make room for the map.
 
 #### Read the map
 
-![Map with numbered callouts for the view controls, Display menu and length](media/guide-map.png)
+Check that **Circular** is selected. Find the labels on the right of the
+circle and follow a line back to its coloured arc. Can you spot more than
+one `pBR322` label? The [feature table](#find-a-feature-by-name) will tell
+you how many entries there are, even if some labels are hidden.
 
-1. **Map** shows the whole record. Use the arrow controls to rotate the view
-   and the minus and plus controls to zoom. Rotation changes the view, not the file.
-2. **Display** controls which layers you see. If the labels crowd together,
-   hide a layer temporarily or use **Info** to close the right sidebar.
-3. **Centre label** shows the length. A shortened name here is normal. Read
-   the tab for the full name and **Features** for labels that end in dots.
+![Map controls for rotation, zoom and Display above a detail of two pBR322 labels pointing to different arcs](media/guide-map.png)
+
+Use the arrows to rotate the drawing and **−** or **+** to change its size.
+Open **Display** to hide a crowded layer. These controls change the view.
+The annotations remain in the file.
 
 #### Follow the same record in Sequence
 
-![Sequence with Jump to end, three stacked annotation tracks and the overview marked](media/guide-sequence.png)
+Select **Sequence** beside **Map**. The underline moves and **SYNPUC19V**
+stays open. Start at the first row of letters. The three blue bars below it
+show annotations that overlap there. Read their labels above the bars and
+use the ruler below to locate them.
 
-1. **Jump to end** takes you to the final displayed row. The display needs
-   a first and last row even for a circular document.
-2. **Tracks** line up with the letters above them. The three blue bars at
-   the start mark overlapping annotations, not three separate documents.
-3. **Overview** puts the visible rows in context. Scroll through the upper
-   pane and watch the outlined region move. Expand **All annotations** to
-   see the list below the overview.
+![First row with three stacked tracks and the Overview strip with a small outlined area at the left](media/guide-sequence.png)
+
+Scroll the upper pane and watch the outline move along **Overview** at the
+bottom. **Jump to end** takes you to the last displayed row, even on a
+circular record. Expand **All annotations** below the strip to see the list.
 
 #### Find a feature by name
 
-![Features with the filter, eight-row count and location column marked](media/guide-features.png)
+Select **Features**. Clear any existing filter and look for **8 of 8 rows**
+above the table. That total includes one source entry for the entire record
+and seven region annotations.
 
-1. In **Filter features**, type `pBR322`. Three rows share that name.
-   Compare their locations before assuming they are duplicates.
-2. Clear the filter. **8 of 8 rows** includes the source entry for the whole
-   record and seven region annotations. The table lists what the file supplies,
-   not every gene you might expect on a different pUC19 map.
-3. Read **Location** as zero-based with the end excluded. For example, the
-   first 10 bases appear as `0..10` in this convention and `1..10` in GenBank.
-   Both cover ten bases. **Strand** is a separate column.
+![Filter features and the row count above the table, followed by the three reverse-strand pBR322 entries from the bottom of the unfiltered list](media/guide-features.png)
+
+1. Type `pBR322` in **Filter features**. The counter should read **3 of 8 rows**.
+2. Compare **Location**. The three entries cover `447–547`, `547–684` and
+   `684–2686`. They share a name and strand but occupy different intervals.
+3. Clear the box to see all eight rows again. If your count differs, check
+   the active tab and the example file version.
+
+The table counts from zero and excludes the end position. For example,
+`447–547` corresponds to GenBank positions `448..547`, a span of 100 bases.
+Read direction separately in **Strand**.
 
 #### Save and check your copy
 
-Choose **File → Save As…**, select the SlapGene project format and save as
-`pUC19-tour.sdna`. Close that tab, then open the `.sdna` file from disk.
-Check the length, circular view and unfiltered feature count again. Keep the
-original `.gb` alongside the project so you can compare them later.
+Choose **File → Save As…**, select the SlapGene project format and save
+`pUC19-tour.sdna`. Close the tab and reopen the saved file from disk.
+Check for **2686 bp**, **Circular** and **8 of 8 rows** with the filter clear.
+
+### Other ways to inspect a file
+
+- To keep a region separately, select it in **Sequence** and choose
+  **File → New File from Selection…**. Save the new document under its own name.
+- Open a supported AB1 or SCF file to inspect its trace. Keep the original
+  trace file for future use.
 
 ## Inside the Gibson Assembly wizard
 
-Looking for the result? [Compare a Product preview with the created document](#preview-or-created-document).
-
-![Gibson Assembly wizard showing pUC19, with the step tabs and viewer tabs outlined separately](media/wizard-gibson.png)
-
-The two blue underlines answer different questions. **Vector** tells you
-which part of the project you're looking at. **Map** tells you how SlapGene
-is displaying it. The green boxes highlight those two rows of controls.
-
-Switch the lower row to **Sequence**. The circular drawing gives way to
-letters and annotation tracks, but **Vector** stays selected and the name
-beside the viewer tabs still reads **SYNPUC19V**. You haven't moved to
-**Fragment** or **Product**. Select **Map** to return to the drawing.
-
-![The same wizard with Sequence selected and Vector still underlined](media/wizard-gibson-view.png)
-
-These crops show the wizard's viewer, not its settings or a completed product.
-The title identifies the method; **How this step works** expands the built-in
-help. For other layouts, [compare the cloning workspaces](cloning-reference.md).
+Find **Gibson Assembly®** under **Actions**. If several commands look alike,
+[compare their menu locations](cloning-reference.md). The examples below
+explain how to read an open wizard. The tour file has no assembly history.
 
 ### Vector, Fragment and Product
 
-The blue underline shows which source you're viewing. In these two header
-crops, **Vector** shows `Example Vector` and **Fragment** shows `Example Insert`.
-The lower tab stays on **Map** in both views.
+![Two details of the wizard header with Vector selected in the step row and Map selected beside the source name](media/guide-wizard.png)
 
-![Wizard headers with Vector selected above and Fragment selected below](media/gibson-source-tabs.png)
-
-**Product** shows a preview rather than either source. Look for **Provenance**
-beside the viewer tabs. A preview is not yet a separate document.
+Read the upper row first. **Vector** and **Fragment** show source records.
+**Product** shows the result area. In the lower row, switch from **Map** to
+**Sequence**. The drawing changes to letters. The upper underline stays on
+**Vector** and the label beside the views still says **Vector · SYNPUC19V**.
+If you expected a different record, check the upper row and the source name.
 
 ### Preview or created document?
 
-Both pictures below show the **same annotated 3,400 bp linear record** from
-SlapGene's synthetic test project. This is a separate example from the tab
-headers above and the circular pUC19 viewer tour.
+Selecting **Product** alone doesn't tell you whether a preview exists.
+Compare these two states from a different example project.
 
-**Before: inside the wizard.** The **Product** tab is underlined. The title
-above the map names `GLIN_VEC_ann` and `GLIN_INS_ann`. The yellow annotation
-notice flags a partial feature. It is not a save confirmation.
+![Product not yet available in the viewer and a Ready status panel showing a circular 2,316 bp preview](media/guide-status.png)
 
-![Product preview of the linear test record, with the wizard step tabs and annotation notice visible](media/gibson-linear-preview.png)
+- **Product not yet available** — The diagram in **Assembly overview** shows
+  a plan. Read the status panel on the right for the current message.
+- **Ready** — The wizard shows a preview with a length and topology.
+  An annotation notice describes the displayed features. It does not confirm a save.
 
-**After: back in the document workspace.** The two source tabs are still open.
-The outlined third tab is the newly created document. Its map has the same
-name, length and feature labels as the preview. The wizard steps have gone;
-the document toolbar now includes **Save** and **History**.
+To identify a document outside the wizard, look above the Save toolbar.
+In this separate linear example, the two source tabs are still open and
+the third tab is active. The toolbar shows **3400 bp**. You can now select
+**History** in that document or use **File → Save As…** to keep a copy.
 
-![SlapGene workspace with the two source tabs and the created Gibson Assembly document highlighted as the active third tab](media/gibson-linear-document.png)
-
-**Created** means the result is open in its own tab. **Saved** means it has
-a file on disk. To keep a separate project, use **File → Save As…** on the
-new tab, choose `.sdna`, then reopen that file and check its **History**.
+![Document bar with two source tabs followed by the active Gibson Assembly document, above Save and the length](media/guide-document.png)
 
 ## Review a one-insert Gibson Assembly project
 
-Looking for a different method? See the [illustrated cloning and assembly reference](cloning-reference.md).
+Open a saved `.sdna` project that contains an assembly event. Saving the
+tour file as a project won't add that event.
 
-Start with a saved `.sdna` project that already contains a Gibson Assembly
-event. The pUC19 file above illustrates the viewer only. It has no record of
-an assembly, and saving it as a project does not add one.
+1. Check the active document's name, length and topology in **Map**.
+2. Select **History** and find the Gibson Assembly event. Use **Fit Entire History**
+   to locate the branches and **Zoom in** to read them. Switch to the table
+   if labels overlap.
+3. Follow the two incoming branches. Compare the vector and fragment names
+   with the output in the event details. If names repeat, use the event and
+   branch to distinguish versions.
+4. Check the current annotations in **Features** with the filter clear.
+   Switch to **Sequence** to see where they overlap.
 
-| Question | Where to look | What to check |
-| --- | --- | --- |
-| Which document am I viewing? | Active tab and **Map** | Compare the name, length and topology with the project you were sent. |
-| Which files contributed to it? | **History** | Find the Gibson Assembly event. Follow its incoming branches and distinguish the vector and single fragment from the output. Earlier events may also appear on each branch. |
-| What was recorded? | Event details | Compare the input and output names. If a name repeats, use the branch and event to distinguish versions. |
-| What annotations are present now? | **Features** and **Sequence** | Clear filters and check full labels. Don't infer that a feature was deleted just because its map label is hidden. |
-| Can I open a previous state? | Event recovery action | Look for an available snapshot. A named input alone does not guarantee a recoverable copy. |
-
-If the graph is larger than the window, use **Fit Entire History** to find
-the branch, then **Zoom in** to read individual events. Switch to the table
-if labels are difficult to follow. A recorded event documents work in the
-software. It does not establish that a physical sample was made or tested.
-
-If you received only an exported GenBank file, ask for a shareable project
-copy if you need the original history. A map alone cannot tell you how the
-document was created.
+History records work in SlapGene. It cannot confirm that a physical sample
+was made or tested. If you received a GenBank export and need the original
+history, ask for a shareable project copy.
 
 ## Revisit an earlier version
 
-Open **History** and select an event in the graph or table. An event
-describes a change. A snapshot contains the document at that point.
+Select an event in the **History** graph. An event describes a change.
+A snapshot holds a version you can reopen.
 
-If a snapshot is available, use the recovery action for that event. If there
-are several outputs, choose the one you want. The earlier version opens in
-a separate, unsaved tab. Your current document stays open. Save the recovered
-version under a different name to keep both.
+1. If the event lists several outputs, select the one you want.
+2. Choose **Open ancestor** for an earlier event or **Open snapshot** for
+   the current event. If the button is disabled, check that an output is
+   selected and that its snapshot is available.
+3. The version opens in a separate, unsaved tab. Your current document stays
+   open. Use **Save As…** with a different name to keep both.
 
 ## Share a copy
 
-Decide what the recipient needs before choosing a format:
+Decide what the recipient needs before choosing a format.
 
 | Recipient needs | Send | Reopen and check |
 | --- | --- | --- |
