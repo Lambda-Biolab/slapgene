@@ -32,12 +32,12 @@ contributors. See [DEVELOPMENT.md](DEVELOPMENT.md) for commands.
 - Use the existing stack and workspace boundaries. Do not add libraries,
   frameworks or services without an explicit reason, license review and
   lockfile, notice or SBOM updates where required.
-- After a change, report the automated checks that ran and add a short
-  three-step manual verification when UI behavior changed. Never claim a check
-  ran when it did not.
-- If three consecutive fix attempts fail, or the same failure repeats with
-  unchanged inputs, stop. Report what is known, what remains unknown and options
-  including reverting instead of retrying blindly.
+- After a change, report the automated checks that ran and add short manual
+  verification steps when UI behavior changed. Never claim a check ran when it
+  did not.
+- If a fix approach fails repeatedly, or the same failure repeats with unchanged
+  inputs, stop. Report what is known, what remains unknown and options including
+  reverting instead of retrying blindly.
 - Update the affected documentation and `CHANGELOG.md` for user-visible changes.
   Keep the work inside the stated deliverable and do not let edits silently
   expand beyond it.
