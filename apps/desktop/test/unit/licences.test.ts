@@ -322,7 +322,7 @@ describe("about and third-party licence data", () => {
     );
     expect(licences.get(`${SBOM_SOURCES.npm}::axe-core@4.14.0`)).toBe("MPL-2.0");
     expect(licences.get(`${SBOM_SOURCES.npm}::caniuse-lite@1.0.30001826`)).toBe("CC-BY-4.0");
-    expect(licences.get(`${SBOM_SOURCES.npm}::eslint-plugin-sonarjs@4.2.2`)).toBe("LGPL-3.0-only");
+    expect(licences.get(`${SBOM_SOURCES.npm}::eslint-plugin-sonarjs@4.2.3`)).toBe("LGPL-3.0-only");
     expect(licences.get(`${SBOM_SOURCES.npm}::lightningcss@1.33.0`)).toBe("MPL-2.0");
 
     const attributedJszip = NOTICES.components.find(

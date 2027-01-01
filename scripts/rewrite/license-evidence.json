@@ -664,7 +664,7 @@
       "noticeLocation": "THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)"
     },
     {
-      "ref": "eslint-plugin-sonarjs@4.2.2",
+      "ref": "eslint-plugin-sonarjs@4.2.3",
       "license": "LGPL-3.0-only",
       "status": "build-time-only",
       "redistributed": false,

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:d7ffa5f1-3f2f-5f3b-aaef-d4603c4b1535",
+  "serialNumber": "urn:uuid:5ca17c75-5763-5c82-b46f-00cd9abeda07",
   "version": 1,
   "metadata": {
     "lifecycles": [

@@ -23,10 +23,10 @@ groups.
 
 | Inventory | SBOM | Components | Third-party | First-party | SHA-256 of the SBOM |
 |---|---|---:|---:|---:|---|
-| npm workspaces | `docs/sbom-npm.cdx.json` | 819 | 813 | 6 | `d25c832fc1c9fe633a0c52e1e5ac78e00f0234788ca60183c19c853417817055` |
-| vendored OVE workspaces | `docs/sbom-ove.cdx.json` | 355 | 349 | 6 | `f753a74cfdfef14e6981e52ada3cd4fd0e7aa5af4c602dc75c47a7319f6c21f0` |
+| npm workspaces | `docs/sbom-npm.cdx.json` | 820 | 814 | 6 | `741c6596e3bfa3ad249828ba142f6c6d00c1830abfb0ed59f033f519db6dd414` |
+| vendored OVE workspaces | `docs/sbom-ove.cdx.json` | 355 | 349 | 6 | `4572c98d29742383876365acd59fbe69a67ec8bf4700af7933eb14fe1b8e04d1` |
 
-Totals: **1162** third-party packages; 9 allowed, 1137 allowed-with-attribution, 16 build-time-only/not redistributed, 0 needs-owner-decision, 0 blocked.
+Totals: **1163** third-party packages; 9 allowed, 1138 allowed-with-attribution, 16 build-time-only/not redistributed, 0 needs-owner-decision, 0 blocked.
 
 ## 2. Obligations at a glance
 
@@ -34,7 +34,7 @@ Totals: **1162** third-party packages; 9 allowed, 1137 allowed-with-attribution,
 |---|---:|---|
 | Attribution required | 364 | Shipped permissive licences. Retain the copyright and permission text in the artifact's notices surface. |
 | Notice required | 23 | Shipped Apache-2.0 or open verdicts. Retain a `NOTICE` file where upstream ships one, or record the owner decision before release. |
-| Build-time only | 775 | Development, build and test dependencies declared in the public manifest and lockfile; their package code is not compiled into or shipped by SlapGene. No artifact obligation today; exact licenses remain in the SBOM and notice rows. |
+| Build-time only | 776 | Development, build and test dependencies declared in the public manifest and lockfile; their package code is not compiled into or shipped by SlapGene. No artifact obligation today; exact licenses remain in the SBOM and notice rows. |
 | Reference only | 0 | Legacy environment inventory, not part of the Electron artifact; no reference rows are present in the current npm and OVE inventories. |
 | First-party | 12 | `@slapgene/*` workspaces and the vendored OVE packages, covered by their recorded license terms. |
 
@@ -753,6 +753,7 @@ is also the vulnerability-response inventory.
 | `ajv` | 8.20.0 | MIT | not shipped | package-lock.json |
 | `angular-html-parser` | 10.11.0 | MIT | not shipped | package-lock.json |
 | `archiver-node` | 9.0.1 | MIT | not shipped | package-lock.json |
+| `aria-query` | 5.3.2 | Apache-2.0 | not shipped | package-lock.json |
 | `assertion-error` | 2.0.1 | MIT | not shipped | package-lock.json |
 | `ast-v8-to-istanbul` | 1.0.8 | MIT | not shipped | package-lock.json |
 | `async` | 3.2.6 | MIT | not shipped | package-lock.json |
@@ -851,7 +852,7 @@ is also the vulnerability-response inventory.
 | `escape-string-regexp` | 5.0.0 | MIT | not shipped | package-lock.json |
 | `eslint` | 10.15.0 | MIT | not shipped | package-lock.json |
 | `eslint-plugin-react-hooks` | 7.1.1 | MIT | not shipped | package-lock.json |
-| `eslint-plugin-sonarjs` | 4.2.2 | LGPL-3.0-only | not shipped | package-lock.json |
+| `eslint-plugin-sonarjs` | 4.2.3 | LGPL-3.0-only | not shipped | package-lock.json |
 | `eslint-scope` | 9.1.2 | BSD-2-Clause | not shipped | package-lock.json |
 | `eslint-visitor-keys` | 3.4.3 | Apache-2.0 | not shipped | package-lock.json |
 | `eslint-visitor-keys` | 5.0.1 | Apache-2.0 | not shipped | package-lock.json |

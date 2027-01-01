@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:ffa36211-7bd9-5495-acdb-2669ee2c042b",
+  "serialNumber": "urn:uuid:4af1dabc-a067-5b7f-b9ed-72b837b26d22",
   "version": 1,
   "metadata": {
     "lifecycles": [
@@ -8441,6 +8441,37 @@
       ]
     },
     {
+      "bom-ref": "aria-query@5.3.2",
+      "type": "library",
+      "name": "aria-query",
+      "version": "5.3.2",
+      "scope": "optional",
+      "purl": "pkg:npm/aria-query@5.3.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/aria-query/-/aria-query-5.3.2.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "assertion-error@2.0.1",
       "type": "library",
       "name": "assertion-error",
@@ -11340,12 +11371,12 @@
       ]
     },
     {
-      "bom-ref": "eslint-plugin-sonarjs@4.2.2",
+      "bom-ref": "eslint-plugin-sonarjs@4.2.3",
       "type": "library",
       "name": "eslint-plugin-sonarjs",
-      "version": "4.2.2",
+      "version": "4.2.3",
       "scope": "optional",
-      "purl": "pkg:npm/eslint-plugin-sonarjs@4.2.2",
+      "purl": "pkg:npm/eslint-plugin-sonarjs@4.2.3",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -11353,7 +11384,7 @@
         },
         {
           "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license LGPL-3.0-only preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Declared in root devDependencies and imported only by eslint.config.mjs for linting; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/eslint-plugin-sonarjs/LICENSE. Manifest: scripts/rewrite/license-evidence.json#eslint-plugin-sonarjs@4.2.2. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
+          "value": "Verified build-time-only/not redistributed; exact license LGPL-3.0-only preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Declared in root devDependencies and imported only by eslint.config.mjs for linting; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/eslint-plugin-sonarjs/LICENSE. Manifest: scripts/rewrite/license-evidence.json#eslint-plugin-sonarjs@4.2.3. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
         },
         {
           "name": "slapgene:license-verdict",
@@ -11363,7 +11394,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/eslint-plugin-sonarjs/-/eslint-plugin-sonarjs-4.2.2.tgz"
+          "url": "https://registry.npmjs.org/eslint-plugin-sonarjs/-/eslint-plugin-sonarjs-4.2.3.tgz"
         }
       ],
       "licenses": [
@@ -25736,6 +25767,10 @@
       ]
     },
     {
+      "ref": "aria-query@5.3.2",
+      "dependsOn": []
+    },
+    {
       "ref": "assertion-error@2.0.1",
       "dependsOn": []
     },
@@ -26315,17 +26350,18 @@
       ]
     },
     {
-      "ref": "eslint-plugin-sonarjs@4.2.2",
+      "ref": "eslint-plugin-sonarjs@4.2.3",
       "dependsOn": [
         "@eslint-community/regexpp@4.12.3",
         "@sonarsource/analyzer-commons-configurations@2.31.0-5284",
+        "aria-query@5.3.2",
         "builtin-modules@3.3.0",
         "bytes@3.1.2",
         "functional-red-black-tree@1.0.1",
         "globals@17.14.0",
         "jsx-ast-utils-x@0.1.0",
         "lodash.merge@4.6.2",
-        "minimatch@10.2.6",
+        "minimatch@11.0.27",
         "scslre@0.3.0",
         "semver@7.8.6",
         "ts-api-utils@2.5.0",
@@ -28484,7 +28520,7 @@
         "@types/node@24.10.1",
         "@vitest/coverage-v8@4.1.12",
         "eslint-plugin-react-hooks@7.1.1",
-        "eslint-plugin-sonarjs@4.2.2",
+        "eslint-plugin-sonarjs@4.2.3",
         "eslint@10.15.0",
         "fast-check@4.10.2",
         "globals@17.14.0",
