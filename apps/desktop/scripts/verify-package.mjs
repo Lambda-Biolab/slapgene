@@ -1002,9 +1002,9 @@ function verifyArtifact({ artifact, target }) {
     if (!existsSync(path.join(rendererDir, "icon.png"))) {
       throw new Error("approved SlapGene window icon is missing from the renderer output");
     }
-    for (const logo of ["slapgene.svg", "slapgene-dark.svg"]) {
+    for (const logo of ["slapgene.svg", "slapgene-dark.svg", "lambda-biolab.png"]) {
       if (!existsSync(path.join(rendererDir, logo))) {
-        throw new Error(`approved SlapGene logo is missing from the renderer output: ${logo}`);
+        throw new Error(`approved SlapGene artwork is missing from the renderer output: ${logo}`);
       }
     }
     for (const reference of references) {

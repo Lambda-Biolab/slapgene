@@ -152,7 +152,8 @@ defaults for the Info panel, feature and restriction-site labels, and the
 complement strand. Open **Display** in Preferences, make a change and choose **Save**. Use the viewer controls to adjust the record you're
 looking at. Check preferences when the same surprise recurs on opening files.
 
-**Help → About SlapGene** identifies your build. **Help → Third-Party
+**Help → About SlapGene** identifies your build, links to the project and
+publisher pages, and lists credits and licence notices. **Help → Third-Party
 Licences…** opens the licence list. Some Help and Window entries are
 unavailable in the developer preview. Use [this index](README.md) for
 documentation and the pane controls above for comparisons.

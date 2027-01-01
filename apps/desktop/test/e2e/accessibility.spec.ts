@@ -1012,7 +1012,7 @@ async function exerciseAboutDialog(
   const dialog = await openDialog(page, "dialog-about", "Help", /^About SlapGene$/);
   await expect(dialog.getByRole("heading", { name: "About SlapGene", level: 2 })).toBeVisible();
   await expect(dialog.getByRole("heading", { level: 3 }).first()).toBeVisible();
-  await expect(dialog.getByRole("heading", { level: 4 })).toHaveCount(2);
+  await expect(dialog.getByRole("heading", { level: 4 })).toHaveCount(4);
   await expect(dialog.getByTestId("about-licence-text")).toContainText("Apache License");
   await record(page, records, "dialog-about", size);
 

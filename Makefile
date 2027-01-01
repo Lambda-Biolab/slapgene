@@ -29,6 +29,7 @@ assets-check: ## Verify supplied SlapGene artwork checksums
 	cmp assets/slapgene/icon.png assets/slapgene/runtime/icon.png
 	cmp assets/slapgene/slapgene.svg assets/slapgene/runtime/slapgene.svg
 	cmp assets/slapgene/slapgene-dark.svg assets/slapgene/runtime/slapgene-dark.svg
+	cmp assets/slapgene/lambda-biolab.png assets/slapgene/runtime/lambda-biolab.png
 
 build: ## Build the Electron application for the current host
 	npm run build --workspace @slapgene/desktop

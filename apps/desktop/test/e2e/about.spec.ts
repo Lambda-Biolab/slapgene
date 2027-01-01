@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import type { ElectronApplication, Page } from "@playwright/test";
 import { expect, test, TEST_BUILD_ID } from "./fixtures";
 import { SBOM_SOURCES, buildLicenceData, type SbomInput } from "../../src/renderer/src/licences";
 
@@ -37,12 +38,32 @@ test.afterEach(async ({ appWindow }) => {
   }
 });
 
-async function openHelpMenu(window: import("@playwright/test").Page): Promise<void> {
+async function openHelpItem(
+  electronApp: ElectronApplication,
+  window: Page,
+  label: string,
+): Promise<void> {
+  if (process.platform === "darwin") {
+    await expect
+      .poll(async () =>
+        electronApp.evaluate(({ Menu }, itemLabel) => {
+          const menu = Menu.getApplicationMenu();
+          const help = menu?.items.find((item) => item.label === "Help");
+          const target = help?.submenu?.items.find((item) => item.label === itemLabel) ?? null;
+          if (target === null) return false;
+          target.click();
+          return true;
+        }, label),
+      )
+      .toBe(true);
+    return;
+  }
   const trigger = window
     .getByRole("menubar", { name: "Application menu" })
     .getByRole("menuitem", { name: "Help", exact: true });
   await trigger.click();
   await expect(window.getByRole("menu", { name: "Help menu" })).toBeVisible();
+  await window.getByRole("menuitem", { name: label, exact: true }).click();
 }
 
 test("opens About from Help with product, runtime, security and licensing facts", async ({
@@ -55,8 +76,7 @@ test("opens About from Help with product, runtime, security and licensing facts"
     node: process.versions.node ?? "",
   }));
 
-  await openHelpMenu(appWindow);
-  await appWindow.getByRole("menuitem", { name: "About SlapGene", exact: true }).click();
+  await openHelpItem(electronApp, appWindow, "About SlapGene");
 
   const dialog = appWindow.getByTestId("about-dialog");
   await expect(dialog).toBeVisible();
@@ -79,13 +99,47 @@ test("opens About from Help with product, runtime, security and licensing facts"
   );
   await expect(appWindow.getByTestId("about-project-licence")).toContainText("Apache-2.0");
   await expect(appWindow.getByTestId("about-licence-text")).toContainText("Apache License");
+  await expect(appWindow.getByTestId("about-copyright")).toHaveText(
+    "Copyright 2026 Lambda Biolab.",
+  );
+  await expect(appWindow.getByTestId("about-credits")).toContainText("Antonio Lamb");
+  await expect(appWindow.getByTestId("about-acknowledgement")).toContainText("TeselaGen");
+  await expect(appWindow.getByTestId("about-acknowledgement")).toContainText(
+    "not affiliated with, endorsed or sponsored by SnapGene, Dotmatics or TeselaGen",
+  );
+
+  const lambdaBiolab = appWindow.getByTestId("about-lambda-biolab-link");
+  await expect(lambdaBiolab).toHaveAttribute("href", "https://github.com/Lambda-Biolab");
+  await expect(lambdaBiolab).toHaveAttribute("aria-label", "Lambda Biolab on GitHub");
+  await expect(appWindow.getByTestId("about-lambda-biolab-logo")).toHaveAttribute(
+    "src",
+    "./lambda-biolab.png",
+  );
+  const lambConsulting = appWindow.getByTestId("about-lamb-consulting-link");
+  await expect(lambConsulting).toHaveAttribute("href", "https://www.lambconsulting.bio/");
+  await expect(lambConsulting).toHaveText("Lamb Consulting");
+  await expect(appWindow.getByTestId("about-contributors-link")).toHaveAttribute(
+    "href",
+    "https://github.com/Lambda-Biolab/slapgene/graphs/contributors",
+  );
+  await expect(appWindow.getByTestId("about-source-link")).toHaveAttribute(
+    "href",
+    "https://github.com/Lambda-Biolab/slapgene",
+  );
+});
+
+test("refuses About links outside the allowlist", async ({ appWindow }) => {
+  const response = await appWindow.evaluate(() =>
+    window.slapgene?.openExternal("https://example.com/"),
+  );
+  expect(response).toMatchObject({ ok: false, code: "invalid-payload" });
 });
 
 test("lists every third-party component, its obligation and the owner decisions", async ({
   appWindow,
+  electronApp,
 }) => {
-  await openHelpMenu(appWindow);
-  await appWindow.getByRole("menuitem", { name: "Third-Party Licences…", exact: true }).click();
+  await openHelpItem(electronApp, appWindow, "Third-Party Licences…");
 
   const dialog = appWindow.getByTestId("about-dialog");
   await expect(dialog).toBeVisible();
@@ -154,9 +208,11 @@ test("lists every third-party component, its obligation and the owner decisions"
   await expect(reference.getByRole("heading", { name: /Reference only/u })).toBeVisible();
 });
 
-test("states the data licensing basis and the oracle-only packages", async ({ appWindow }) => {
-  await openHelpMenu(appWindow);
-  await appWindow.getByRole("menuitem", { name: "About SlapGene", exact: true }).click();
+test("states the data licensing basis and the oracle-only packages", async ({
+  appWindow,
+  electronApp,
+}) => {
+  await openHelpItem(electronApp, appWindow, "About SlapGene");
   await appWindow.getByTestId("about-tab-attribution").click();
   await expect(appWindow.getByTestId("about-tab-attribution")).toHaveAttribute(
     "aria-selected",
@@ -183,15 +239,19 @@ test("states the data licensing basis and the oracle-only packages", async ({ ap
   await expect(oracles).toContainText("R5g");
 });
 
-test("closes on Escape and returns focus to the Help trigger", async ({ appWindow }) => {
-  await openHelpMenu(appWindow);
-  const trigger = appWindow
-    .getByRole("menubar", { name: "Application menu" })
-    .getByRole("menuitem", { name: "Help", exact: true });
-  await appWindow.getByRole("menuitem", { name: "About SlapGene", exact: true }).click();
+test("closes on Escape and returns focus to the Help trigger", async ({
+  appWindow,
+  electronApp,
+}) => {
+  await openHelpItem(electronApp, appWindow, "About SlapGene");
   await expect(appWindow.getByTestId("about-dialog")).toBeVisible();
 
   await appWindow.keyboard.press("Escape");
   await expect(appWindow.getByTestId("about-dialog")).toBeHidden();
-  await expect(trigger).toBeFocused();
+  if (process.platform !== "darwin") {
+    const trigger = appWindow
+      .getByRole("menubar", { name: "Application menu" })
+      .getByRole("menuitem", { name: "Help", exact: true });
+    await expect(trigger).toBeFocused();
+  }
 });

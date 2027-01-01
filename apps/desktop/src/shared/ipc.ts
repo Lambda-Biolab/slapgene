@@ -1511,6 +1511,8 @@ export interface SlapGeneBridge {
   exportEnzymeSets(payload: EnzymeSetExportPayload): Promise<EnzymeSetExportResponse>;
   importEnzymeSets(): Promise<EnzymeSetImportResponse>;
   readLicenceInventory(): Promise<LicenceInventoryResponse>;
+  /** Open one approved About link in the system browser; main validates the URL. */
+  openExternal(url: string): Promise<OperationResponse>;
   readSettings(): Promise<SettingsResponse>;
   updateSettings(payload: SettingsValues): Promise<SettingsResponse>;
   /** The host platform, available synchronously for the first render. */

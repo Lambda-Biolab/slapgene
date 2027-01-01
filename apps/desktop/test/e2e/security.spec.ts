@@ -128,6 +128,7 @@ test.describe("renderer security boundary", () => {
         "exportEnzymeSets",
         "importEnzymeSets",
         "readLicenceInventory",
+        "openExternal",
         "readSettings",
         "updateSettings",
         "platform",

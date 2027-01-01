@@ -5,6 +5,9 @@
 ### Added
 
 - Explore circular and linear DNA maps, edit sequences and annotate features.
+- About SlapGene now shows the Lambda Biolab and Lamb Consulting marks, links to
+  the GitHub project, contributors and lambconsulting.bio, and lists copyright,
+  licence and TeselaGen acknowledgement text plus contributor credits.
 - Save projects as `.sdna` files with their history. Open available earlier
   versions in separate tabs.
 - Import and export GenBank, EMBL, FASTA and FASTQ files.
