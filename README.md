@@ -50,9 +50,6 @@ supported history entries but cannot write updated history back to that format.
 
 ## Quality & Validation
 
-The CI badge shows the latest pull request run. The checks vary by change:
-a passing documentation update does not mean every platform was tested.
-
 - **Data integrity.** Tests check what survives editing, saving, reopening
   and recovery. See [what each file format preserves](docs/formats/compatibility.md).
 - **Sequence operations.** Tests compare results with reference fixtures.
