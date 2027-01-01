@@ -19,7 +19,8 @@ editor's upstream revision and patch hashes in
   in the checkout; no separate submodule initialization is part of this
   sequence.
 - `make` and a POSIX shell. On Windows, run the Makefile commands from WSL or
-  Git Bash.
+  Git Bash, or use the root npm commands directly (`npm ci`, `npm run launch`,
+  `npm run check`).
 - A local display session to launch the Electron desktop shell. On a headless
   Linux host, Electron tests can run under `xvfb-run`; the `Makefile` `e2e`
   target selects it when `DISPLAY` is unset and `xvfb-run` is available.
@@ -54,6 +55,7 @@ commands, so the same checks run from the repository root or through `make`:
 | ---------------- | --------------------------------------------------- | --------------------------------------------------------------------- |
 | `make setup`     | `npm ci`                                            | Verify the toolchain and install locked workspace dependencies        |
 | `make dev`       | `npm run dev`                                       | Build the desktop bundles and launch the local Electron app           |
+| `make launch`    | `npm run launch`                                    | Launch the already-built desktop app (run `make build` first)         |
 | `make check`     | `npm run check`                                     | Lint, format check, typecheck and all workspace unit tests            |
 | `make lint`      | `npm run lint`                                      | Run the partitioned ESLint check                                      |
 | `make format`    | `npm run format:check`                              | Check the maintained TypeScript formatting                            |
