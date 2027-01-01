@@ -11,56 +11,67 @@ editor's upstream revision and patch hashes in
 
 ## Prerequisites
 
-- Node.js `24.13.1` and npm `11.8.0`. The root manifest pins npm `11.8.0`
-  through `devEngines` and declares `node >=24.13.1` and `npm >=11.8.0`.
+- Node.js `24.13.1` and npm `11.8.0`. `.nvmrc` pins the Node version for
+  version managers that read it; install the pinned npm with
+  `npm install -g npm@11.8.0`. The root manifest enforces both through
+  `engines` and `devEngines`.
 - Git and a checkout of this repository. The vendored `web/ove` tree is tracked
   in the checkout; no separate submodule initialization is part of this
   sequence.
+- `make` and a POSIX shell. On Windows, run the Makefile commands from WSL or
+  Git Bash.
 - A local display session to launch the Electron desktop shell. On a headless
   Linux host, Electron tests can run under `xvfb-run`; the `Makefile` `e2e`
   target selects it when `DISPLAY` is unset and `xvfb-run` is available.
 
-## Install from a clean checkout
+## Install and run from source
+
+From a clean checkout:
 
 ```sh
-npm ci --legacy-peer-deps
+make setup
+make dev
 ```
 
-Use the `legacy-peer-deps` flag. A pinned vendored OVE dependency carries an
-inherited Blueprint 3 peer declaration that does not declare React 18
-compatibility, and npm otherwise refuses to install from the lockfile. The flag
-does not change the locked versions. Do not use `npm audit fix` as an install
-step and do not replace `npm ci` with a plain `npm install`.
+`make setup` verifies the pinned toolchain and installs the locked workspace
+dependencies. `make dev` builds the desktop bundles and launches the local
+Electron app. Use `make check` to run the full validation gate and `make help`
+to list every target.
+
+When invoking npm directly, use the `legacy-peer-deps` flag with `npm ci`. A
+pinned vendored OVE dependency carries an inherited Blueprint 3 peer
+declaration that does not declare React 18 compatibility, and npm otherwise
+refuses to install from the lockfile. The flag does not change the locked
+versions. Do not use `npm audit fix` as an install step and do not replace
+`npm ci` with a plain `npm install`.
 
 ## Common commands
 
-The root `package.json` aliases the existing workspace commands, so the same
-checks run from the repository root or through `make`:
+`make help` lists all targets. The root `package.json` aliases the workspace
+commands, so the same checks run from the repository root or through `make`:
 
-| Root command        | Maps to                                             | Purpose                                                               |
-| ------------------- | --------------------------------------------------- | --------------------------------------------------------------------- |
-| `npm run dev`       | `npm run start --workspace @slapgene/desktop`       | Build the desktop bundles and launch the local Electron app           |
-| `npm test`          | `npm run test --workspaces --if-present`            | Run workspace unit tests                                              |
-| `npm run lint`      | `node scripts/lint.mjs`                             | Run the partitioned ESLint check                                      |
-| `npm run typecheck` | `npm run typecheck --workspaces --if-present`       | Typecheck the maintained workspaces                                   |
-| `npm run build`     | `npm run build --workspace @slapgene/desktop`       | Build the Electron main, preload and renderer bundles                 |
-| `npm run package`   | `npm run package:all --workspace @slapgene/desktop` | Package and verify all five platform/architecture directory artifacts |
+| Make target      | npm equivalent                                      | Purpose                                                               |
+| ---------------- | --------------------------------------------------- | --------------------------------------------------------------------- |
+| `make setup`     | `npm ci --legacy-peer-deps`                         | Verify the toolchain and install locked workspace dependencies        |
+| `make dev`       | `npm run dev`                                       | Build the desktop bundles and launch the local Electron app           |
+| `make check`     | `npm run check`                                     | Lint, format check, typecheck and all workspace unit tests            |
+| `make lint`      | `npm run lint`                                      | Run the partitioned ESLint check                                      |
+| `make format`    | `npm run format:check`                              | Check the maintained TypeScript formatting                            |
+| `make typecheck` | `npm run typecheck`                                 | Typecheck the maintained workspaces                                   |
+| `make test`      | `npm test`                                          | Run workspace unit tests                                              |
+| `make build`     | `npm run build`                                     | Build the Electron main, preload and renderer bundles                 |
+| `make e2e`       | `npm run test:e2e --workspace @slapgene/desktop`    | Build and run the full Electron acceptance suite                      |
+| `make package`   | `npm run package`                                   | Package and verify all five platform/architecture directory artifacts |
 
-`npm run check` is the existing combined gate: lint, formatting check,
-typecheck and workspace tests. `make check` runs it from the `Makefile`. The
-Electron acceptance suite is separate:
-
-```sh
-npm run test:e2e --workspace @slapgene/desktop
-```
-
-On a headless Linux host, use `make e2e` or wrap the command with `xvfb-run`.
+`make vendor-check` verifies the vendored OVE source manifest and file hashes,
+and `make assets-check` verifies the supplied artwork checksums. On a headless
+Linux host, `make e2e` wraps the Electron suite with `xvfb-run` when available.
 A successful build or test run is not platform qualification or installer
 evidence.
 
 ## Packaging and qualification
 
-`npm run package` creates and verifies the five directory artifacts:
+`make package` (or `npm run package`) creates and verifies the five directory artifacts:
 `linux/x64`, `linux/arm64`, `win32/x64`, `darwin/x64` and `darwin/arm64`.
 Additional platform targets are exposed as workspace scripts:
 

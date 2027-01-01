@@ -7,7 +7,7 @@ does not declare React 18 compatibility, so the reproducible npm install uses
 the documented legacy-peer setting. It does not change the locked versions.
 
 ```sh
-npm ci --legacy-peer-deps
+make setup
 make check
 make vendor-check
 make assets-check
