@@ -103,25 +103,20 @@ help. For other layouts, [compare the cloning workspaces](cloning-reference.md).
 
 ### Vector, Fragment and Product
 
-In the next three screenshots, follow the blue underline across the top.
-These are three views of **one synthetic software example**, not edits to pUC19.
+The blue underline shows which source you're viewing. In these two header
+crops, **Vector** shows `Example Vector` and **Fragment** shows `Example Insert`.
+The lower tab stays on **Map** in both views.
 
-![Three wizard views: Vector shows Example Vector, Fragment shows Example Insert, and Product shows a circular preview bearing both names](media/gibson-three-tabs.png)
+![Wizard headers with Vector selected above and Fragment selected below](media/gibson-source-tabs.png)
 
-| Selected tab | What the viewer identifies |
-| --- | --- |
-| **Vector** | The first source, `Example Vector`. |
-| **Fragment** | The other source, `Example Insert`. The lower tab still says **Map**. |
-| **Product** | A preview named `Gibson Assembly of Example Vector + Example Insert`. The viewer now includes **Provenance**. |
-
-The third tab is called **Product**, not **Assembly**. The wizard title is
-still visible, so this picture alone does not show that a new document exists.
+**Product** shows a preview rather than either source. Look for **Provenance**
+beside the viewer tabs. A preview is not yet a separate document.
 
 ### Preview or created document?
 
-Here is a **completed example** from SlapGene's synthetic linear test project.
-Both pictures below show the same 3,400 bp record. This is a separate project
-from the small circular preview above.
+Both pictures below show the **same annotated 3,400 bp linear record** from
+SlapGene's synthetic test project. This is a separate example from the tab
+headers above and the circular pUC19 viewer tour.
 
 **Before: inside the wizard.** The **Product** tab is underlined. The title
 above the map names `GLIN_VEC_ann` and `GLIN_INS_ann`. The yellow annotation
