@@ -117,6 +117,7 @@ const BRIDGE_KEYS = [
   "exportEnzymeSets",
   "importEnzymeSets",
   "readLicenceInventory",
+  "openExternal",
   "readSettings",
   "updateSettings",
   "platform",

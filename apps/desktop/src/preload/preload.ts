@@ -55,6 +55,9 @@ import type {
 const SHELL_INFO_CHANNEL: (typeof import("../shared/ipc"))["SHELL_INFO_CHANNEL"] =
   "slapgene:shell-info";
 
+const EXTERNAL_LINK_CHANNEL: (typeof import("../shared/external-links"))["EXTERNAL_LINK_CHANNEL"] =
+  "slapgene:open-external";
+
 const DOCUMENT_CHANNELS: (typeof import("../shared/ipc"))["DOCUMENT_CHANNELS"] = Object.freeze({
   create: "slapgene:document-create",
   open: "slapgene:document-open",
@@ -413,6 +416,8 @@ const bridge: SlapGeneBridge = Object.freeze({
     ipcRenderer.invoke(ENZYME_SET_CHANNELS.export, payload),
   importEnzymeSets: () => ipcRenderer.invoke(ENZYME_SET_CHANNELS.import),
   readLicenceInventory: () => ipcRenderer.invoke(LICENCE_CHANNELS.read),
+  openExternal: (url: string): Promise<OperationResponse> =>
+    ipcRenderer.invoke(EXTERNAL_LINK_CHANNEL, { url }),
   readSettings: () => ipcRenderer.invoke(SETTINGS_CHANNELS.read),
   updateSettings: (payload: SettingsValues) =>
     ipcRenderer.invoke(SETTINGS_CHANNELS.update, payload),

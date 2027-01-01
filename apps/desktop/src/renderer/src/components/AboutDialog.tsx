@@ -9,10 +9,11 @@
  * Electron/Chromium notice files are named by their artifact-relative location
  * instead of being opened.
  */
-import { useState, type JSX } from "react";
+import { useState, type JSX, type MouseEvent, type ReactNode } from "react";
 import type { ShellInfoState } from "../use-shell-info";
 import type { LicenceInventoryState } from "../use-licence-inventory";
 import { useDialogFocus } from "../dialog-focus";
+import { EXTERNAL_LINKS } from "../../../shared/external-links";
 import {
   LICENCE_GROUP_LABELS,
   groupedComponents,
@@ -58,6 +59,39 @@ function Fact({
 
 function UnknownFacts({ reason }: { readonly reason: string }): JSX.Element {
   return <p className="modal__error">{reason}</p>;
+}
+
+function ExternalLink({
+  url,
+  testId,
+  label,
+  children,
+}: {
+  readonly url: string;
+  readonly testId: string;
+  readonly label?: string;
+  readonly children: ReactNode;
+}): JSX.Element {
+  const openInBrowser = (event: MouseEvent<HTMLAnchorElement>): void => {
+    event.preventDefault();
+    const bridge = window.slapgene;
+    if (bridge !== undefined) {
+      void bridge.openExternal(url);
+    }
+  };
+  return (
+    <a
+      className="about-dialog__link"
+      href={url}
+      data-testid={testId}
+      {...(label === undefined ? {} : { "aria-label": label })}
+      onClick={openInBrowser}
+      rel="noreferrer"
+      title="Opens in your default web browser"
+    >
+      {children}
+    </a>
+  );
 }
 
 function VersionFacts({ info }: { readonly info: ShellInfoState }): JSX.Element {
@@ -244,7 +278,29 @@ function AboutTabContent({
         {info.status === "ready" ? info.info.name : "SlapGene"}
       </h3>
       <p className="about-dialog__tagline">Open-source sequence editing that slaps.</p>
-      <p className="about-dialog__publisher">Published by Lambda Biolab</p>
+      <div className="about-dialog__brands" data-testid="about-publishers">
+        <ExternalLink
+          url={EXTERNAL_LINKS.lambdaBiolab}
+          testId="about-lambda-biolab-link"
+          label="Lambda Biolab on GitHub"
+        >
+          <img
+            className="about-dialog__brand-logo"
+            src="./lambda-biolab.png"
+            alt=""
+            aria-hidden="true"
+            data-testid="about-lambda-biolab-logo"
+          />
+          <span>Lambda Biolab</span>
+        </ExternalLink>
+        <ExternalLink
+          url={EXTERNAL_LINKS.lambConsulting}
+          testId="about-lamb-consulting-link"
+          label="Lamb Consulting website"
+        >
+          <span className="about-dialog__wordmark">Lamb Consulting</span>
+        </ExternalLink>
+      </div>
       <p className="about-dialog__note" data-testid="about-not-feature-complete">
         Not feature complete. The R9 critical-UI remediation pass is still open, so commands without
         an implementation are marked Unavailable instead of doing nothing. This dialog reports
@@ -253,11 +309,22 @@ function AboutTabContent({
       <VersionFacts info={info} />
       <h4>Security posture</h4>
       <SecurityFacts info={info} />
+      <h4>Credits</h4>
+      <p className="about-dialog__note" data-testid="about-credits">
+        Created by Antonio Lamb. See the{" "}
+        <ExternalLink url={EXTERNAL_LINKS.contributors} testId="about-contributors-link">
+          contributors on GitHub
+        </ExternalLink>
+        .
+      </p>
       <h4>Project licence</h4>
       <p data-testid="about-project-licence">
         SlapGene first-party code is licensed under Apache-2.0. The vendored TeselaGen Open Vector
         Editor retains its MIT grant and copyright notice in the bundled notices. Third-party terms
         and full license texts are bundled with the application.
+      </p>
+      <p className="about-dialog__note" data-testid="about-copyright">
+        Copyright 2026 Lambda Biolab.
       </p>
       {inventory.status === "ready" ? (
         <pre className="about-dialog__licence-text" data-testid="about-licence-text">
@@ -266,6 +333,17 @@ function AboutTabContent({
       ) : (
         <InventoryNotice inventory={inventory} />
       )}
+      <p className="about-dialog__note">
+        <ExternalLink url={EXTERNAL_LINKS.slapgeneRepository} testId="about-source-link">
+          SlapGene source code on GitHub
+        </ExternalLink>
+      </p>
+      <h4>Acknowledgements</h4>
+      <p className="about-dialog__note" data-testid="about-acknowledgement">
+        SlapGene thanks TeselaGen for open-sourcing the Open Vector Editor, which SlapGene uses
+        under its MIT license. SlapGene is independent and is not affiliated with, endorsed or
+        sponsored by SnapGene, Dotmatics or TeselaGen.
+      </p>
     </>
   );
 }

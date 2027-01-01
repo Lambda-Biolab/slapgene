@@ -1,5 +1,14 @@
 import { createDocumentRepository } from "@slapgene/formats";
-import { app, BrowserWindow, clipboard, ipcMain, Menu, nativeTheme, session } from "electron";
+import {
+  app,
+  BrowserWindow,
+  clipboard,
+  ipcMain,
+  Menu,
+  nativeTheme,
+  session,
+  shell,
+} from "electron";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import {
@@ -36,6 +45,7 @@ import { createEnzymeSetService } from "./enzyme-set-service";
 import { registerDocumentIpc } from "./document-ipc";
 import { createDocumentLibrary } from "./document-library";
 import { createDocumentService, type DocumentService } from "./document-service";
+import { registerExternalLinkIpc } from "./external-link-ipc";
 import { registerFeatureExportIpc } from "./feature-export-ipc";
 import { registerGelExportIpc } from "./gel-export-ipc";
 import { registerHistoryIpc } from "./history-ipc";
@@ -611,6 +621,18 @@ function registerLicenceHandlers(): void {
   });
 }
 
+function registerExternalLinkHandlers(): void {
+  registerExternalLinkIpc({
+    handle: (channel, listener) => {
+      ipcMain.handle(channel, (event, ...args) => listener(event, args[0]));
+    },
+    isTrustedSender: (event) => isTrustedSender(event as Electron.IpcMainInvokeEvent),
+    openExternal: async (url) => {
+      await shell.openExternal(url);
+    },
+  });
+}
+
 function registerDocumentHandlers(): DocumentService {
   const ids = createDocumentIdPort();
   const clock = createClockPort();
@@ -967,6 +989,7 @@ if (!hasSingleInstanceLock) {
     registerThemeIpc();
     registerWindowCloseHandlers();
     registerLicenceHandlers();
+    registerExternalLinkHandlers();
     const documentService = registerDocumentHandlers();
     registerOsOpenIpc({
       handle: (channel, listener) => {

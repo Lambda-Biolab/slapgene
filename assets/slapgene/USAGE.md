@@ -19,4 +19,4 @@ metadata and converted to sRGB. README image paths use
 
 ## Desktop
 
-Use icon.ico for Windows, icon.icns for macOS and icon.png for Linux. The app icons use a white rounded tile for contrast. For a standalone transparent original symbol use symbol.svg. Install the supplied PNG sizes where required. Verify appearance in each packaged application.
+Use icon.ico for Windows, icon.icns for macOS and icon.png for Linux. The app icons use a white rounded tile for contrast. For a standalone transparent original symbol use symbol.svg. The About dialog uses lambda-biolab.png for the Lambda Biolab publisher mark and a text wordmark for Lamb Consulting. Install the supplied PNG sizes where required. Verify appearance in each packaged application.

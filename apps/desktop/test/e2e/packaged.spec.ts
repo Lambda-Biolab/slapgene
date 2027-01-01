@@ -311,6 +311,7 @@ test.describe("packaged desktop artifact", () => {
         "exportEnzymeSets",
         "importEnzymeSets",
         "readLicenceInventory",
+        "openExternal",
         "readSettings",
         "updateSettings",
         "platform",

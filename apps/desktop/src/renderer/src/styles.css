@@ -3873,15 +3873,41 @@ html[data-theme="dark"] .about-dialog__logo--dark {
   display: block;
 }
 
-.about-dialog__tagline,
-.about-dialog__publisher {
+.about-dialog__tagline {
   margin: 0;
   text-align: center;
 }
 
-.about-dialog__publisher {
-  color: var(--og-color-text-muted);
-  font-size: var(--og-font-size-sm);
+.about-dialog__brands {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--og-space-2) var(--og-space-5);
+}
+
+.about-dialog__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--og-space-2);
+  color: var(--og-color-accent);
+  font-weight: var(--og-font-weight-semibold);
+  text-decoration: none;
+}
+
+.about-dialog__link:hover {
+  text-decoration: underline;
+}
+
+.about-dialog__brand-logo {
+  flex: none;
+  width: var(--og-space-8);
+  height: var(--og-space-8);
+  border-radius: var(--og-radius-sm);
+}
+
+.about-dialog__wordmark {
+  letter-spacing: 0.01em;
 }
 
 .about-dialog__note {

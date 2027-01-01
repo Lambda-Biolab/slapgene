@@ -107,6 +107,7 @@ function writeAppPayload(appDir: string): void {
   writeText(path.join(appDir, "dist", "renderer", "icon.png"), "fixture icon bytes\n");
   writeText(path.join(appDir, "dist", "renderer", "slapgene.svg"), "<svg/>\n");
   writeText(path.join(appDir, "dist", "renderer", "slapgene-dark.svg"), "<svg/>\n");
+  writeText(path.join(appDir, "dist", "renderer", "lambda-biolab.png"), "fixture logo bytes\n");
 }
 
 /** The licence inventory `package.mjs` stages beside the payload (R8j). */
