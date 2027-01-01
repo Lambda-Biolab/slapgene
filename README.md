@@ -14,6 +14,11 @@ the document and History v2 together.
 > **Private development preview.** The cutover is not complete. No release or
 > binaries are published, and no platform is currently qualified for users.
 
+<p align="center">
+  <img src="./docs/media/puc19-map.png" alt="SlapGene displaying the circular map of the annotated pUC19 GenBank record" width="960">
+</p>
+<p align="center"><sub>Open a GenBank record to explore its sequence and annotations. Example: <a href="https://www.ncbi.nlm.nih.gov/nuccore/M77789.2">pUC19, NCBI M77789.2</a>.</sub></p>
+
 ## Project files and formats
 
 - `.sdna` is SlapGene's native project extension. It preserves project data and
