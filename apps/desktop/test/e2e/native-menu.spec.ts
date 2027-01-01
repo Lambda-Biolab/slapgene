@@ -54,7 +54,20 @@ async function pressFullScreenAccelerator(electronApp: ElectronApplication): Pro
   });
 }
 
-test("exposes one native SlapGene shell menu and toggles full screen from its role accelerator", async ({
+const RENDERER_MENU_LABELS = [
+  "File",
+  "Edit",
+  "View",
+  "Enzymes",
+  "Features",
+  "Primers",
+  "Actions",
+  "Tools",
+  "Window",
+  "Help",
+] as const;
+
+test("exposes the platform native menu and toggles full screen from its role accelerator", async ({
   electronApp,
   appWindow,
 }) => {
@@ -63,10 +76,23 @@ test("exposes one native SlapGene shell menu and toggles full screen from its ro
     1280, 800,
   ]);
 
+  const expectedLabels =
+    process.platform === "darwin" ? ["SlapGene", ...RENDERER_MENU_LABELS] : ["SlapGene"];
+  await expect
+    .poll(async () => (await nativeMenuItems(electronApp)).map((item) => item.label))
+    .toEqual(expectedLabels);
+
   const topLevel = await nativeMenuItems(electronApp);
-  expect(topLevel.map((item) => item.label)).toEqual(["SlapGene"]);
-  for (const heading of ["File", "Edit", "View", "Window"]) {
-    expect(topLevel.map((item) => item.label)).not.toContain(heading);
+  if (process.platform === "darwin") {
+    await expect(appWindow.getByRole("menubar", { name: "Application menu" })).toHaveCount(0);
+    for (const heading of RENDERER_MENU_LABELS) {
+      expect(topLevel.map((item) => item.label)).toContain(heading);
+    }
+  } else {
+    for (const heading of ["File", "Edit", "View", "Window"]) {
+      expect(topLevel.map((item) => item.label)).not.toContain(heading);
+    }
+    await expect(appWindow.getByRole("menubar", { name: "Application menu" })).toBeVisible();
   }
 
   const items = flatten(topLevel);
@@ -86,6 +112,52 @@ test("exposes one native SlapGene shell menu and toggles full screen from its ro
 
   await pressFullScreenAccelerator(electronApp);
   await expect.poll(() => isFullScreen(electronApp)).toBe(false);
+});
+
+test("sizes the macOS workspace across the full window height without an in-window menu bar", async ({
+  appWindow,
+}) => {
+  test.skip(process.platform !== "darwin", "macOS native menu bar only");
+  await expect(appWindow.getByRole("heading", { name: "Map view" })).toBeVisible();
+  const layout = await appWindow.evaluate(() => {
+    const shell = document.querySelector<HTMLElement>(".shell");
+    const workspace = document.querySelector<HTMLElement>(".workspace");
+    return {
+      gridRows: shell === null ? [] : getComputedStyle(shell).gridTemplateRows.split(" "),
+      workspaceHeight: workspace?.getBoundingClientRect().height ?? 0,
+      viewportHeight: window.innerHeight,
+    };
+  });
+  expect(layout.gridRows).toHaveLength(2);
+  expect(layout.workspaceHeight).toBeGreaterThan(layout.viewportHeight - 120);
+});
+
+test("routes a macOS menu bar command to the renderer", async ({ electronApp, appWindow }) => {
+  test.skip(process.platform !== "darwin", "macOS native menu bar only");
+  await expect(appWindow.getByRole("tab", { name: "Map" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect
+    .poll(() =>
+      electronApp.evaluate(({ Menu }) => {
+        const view = Menu.getApplicationMenu()?.items.find((item) => item.label === "View");
+        return view?.submenu?.items.some((item) => item.label === "Sequence") ?? false;
+      }),
+    )
+    .toBe(true);
+
+  await electronApp.evaluate(({ Menu }) => {
+    const view = Menu.getApplicationMenu()?.items.find((item) => item.label === "View");
+    const sequence = view?.submenu?.items.find((item) => item.label === "Sequence");
+    if (sequence === undefined) throw new Error("View > Sequence is missing from the native menu");
+    sequence.click();
+  });
+
+  await expect(appWindow.getByRole("tab", { name: "Sequence" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
 });
 
 test("keeps the openFilesFullScreen startup preference while toggling full screen natively", async () => {

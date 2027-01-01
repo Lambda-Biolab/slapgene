@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { MenuItemConstructorOptions } from "electron";
 
-import { NATIVE_SHELL_MENU_LABEL, buildNativeShellMenuTemplate } from "../../src/main/native-menu";
+import {
+  NATIVE_SHELL_MENU_LABEL,
+  buildNativeMenuTemplate,
+  buildNativeShellMenuTemplate,
+  parseNativeMenus,
+} from "../../src/main/native-menu";
+import type { NativeMenuDefinition } from "../../src/shared/ipc";
 
 /** The renderer's custom menu headings the native shell menu must not repeat. */
 const RENDERER_HEADINGS = ["File", "Edit", "View", "Window"] as const;
@@ -61,5 +67,120 @@ describe("native shell menu template", () => {
       const close = items.find((item) => item.role === "close");
       expect(close?.registerAccelerator, platform).toBe(false);
     }
+  });
+});
+
+const SAMPLE_MENUS: readonly NativeMenuDefinition[] = [
+  {
+    id: "file",
+    label: "File",
+    items: [
+      {
+        kind: "command",
+        id: "open-files",
+        label: "Open Files…",
+        action: "file:open",
+        enabled: true,
+      },
+      {
+        kind: "unavailable",
+        id: "print",
+        label: "Print…",
+      },
+      {
+        kind: "submenu",
+        id: "appearance",
+        label: "Appearance",
+        items: [
+          {
+            kind: "command",
+            id: "appearance-light",
+            label: "Light",
+            action: "appearance:light",
+            enabled: true,
+          },
+        ],
+      },
+    ],
+  },
+];
+
+describe("native macOS command menu template", () => {
+  it("prepends the application menu and mirrors echoed command menus", () => {
+    const clicked: string[] = [];
+    const template = buildNativeMenuTemplate("darwin", SAMPLE_MENUS, (action) => {
+      clicked.push(action);
+    });
+
+    expect(template.map((menu) => menu.label)).toEqual([NATIVE_SHELL_MENU_LABEL, "File"]);
+    const fileItems = submenuItems(template[1] ?? {});
+    expect(fileItems.map((item) => item.label)).toEqual(["Open Files…", "Print…", "Appearance"]);
+
+    const openItem = fileItems[0];
+    expect(openItem?.enabled).toBe(true);
+    expect(openItem?.accelerator).toBeUndefined();
+    (openItem?.click as (() => void) | undefined)?.();
+    expect(clicked).toEqual(["file:open"]);
+
+    const printItem = fileItems[1];
+    expect(printItem?.enabled).toBe(false);
+    expect(printItem?.click).toBeUndefined();
+
+    const appearanceItem = fileItems[2];
+    expect(appearanceItem?.accelerator).toBeUndefined();
+    expect(submenuItems(appearanceItem ?? {}).map((item) => item.label)).toEqual(["Light"]);
+  });
+
+  it("keeps the single shell menu on Windows and Linux even when menus are supplied", () => {
+    for (const platform of ["win32", "linux"] as const) {
+      const template = buildNativeMenuTemplate(platform, SAMPLE_MENUS);
+      expect(
+        template.map((menu) => menu.label),
+        platform,
+      ).toEqual([NATIVE_SHELL_MENU_LABEL]);
+    }
+  });
+
+  it("validates a mirrored menu tree and refuses malformed payloads", () => {
+    expect(parseNativeMenus(SAMPLE_MENUS)).toEqual(SAMPLE_MENUS);
+
+    const validCommand = {
+      id: "file",
+      label: "File",
+      items: [
+        {
+          kind: "command",
+          id: "open-files",
+          label: "Open Files…",
+          action: "file:open",
+          enabled: true,
+        },
+      ],
+    };
+    expect(parseNativeMenus([validCommand])).not.toBeNull();
+    expect(parseNativeMenus([])).toBeNull();
+    expect(parseNativeMenus("not menus")).toBeNull();
+    expect(parseNativeMenus([{ ...validCommand, extra: true }])).toBeNull();
+    expect(
+      parseNativeMenus([
+        {
+          ...validCommand,
+          items: [{ ...validCommand.items[0], action: "not an action" }],
+        },
+      ]),
+    ).toBeNull();
+    expect(
+      parseNativeMenus([
+        { ...validCommand, items: [{ ...validCommand.items[0], enabled: "yes" }] },
+      ]),
+    ).toBeNull();
+    expect(
+      parseNativeMenus([
+        {
+          ...validCommand,
+          items: [{ kind: "submenu", id: "nested", label: "Nested", items: "wrong" }],
+        },
+      ]),
+    ).toBeNull();
   });
 });
