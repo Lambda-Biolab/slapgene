@@ -164,7 +164,10 @@ test("CI comprehensive gate runs full Linux validation and packaged smoke", () =
   );
   assert.match(comprehensive, /Install AppArmor profile for the packaged Electron/);
   assert.match(comprehensive, /apps\/desktop\/test\/e2e\/packaged\.spec\.ts/);
-  assert.match(comprehensive, /timeout-minutes: 30/);
+  assert.match(
+    comprehensive,
+    /- name: Run full Electron regression\n\s+id: full_electron\n\s+timeout-minutes: 45/,
+  );
   assert.match(comprehensive, /name: ci-comprehensive-electron-failure/);
 });
 
