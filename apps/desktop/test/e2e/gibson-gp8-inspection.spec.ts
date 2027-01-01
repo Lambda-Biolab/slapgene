@@ -1067,6 +1067,17 @@ test("the selected product is fully inspectable and every junction is selectable
       compactRowScroll.max,
       "the focused row view keeps no inner overflow",
     ).toBeLessThanOrEqual(1);
+    // A compact width change re-renders the focused row surface after the
+    // remount. Its measured row heights must still settle into the expanded
+    // auto-height view without stale estimate overflow.
+    for (const width of [970, compactSize.width] as const) {
+      await resizeViewport(app, page, { width, height: compactSize.height });
+      await expect
+        .poll(async () => await compactRow.evaluate((row) => row.scrollHeight - row.clientHeight), {
+          timeout: 10_000,
+        })
+        .toBeLessThanOrEqual(1);
+    }
     // Focus must leave the whole target row clear of the two sticky compact
     // strips and inside the visible body, not merely scroll the body at all.
     // The fork's virtualized list mounts the focused row on a later pass, so
