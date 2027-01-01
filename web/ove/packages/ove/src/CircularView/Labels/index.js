@@ -397,38 +397,33 @@ const DrawLabelGroup = withHover(function ({
       </g>,
       // Reason: glyph hit-testing alone leaves the word spaces and letter
       // gaps of a clickable label transparent to pointer events, so a click
-      // on the label's text box can fall through to the map beneath. Wrapping
-      // the text in a bounding-box pointer target makes the whole rendered
-      // label select its annotation while the glyphs stay the same.
-      <g
-        key="textHitArea"
-        style={{ pointerEvents: "bounding-box" }}
+      // on the label's text box can fall through to the map beneath. Making
+      // the text element itself a bounding-box pointer target keeps the whole
+      // rendered label box selectable while the glyphs stay the same.
+      <text
+        key="text"
+        data-title={label.title || label.text}
+        {...avoidOverlapWith}
+        x={labelXStart}
+        textLength={getTextLengthWithCollapseSpace(text) * fontWidth}
+        lengthAdjust="spacing"
+        className={
+          labelClass + label.className + (hovered ? " veAnnotationHovered" : "")
+        }
+        y={textYStart}
+        style={{
+          fontSize: fontWidth * fontWidthToFontSize,
+          fontStyle: label.fontStyle,
+          // A label on the canvas, not on a fill, so its neutral colour is the
+          // theme's label text. An annotation-coloured label keeps its colour.
+          fill: label.color || "var(--og-color-ove-text, black)",
+          // The text itself is the hit target (not an ancestor wrapper), so
+          // click actionability resolves to this label across its full box.
+          pointerEvents: "bounding-box"
+        }}
       >
-        <text
-          key="text"
-          data-title={label.title || label.text}
-          {...avoidOverlapWith}
-          x={labelXStart}
-          textLength={getTextLengthWithCollapseSpace(text) * fontWidth}
-          lengthAdjust="spacing"
-          className={
-            labelClass +
-            label.className +
-            (hovered ? " veAnnotationHovered" : "")
-          }
-          y={textYStart}
-          style={{
-            fontSize: fontWidth * fontWidthToFontSize,
-            fontStyle: label.fontStyle,
-            // A label on the canvas, not on a fill, so its neutral colour is the
-            // theme's label text. An annotation-coloured label keeps its colour.
-            fill: label.color || "var(--og-color-ove-text, black)"
-            // stroke: label.color ? label.color : "black"
-          }}
-        >
-          {text}
-        </text>
-      </g>,
+        {text}
+      </text>,
       LabelLine(
         [
           label.innerPoint,

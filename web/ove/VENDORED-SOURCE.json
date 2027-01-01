@@ -167,7 +167,7 @@
     "packages/ove/src/CircularView/Cutsites.js": "faea3483caf155f69b02e577fa6ca628a8947c2227b665c014839e347ff67f4d",
     "packages/ove/src/CircularView/DeletionLayer.js": "b3bfbea679818f56f6e2c94fe22e4dabe06c2d3bf6c9a56ef255c4a8c31139be",
     "packages/ove/src/CircularView/Feature.js": "ccc210a07e5cdf5b434bdcee98e697eb31d7bf92e641e9013e913dd3ba429904",
-    "packages/ove/src/CircularView/Labels/index.js": "55ee4b994e66df4fc7845bb855cf9e06a559a343909667c3021e1762feb1be46",
+    "packages/ove/src/CircularView/Labels/index.js": "207c74455a7825bdec670475833b6a14057cf3949b8423f7d8838aacdd658579",
     "packages/ove/src/CircularView/Labels/relaxLabelAngles.js": "d2112fcb8681c473c4c6a42fefa24eb6554e5299b8a39cfebe2174c229c11a51",
     "packages/ove/src/CircularView/Labels/relaxLabels_DEPRECATED.js": "473bcfb3ff47417a69960f4be7aeba75cc977a72f8dc7b02c21de9b2dd44b0b2",
     "packages/ove/src/CircularView/Labels/style.css": "006ad5f67672c10d58d34d496f4ff48b493fc924c648e56d289d63467464d8b0",

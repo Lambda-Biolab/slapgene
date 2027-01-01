@@ -735,40 +735,45 @@ test("the workspace shares Display controls, toggles features and primers indepe
     await expect(workspacePanel).toHaveAttribute("data-selected-kind", "range");
     // The label's whole text box is a click target, including the gap in its
     // word space; a click there selects the feature instead of falling through
-    // to the map background.
-    const labelGap = await canvas
-      .locator(".veLabelText", { hasText: "rev join" })
-      .first()
-      .evaluate((element) => {
-        const text = element as SVGTextElement;
-        const matrix = text.getScreenCTM();
-        if (matrix === null) return null;
-        const box = text.getBBox();
-        const pointAt = (tx: number, ty: number): { x: number; y: number } => {
-          const point = new DOMPoint(
-            box.x + box.width * tx,
-            box.y + box.height * ty,
-          ).matrixTransform(matrix);
-          return { x: point.x, y: point.y };
-        };
-        for (let ix = 1; ix < 10; ix += 1) {
-          for (let iy = 1; iy < 4; iy += 1) {
-            const point = pointAt(ix / 10, iy / 4);
-            const hit = document.elementFromPoint(point.x, point.y);
-            if (hit === null) continue;
-            if (hit.closest(".veLabels") === null) return point;
-          }
-        }
-        const spaceStart = text.getStartPositionOfChar(3);
-        const spaceEnd = text.getEndPositionOfChar(3);
-        const point = new DOMPoint(
-          (spaceStart.x + spaceEnd.x) / 2,
-          box.y + box.height / 2,
-        ).matrixTransform(matrix);
-        return { x: point.x, y: point.y };
+    // to the map background. Click through the locator so Playwright's hit
+    // target check also proves the label text itself receives the pointer,
+    // not an ancestor or surrounding map chrome.
+    const revJoinLabel = canvas.locator(".veLabelText", { hasText: "rev join" }).first();
+    const labelGap = await revJoinLabel.evaluate((element) => {
+      const text = element as SVGTextElement;
+      const matrix = text.getScreenCTM();
+      if (matrix === null) return null;
+      const box = text.getBBox();
+      const rect = text.getBoundingClientRect();
+      const toPosition = (point: { readonly x: number; readonly y: number }) => ({
+        x: point.x - rect.left,
+        y: point.y - rect.top,
       });
+      const pointAt = (tx: number, ty: number): { x: number; y: number } => {
+        const point = new DOMPoint(box.x + box.width * tx, box.y + box.height * ty).matrixTransform(
+          matrix,
+        );
+        return { x: point.x, y: point.y };
+      };
+      const isLabelTarget = (hit: Element): boolean => hit === text || text.contains(hit);
+      for (let ix = 1; ix < 10; ix += 1) {
+        for (let iy = 1; iy < 4; iy += 1) {
+          const point = pointAt(ix / 10, iy / 4);
+          const hit = document.elementFromPoint(point.x, point.y);
+          if (hit === null) continue;
+          if (!isLabelTarget(hit)) return toPosition(point);
+        }
+      }
+      const spaceStart = text.getStartPositionOfChar(3);
+      const spaceEnd = text.getEndPositionOfChar(3);
+      const point = new DOMPoint(
+        (spaceStart.x + spaceEnd.x) / 2,
+        box.y + box.height / 2,
+      ).matrixTransform(matrix);
+      return toPosition(point);
+    });
     expect(labelGap).not.toBeNull();
-    if (labelGap !== null) await page.mouse.click(labelGap.x, labelGap.y);
+    if (labelGap !== null) await revJoinLabel.click({ position: labelGap });
     await expect(workspacePanel).toHaveAttribute("data-selected-kind", "range");
     const selectedBefore = await workspacePanel.getAttribute("data-selected-text");
 
