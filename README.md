@@ -64,21 +64,20 @@ supported history entries but cannot write updated history back to that format y
 [Compare what each format keeps](docs/formats/compatibility.md) or
 [follow the user guide](docs/README.md).
 
-## Quality & Validation
+## Quality, Validation, and Workflow
 
-SlapGene is developed primarily through human-in-the-loop, specification-driven agentic coding. 90% of this entire codebase was built using open weight models and local models like Deepseek-V4.1-Flash, GLM 5.3, Qwen4-35B-A3B through either local LLM use or an OpenCode Go Plus subscription. For ambiguous architectural decisions or complex implementation, GPT-6.3 Astra was occassionally used as an agent orchestrator through a ChatGPT Plus Subscription.
+SlapGene is developed primarily through human-in-the-loop, specification-driven agentic coding. 90% of this entire codebase is built using low-cost, open-weight LLMs like Deepseek-V4.1-Flash, GLM 5.3, or Qwen4-35B-A3B through an OpenCode Go subscription, or using a local RTX 4090 GPU. To aid in architectural planning or complex implementation, GPT-6.3 Astra is occassionally used as an agent orchestrator through a ChatGPT Plus Subscription.
 
 - **Data integrity.** Tests check what survives editing, saving, reopening
   and recovery. See [what each file format preserves](docs/formats/compatibility.md).
 - **Sequence operations.** Tests compare results with reference fixtures.
-  They verify software behavior, not experimental outcomes.
 - **Desktop and packaging.** Playwright exercises the real Electron app.
   Smoke tests check that packaged builds start with the expected security
   settings. See [platform support](docs/platform-support.md) for manual checks.
 - **Code and dependencies.** Checks include linting, type checking, CodeQL,
   dependency audits, and verification of software bills of materials and licenses.
 = **Human review.** Where practically possible, a human reviews the code's behavior
-  and UI to identify bugs and revisions, and to evaluate whether the agent's
+  and UI to identify bugs and revisions, propose new features, and to evaluate whether the agent's
   implementation matches the architecture planning.
 
 [Explore CI and release checks](docs/development/checks-and-releases.md) or
