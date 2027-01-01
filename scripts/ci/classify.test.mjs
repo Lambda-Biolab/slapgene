@@ -279,6 +279,13 @@ test("ordinary source, test and test-tooling changes select four targets without
     "packages/core/vitest.config.ts",
     "apps/desktop/vitest.config.mts",
     "apps/desktop/playwright.config.ts",
+    "apps/desktop/tsconfig.test.json",
+    "apps/desktop/tsconfig.test.renderer.json",
+    "apps/desktop/test/perf/tsconfig.json",
+    "apps/desktop/test/fixtures/package.json",
+    "vitest.mutation.config.ts",
+    "vitest.mutation.core.config.ts",
+    "vitest.mutation.formats.config.ts",
     "eslint.config.mjs",
     ".prettierrc.json",
     "stryker.conf.json",
@@ -318,9 +325,14 @@ test("packaging input changes include the macOS x64 target", () => {
     "THIRD-PARTY-NOTICES.md",
     "docs/sbom-npm.cdx.json",
     "docs/rewrite/third-party-notices.md",
+    "web/ove/LICENSE",
+    "web/ove/VENDORED-SOURCE.json",
     ".github/workflows/ci.yml",
     "scripts/ci/classify.mjs",
     "scripts/rewrite/generate-license-texts.mjs",
+    "scripts/rewrite/license-evidence.json",
+    "scripts/rewrite/license-evidence/jsondiffpatch-0.7.7.txt",
+    "scripts/rewrite/license-evidence.mjs",
   ]) {
     const result = classifyPaths([file], GRAPH);
     assert.deepEqual(result.platformTargets, expectedTargets({ includeMacosX64: true }), file);
@@ -349,11 +361,16 @@ test("uncertain and manual classifications select all five platform targets", ()
   );
   assert.deepEqual(classifyPaths(["mystery/unknown.bin"], GRAPH).platformTargets, full);
   const { directory } = miniRepo();
-  const manual = runClassifier(directory, ["--all-platforms", "--json"]);
+  const outputPath = path.join(directory, "manual-output.txt");
+  writeFileSync(outputPath, "");
+  const manual = runClassifier(directory, ["--all-platforms", "--json", "--github-output"], {
+    GITHUB_OUTPUT: outputPath,
+  });
   assert.equal(manual.status, 0, manual.stderr);
   const parsed = JSON.parse(manual.stdout);
   assert.equal(parsed.broad, true);
   assert.deepEqual(parsed.platformTargets, full);
+  assert.match(readFileSync(outputPath, "utf8"), /^include_macos_x64=true$/m);
 });
 
 test("docs-only changes keep baseline platform targets and skip the job", () => {
@@ -481,11 +498,16 @@ test("CLI includes macOS x64 for a committed packaging input change", () => {
   commitChange(directory, (root) => {
     write(root, "apps/desktop/scripts/package.mjs", "export const packaging = true;\n");
   });
-  const result = runClassifier(directory, ["--base", base, "--json"]);
+  const outputPath = path.join(directory, "github-output.txt");
+  writeFileSync(outputPath, "");
+  const result = runClassifier(directory, ["--base", base, "--json", "--github-output"], {
+    GITHUB_OUTPUT: outputPath,
+  });
   assert.equal(result.status, 0, result.stderr);
   const parsed = JSON.parse(result.stdout);
   assert.deepEqual(parsed.changedPaths, ["apps/desktop/scripts/package.mjs"]);
   assert.deepEqual(parsed.platformTargets, expectedTargets({ includeMacosX64: true }));
+  assert.match(readFileSync(outputPath, "utf8"), /^include_macos_x64=true$/m);
 });
 
 test("CLI sees deletions and writes GitHub outputs", () => {
@@ -513,9 +535,8 @@ test("CLI sees deletions and writes GitHub outputs", () => {
   assert.match(output, /^electron_smoke=true$/m);
   assert.match(output, /^electron_specs=.*security\.spec\.ts/m);
   assert.match(output, /^package_verify=true$/m);
-  const targets = output.match(/^platform_targets=(.+)$/m);
-  assert.ok(targets, "platform_targets output is present");
-  assert.deepEqual(JSON.parse(targets[1]), expectedTargets());
+  assert.match(output, /^include_macos_x64=false$/m);
+  assert.doesNotMatch(output, /^platform_targets=/m);
   assert.notEqual(base, deletionBase);
 });
 
@@ -542,7 +563,7 @@ test("committed workflow references the classifier's exact output keys", () => {
     "electron_smoke",
     "electron_specs",
     "package_verify",
-    "platform_targets",
+    "include_macos_x64",
   ]) {
     assert.match(workflow, new RegExp(`steps\\.scope\\.outputs\\.${key}`), key);
   }

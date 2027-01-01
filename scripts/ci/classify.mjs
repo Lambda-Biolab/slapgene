@@ -33,9 +33,10 @@ export const ELECTRON_SMOKE_SPECS = [
   "apps/desktop/test/e2e/about.spec.ts",
 ];
 
-// Trusted constant native runner targets. Every ready code pull request
-// validates the baseline targets; macOS x64 is added only for packaging
-// inputs, manual dispatch and uncertain classification.
+// Fixed native runner targets. Every ready code pull request validates the
+// baseline targets; macOS x64 is added only for packaging inputs, manual
+// dispatch and uncertain classification. The workflow owns the static target
+// lists and uses a boolean output, so classifier output cannot choose runners.
 export const PLATFORM_TARGETS = Object.freeze([
   { os: "ubuntu-24.04", platform: "linux", arch: "x64" },
   { os: "ubuntu-24.04-arm", platform: "linux", arch: "arm64" },
@@ -80,7 +81,7 @@ const PACKAGING_INPUT_PATTERNS = [
   /(?:^|\/)package-lock\.json$/,
   /^(?:npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock)$/,
   /^Makefile$/,
-  /(?:^|\/)tsconfig[^/]*\.json$/,
+  /(?:^|\/)tsconfig(?!\.[^/]*(?:test|spec))[^/]*\.json$/,
   /(?:^|\/)vite(?:\.[^/]+)?\.config\.[cm]?[jt]s$/,
   /^\.github\//,
   /^scripts\/ci\//,
@@ -88,7 +89,10 @@ const PACKAGING_INPUT_PATTERNS = [
   /^(?:LICENSE|NOTICE|THIRD-PARTY-LICENSE-TEXTS\.txt|THIRD-PARTY-NOTICES\.md)$/,
   /(?:^|\/)sbom[^/]*\.json$/i,
   /(?:^|\/)third-party-notices\.md$/i,
+  /^web\/ove\/LICENSE$/,
+  /^web\/ove\/VENDORED-SOURCE\.json$/,
   /^scripts\/rewrite\/(?:generate-sbom|generate-ove-sbom|generate-license-texts|generate-notices|license-policy)\.mjs$/,
+  /^scripts\/rewrite\/license-evidence(?:\.json|\.mjs|\/)/,
 ];
 
 // Paths that select broad validation even if the path itself looks like a
@@ -110,7 +114,10 @@ const BROAD_PATTERNS = [
   { pattern: /^tsconfig[^/]*\.json$/, label: "root TypeScript config" },
   { pattern: /^eslint\.config\.[cm]?[jt]s$/, label: "lint config" },
   { pattern: /^\.prettier[^/]*$/, label: "format config" },
-  { pattern: /^(?:vitest|vite|playwright)\.config\.[cm]?[jt]s$/, label: "build/test config" },
+  {
+    pattern: /^(?:vitest|vite|playwright)(?:\.[^/]+)?\.config\.[cm]?[jt]s$/,
+    label: "build/test config",
+  },
   { pattern: /^stryker[^/]*\.json$/, label: "mutation config" },
   { pattern: /^scripts\//, label: "repo/CI tooling" },
   { pattern: /^tests\//, label: "historical/reference tests and fixtures" },
@@ -212,6 +219,9 @@ function pathNeedsPackageVerify(file) {
 }
 
 function pathIsPackagingInput(file) {
+  // Test-tree fixtures and configs stay on the baseline matrix even when their
+  // filename matches a packaging pattern such as tsconfig.json or package.json.
+  if (/(?:^|\/)(?:test|tests)\//.test(file)) return false;
   return PACKAGING_INPUT_PATTERNS.some((pattern) => pattern.test(file));
 }
 
@@ -493,6 +503,9 @@ function writeGitHubOutput(result) {
   if (outputPath === undefined || outputPath === "") {
     throw new Error("--github-output requires GITHUB_OUTPUT");
   }
+  const includeMacosX64 = result.platformTargets.some(
+    (target) => target.platform === "darwin" && target.arch === "x64",
+  );
   const lines = [
     `docs_only=${String(result.docsOnly)}`,
     `broad=${String(result.broad)}`,
@@ -501,7 +514,7 @@ function writeGitHubOutput(result) {
     `electron_smoke=${String(result.electronSmoke)}`,
     `electron_specs=${result.electronSpecs.join(" ")}`,
     `package_verify=${String(result.packageVerify)}`,
-    `platform_targets=${JSON.stringify(result.platformTargets)}`,
+    `include_macos_x64=${String(includeMacosX64)}`,
   ];
   appendFileSync(outputPath, `${lines.join("\n")}\n`);
 }

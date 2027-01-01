@@ -29,8 +29,10 @@ inputs: desktop packaging scripts and resources, dependency manifests,
 lockfiles or build configuration, shipped assets or licence, notice and SBOM
 inventory, or the CI workflow and classifier. Ordinary source and test changes
 do not trigger macOS x64. Manual dispatch and uncertain classification default
-to all five entries. The platform matrix is built from trusted classifier
-targets, so unselected entries create no jobs.
+to all five entries. The workflow owns the fixed platform target list and the
+classifier only selects the four-entry baseline or five-entry matrix, so
+unselected entries create no jobs and repository changes cannot choose runner
+labels.
 
 Resolve review threads, update the branch against current `main` and wait
 for the latest `validate` check. Never merge a superseded candidate.

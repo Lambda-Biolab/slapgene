@@ -104,7 +104,7 @@ test("CI classifies before setup and docs-only runs explicit docs checks and ski
     "electron_smoke",
     "electron_specs",
     "package_verify",
-    "platform_targets",
+    "include_macos_x64",
   ]) {
     assert.match(text, new RegExp(`steps\\.scope\\.outputs\\.${key}`), key);
   }
@@ -183,15 +183,22 @@ test("CI platform package matrix validates and builds installables for x64 and a
   const scope = text.slice(text.indexOf("  scope:"), text.indexOf("  focused:"));
   const platform = text.slice(text.indexOf("  platform-package:"));
   assert.match(platform, /needs: scope\n {4}if: needs\.scope\.outputs\.full == 'true'/);
-  assert.match(scope, /platform_targets: \$\{\{ steps\.scope\.outputs\.platform_targets \}\}/);
-  assert.match(
-    platform,
-    /include: \$\{\{ fromJSON\(needs\.scope\.outputs\.platform_targets\) \}\}/,
+  assert.match(scope, /include_macos_x64: \$\{\{ steps\.scope\.outputs\.include_macos_x64 \}\}/);
+  assert.match(platform, /include: \$\{\{ fromJSON\(/);
+  assert.match(platform, /needs\.scope\.outputs\.include_macos_x64 == 'true'/);
+  assert.doesNotMatch(platform, /needs\.scope\.outputs\.platform_targets/);
+  assert.ok(
+    platform.includes(`'${JSON.stringify(PLATFORM_TARGETS)}'`),
+    "full platform matrix targets are fixed in the workflow",
+  );
+  assert.ok(
+    platform.includes(`'${JSON.stringify(BASELINE_PLATFORM_TARGETS)}'`),
+    "baseline platform matrix targets are fixed in the workflow",
   );
   assert.doesNotMatch(
     platform,
     /include:[ \t]*\n\s+- os:/,
-    "platform matrix targets come from the classifier constants",
+    "platform matrix targets come from the workflow constants",
   );
   assert.match(platform, /runs-on: \$\{\{ matrix\.os \}\}/);
   assert.deepEqual(
