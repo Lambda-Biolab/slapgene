@@ -1031,6 +1031,12 @@ test("the selected product is fully inspectable and every junction is selectable
       "data-junction-view",
       "product-sequence",
     );
+    // Keep content below the sequence rows open while Focus remounts the
+    // passive row view: the compact modal body is the virtualized list's scroll
+    // parent, so a user scrolling down to the Focus button must still have the
+    // focused junction row mounted and brought into view.
+    await dialog.getByTestId("assembly-product-annotation-summary").click();
+    await expect(dialog.getByTestId("assembly-product-inspector-feature-list")).toBeVisible();
     const compactFocus = dialog.getByTestId("assembly-junction-focus-sequence");
     await expect(compactFocus).toBeEnabled();
     await compactFocus.click();

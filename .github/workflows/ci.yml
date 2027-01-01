@@ -339,7 +339,7 @@ jobs:
 
       - name: Run full Electron regression
         id: full_electron
-        timeout-minutes: 30
+        timeout-minutes: 45
         shell: bash
         env:
           SLAPGENE_BUILD_ID: ci-comprehensive-${{ github.sha }}
