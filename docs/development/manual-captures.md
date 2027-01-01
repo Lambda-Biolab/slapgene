@@ -130,7 +130,7 @@ provide descriptive alt text. Never redraw a state or stage a mock dialog.
 | primer-table | [Primers](../tables.md#primers). Keep the selected row and selection label visible. Include the inspector if the caption mentions it. Identify this as a different example from the tour. |
 | export | [Export](../files.md#export-and-verify-a-copy). Show Range, Target format and the preservation summary. |
 | History evidence suite | [History](../files.md#read-history). Pick a legible graph and selected event. Show an available recovery action. Use the graph and table cases in history-graph.spec.ts if more context is needed. |
-| Extra captures | Use the isolated examples in trace.spec.ts and close-recovery.spec.ts under apps/desktop/test/e2e. Capture the trace readout and the recovery choices for the relevant sections. Never use a personal session. |
+| Extra captures | Use the isolated examples in trace.spec.ts and close-recovery.spec.ts under apps/desktop/test/e2e for the recovery choices. For the trace figure, import the checked-in real trace `docs/media/3730.ab1` (a Biopython test sample; see [attribution](../attribution.md#documentation-trace-sample)) and capture the loaded peaks with a live base readout. Never use a personal session. |
 
 If a locator changes, inspect the corresponding e2e test and running UI.
 Correct the temporary spec and rerun. If Info is hidden, open it before
