@@ -25,6 +25,7 @@
     "fix stale README links in the vendored OVE packages",
     "recompute the row-view scroll frame after programmatic jumps so focused sequence rows mount",
     "re-render the row-view list when measured row heights update its wrapper geometry",
+    "jump the row view to its selected row when the virtualized list has no computed visible bounds",
     "modernize the example XLSX export for write-excel-file 4 and add regression coverage",
     "make circular annotation label text a bounding-box pointer target so letter gaps select the annotation"
   ],
@@ -280,7 +281,7 @@
     "packages/ove/src/RowItem/utils.js": "5ee964b752fdf7dd5cb174867377c779cf2845d4965d9fc813edd75f4781e157",
     "packages/ove/src/RowView/estimateRowHeight.js": "38a00e324ad96b9db8b0e131f81e173f062247e8285aedab2909135235d50e6c",
     "packages/ove/src/RowView/index.d.ts": "e4614fc3af0def956c4cdb04e72bde4e7c912d632b906679600edfdfe6834fbf",
-    "packages/ove/src/RowView/index.js": "08df79814d0cec5e1f2aa2c5926ac10939b1c4424a34c0c29cbc3ec98b86e876",
+    "packages/ove/src/RowView/index.js": "56d326b54a04b0c19f01585c71ef1211910b2f2f87fe95621e12d936ea20c078",
     "packages/ove/src/RowView/style.css": "3975d720571f091f388d002ca3bfbff6ab51c0adf611ad0450a10a829a00d018",
     "packages/ove/src/SimpleCircularOrLinearView.js": "0d41a7a915847ade1c5a617a91481603a92b30137cbb743dad2ec4ac1bb371fb",
     "packages/ove/src/SimpleOligoPreview.js": "46eef5b82d71fc3bcc0e0dabe3b72ed9e44abdafcbc9c9e104b9633795a1ca2e",

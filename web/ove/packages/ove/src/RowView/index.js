@@ -268,8 +268,18 @@ class _RowView extends React.Component {
       this.calledUpdateScrollOnce = true;
       const rowToScrollTo = Math.floor(scrollToBp / bpsPerRow);
       const [start, end] = this.InfiniteScroller.getVisibleRange();
+      // Reason: ReactList returns undefined bounds while its scroll parent is
+      // outside the range it currently has mounted (for example a compact body
+      // scrolled to the Focus button below an auto-height row view). Comparing
+      // against undefined is always false, so an absent bound must read as "not
+      // mounted" and run the jump instead of leaving the selected row off-DOM.
+      const rowIsMounted =
+        start !== undefined &&
+        end !== undefined &&
+        rowToScrollTo >= start &&
+        rowToScrollTo <= end;
       // const jumpToBottomOfRow = scrollToBp > previousBp;
-      if (rowToScrollTo < start || rowToScrollTo > end) {
+      if (!rowIsMounted) {
         //wrap this in a set timeout to give onDoubleClick enough time to fire before jumping the rowview around
         setTimeout(() => {
           if (!this.InfiniteScroller) return;
