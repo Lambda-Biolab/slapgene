@@ -51,6 +51,7 @@ import type {
   ThemePreference,
 } from "../../shared/ipc";
 import { menusForShell } from "./menu/menus";
+import { useNativeMacMenu } from "./use-native-menu";
 import { chooseAppearance } from "./appearance-choice";
 import { browserThemeRoot } from "./theme-browser";
 import { MIN_PANE_RATIO, MAX_PANE_RATIO } from "./layout";
@@ -962,6 +963,8 @@ export function App(): JSX.Element {
     openFind: find.openFind,
   });
 
+  const isMacOS = useNativeMacMenu(menus, handleMenuAction);
+
   const workspaceInert = inertWhenOpen(anyDialogOpen);
 
   // Every dialog is mounted through the registry, so a feature slice adds or
@@ -1004,7 +1007,7 @@ export function App(): JSX.Element {
 
   return (
     <div className="shell">
-      <MenuBar menus={menus} onAction={handleMenuAction} onOpenChange={setMenuOpen} />
+      {!isMacOS && <MenuBar menus={menus} onAction={handleMenuAction} onOpenChange={setMenuOpen} />}
       <div
         className={workspaceClassName(shellState.railOpen)}
         ref={workspaceRef}

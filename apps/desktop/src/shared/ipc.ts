@@ -212,6 +212,49 @@ export const SETTINGS_CHANNELS = Object.freeze({
 } as const);
 
 /**
+ * The macOS native menu mirror. The renderer owns the command menu model and
+ * sends the current availability tree; main rebuilds the application menu from
+ * it and routes a clicked command back by action id. Only labels, ids and
+ * whitelisted action strings cross the channel, never filesystem paths.
+ */
+export const MENU_CHANNELS = Object.freeze({
+  update: "slapgene:menu-update",
+  action: "slapgene:menu-action",
+} as const);
+
+export interface NativeMenuCommandItem {
+  readonly kind: "command";
+  readonly id: string;
+  readonly label: string;
+  readonly action: string;
+  readonly enabled: boolean;
+}
+
+export interface NativeMenuUnavailableItem {
+  readonly kind: "unavailable";
+  readonly id: string;
+  readonly label: string;
+}
+
+export interface NativeMenuSubmenuItem {
+  readonly kind: "submenu";
+  readonly id: string;
+  readonly label: string;
+  readonly items: readonly NativeMenuItem[];
+}
+
+export type NativeMenuItem =
+  | NativeMenuCommandItem
+  | NativeMenuUnavailableItem
+  | NativeMenuSubmenuItem;
+
+export interface NativeMenuDefinition {
+  readonly id: string;
+  readonly label: string;
+  readonly items: readonly NativeMenuItem[];
+}
+
+/**
  * Appearance is the one setting whose runtime effect lives outside the settings
  * file: the main process owns the OS signal and pushes each resolved theme down
  * this channel so the renderer never has to poll. The channel carries values
@@ -1470,6 +1513,12 @@ export interface SlapGeneBridge {
   readLicenceInventory(): Promise<LicenceInventoryResponse>;
   readSettings(): Promise<SettingsResponse>;
   updateSettings(payload: SettingsValues): Promise<SettingsResponse>;
+  /** The host platform, available synchronously for the first render. */
+  readonly platform: string;
+  /** Mirror the renderer's command menus into the macOS application menu. */
+  updateNativeMenu(menus: readonly NativeMenuDefinition[]): Promise<OperationResponse>;
+  /** Subscribe to native menu commands selected in the macOS menu bar. */
+  onNativeMenuAction(listener: (action: string) => void): () => void;
 }
 
 export function documentRefusal(
