@@ -54,6 +54,7 @@ commands, so the same checks run from the repository root or through `make`:
 | ---------------- | --------------------------------------------------- | --------------------------------------------------------------------- |
 | `make setup`     | `npm ci`                                            | Verify the toolchain and install locked workspace dependencies        |
 | `make dev`       | `npm run dev`                                       | Build the desktop bundles and launch the local Electron app           |
+| `make launch`    | `./node_modules/.bin/electron apps/desktop`         | Launch the already-built desktop app (run `make build` first)         |
 | `make check`     | `npm run check`                                     | Lint, format check, typecheck and all workspace unit tests            |
 | `make lint`      | `npm run lint`                                      | Run the partitioned ESLint check                                      |
 | `make format`    | `npm run format:check`                              | Check the maintained TypeScript formatting                            |

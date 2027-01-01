@@ -1,4 +1,4 @@
-.PHONY: help check-env setup dev check lint format typecheck test vendor-check assets-check build e2e package deb
+.PHONY: help check-env setup dev launch check lint format typecheck test vendor-check assets-check build e2e package deb
 
 help: ## Show the available project commands
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z0-9_-]+:.*?## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -12,6 +12,10 @@ setup: check-env ## Verify the toolchain and install the pinned npm workspace de
 
 dev: ## Build the desktop bundles and launch the local Electron app
 	npm run dev
+
+launch: ## Launch the already-built Electron app (run make build first)
+	@test -f apps/desktop/dist/main/main.mjs || { echo "No build found. Run 'make build' first."; exit 1; }
+	./node_modules/.bin/electron apps/desktop
 
 check: ## Run lint, format, typecheck and all workspace unit tests
 	npm run check
