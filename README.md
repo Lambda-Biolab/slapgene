@@ -69,6 +69,15 @@ supported history entries but cannot write updated history back to that format.
 [contribute a change](CONTRIBUTING.md) or [see what's new](CHANGELOG.md).
 Please [report security issues privately](SECURITY.md).
 
+## Acknowledgements
+
+SlapGene thanks TeselaGen for open-sourcing
+[Open Vector Editor](https://github.com/TeselaGen/tg-oss). SlapGene uses a
+modified MIT-licensed version of it for sequence and plasmid visualization.
+SlapGene is independent and is not affiliated with, endorsed or sponsored by
+SnapGene, Dotmatics or TeselaGen. See
+[third-party attribution](docs/attribution.md) and [NOTICE](NOTICE) for details.
+
 ## License
 
 SlapGene's own code uses the [Apache License 2.0](LICENSE).
