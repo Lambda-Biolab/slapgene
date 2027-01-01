@@ -13,7 +13,7 @@ SlapGene is a free, Electron-based desktop editor for DNA and RNA sequences, and
 
 **Developer Preview** 
 
-The first release is currently in alpha. Consequently, not all features are validated or implemented completely. While some functionality like primer design and Gibson Assembly are validated, others like complete interoperability between SnapGene's proprietary .dna files are still in progress.
+The first release is currently in alpha. Consequently, not all features are validated or implemented completely. While some functionality like primer design and Gibson Assembly are validated, others like importing SnapGene's proprietary .dna history are still in progress.
 
 ## How to Install
 
