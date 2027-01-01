@@ -34,4 +34,4 @@ The adapter must translate inclusive coordinates and isolate editor state
 between sessions. Changes to analysis need comparison with known results.
 Test edits across multiple views and verify the saved document after reopen.
 
-[Architecture](../../ARCHITECTURE.md)
+[Architecture](../architecture.md)

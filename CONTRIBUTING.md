@@ -17,14 +17,14 @@ make build
 `make e2e` builds the application and runs the full Electron suite. On a headless
 Linux host it uses Xvfb when available. A successful build is not proof of
 native installation or runtime behavior on another platform. See
-[`DEVELOPMENT.md`](./DEVELOPMENT.md) for the full command reference and packaging
+[`docs/development/setup.md`](./docs/development/setup.md) for the full command reference and packaging
 limits.
 
 ## Making changes
 
 - Keep the application working through the existing Core, Formats, Science and
   OVE adapter boundaries. Do not redesign persistence or introduce another
-  native format. See [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+  native format. See [`docs/architecture.md`](./docs/architecture.md).
 - Add or update behavioral tests for changed save/open, recovery, History,
   editor, identity, security or packaging behavior. Do not weaken assertions or
   skip existing tests to make a change pass.

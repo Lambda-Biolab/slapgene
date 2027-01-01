@@ -2,7 +2,7 @@
 
 Typed science operation specs, the framework-independent `ScienceEngine`
 dispatch boundary and the golden conformance harness for SlapGene. See
-the [workspace architecture](../../ARCHITECTURE.md#workspace-boundaries).
+the [workspace architecture](../../docs/architecture.md#workspace-boundaries).
 
 The package is an npm workspace with an exports map pointing at source. It
 depends only on `@slapgene/core`; the loader in `src/node.ts` is exported as

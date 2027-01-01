@@ -45,8 +45,8 @@ The walkthrough and chapters below assume no experience with either app.
 
 ## Work on SlapGene
 
-- [Contribute a change](../CONTRIBUTING.md) · [Set up a development environment](../DEVELOPMENT.md)
-- [Understand the architecture](../ARCHITECTURE.md) · [Desktop design decision](adr/0001-ove-first-desktop.md)
+- [Contribute a change](../CONTRIBUTING.md) · [Set up a development environment](development/setup.md)
+- [Understand the architecture](architecture.md) · [Desktop design decision](adr/0001-ove-first-desktop.md)
 - [Read the project file specification](formats/sdna-v2.md)
 - [Run checks and prepare a release](development/checks-and-releases.md) · [Verify platform packages](platform-support.md)
 - [Third-party attribution](attribution.md) · [Report a vulnerability](../SECURITY.md)

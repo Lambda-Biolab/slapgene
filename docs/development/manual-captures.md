@@ -6,7 +6,7 @@ with the running desktop app and replace only the affected images.
 ## Run the capture pass
 
 Use a clean checkout with Node 24.13.1, npm 11.8.0 and an Electron desktop
-session. Follow [development setup](../../DEVELOPMENT.md). Run these commands
+session. Follow [development setup](setup.md). Run these commands
 from the repository root in Bash. The temporary spec uses the repository's
 isolated Electron fixture and file chooser. It reads only checked-in examples.
 The History suite has its own output directory and a six-minute test timeout.
