@@ -6,6 +6,11 @@ Push related changes to one working branch. Use a draft for early feedback.
 Run affected tests locally and check links for Markdown changes. Broad or
 sensitive changes can trigger additional checks.
 
+`npm run check:cycles` (also run by `npm run check`) verifies that the
+maintained `apps/*/src` and `packages/*/src` runtime import graph has no static
+module cycles. It follows relative imports, package exports and subpaths, and
+reexports, while ignoring type-only and dynamic edges.
+
 Follow the [merge checklist](../../CONTRIBUTING.md#before-merge). Confirm
 the exact revision and inspect the job list in [CI](../../.github/workflows/ci.yml).
 A focused test result cannot qualify a feature for merge. Review
