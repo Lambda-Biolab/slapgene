@@ -261,89 +261,105 @@ function AboutTabContent({
 }): JSX.Element {
   return (
     <>
-      <img
-        className="about-dialog__logo about-dialog__logo--light"
-        src="./slapgene.svg"
-        alt="SlapGene logo: a fist holding a teal pipette beside the SlapGene wordmark"
-        data-testid="about-logo-light"
-      />
-      <img
-        className="about-dialog__logo about-dialog__logo--dark"
-        src="./slapgene-dark.svg"
-        alt=""
-        aria-hidden="true"
-        data-testid="about-logo-dark"
-      />
-      <h3 className="about-dialog__product" data-testid="about-heading">
-        {info.status === "ready" ? info.info.name : "SlapGene"}
-      </h3>
-      <p className="about-dialog__tagline">Open-source sequence editing that slaps.</p>
-      <div className="about-dialog__brands" data-testid="about-publishers">
-        <ExternalLink
-          url={EXTERNAL_LINKS.lambdaBiolab}
-          testId="about-lambda-biolab-link"
-          label="Lambda Biolab on GitHub"
-        >
+      <div className="about-dialog__identity">
+        <div className="about-dialog__logo-frame">
           <img
-            className="about-dialog__brand-logo"
-            src="./lambda-biolab.png"
+            className="about-dialog__logo about-dialog__logo--light"
+            src="./slapgene.svg"
+            alt="SlapGene logo: a fist holding a teal pipette beside the SlapGene wordmark"
+            data-testid="about-logo-light"
+          />
+          <img
+            className="about-dialog__logo about-dialog__logo--dark"
+            src="./slapgene-dark.svg"
             alt=""
             aria-hidden="true"
-            data-testid="about-lambda-biolab-logo"
+            data-testid="about-logo-dark"
           />
-          <span>Lambda Biolab</span>
-        </ExternalLink>
-        <ExternalLink
-          url={EXTERNAL_LINKS.lambConsulting}
-          testId="about-lamb-consulting-link"
-          label="Lamb Consulting website"
-        >
-          <span className="about-dialog__wordmark">Lamb Consulting</span>
-        </ExternalLink>
+        </div>
+        <div className="about-dialog__identity-text">
+          <h3 className="about-dialog__product" data-testid="about-heading">
+            {info.status === "ready" ? info.info.name : "SlapGene"}
+          </h3>
+          <p className="about-dialog__tagline">Open-source sequence editing that slaps.</p>
+          <div className="about-dialog__brands" data-testid="about-publishers">
+            <ExternalLink
+              url={EXTERNAL_LINKS.lambdaBiolab}
+              testId="about-lambda-biolab-link"
+              label="Lambda Biolab on GitHub"
+            >
+              <img
+                className="about-dialog__brand-logo"
+                src="./lambda-biolab.png"
+                alt=""
+                aria-hidden="true"
+                data-testid="about-lambda-biolab-logo"
+              />
+              <span>Lambda Biolab</span>
+            </ExternalLink>
+            <ExternalLink
+              url={EXTERNAL_LINKS.lambConsulting}
+              testId="about-lamb-consulting-link"
+              label="Lamb Consulting website"
+            >
+              <span className="about-dialog__wordmark">Lamb Consulting</span>
+            </ExternalLink>
+          </div>
+          <p className="about-dialog__note" data-testid="about-not-feature-complete">
+            Not feature complete. Commands without an implementation are marked Unavailable.
+          </p>
+        </div>
       </div>
-      <p className="about-dialog__note" data-testid="about-not-feature-complete">
-        Not feature complete. The R9 critical-UI remediation pass is still open, so commands without
-        an implementation are marked Unavailable instead of doing nothing. This dialog reports
-        exactly what the running build is.
-      </p>
-      <VersionFacts info={info} />
-      <h4>Security posture</h4>
-      <SecurityFacts info={info} />
-      <h4>Credits</h4>
-      <p className="about-dialog__note" data-testid="about-credits">
-        Created by Antonio Lamb. See the{" "}
-        <ExternalLink url={EXTERNAL_LINKS.contributors} testId="about-contributors-link">
-          contributors on GitHub
-        </ExternalLink>
-        .
-      </p>
-      <h4>Project licence</h4>
-      <p data-testid="about-project-licence">
-        SlapGene first-party code is licensed under Apache-2.0. The vendored TeselaGen Open Vector
-        Editor retains its MIT grant and copyright notice in the bundled notices. Third-party terms
-        and full license texts are bundled with the application.
-      </p>
-      <p className="about-dialog__note" data-testid="about-copyright">
-        Copyright 2026 Lambda Biolab.
-      </p>
-      {inventory.status === "ready" ? (
-        <pre className="about-dialog__licence-text" data-testid="about-licence-text">
-          {inventory.projectLicence}
-        </pre>
-      ) : (
-        <InventoryNotice inventory={inventory} />
-      )}
-      <p className="about-dialog__note">
-        <ExternalLink url={EXTERNAL_LINKS.slapgeneRepository} testId="about-source-link">
-          SlapGene source code on GitHub
-        </ExternalLink>
-      </p>
-      <h4>Acknowledgements</h4>
-      <p className="about-dialog__note" data-testid="about-acknowledgement">
-        SlapGene thanks TeselaGen for open-sourcing the Open Vector Editor, which SlapGene uses
-        under its MIT license. SlapGene is independent and is not affiliated with, endorsed or
-        sponsored by SnapGene, Dotmatics or TeselaGen.
-      </p>
+      <div className="about-dialog__columns">
+        <section className="about-dialog__panel">
+          <h4>Build</h4>
+          <VersionFacts info={info} />
+        </section>
+        <section className="about-dialog__panel">
+          <h4>Security posture</h4>
+          <SecurityFacts info={info} />
+        </section>
+      </div>
+      <div className="about-dialog__columns">
+        <section className="about-dialog__panel">
+          <h4>Credits</h4>
+          <p className="about-dialog__note" data-testid="about-credits">
+            Created by Antonio Lamb.{" "}
+            <ExternalLink url={EXTERNAL_LINKS.contributors} testId="about-contributors-link">
+              Contributors on GitHub
+            </ExternalLink>
+          </p>
+          <p className="about-dialog__note" data-testid="about-copyright">
+            Copyright 2026 Lambda Biolab.
+          </p>
+          <p className="about-dialog__note">
+            <ExternalLink url={EXTERNAL_LINKS.slapgeneRepository} testId="about-source-link">
+              SlapGene source on GitHub
+            </ExternalLink>
+          </p>
+        </section>
+        <section className="about-dialog__panel">
+          <h4>Licence and acknowledgements</h4>
+          <p className="about-dialog__note" data-testid="about-project-licence">
+            First-party code is Apache-2.0. The vendored Open Vector Editor retains its MIT licence;
+            third-party notices and full licence texts ship with the app.
+          </p>
+          {inventory.status === "ready" ? (
+            <details className="about-dialog__licence-details">
+              <summary>Apache-2.0 licence text</summary>
+              <pre className="about-dialog__licence-text" data-testid="about-licence-text">
+                {inventory.projectLicence}
+              </pre>
+            </details>
+          ) : (
+            <InventoryNotice inventory={inventory} />
+          )}
+          <p className="about-dialog__note" data-testid="about-acknowledgement">
+            Thanks to TeselaGen for the Open Vector Editor. SlapGene is not affiliated with,
+            endorsed or sponsored by SnapGene, Dotmatics or TeselaGen.
+          </p>
+        </section>
+      </div>
     </>
   );
 }

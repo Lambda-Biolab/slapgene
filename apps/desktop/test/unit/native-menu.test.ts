@@ -39,19 +39,25 @@ describe("native shell menu template", () => {
   it("uses the standard macOS application-menu roles", () => {
     const roles = rolesOf(submenuItems(buildNativeShellMenuTemplate("darwin")[0] ?? {}));
 
-    for (const role of [
-      "about",
-      "togglefullscreen",
-      "services",
-      "hide",
-      "hideOthers",
-      "unhide",
-      "quit",
-    ]) {
+    for (const role of ["togglefullscreen", "services", "hide", "hideOthers", "unhide", "quit"]) {
       expect(roles, role).toContain(role);
     }
+    expect(roles).not.toContain("about");
     expect(roles).not.toContain("minimize");
     expect(roles).not.toContain("close");
+  });
+
+  it("routes the macOS About item to the renderer About dialog", () => {
+    const actions: string[] = [];
+    const items = submenuItems(
+      buildNativeShellMenuTemplate("darwin", (a) => actions.push(a))[0] ?? {},
+    );
+    const about = items.find((item) => item.label === "About SlapGene");
+
+    expect(about?.role).toBeUndefined();
+    expect(typeof about?.click).toBe("function");
+    (about?.click as (() => void) | undefined)?.();
+    expect(actions).toEqual(["help:about"]);
   });
 
   it("uses native window and quit roles on Windows and Linux without stealing Ctrl+W", () => {
