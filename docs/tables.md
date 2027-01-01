@@ -136,7 +136,7 @@ document. Switch tabs first if the tool you expect is dimmed.
 | Reading frames and usage summaries | **Find ORFs…** and **Codon Usage…** appear with the DNA tools. ORF means open reading frame. |
 
 For method windows opened from **Actions**, see the
-[illustrated command reference](cloning-reference.md).
+[cloning walkthrough](cloning-reference.md).
 
 ### Inspect a trace
 

@@ -98,8 +98,8 @@ Check for **2686 bp**, **Circular** and **8 of 8 rows** with the filter clear.
 
 ## Inside the Gibson Assembly wizard
 
-Find **Gibson Assembly®** under **Actions**. If several commands look alike,
-[compare their menu locations](cloning-reference.md). The examples below
+[Follow the full cloning walkthrough](cloning-reference.md) to review a
+project, investigate a warning and save the result. The examples here
 explain how to read an open wizard. The tour file has no assembly history.
 
 ### Vector, Fragment and Product
@@ -124,12 +124,8 @@ Compare these two states from a different example project.
 - **Ready** — The wizard shows a preview with a length and topology.
   An annotation notice describes the displayed features. It does not confirm a save.
 
-To identify a document outside the wizard, look above the Save toolbar.
-In this separate linear example, the two source tabs are still open and
-the third tab is active. The toolbar shows **3400 bp**. You can now select
-**History** in that document or use **File → Save As…** to keep a copy.
-
-![Document bar with two source tabs followed by the active Gibson Assembly document, above Save and the length](media/guide-document.png)
+[Compare a preview with the resulting document](cloning-reference.md#5-create-and-save-a-separate-document)
+to see how to identify the new tab before saving.
 
 ## Review a one-insert Gibson Assembly project
 

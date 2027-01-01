@@ -15,7 +15,7 @@ The walkthrough and chapters below assume no experience with either app.
 | 1. [First project](user-guide.md) | Open an example, follow one record through three views and verify a saved copy. |
 | 2. [Workspace](workspace.md) | Identify the active document, use display controls, split panes, find text and change preferences. |
 | 3. [Tables and annotations](tables.md) | Read Enzymes, Features and Primers, check coordinates, inspect traces and find tools. |
-| 4. [Actions and cloning windows](cloning-reference.md) | Identify commands with similar names and [read a wizard preview](user-guide.md#preview-or-created-document). |
+| 4. [Cloning in SlapGene](cloning-reference.md) | Follow a project from source records to a saved result and investigate an annotation warning. |
 | 5. [Files, History and recovery](files.md) | Choose a format, export a copy, compare versions and recover unsaved work. |
 
 ## Find your way around
@@ -26,7 +26,7 @@ The walkthrough and chapters below assume no experience with either app.
 | Understand the controls around the drawing | [Read the map](user-guide.md#read-the-map) |
 | Match the visible rows to the whole record | [Read Sequence and Overview](user-guide.md#follow-the-same-record-in-sequence) |
 | Check why a name appears several times | [Filter the feature table](user-guide.md#find-a-feature-by-name) |
-| Find a command under Actions | [Compare cloning and assembly menus](cloning-reference.md) |
+| Check which result to save | [Compare outputs across cloning workflows](cloning-reference.md#other-cloning-workflows) |
 | Tell which source the wizard is showing | [Read the Gibson Assembly tabs](user-guide.md#inside-the-gibson-assembly-wizard) |
 | Check whether a result has its own tab | [Compare a plan, preview and document](user-guide.md#preview-or-created-document) |
 | Compare documents side by side | [Split the workspace](workspace.md#compare-panes-and-documents) |
