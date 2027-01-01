@@ -15,27 +15,29 @@ covers additional regression and performance checks.
 
 ## Build packages
 
-Run `npm run package` to build and verify the four platform directories.
+Run `npm run package` to build and verify the five platform/architecture
+directories, including Linux x64 and arm64.
 The first build may download Electron archives. Use the commands below for
 specific packages.
 
-| Package | Command | Tool |
-| --- | --- | --- |
-| Debian | `npm run desktop:package:deb` | `dpkg-deb` |
-| RPM | `npm run desktop:package:rpm` | `rpmbuild` |
-| AppImage | `npm run desktop:package:appimage` | `appimagetool` |
-| Flatpak | `npm run desktop:package:flatpak` | Flatpak CLI |
-| Windows | `npm run desktop:package:windows` | NSIS (`makensis`) |
-| macOS | `npm run desktop:package:dmg` | macOS with `hdiutil` |
+| Package  | Command                            | Tool                 |
+| -------- | ---------------------------------- | -------------------- |
+| Debian   | `npm run desktop:package:deb`      | `dpkg-deb`           |
+| RPM      | `npm run desktop:package:rpm`      | `rpmbuild`           |
+| AppImage | `npm run desktop:package:appimage` | `appimagetool`       |
+| Flatpak  | `npm run desktop:package:flatpak`  | Flatpak CLI          |
+| Windows  | `npm run desktop:package:windows`  | NSIS (`makensis`)    |
+| macOS    | `npm run desktop:package:dmg`      | macOS with `hdiutil` |
 
 ## Prepare a release
 
 1. Choose a commit on `main`. Confirm the [release workflow](../../.github/workflows/release.yml)
-   can verify the complete Linux test suite and all four platform builds
+   can verify the complete Linux test suite and all five platform builds
    for the exact contents you plan to release. Investigate missing evidence
    before proceeding.
 2. Start **Release** for that commit with `create_draft` set to `false`.
-   This stages a private candidate without creating a tag or release.
+   This stages a checksum-verified candidate artifact without creating a tag
+   or release. Because the repository is public, the workflow artifact is public.
 3. Verify the package list, notices, software inventories and `SHA256SUMS`.
    [Test the installed packages](../platform-support.md) on each target.
    Record the commit, platform, artifact hash, signing status and results.

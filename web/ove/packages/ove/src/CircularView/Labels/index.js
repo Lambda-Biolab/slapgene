@@ -395,6 +395,11 @@ const DrawLabelGroup = withHover(function ({
       <g hidden style={{ display: "none" }} key="labeltitle">
         {label.title || label.text}
       </g>,
+      // Reason: glyph hit-testing alone leaves the word spaces and letter
+      // gaps of a clickable label transparent to pointer events, so a click
+      // on the label's text box can fall through to the map beneath. Making
+      // the text element itself a bounding-box pointer target keeps the whole
+      // rendered label box selectable while the glyphs stay the same.
       <text
         key="text"
         data-title={label.title || label.text}
@@ -411,8 +416,10 @@ const DrawLabelGroup = withHover(function ({
           fontStyle: label.fontStyle,
           // A label on the canvas, not on a fill, so its neutral colour is the
           // theme's label text. An annotation-coloured label keeps its colour.
-          fill: label.color || "var(--og-color-ove-text, black)"
-          // stroke: label.color ? label.color : "black"
+          fill: label.color || "var(--og-color-ove-text, black)",
+          // The text itself is the hit target (not an ancestor wrapper), so
+          // click actionability resolves to this label across its full box.
+          pointerEvents: "bounding-box"
         }}
       >
         {text}

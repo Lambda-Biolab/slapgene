@@ -217,9 +217,12 @@ export function ProductInspector({
     if (focusRequest === null) return;
     setTab("sequence");
     const frame = window.requestAnimationFrame(() => {
+      // Reason: the Sequence tab is sticky and already visible once the panel
+      // switches; focusing it must not scroll the compact modal body, because
+      // the row surface's own selection channel owns the Focus sequence scroll.
       document
         .querySelector<HTMLElement>(`[data-testid="${INSPECTOR_ID_PREFIX}-tab-sequence"]`)
-        ?.focus();
+        ?.focus({ preventScroll: true });
     });
     return (): void => {
       window.cancelAnimationFrame(frame);

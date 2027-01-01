@@ -24,11 +24,11 @@ import { allExtensions, linuxMimeTypes } from "./platform-associations.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const appRoot = path.resolve(here, "..");
-const defaultPayload = path.join(appRoot, "dist", "package", "SlapGene-linux-x64");
 const packagingRoot = path.join(appRoot, "packaging", "linux");
 const assetsRoot = path.resolve(appRoot, "../../assets/slapgene");
 const APP_ID = "io.github.lambda_biolab.SlapGene";
 const ICON_SIZES = [16, 32, 48, 64, 128, 256, 512];
+const APPIMAGE_ARCHITECTURES = { x64: "x86_64", arm64: "aarch64" };
 
 function requireValue(argv, index, flag) {
   const value = argv[index];
@@ -38,25 +38,55 @@ function requireValue(argv, index, flag) {
 
 export function parseArgs(argv) {
   const state = {
-    payload: defaultPayload,
-    appDir: path.join(appRoot, "dist", "package", "SlapGene.AppDir"),
+    arch: "x64",
+    payload: undefined,
+    appDir: undefined,
     out: undefined,
     version: undefined,
     tool: process.env.APPIMAGE_TOOL,
     skipImage: false,
   };
+  const handlers = new Map([
+    ["--arch", (args, values, index) => setValue(args, "arch", values, index, "--arch")],
+    ["--payload", (args, values, index) => setPath(args, "payload", values, index, "--payload")],
+    ["--appdir", (args, values, index) => setPath(args, "appDir", values, index, "--appdir")],
+    ["--out", (args, values, index) => setPath(args, "out", values, index, "--out")],
+    ["--version", (args, values, index) => setValue(args, "version", values, index, "--version")],
+    ["--tool", (args, values, index) => setPath(args, "tool", values, index, "--tool")],
+    ["--skip-image", (args) => setFlag(args, "skipImage")],
+  ]);
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
-    if (arg === "--payload") state.payload = path.resolve(requireValue(argv, ++index, "--payload"));
-    else if (arg === "--appdir")
-      state.appDir = path.resolve(requireValue(argv, ++index, "--appdir"));
-    else if (arg === "--out") state.out = path.resolve(requireValue(argv, ++index, "--out"));
-    else if (arg === "--version") state.version = requireValue(argv, ++index, "--version");
-    else if (arg === "--tool") state.tool = path.resolve(requireValue(argv, ++index, "--tool"));
-    else if (arg === "--skip-image") state.skipImage = true;
-    else throw new Error(`unexpected argument ${arg}`);
+    const handler = handlers.get(arg);
+    if (handler === undefined) throw new Error(`unexpected argument ${arg}`);
+    index += handler(state, argv, index);
   }
+  if (!Object.hasOwn(APPIMAGE_ARCHITECTURES, state.arch)) {
+    throw new Error(`unsupported Linux architecture ${state.arch}; expected x64 or arm64`);
+  }
+  state.payload ??= path.join(appRoot, "dist", "package", `SlapGene-linux-${state.arch}`);
+  state.appDir ??= path.join(
+    appRoot,
+    "dist",
+    "package",
+    state.arch === "x64" ? "SlapGene.AppDir" : `SlapGene-${state.arch}.AppDir`,
+  );
   return state;
+}
+
+function setValue(state, field, argv, index, flag) {
+  state[field] = requireValue(argv, index + 1, flag);
+  return 1;
+}
+
+function setPath(state, field, argv, index, flag) {
+  state[field] = path.resolve(requireValue(argv, index + 1, flag));
+  return 1;
+}
+
+function setFlag(state, field) {
+  state[field] = true;
+  return 0;
 }
 
 function versionFromManifest() {
@@ -128,11 +158,22 @@ function installAppDirIcons(target) {
   cpSync(path.join(assetsRoot, "icon.svg"), path.join(scalable, `${APP_ID}.svg`));
 }
 
-export function buildAppDir({ payload, appDir, version }) {
+function validatePayloadArch(payload, arch) {
+  const base = path.basename(payload);
+  const expected = `SlapGene-linux-${arch}`;
+  if (/^SlapGene-linux-(?:x64|arm64)$/.test(base) && base !== expected) {
+    throw new Error(
+      `payload directory ${base} does not match --arch ${arch} (expected ${expected})`,
+    );
+  }
+}
+
+export function buildAppDir({ payload, appDir, version, arch = "x64" }) {
+  validatePayloadArch(payload, arch);
   const executable = path.join(payload, "slapgene");
   if (!existsSync(executable)) {
     throw new Error(
-      `missing payload executable ${executable}; run 'node scripts/package.mjs --target linux/x64' first`,
+      `missing payload executable ${executable}; run 'node scripts/package.mjs --target linux/${arch}' first`,
     );
   }
   const baseDesktopPath = path.join(packagingRoot, `${APP_ID}.desktop`);
@@ -169,9 +210,16 @@ function main(argv) {
   if (process.platform !== "linux")
     throw new Error("the AppImage target can only be built on Linux");
   const version = args.version ?? versionFromManifest();
+  const appImageArch = APPIMAGE_ARCHITECTURES[args.arch];
   const out =
-    args.out ?? path.join(appRoot, "dist", "package", `SlapGene-${version}-x86_64.AppImage`);
-  const staged = buildAppDir({ payload: args.payload, appDir: args.appDir, version });
+    args.out ??
+    path.join(appRoot, "dist", "package", `SlapGene-${version}-${appImageArch}.AppImage`);
+  const staged = buildAppDir({
+    payload: args.payload,
+    appDir: args.appDir,
+    version,
+    arch: args.arch,
+  });
   if (args.skipImage) {
     console.log(`package:appimage: staged ${staged.appDir}`);
     return;
@@ -186,7 +234,7 @@ function main(argv) {
   mkdirSync(path.dirname(out), { recursive: true });
   execFileSync(tool, appImageToolArgs(args.appDir, out), {
     stdio: "inherit",
-    env: { ...process.env, ARCH: "x86_64", APPIMAGE_EXTRACT_AND_RUN: "1" },
+    env: { ...process.env, ARCH: appImageArch, APPIMAGE_EXTRACT_AND_RUN: "1" },
   });
   if (!existsSync(out)) throw new Error(`appimagetool did not produce ${out}`);
   const mebibytes = Number((statSync(out).size / (1024 * 1024)).toFixed(1));

@@ -23,18 +23,18 @@ groups.
 
 | Inventory | SBOM | Components | Third-party | First-party | SHA-256 of the SBOM |
 |---|---|---:|---:|---:|---|
-| npm workspaces | `docs/sbom-npm.cdx.json` | 822 | 816 | 6 | `1def098ad8e549dc1266719d4645c7e785a6cfcff65f59e2c28de4febe315454` |
-| vendored OVE workspaces | `docs/sbom-ove.cdx.json` | 353 | 347 | 6 | `33f8e95f8b324e7c0c8342b59fd639e156fe0e28f7b9efa269dc7672ff46c303` |
+| npm workspaces | `docs/sbom-npm.cdx.json` | 819 | 813 | 6 | `d25c832fc1c9fe633a0c52e1e5ac78e00f0234788ca60183c19c853417817055` |
+| vendored OVE workspaces | `docs/sbom-ove.cdx.json` | 355 | 349 | 6 | `f753a74cfdfef14e6981e52ada3cd4fd0e7aa5af4c602dc75c47a7319f6c21f0` |
 
-Totals: **1163** third-party packages; 9 allowed, 1138 allowed-with-attribution, 16 build-time-only/not redistributed, 0 needs-owner-decision, 0 blocked.
+Totals: **1162** third-party packages; 9 allowed, 1137 allowed-with-attribution, 16 build-time-only/not redistributed, 0 needs-owner-decision, 0 blocked.
 
 ## 2. Obligations at a glance
 
 | Group | Packages | Consequence |
 |---|---:|---|
-| Attribution required | 371 | Shipped permissive licences. Retain the copyright and permission text in the artifact's notices surface. |
-| Notice required | 14 | Shipped Apache-2.0 or open verdicts. Retain a `NOTICE` file where upstream ships one, or record the owner decision before release. |
-| Build-time only | 778 | Development, build and test dependencies declared in the public manifest and lockfile; their package code is not compiled into or shipped by SlapGene. No artifact obligation today; exact licenses remain in the SBOM and notice rows. |
+| Attribution required | 364 | Shipped permissive licences. Retain the copyright and permission text in the artifact's notices surface. |
+| Notice required | 23 | Shipped Apache-2.0 or open verdicts. Retain a `NOTICE` file where upstream ships one, or record the owner decision before release. |
+| Build-time only | 775 | Development, build and test dependencies declared in the public manifest and lockfile; their package code is not compiled into or shipped by SlapGene. No artifact obligation today; exact licenses remain in the SBOM and notice rows. |
 | Reference only | 0 | Legacy environment inventory, not part of the Electron artifact; no reference rows are present in the current npm and OVE inventories. |
 | First-party | 12 | `@slapgene/*` workspaces and the vendored OVE packages, covered by their recorded license terms. |
 
@@ -88,6 +88,7 @@ retain each package's copyright line and permission text.
 | `@gmod/gff` | 1.3.0 | MIT | both bundles | package-lock.json (OVE workspaces) |
 | `@hypnosphi/create-react-context` | 0.3.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `@icons/material` | 0.2.4 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `@isaacs/nonrecursive-glob-match` | 1.1.13 | BlueOak-1.0.0 | renderer bundle | package-lock.json (OVE workspaces) |
 | `@nodable/entities` | 3.1.0 | MIT | bundled (npm tree) | package-lock.json |
 | `@nodable/entities` | 3.1.0 | MIT | both bundles | package-lock.json (OVE workspaces) |
 | `@nx-js/observer-util` | 4.2.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
@@ -111,23 +112,21 @@ retain each package's copyright line and permission text.
 | `@ungap/structured-clone` | 1.4.1 | ISC | renderer bundle | package-lock.json (OVE workspaces) |
 | `@use-gesture/core` | 10.3.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `@use-gesture/react` | 10.3.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `abort-controller` | 3.0.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `anynum` | 1.0.1 | MIT | bundled (npm tree) | package-lock.json |
 | `anynum` | 1.0.1 | MIT | both bundles | package-lock.json (OVE workspaces) |
-| `archiver` | 5.3.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `archiver-utils` | 2.1.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `archiver-utils` | 3.0.4 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `archiver-node` | 9.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `async` | 3.2.6 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `attr-accept` | 2.2.5 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `bail` | 2.0.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `balanced-match` | 1.0.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `balanced-match` | 4.0.4 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `base64-arraybuffer` | 1.0.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `base64-js` | 1.5.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `batch-processor` | 1.0.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `bl` | 4.1.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `brace-expansion` | 1.1.22 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `brace-expansion` | 2.1.8 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `brace-expansion` | 5.1.6 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `buffer` | 5.7.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `buffer-crc32` | 0.2.13 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `buffer` | 6.0.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `buffer-crc32` | 1.0.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `bufferpack` | 0.0.6 | BSD-3-Clause | both bundles | package-lock.json (OVE workspaces) |
 | `call-bind` | 1.0.9 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `call-bind-apply-helpers` | 1.0.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
@@ -150,11 +149,10 @@ retain each package's copyright line and permission text.
 | `color-string` | 1.9.1 | MIT | bundled (npm tree) | package-lock.json |
 | `color-string` | 1.9.1 | MIT | both bundles | package-lock.json (OVE workspaces) |
 | `comma-separated-tokens` | 2.0.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `compress-commons` | 4.1.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `concat-map` | 0.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `compress-commons` | 7.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `copy-to-clipboard` | 3.3.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `core-util-is` | 1.0.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `crc32-stream` | 4.0.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `crc32-stream` | 7.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `css-box-model` | 1.2.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `css-line-break` | 2.1.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `dayjs` | 1.11.23 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
@@ -173,35 +171,34 @@ retain each package's copyright line and permission text.
 | `downloadjs` | 1.4.7 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `dunder-proto` | 1.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `element-resize-detector` | 1.2.4 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `end-of-stream` | 1.4.5 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `es-define-property` | 1.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `es-errors` | 1.3.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `es-object-atoms` | 1.1.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `es6-error` | 4.1.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `escape-string-regexp` | 5.0.0 | MIT | both bundles | package-lock.json (OVE workspaces) |
 | `estree-util-is-identifier-name` | 3.0.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `event-target-shim` | 5.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `events` | 3.3.0 | MIT | bundled (npm tree) | package-lock.json |
+| `events` | 3.3.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `extend` | 3.0.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `fast-fifo` | 1.3.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `fast-xml-builder` | 1.3.4 | MIT | bundled (npm tree) | package-lock.json |
 | `fast-xml-builder` | 1.3.4 | MIT | both bundles | package-lock.json (OVE workspaces) |
 | `fast-xml-parser` | 5.12.2 | MIT | bundled (npm tree) | package-lock.json |
 | `fast-xml-parser` | 5.12.2 | MIT | both bundles | package-lock.json (OVE workspaces) |
 | `fflate` | 0.8.3 | MIT | bundled (npm tree) | package-lock.json |
 | `fflate` | 0.8.3 | MIT | both bundles | package-lock.json (OVE workspaces) |
+| `fflate` | 0.8.4 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `file-saver` | 2.0.5 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `file-selector` | 0.4.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `fs-constants` | 1.0.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `fs.realpath` | 1.0.0 | ISC | renderer bundle | package-lock.json (OVE workspaces) |
 | `function-bind` | 1.1.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `functions-have-names` | 1.2.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `fuzzysearch` | 1.0.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `get-intrinsic` | 1.3.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `get-node-dimensions` | 1.2.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `get-proto` | 1.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `glob` | 7.2.3 | ISC | renderer bundle | package-lock.json (OVE workspaces) |
 | `good-listener` | 1.2.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `gopd` | 1.2.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `graceful-fs` | 4.2.11 | ISC | renderer bundle | package-lock.json (OVE workspaces) |
 | `gud` | 1.0.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `has-property-descriptors` | 1.0.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `has-symbols` | 1.1.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
@@ -218,7 +215,6 @@ retain each package's copyright line and permission text.
 | `ieee754` | 1.2.1 | BSD-3-Clause | renderer bundle | package-lock.json (OVE workspaces) |
 | `immediate` | 3.0.6 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `immer` | 9.0.21 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `inflight` | 1.0.6 | ISC | renderer bundle | package-lock.json (OVE workspaces) |
 | `inherits` | 2.0.4 | ISC | both bundles | package-lock.json (OVE workspaces) |
 | `inline-style-parser` | 0.2.11 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `invariant` | 2.2.4 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
@@ -234,6 +230,7 @@ retain each package's copyright line and permission text.
 | `is-plain-obj` | 4.1.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `is-promise` | 2.2.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `is-regex` | 1.2.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `is-stream` | 4.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `is-unsafe` | 2.0.4 | MIT | bundled (npm tree) | package-lock.json |
 | `is-unsafe` | 2.0.4 | MIT | both bundles | package-lock.json (OVE workspaces) |
 | `isarray` | 0.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
@@ -242,16 +239,10 @@ retain each package's copyright line and permission text.
 | `js-tokens` | 4.0.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `jsondiffpatch` | 0.7.7 | MIT | both bundles | package-lock.json (OVE workspaces) |
 | `jszip` | 3.10.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `lazystream` | 1.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `lie` | 3.3.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `lodash` | 4.18.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `lodash-es` | 4.18.1 | MIT | bundled (npm tree) | package-lock.json |
 | `lodash-es` | 4.18.1 | MIT | both bundles | package-lock.json (OVE workspaces) |
-| `lodash.defaults` | 4.2.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `lodash.difference` | 4.5.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `lodash.flatten` | 4.4.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `lodash.isplainobject` | 4.0.6 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `lodash.union` | 4.6.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `longest-streak` | 3.1.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `loose-envify` | 1.4.0 | MIT | bundled (npm tree) | package-lock.json |
 | `loose-envify` | 1.4.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
@@ -305,8 +296,7 @@ retain each package's copyright line and permission text.
 | `micromark-util-subtokenize` | 2.1.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `micromark-util-symbol` | 2.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `micromark-util-types` | 2.0.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `minimatch` | 3.1.5 | ISC | renderer bundle | package-lock.json (OVE workspaces) |
-| `minimatch` | 5.1.9 | ISC | renderer bundle | package-lock.json (OVE workspaces) |
+| `minimatch` | 11.0.27 | BlueOak-1.0.0 | renderer bundle | package-lock.json (OVE workspaces) |
 | `mobx` | 6.16.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `ms` | 2.1.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `nanoid` | 3.3.20 | MIT | both bundles | package-lock.json (OVE workspaces) |
@@ -318,16 +308,15 @@ retain each package's copyright line and permission text.
 | `object-inspect` | 1.13.4 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `object-is` | 1.1.6 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `object-keys` | 1.1.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `once` | 1.4.0 | ISC | renderer bundle | package-lock.json (OVE workspaces) |
 | `pako` | 1.0.11 | (MIT AND Zlib) | renderer bundle | package-lock.json (OVE workspaces) |
 | `papaparse` | 5.7.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `parse-entities` | 4.0.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `path-expression-matcher` | 1.6.2 | MIT | bundled (npm tree) | package-lock.json |
 | `path-expression-matcher` | 1.6.2 | MIT | both bundles | package-lock.json (OVE workspaces) |
-| `path-is-absolute` | 1.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `path-to-regexp` | 1.9.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `pluralize` | 7.0.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `popper.js` | 1.16.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `process` | 0.11.10 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `process-nextick-args` | 2.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `prop-types` | 15.8.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `property-information` | 7.2.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
@@ -360,6 +349,7 @@ retain each package's copyright line and permission text.
 | `reactcss` | 1.2.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `readable-stream` | 2.3.8 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `readable-stream` | 3.6.2 | MIT | both bundles | package-lock.json (OVE workspaces) |
+| `readable-stream` | 4.8.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `recompose` | 0.31.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `redux` | 4.2.1 | MIT | bundled (npm tree) | package-lock.json |
 | `redux` | 4.2.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
@@ -374,6 +364,7 @@ retain each package's copyright line and permission text.
 | `resize-observer-polyfill` | 1.5.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `resolve-pathname` | 3.0.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `safe-buffer` | 5.1.2 | MIT | both bundles | package-lock.json (OVE workspaces) |
+| `safe-buffer` | 5.2.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `scheduler` | 0.23.2 | MIT | bundled (npm tree) | package-lock.json |
 | `scheduler` | 0.23.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `select` | 1.1.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
@@ -390,14 +381,17 @@ retain each package's copyright line and permission text.
 | `simple-swizzle` | 0.2.4 | MIT | both bundles | package-lock.json (OVE workspaces) |
 | `space-separated-tokens` | 2.0.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `stream-browserify` | 3.0.0 | MIT | both bundles | package-lock.json (OVE workspaces) |
+| `streamx` | 2.28.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `string-splice` | 1.3.0 | ISC | both bundles | package-lock.json (OVE workspaces) |
 | `string_decoder` | 1.1.1 | MIT | both bundles | package-lock.json (OVE workspaces) |
+| `string_decoder` | 1.4.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `stringify-entities` | 4.0.5 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `strnum` | 2.5.1 | MIT | bundled (npm tree) | package-lock.json |
 | `strnum` | 2.5.1 | MIT | both bundles | package-lock.json (OVE workspaces) |
 | `style-to-object` | 2.0.4 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `symbol-observable` | 1.2.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `tar-stream` | 2.2.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `tar-stream` | 3.3.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `teex` | 1.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `text-segmentation` | 1.0.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `tg-use-local-storage-state` | 16.0.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `throttle-debounce` | 2.3.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
@@ -442,11 +436,10 @@ retain each package's copyright line and permission text.
 | `vfile` | 6.0.4 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `vfile-message` | 4.0.4 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `warning` | 4.0.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `wrappy` | 1.0.2 | ISC | renderer bundle | package-lock.json (OVE workspaces) |
-| `write-excel-file` | 1.4.30 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `write-excel-file` | 4.1.24 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `xml-naming` | 0.3.1 | MIT | bundled (npm tree) | package-lock.json |
 | `xml-naming` | 0.3.1 | MIT | both bundles | package-lock.json (OVE workspaces) |
-| `zip-stream` | 4.1.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
+| `zip-stream` | 7.0.5 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `zod` | 4.6.7 | MIT | bundled (npm tree) | package-lock.json |
 | `zwitch` | 2.0.4 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 
@@ -466,12 +459,21 @@ unresolved expression. The `Duty` column records what is outstanding.
 | `@dmsnell/diff-match-patch` | 1.1.0 | Apache-2.0 | both bundles | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
 | `@hello-pangea/dnd` | 16.2.0 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
 | `@juggle/resize-observer` | 3.4.0 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
+| `b4a` | 1.9.1 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
+| `bare-buffer` | 3.7.4 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
+| `bare-events` | 2.10.3 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
+| `bare-fs` | 4.10.0 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
+| `bare-path` | 3.1.3 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
+| `bare-stream` | 2.13.5 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
+| `bare-url` | 2.7.0 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
 | `combokeys` | 3.0.1 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
 | `crc-32` | 1.2.2 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
+| `events-universal` | 1.0.1 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
 | `fuse.js` | 6.6.2 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
 | `paths-js` | 0.4.11 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
-| `readdir-glob` | 1.1.3 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
+| `readdir-glob` | 4.0.1 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
 | `redux-act` | 1.8.0 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
+| `text-decoder` | 1.2.7 | Apache-2.0 | renderer bundle | package-lock.json (OVE workspaces) | Apache-2.0 §4(d): retain the licence text and any upstream `NOTICE` file contents. |
 
 ## 6. Build-time only
 
@@ -744,34 +746,37 @@ is also the vulnerability-response inventory.
 | `@vitest/spy` | 4.1.12 | MIT | not shipped | package-lock.json |
 | `@vitest/utils` | 4.1.12 | MIT | not shipped | package-lock.json |
 | `@xmldom/xmldom` | 0.9.12 | MIT | not shipped | package-lock.json |
+| `abort-controller` | 3.0.0 | MIT | not shipped | package-lock.json |
 | `acorn` | 8.19.0 | MIT | not shipped | package-lock.json |
 | `acorn-jsx` | 5.3.2 | MIT | not shipped | package-lock.json |
 | `ajv` | 6.15.0 | MIT | not shipped | package-lock.json |
 | `ajv` | 8.20.0 | MIT | not shipped | package-lock.json |
 | `angular-html-parser` | 10.11.0 | MIT | not shipped | package-lock.json |
-| `archiver` | 5.3.2 | MIT | not shipped | package-lock.json |
-| `archiver-utils` | 2.1.0 | MIT | not shipped | package-lock.json |
-| `archiver-utils` | 3.0.4 | MIT | not shipped | package-lock.json |
+| `archiver-node` | 9.0.1 | MIT | not shipped | package-lock.json |
 | `assertion-error` | 2.0.1 | MIT | not shipped | package-lock.json |
 | `ast-v8-to-istanbul` | 1.0.8 | MIT | not shipped | package-lock.json |
 | `async` | 3.2.6 | MIT | not shipped | package-lock.json |
 | `attr-accept` | 2.2.5 | MIT | not shipped | package-lock.json |
 | `axe-core` | 4.14.0 | MPL-2.0 | not shipped | package-lock.json |
+| `b4a` | 1.9.1 | Apache-2.0 | not shipped | package-lock.json |
 | `bail` | 2.0.2 | MIT | not shipped | package-lock.json |
-| `balanced-match` | 1.0.2 | MIT | not shipped | package-lock.json |
 | `balanced-match` | 4.0.4 | MIT | not shipped | package-lock.json |
+| `bare-buffer` | 3.7.4 | Apache-2.0 | not shipped | package-lock.json |
+| `bare-events` | 2.10.3 | Apache-2.0 | not shipped | package-lock.json |
+| `bare-fs` | 4.10.0 | Apache-2.0 | not shipped | package-lock.json |
+| `bare-path` | 3.1.3 | Apache-2.0 | not shipped | package-lock.json |
+| `bare-stream` | 2.13.5 | Apache-2.0 | not shipped | package-lock.json |
+| `bare-url` | 2.7.0 | Apache-2.0 | not shipped | package-lock.json |
 | `base64-arraybuffer` | 1.0.2 | MIT | not shipped | package-lock.json |
 | `base64-js` | 1.5.1 | MIT | not shipped | package-lock.json |
 | `baseline-browser-mapping` | 2.11.37 | Apache-2.0 | not shipped | package-lock.json |
 | `batch-processor` | 1.0.0 | MIT | not shipped | package-lock.json |
 | `biomsa` | 0.2.4 | MIT | not shipped | package-lock.json |
-| `bl` | 4.1.0 | MIT | not shipped | package-lock.json |
-| `brace-expansion` | 1.1.22 | MIT | not shipped | package-lock.json |
-| `brace-expansion` | 2.1.8 | MIT | not shipped | package-lock.json |
 | `brace-expansion` | 5.1.6 | MIT | not shipped | package-lock.json |
 | `browserslist` | 4.29.5 | MIT | not shipped | package-lock.json |
 | `buffer` | 5.7.1 | MIT | not shipped | package-lock.json |
-| `buffer-crc32` | 0.2.13 | MIT | not shipped | package-lock.json |
+| `buffer` | 6.0.3 | MIT | not shipped | package-lock.json |
+| `buffer-crc32` | 1.0.0 | MIT | not shipped | package-lock.json |
 | `bufferpack` | 0.0.6 | BSD-3-Clause | not shipped | package-lock.json |
 | `builtin-modules` | 3.3.0 | MIT | not shipped | package-lock.json |
 | `bytes` | 3.1.2 | MIT | not shipped | package-lock.json |
@@ -798,13 +803,12 @@ is also the vulnerability-response inventory.
 | `comma-separated-tokens` | 2.0.3 | MIT | not shipped | package-lock.json |
 | `commander` | 14.0.3 | MIT | not shipped | package-lock.json |
 | `commander` | 9.5.0 | MIT | not shipped | package-lock.json |
-| `compress-commons` | 4.1.2 | MIT | not shipped | package-lock.json |
-| `concat-map` | 0.0.1 | MIT | not shipped | package-lock.json |
+| `compress-commons` | 7.0.1 | MIT | not shipped | package-lock.json |
 | `convert-source-map` | 2.0.0 | MIT | not shipped | package-lock.json |
 | `copy-to-clipboard` | 3.3.3 | MIT | not shipped | package-lock.json |
 | `core-util-is` | 1.0.3 | MIT | not shipped | package-lock.json |
 | `crc-32` | 1.2.2 | Apache-2.0 | not shipped | package-lock.json |
-| `crc32-stream` | 4.0.3 | MIT | not shipped | package-lock.json |
+| `crc32-stream` | 7.0.1 | MIT | not shipped | package-lock.json |
 | `cross-spawn` | 7.1.2 | MIT | not shipped | package-lock.json |
 | `css-box-model` | 1.2.1 | MIT | not shipped | package-lock.json |
 | `css-line-break` | 2.1.0 | MIT | not shipped | package-lock.json |
@@ -833,7 +837,6 @@ is also the vulnerability-response inventory.
 | `element-resize-detector` | 1.2.4 | MIT | not shipped | package-lock.json |
 | `emoji-regex` | 10.6.0 | MIT | not shipped | package-lock.json |
 | `empathic` | 2.1.0 | MIT | not shipped | package-lock.json |
-| `end-of-stream` | 1.4.5 | MIT | not shipped | package-lock.json |
 | `env-paths` | 3.0.0 | MIT | not shipped | package-lock.json |
 | `err-code` | 2.0.3 | MIT | not shipped | package-lock.json |
 | `es-define-property` | 1.0.1 | MIT | not shipped | package-lock.json |
@@ -859,11 +862,14 @@ is also the vulnerability-response inventory.
 | `estree-util-is-identifier-name` | 3.0.0 | MIT | not shipped | package-lock.json |
 | `estree-walker` | 3.0.3 | MIT | not shipped | package-lock.json |
 | `esutils` | 2.0.3 | BSD-2-Clause | not shipped | package-lock.json |
+| `event-target-shim` | 5.0.1 | MIT | not shipped | package-lock.json |
+| `events-universal` | 1.0.1 | Apache-2.0 | not shipped | package-lock.json |
 | `execa` | 9.6.1 | MIT | not shipped | package-lock.json |
 | `expect-type` | 1.4.0 | Apache-2.0 | not shipped | package-lock.json |
 | `extend` | 3.0.2 | MIT | not shipped | package-lock.json |
 | `fast-check` | 4.10.2 | MIT | not shipped | package-lock.json |
 | `fast-deep-equal` | 3.1.3 | MIT | not shipped | package-lock.json |
+| `fast-fifo` | 1.3.2 | MIT | not shipped | package-lock.json |
 | `fast-json-stable-stringify` | 2.1.0 | MIT | not shipped | package-lock.json |
 | `fast-levenshtein` | 2.0.6 | MIT | not shipped | package-lock.json |
 | `fast-string-truncated-width` | 3.0.3 | MIT | not shipped | package-lock.json |
@@ -871,6 +877,7 @@ is also the vulnerability-response inventory.
 | `fast-uri` | 3.1.9 | BSD-3-Clause | not shipped | package-lock.json |
 | `fast-wrap-ansi` | 0.2.2 | MIT | not shipped | package-lock.json |
 | `fdir` | 6.5.0 | MIT | not shipped | package-lock.json |
+| `fflate` | 0.8.4 | MIT | not shipped | package-lock.json |
 | `figures` | 6.1.0 | MIT | not shipped | package-lock.json |
 | `file-entry-cache` | 11.1.5 | MIT | not shipped | package-lock.json |
 | `file-saver` | 2.0.5 | MIT | not shipped | package-lock.json |
@@ -882,8 +889,6 @@ is also the vulnerability-response inventory.
 | `flatted` | 3.4.4 | ISC | not shipped | package-lock.json |
 | `flora-colossus` | 3.0.2 | MIT | not shipped | package-lock.json |
 | `flru` | 1.0.2 | MIT | not shipped | package-lock.json |
-| `fs-constants` | 1.0.0 | MIT | not shipped | package-lock.json |
-| `fs.realpath` | 1.0.0 | ISC | not shipped | package-lock.json |
 | `fsevents` | 2.3.2 | MIT | not shipped | package-lock.json |
 | `fsevents` | 2.3.3 | MIT | not shipped | package-lock.json |
 | `function-bind` | 1.1.2 | MIT | not shipped | package-lock.json |
@@ -898,7 +903,6 @@ is also the vulnerability-response inventory.
 | `get-proto` | 1.0.1 | MIT | not shipped | package-lock.json |
 | `get-stream` | 9.0.1 | MIT | not shipped | package-lock.json |
 | `glob` | 14.0.9 | BlueOak-1.0.0 | not shipped | package-lock.json |
-| `glob` | 7.2.3 | ISC | not shipped | package-lock.json |
 | `glob-parent` | 6.0.2 | ISC | not shipped | package-lock.json |
 | `globals` | 17.14.0 | MIT | not shipped | package-lock.json |
 | `good-listener` | 1.2.2 | MIT | not shipped | package-lock.json |
@@ -931,7 +935,6 @@ is also the vulnerability-response inventory.
 | `immer` | 9.0.21 | MIT | not shipped | package-lock.json |
 | `import-meta-resolve` | 4.2.0 | MIT | not shipped | package-lock.json |
 | `imurmurhash` | 0.1.4 | MIT | not shipped | package-lock.json |
-| `inflight` | 1.0.6 | ISC | not shipped | package-lock.json |
 | `inherits` | 2.0.4 | ISC | not shipped | package-lock.json |
 | `inline-style-parser` | 0.2.11 | MIT | not shipped | package-lock.json |
 | `invariant` | 2.2.4 | MIT | not shipped | package-lock.json |
@@ -970,7 +973,6 @@ is also the vulnerability-response inventory.
 | `jszip` | 3.10.2 | MIT | not shipped | package-lock.json |
 | `junk` | 4.0.1 | MIT | not shipped | package-lock.json |
 | `keyv` | 5.6.0 | MIT | not shipped | package-lock.json |
-| `lazystream` | 1.0.1 | MIT | not shipped | package-lock.json |
 | `levn` | 0.4.1 | MIT | not shipped | package-lock.json |
 | `lie` | 3.3.0 | MIT | not shipped | package-lock.json |
 | `lightningcss` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
@@ -987,13 +989,8 @@ is also the vulnerability-response inventory.
 | `lightningcss-win32-x64-msvc` | 1.33.0 | MPL-2.0 | not shipped | package-lock.json |
 | `locate-path` | 6.0.0 | MIT | not shipped | package-lock.json |
 | `lodash` | 4.18.1 | MIT | not shipped | package-lock.json |
-| `lodash.defaults` | 4.2.0 | MIT | not shipped | package-lock.json |
-| `lodash.difference` | 4.5.0 | MIT | not shipped | package-lock.json |
-| `lodash.flatten` | 4.4.0 | MIT | not shipped | package-lock.json |
 | `lodash.groupby` | 4.6.0 | MIT | not shipped | package-lock.json |
-| `lodash.isplainobject` | 4.0.6 | MIT | not shipped | package-lock.json |
 | `lodash.merge` | 4.6.2 | MIT | not shipped | package-lock.json |
-| `lodash.union` | 4.6.0 | MIT | not shipped | package-lock.json |
 | `longest-streak` | 3.1.0 | MIT | not shipped | package-lock.json |
 | `lru-cache` | 11.6.8 | BlueOak-1.0.0 | not shipped | package-lock.json |
 | `lru-cache` | 5.1.1 | ISC | not shipped | package-lock.json |
@@ -1052,8 +1049,6 @@ is also the vulnerability-response inventory.
 | `minimalistic-assert` | 1.0.1 | ISC | not shipped | package-lock.json |
 | `minimatch` | 10.2.6 | BlueOak-1.0.0 | not shipped | package-lock.json |
 | `minimatch` | 11.0.27 | BlueOak-1.0.0 | not shipped | package-lock.json |
-| `minimatch` | 3.1.5 | ISC | not shipped | package-lock.json |
-| `minimatch` | 5.1.9 | ISC | not shipped | package-lock.json |
 | `minipass` | 7.1.3 | BlueOak-1.0.0 | not shipped | package-lock.json |
 | `mobx` | 6.16.1 | MIT | not shipped | package-lock.json |
 | `ms` | 2.1.3 | MIT | not shipped | package-lock.json |
@@ -1076,7 +1071,6 @@ is also the vulnerability-response inventory.
 | `object-keys` | 1.1.1 | MIT | not shipped | package-lock.json |
 | `obug` | 2.2.1 | MIT | not shipped | package-lock.json |
 | `obug` | 3.0.0 | MIT | not shipped | package-lock.json |
-| `once` | 1.4.0 | ISC | not shipped | package-lock.json |
 | `optionator` | 0.9.4 | MIT | not shipped | package-lock.json |
 | `p-limit` | 3.1.0 | MIT | not shipped | package-lock.json |
 | `p-locate` | 5.0.0 | MIT | not shipped | package-lock.json |
@@ -1085,7 +1079,6 @@ is also the vulnerability-response inventory.
 | `parse-entities` | 4.0.2 | MIT | not shipped | package-lock.json |
 | `parse-ms` | 4.0.0 | MIT | not shipped | package-lock.json |
 | `path-exists` | 4.0.0 | MIT | not shipped | package-lock.json |
-| `path-is-absolute` | 1.0.1 | MIT | not shipped | package-lock.json |
 | `path-key` | 3.1.1 | MIT | not shipped | package-lock.json |
 | `path-key` | 4.0.0 | MIT | not shipped | package-lock.json |
 | `path-scurry` | 3.0.3 | BlueOak-1.0.0 | not shipped | package-lock.json |
@@ -1107,6 +1100,7 @@ is also the vulnerability-response inventory.
 | `prelude-ls` | 1.2.1 | MIT | not shipped | package-lock.json |
 | `prettier` | 3.6.2 | MIT | not shipped | package-lock.json |
 | `pretty-ms` | 9.3.1 | MIT | not shipped | package-lock.json |
+| `process` | 0.11.10 | MIT | not shipped | package-lock.json |
 | `process-nextick-args` | 2.0.1 | MIT | not shipped | package-lock.json |
 | `progress` | 2.0.3 | MIT | not shipped | package-lock.json |
 | `promise-retry` | 2.0.1 | MIT | not shipped | package-lock.json |
@@ -1135,7 +1129,8 @@ is also the vulnerability-response inventory.
 | `reactcss` | 1.2.3 | MIT | not shipped | package-lock.json |
 | `readable-stream` | 2.3.8 | MIT | not shipped | package-lock.json |
 | `readable-stream` | 3.6.2 | MIT | not shipped | package-lock.json |
-| `readdir-glob` | 1.1.3 | Apache-2.0 | not shipped | package-lock.json |
+| `readable-stream` | 4.8.0 | MIT | not shipped | package-lock.json |
+| `readdir-glob` | 4.0.1 | Apache-2.0 | not shipped | package-lock.json |
 | `recompose` | 0.31.1 | MIT | not shipped | package-lock.json |
 | `redux-act` | 1.8.0 | Apache-2.0 | not shipped | package-lock.json |
 | `redux-form` | 8.3.10 | MIT | not shipped | package-lock.json |
@@ -1156,6 +1151,7 @@ is also the vulnerability-response inventory.
 | `rolldown` | 1.2.19 | MIT | not shipped | package-lock.json |
 | `rxjs` | 7.8.2 | Apache-2.0 | not shipped | package-lock.json |
 | `safe-buffer` | 5.1.2 | MIT | not shipped | package-lock.json |
+| `safe-buffer` | 5.2.1 | MIT | not shipped | package-lock.json |
 | `safer-buffer` | 2.1.2 | MIT | not shipped | package-lock.json |
 | `scslre` | 0.3.0 | MIT | not shipped | package-lock.json |
 | `select` | 1.1.2 | MIT | not shipped | package-lock.json |
@@ -1180,15 +1176,19 @@ is also the vulnerability-response inventory.
 | `stackback` | 0.0.2 | MIT | not shipped | package-lock.json |
 | `std-env` | 4.3.0 | MIT | not shipped | package-lock.json |
 | `stream-browserify` | 3.0.0 | MIT | not shipped | package-lock.json |
+| `streamx` | 2.28.1 | MIT | not shipped | package-lock.json |
 | `string-splice` | 1.3.0 | ISC | not shipped | package-lock.json |
 | `string_decoder` | 1.1.1 | MIT | not shipped | package-lock.json |
+| `string_decoder` | 1.4.0 | MIT | not shipped | package-lock.json |
 | `stringify-entities` | 4.0.5 | MIT | not shipped | package-lock.json |
 | `strip-final-newline` | 4.0.0 | MIT | not shipped | package-lock.json |
 | `style-to-object` | 2.0.4 | MIT | not shipped | package-lock.json |
 | `sumchecker` | 3.0.1 | Apache-2.0 | not shipped | package-lock.json |
 | `supports-color` | 7.2.0 | MIT | not shipped | package-lock.json |
 | `symbol-observable` | 1.2.0 | MIT | not shipped | package-lock.json |
-| `tar-stream` | 2.2.0 | MIT | not shipped | package-lock.json |
+| `tar-stream` | 3.3.0 | MIT | not shipped | package-lock.json |
+| `teex` | 1.0.1 | MIT | not shipped | package-lock.json |
+| `text-decoder` | 1.2.7 | Apache-2.0 | not shipped | package-lock.json |
 | `text-segmentation` | 1.0.3 | MIT | not shipped | package-lock.json |
 | `tg-use-local-storage-state` | 16.0.3 | MIT | not shipped | package-lock.json |
 | `throttle-debounce` | 2.3.0 | MIT | not shipped | package-lock.json |
@@ -1248,15 +1248,14 @@ is also the vulnerability-response inventory.
 | `which` | 2.0.2 | ISC | not shipped | package-lock.json |
 | `why-is-node-running` | 2.3.0 | MIT | not shipped | package-lock.json |
 | `word-wrap` | 1.2.5 | MIT | not shipped | package-lock.json |
-| `wrappy` | 1.0.2 | ISC | not shipped | package-lock.json |
-| `write-excel-file` | 1.4.30 | MIT | not shipped | package-lock.json |
+| `write-excel-file` | 4.1.24 | MIT | not shipped | package-lock.json |
 | `xmlbuilder` | 15.1.1 | MIT | not shipped | package-lock.json |
 | `yallist` | 3.1.1 | ISC | not shipped | package-lock.json |
 | `yaml` | 2.9.1 | ISC | not shipped | package-lock.json |
 | `yargs-parser` | 22.0.0 | ISC | not shipped | package-lock.json |
 | `yocto-queue` | 0.1.0 | MIT | not shipped | package-lock.json |
 | `yoctocolors` | 2.2.0 | MIT | not shipped | package-lock.json |
-| `zip-stream` | 4.1.1 | MIT | not shipped | package-lock.json |
+| `zip-stream` | 7.0.5 | MIT | not shipped | package-lock.json |
 | `zod-validation-error` | 4.0.2 | MIT | not shipped | package-lock.json |
 | `zwitch` | 2.0.4 | MIT | not shipped | package-lock.json |
 

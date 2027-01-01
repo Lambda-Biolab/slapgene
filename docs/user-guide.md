@@ -20,6 +20,24 @@ document its own filename when you save it.
 To view a sequencing trace, open a supported AB1 or SCF file. You can inspect
 the trace in SlapGene. Keep the original trace file for future use.
 
+### Example: inspect an annotated plasmid
+
+Open a GenBank file such as [pUC19 (NCBI M77789.2)](media/pUC19-M77789.2.gb).
+The record is a 2,686 bp circular cloning vector. **Map** gives a circular
+overview of its annotations, including the M13mp19 polylinker and pBR322
+regions. **Sequence** shows the bases alongside their annotation tracks, and
+**Features** lists the names, strands and coordinates imported from GenBank.
+The source record uses broad region annotations; the map and table show those
+annotations as supplied, not a more detailed gene annotation.
+
+![SlapGene showing the circular map from pUC19 GenBank record M77789.2](media/puc19-map.png)
+
+![SlapGene showing pUC19 bases and annotation tracks in Sequence view](media/puc19-sequence.png)
+
+![SlapGene listing the eight pUC19 GenBank features and their coordinates](media/puc19-features.png)
+
+The screenshots use the public [NCBI GenBank record M77789.2](https://www.ncbi.nlm.nih.gov/nuccore/M77789.2).
+
 ## Revisit an earlier version
 
 Open **History** and select an event in the graph or table. An event

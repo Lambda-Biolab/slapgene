@@ -1,59 +1,104 @@
-# Contributing to SlapGene
+# Contributing
 
-Bug reports, clearer instructions and code changes are welcome. Please follow
-the [code of conduct](CODE_OF_CONDUCT.md). For vulnerabilities, use the
-[private reporting process](SECURITY.md).
+## Development setup
 
-## Report a problem
+Use Node.js `24.13.1` and npm `11.8.0`. OVE's inherited Blueprint 3 peer range
+does not declare React 18 compatibility, so the reproducible npm install uses
+the documented legacy-peer setting. It does not change the locked versions.
 
-[Check existing issues](https://github.com/Lambda-Biolab/slapgene/issues)
-first. Include the app version or commit, operating system, steps to reproduce,
-expected result and what happened instead. For file problems, include the
-format and any warning text. Use a small synthetic example if possible.
-Remove private data from files, filenames, logs and screenshots.
+```sh
+npm ci --legacy-peer-deps
+make check
+make vendor-check
+make assets-check
+make build
+```
 
-## Make a change
+`make e2e` builds the application and runs the full Electron suite. On a headless
+Linux host it uses Xvfb when available. A successful build is not proof of
+native installation or runtime behavior on another platform. See
+[`DEVELOPMENT.md`](./DEVELOPMENT.md) for the full command reference and packaging
+limits.
 
-1. [Set up the app](DEVELOPMENT.md). Discuss substantial changes in an issue
-   first so reviewers know what success looks like.
-2. Start a branch from current `main` for one deliverable. Use a name such as
-   `feature/history-search`, `fix/window-focus` or `docs/first-project`.
-   External contributors can use a branch in their fork.
-3. Commit useful checkpoints and push to the same branch as you work.
-   Run focused tests with each change. Keep work in progress off `main`.
-4. Open **one pull request for the complete change**. Keep review fixes,
-   tests and documentation on that PR. Use a draft for early feedback.
-   Separate unrelated changes that can be reviewed and shipped independently.
+## Making changes
 
-## What to include
+- Keep the application working through the existing Core, Formats, Science and
+  OVE adapter boundaries. Do not redesign persistence or introduce another
+  native format. See [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+- Add or update behavioral tests for changed save/open, recovery, History,
+  editor, identity, security or packaging behavior. Do not weaken assertions or
+  skip existing tests to make a change pass.
+- `.sdna` is the native project extension. Preserve the serialized
+  `opengene-project` wire identifier unless a separately reviewed compatibility
+  change is approved. Rejecting legacy `.opengene` paths is intentional.
+- Treat input files, project containers and renderer IPC payloads as untrusted
+  input. Keep privileged file and process operations in the Electron main
+  process behind named channels and the existing sender checks.
+- The OVE source is vendored under `web/ove/` at an exact recorded upstream
+  revision. Update its public upstream revision, source manifest and file hashes
+  together. Do not add a submodule, private source URL or dependency on Yarn.
+- Keep unrelated OpenGene history, private evidence and local files out of
+  SlapGene commits. Do not add proprietary code, assets or research data.
+- Avoid dependency upgrades unless required for a documented security or
+  compatibility fix. Review the lockfile diff and the resulting audit. Report
+  vulnerabilities privately as described in [`SECURITY.md`](./SECURITY.md).
+- Update [`CHANGELOG.md`](./CHANGELOG.md) for non-trivial user-visible changes.
+  Keep status and evidence records current where the change belongs to a
+  tracked programme.
 
-- Explain the user impact, what you tested and any gaps. Include a screenshot
-  for a visual change and update the [changelog](CHANGELOG.md) for user-facing changes.
-- Add a regression test for a bug. For file changes, save and reopen the file
-  and check the contents. Preserve the [project format](docs/formats/sdna-v2.md).
-- Respect [workspace boundaries](ARCHITECTURE.md). Treat files and messages
-  from the renderer as untrusted. Keep privileged operations in Electron main.
-- Use only code, data and assets we can redistribute. Keep private research,
-  credentials and local evidence out of commits.
-- Limit dependency upgrades to documented security or compatibility fixes.
-  Review the lockfile, audit results and [attribution records](docs/attribution.md).
-  For editor updates, keep the public upstream revision, patch inventory and
-  file hashes together. Leave the source vendored in `web/ove/`.
+## Pull requests
 
-## Before merge
+### Before merge
 
 Keep `main` working. Resolve review findings, update the branch against the
-latest base and confirm the required checks passed on the final candidate.
+latest base and confirm required checks passed on the final candidate. See
+[CI details](./docs/ci.md) and
+[checks and releases](./docs/development/checks-and-releases.md).
 
-- For documentation alone, verify the wording, links and examples. Follow
-  the checks selected by CI for sensitive paths.
-- For features, fixes and runtime or packaging changes, verify the behavior
-  and require full validation of the final candidate. Check the Electron
-  results and all four platform jobs alongside `validate`. Review skipped tests.
-- Use a draft while iterating. Mark it ready for review when the entire
-  change is ready to test. If you push a correction, check the new results.
-- Report unresolved failures and missing platform checks. Leave unfinished
-  changes on their branch.
+Use short-lived branches and focused pull requests against `main`. Include the
+tested revision, relevant commands and any platform gaps. Do not claim that
+queued CI, cross-platform compilation or artifact inspection is a native launch
+or installation test.
 
-See [checks and releases](docs/development/checks-and-releases.md) for CI
-details. Only maintainers with owner authorization may tag or publish a release.
+Pull request checks gate on one required `validate` check: a docs-only change
+runs whitespace and local Markdown link checks without installing dependencies;
+a draft code change runs affected workspace checks, or the full `make check`
+gate when the change is broad, plus mapped Electron smoke and Linux package
+verification when packaging inputs change. A ready code pull request or a manual
+dispatch runs the explicit comprehensive gate and the native OS package matrix;
+a draft does not supply a passing `validate` check, and ready-for-review or
+draft conversions retrigger validation. No label is required. The matrix
+validates and builds installables on Ubuntu x64 and arm64 (portable archive,
+`.deb`, RPM and AppImage), Windows
+(portable ZIP and NSIS installer) and macOS (DMG) and uploads short-lived
+workflow artifacts. The Ubuntu jobs install RPM tooling and verify
+SHA-256-pinned official AppImage x86_64/aarch64 tool and matching Type 2
+runtime assets before use. The Linux arm64 entry uses `ubuntu-24.04-arm`; its
+native packaged smoke must pass before claiming native ARM64 qualification. A
+hosted build, content check or checksum is not native install or launch
+qualification.
+
+Contributors may optionally install the local pre-commit hooks documented in
+[`.pre-commit-config.yaml`](./.pre-commit-config.yaml). They require Python
+`pre-commit`, but the product build and tests do not require Python or `uv`.
+
+## Community and security
+
+Read [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) for participation
+expectations. Do not disclose vulnerability details in a public issue, pull
+request or discussion; follow the reporting instructions in [`SECURITY.md`](./SECURITY.md).
+
+## Releases and distribution
+
+Only maintainers with explicit owner authorization may create a release tag or
+publish a release. The [`Release`](./.github/workflows/release.yml) workflow is
+manual and nonpublishing by default: its preflight requires the comprehensive
+gate and all five platform package entries from `main` CI (Linux x64 and arm64,
+Windows x64, macOS x64 and arm64), then native Ubuntu x64/arm64, Windows and
+macOS jobs build and verify installables, including Debian `.deb`, RPM and
+AppImage packages from the Ubuntu jobs. A workflow candidate artifact carries
+the twelve packaged artifacts plus licence and notice files, SBOMs and a
+checksum-verified `SHA256SUMS`; it is not a release. Draft creation is a separate
+opt-in that requires an existing tag at the validated commit and the configured
+`release-draft` environment. Do not treat a successful workflow artifact or
+draft as a published release.

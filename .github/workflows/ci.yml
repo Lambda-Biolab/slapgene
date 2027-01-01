@@ -1,11 +1,9 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
 
 permissions:
@@ -16,19 +14,29 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  validate:
-    name: validate
-    # Ordinary pull request validation is one always-running required job.
-    # Path classification happens before dependency installation and the same
-    # job owns docs-only, affected pull request and broad pull request tiers.
-    # Comprehensive and native OS package gates are separate explicit jobs.
-    if: github.event_name == 'pull_request'
+  scope:
+    # The PR run's head SHA is the branch tip. Also record the synthetic
+    # merge commit checked out by every job for release tree verification.
+    name: candidate ${{ github.event.number || 0 }} ${{ github.sha }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 5
+    outputs:
+      docs_only: ${{ steps.scope.outputs.docs_only }}
+      broad: ${{ steps.scope.outputs.broad }}
+      workspaces: ${{ steps.scope.outputs.workspaces }}
+      workspace_names: ${{ steps.scope.outputs.workspace_names }}
+      electron_smoke: ${{ steps.scope.outputs.electron_smoke }}
+      electron_specs: ${{ steps.scope.outputs.electron_specs }}
+      package_verify: ${{ steps.scope.outputs.package_verify }}
+      full: ${{ steps.plan.outputs.full }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+
+      - name: Test merge and release gates
+        shell: bash
+        run: bash scripts/ci/gates.test.sh
 
       - name: Classify changed paths
         id: scope
@@ -56,25 +64,47 @@ jobs:
           echo "$message"
           echo "$message" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Select checks
+        id: plan
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+          DOCS: ${{ steps.scope.outputs.docs_only }}
+        run: |
+          case "$EVENT/$DRAFT/$DOCS" in
+            workflow_dispatch/*|pull_request/false/false) echo "full=true" ;;
+            pull_request/true/false|pull_request/*/true) echo "full=false" ;;
+            *) exit 1 ;;
+          esac >> "$GITHUB_OUTPUT"
+
+  focused:
+    name: draft checks
+    needs: scope
+    if: github.event.pull_request.draft && needs.scope.outputs.docs_only == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - uses: ./.github/actions/node-setup
-        if: github.event_name != 'pull_request' || steps.scope.outputs.docs_only != 'true'
 
       - name: Run CI workflow and classifier tests
-        if: github.event_name != 'pull_request' || steps.scope.outputs.docs_only != 'true'
         shell: bash
         run: node --test scripts/ci/classify.test.mjs scripts/ci/docs.test.mjs scripts/ci/workflows.test.mjs
 
       - name: Validate full product (broad pull request)
-        if: github.event_name == 'pull_request' && steps.scope.outputs.docs_only != 'true' && steps.scope.outputs.broad == 'true'
+        if: needs.scope.outputs.broad == 'true'
         shell: bash
         run: make check
 
       - name: Validate affected workspaces
-        if: github.event_name == 'pull_request' && steps.scope.outputs.docs_only != 'true' && steps.scope.outputs.broad != 'true'
+        if: needs.scope.outputs.broad != 'true'
         shell: bash
         env:
-          WORKSPACE_DIRS: ${{ steps.scope.outputs.workspaces }}
-          WORKSPACE_NAMES: ${{ steps.scope.outputs.workspace_names }}
+          WORKSPACE_DIRS: ${{ needs.scope.outputs.workspaces }}
+          WORKSPACE_NAMES: ${{ needs.scope.outputs.workspace_names }}
         run: |
           set -euo pipefail
           if [ -z "$WORKSPACE_DIRS" ]; then
@@ -122,7 +152,6 @@ jobs:
           done
 
       - name: Audit dependencies and production runtime
-        if: github.event_name != 'pull_request' || steps.scope.outputs.docs_only != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -130,7 +159,7 @@ jobs:
           npm audit --audit-level=high
 
       - name: Verify generated SBOMs, licence texts and notices
-        if: github.event_name != 'pull_request' || (steps.scope.outputs.docs_only != 'true' && steps.scope.outputs.broad == 'true')
+        if: needs.scope.outputs.broad == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -140,7 +169,7 @@ jobs:
           node scripts/rewrite/generate-notices.mjs --check
 
       - name: Install Electron runtime libraries and Xvfb
-        if: runner.environment == 'github-hosted' && (github.event_name != 'pull_request' || steps.scope.outputs.docs_only != 'true')
+        if: runner.environment == 'github-hosted'
         shell: bash
         run: |
           sudo apt-get update
@@ -148,7 +177,7 @@ jobs:
             xvfb libnss3 libgbm1 libgtk-3-0 libasound2t64 libnotify4 apparmor
 
       - name: Install AppArmor profile for the checkout Electron
-        if: runner.environment == 'github-hosted' && (github.event_name != 'pull_request' || steps.scope.outputs.docs_only != 'true')
+        if: runner.environment == 'github-hosted'
         shell: bash
         run: |
           sudo sed -e 's|profile slapgene |profile slapgene-ci |' \
@@ -158,7 +187,6 @@ jobs:
           sudo apparmor_parser -r /etc/apparmor.d/slapgene-ci
 
       - name: Install Electron binary
-        if: github.event_name != 'pull_request' || steps.scope.outputs.docs_only != 'true'
         shell: bash
         run: |
           node node_modules/electron/install.js
@@ -166,13 +194,13 @@ jobs:
 
       - name: Build desktop for pull request checks
         id: desktop_build
-        if: github.event_name == 'pull_request' && steps.scope.outputs.docs_only != 'true' && (steps.scope.outputs.electron_smoke == 'true' || steps.scope.outputs.package_verify == 'true')
+        if: (needs.scope.outputs.electron_smoke == 'true' || needs.scope.outputs.package_verify == 'true')
         shell: bash
         run: npm run desktop:build
 
       - name: Verify Linux package (affected pull request)
         id: pr_package
-        if: github.event_name == 'pull_request' && steps.scope.outputs.docs_only != 'true' && steps.scope.outputs.package_verify == 'true' && steps.desktop_build.outcome == 'success'
+        if: needs.scope.outputs.package_verify == 'true' && steps.desktop_build.outcome == 'success'
         timeout-minutes: 10
         shell: bash
         run: |
@@ -185,7 +213,7 @@ jobs:
           npm run package:verify --workspace @slapgene/desktop -- --platform linux --arch x64
 
       - name: Install AppArmor profile for the packaged Electron
-        if: runner.environment == 'github-hosted' && github.event_name == 'pull_request' && steps.scope.outputs.package_verify == 'true' && steps.pr_package.outcome == 'success'
+        if: runner.environment == 'github-hosted' && github.event_name == 'pull_request' && needs.scope.outputs.package_verify == 'true' && steps.pr_package.outcome == 'success'
         shell: bash
         run: |
           sudo sed -e 's|profile slapgene |profile slapgene-packaged-ci |' \
@@ -195,7 +223,7 @@ jobs:
           sudo apparmor_parser -r /etc/apparmor.d/slapgene-packaged-ci
 
       - name: Run packaged Electron smoke (affected pull request)
-        if: github.event_name == 'pull_request' && steps.scope.outputs.package_verify == 'true' && steps.pr_package.outcome == 'success'
+        if: github.event_name == 'pull_request' && needs.scope.outputs.package_verify == 'true' && steps.pr_package.outcome == 'success'
         timeout-minutes: 10
         shell: bash
         env:
@@ -212,13 +240,13 @@ jobs:
             node_modules/.bin/playwright test --config apps/desktop/playwright.config.ts apps/desktop/test/e2e/packaged.spec.ts
 
       - name: Run focused Electron smoke
-        if: github.event_name == 'pull_request' && steps.scope.outputs.docs_only != 'true' && steps.scope.outputs.electron_smoke == 'true'
+        if: needs.scope.outputs.electron_smoke == 'true'
         timeout-minutes: 10
         shell: bash
         env:
           SLAPGENE_BUILD_ID: ci-pr-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
           SLAPGENE_ARTIFACTS_DIR: ${{ github.workspace }}/.opencode/work/ci-fast-feedback/electron-artifacts
-          ELECTRON_SPECS: ${{ steps.scope.outputs.electron_specs }}
+          ELECTRON_SPECS: ${{ needs.scope.outputs.electron_specs }}
         run: |
           set -euo pipefail
           read -r -a specs <<< "$ELECTRON_SPECS"
@@ -231,7 +259,7 @@ jobs:
 
       - name: Upload Electron failure evidence
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ci-electron-failure
           path: |
@@ -242,10 +270,8 @@ jobs:
 
   comprehensive:
     name: comprehensive
-    # Explicit comprehensive Linux gate: main pushes, manual dispatch and pull
-    # requests explicitly labelled `ci:comprehensive`. Ordinary pull requests
-    # stay on the fast validate job.
-    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:comprehensive')
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:
@@ -313,7 +339,7 @@ jobs:
 
       - name: Run full Electron regression
         id: full_electron
-        timeout-minutes: 30
+        timeout-minutes: 45
         shell: bash
         env:
           SLAPGENE_BUILD_ID: ci-comprehensive-${{ github.sha }}
@@ -361,7 +387,7 @@ jobs:
 
       - name: Upload Electron failure evidence
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ci-comprehensive-electron-failure
           path: |
@@ -376,7 +402,8 @@ jobs:
     # Native OS validation and installable artifact builds for the explicit
     # comprehensive gate. Build/content checks are not native launch or
     # install qualification; see docs/platform-support.md.
-    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:comprehensive')
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
@@ -386,6 +413,9 @@ jobs:
           - os: ubuntu-24.04
             platform: linux
             arch: x64
+          - os: ubuntu-24.04-arm
+            platform: linux
+            arch: arm64
           - os: windows-latest
             platform: win32
             arch: x64
@@ -432,7 +462,7 @@ jobs:
       - name: Build Debian package
         if: matrix.platform == 'linux'
         shell: bash
-        run: npm run package:deb --workspace @slapgene/desktop
+        run: npm run package:deb --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"
 
       - name: Ensure RPM build tooling
         if: matrix.platform == 'linux'
@@ -446,7 +476,7 @@ jobs:
       - name: Build RPM package
         if: matrix.platform == 'linux'
         shell: bash
-        run: npm run package:rpm --workspace @slapgene/desktop
+        run: npm run package:rpm --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"
 
       - name: Download and verify AppImage tool and runtime
         id: appimage_tool
@@ -454,23 +484,39 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          tool="$RUNNER_TEMP/appimagetool-x86_64.AppImage"
-          runtime="$RUNNER_TEMP/appimage-type2-runtime-x86_64"
-          # Official AppImage project x86_64 assets; release API target commits
-          # 11d54c9acc7f246df1398050a4b880314ac76862 and
+          case "${{ matrix.arch }}" in
+            x64)
+              appimage_arch=x86_64
+              tool_url=https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+              tool_sha256=e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03
+              runtime_url=https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64
+              runtime_sha256=617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46
+              ;;
+            arm64)
+              appimage_arch=aarch64
+              tool_url=https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-aarch64.AppImage
+              tool_sha256=d6a061996de690434996c2a523eafedd0a23780aaf02d69ce364537e71607e94
+              runtime_url=https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-aarch64
+              runtime_sha256=9a72a744d221576c9347ec074243acc5c3c7568896b12714e0e82e9f0bf47900
+              ;;
+            *)
+              echo "::error::Unsupported Linux architecture for AppImage packaging: ${{ matrix.arch }}"
+              exit 1
+              ;;
+          esac
+          tool="$RUNNER_TEMP/appimagetool-${appimage_arch}.AppImage"
+          runtime="$RUNNER_TEMP/appimage-type2-runtime-${appimage_arch}"
+          # Official AppImage project x86_64 and aarch64 assets; release API target
+          # commits 11d54c9acc7f246df1398050a4b880314ac76862 and
           # fedfad51acc2860b2916a1eef32ba4a500ff31ef at pin time.
           curl --fail --silent --show-error --location \
-            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage \
+            "$tool_url" \
             --output "$tool"
-          printf '%s  %s\n' \
-            "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03" \
-            "$tool" | sha256sum --check -
+          printf '%s  %s\n' "$tool_sha256" "$tool" | sha256sum --check -
           curl --fail --silent --show-error --location \
-            https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64 \
+            "$runtime_url" \
             --output "$runtime"
-          printf '%s  %s\n' \
-            "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46" \
-            "$runtime" | sha256sum --check -
+          printf '%s  %s\n' "$runtime_sha256" "$runtime" | sha256sum --check -
           chmod 0755 "$tool"
           chmod 0644 "$runtime"
           echo "tool=$tool" >> "$GITHUB_OUTPUT"
@@ -488,7 +534,7 @@ jobs:
             echo "::error::Verified AppImage tool or Type 2 runtime is unavailable"
             exit 1
           fi
-          npm run package:appimage --workspace @slapgene/desktop
+          npm run package:appimage --workspace @slapgene/desktop -- --arch "${{ matrix.arch }}"
 
       - name: Ensure NSIS installer tooling
         if: matrix.platform == 'win32'
@@ -559,16 +605,29 @@ jobs:
           sudo apparmor_parser -r /etc/apparmor.d/slapgene-appimage-ci
 
       - name: Run packaged native smoke on matching runner architecture
-        if: matrix.platform != 'darwin' || (matrix.arch == 'x64' && runner.arch == 'X64') || (matrix.arch == 'arm64' && runner.arch == 'ARM64')
+        if: (matrix.arch == 'x64' && runner.arch == 'X64') || (matrix.arch == 'arm64' && runner.arch == 'ARM64')
         timeout-minutes: 15
         shell: bash
         env:
           SLAPGENE_BUILD_ID: ci-packaged-${{ matrix.platform }}-${{ matrix.arch }}-${{ github.sha }}
         run: |
           set -euo pipefail
+          actual_arch=$(node -p 'process.arch')
+          if [ "$actual_arch" != "${{ matrix.arch }}" ]; then
+            echo "::error::Packaged smoke architecture mismatch: runner process is ${actual_arch}, matrix expects ${{ matrix.arch }}"
+            exit 1
+          fi
           case "${{ matrix.platform }}" in
             linux)
-              export SLAPGENE_PACKAGED_BINARY="$GITHUB_WORKSPACE/apps/desktop/dist/package/SlapGene-0.1.0-x86_64.AppImage"
+              case "${{ matrix.arch }}" in
+                x64) appimage_arch=x86_64 ;;
+                arm64) appimage_arch=aarch64 ;;
+                *)
+                  echo "::error::Unsupported Linux architecture for packaged smoke: ${{ matrix.arch }}"
+                  exit 1
+                  ;;
+              esac
+              export SLAPGENE_PACKAGED_BINARY="$GITHUB_WORKSPACE/apps/desktop/dist/package/SlapGene-0.1.0-${appimage_arch}.AppImage"
               export APPIMAGE_EXTRACT_AND_RUN=1
               export TMPDIR=/tmp
               ;;
@@ -589,7 +648,7 @@ jobs:
           fi
 
       - name: Upload installable artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ci-installable-${{ matrix.platform }}-${{ matrix.arch }}
           path: |
@@ -601,3 +660,34 @@ jobs:
             apps/desktop/dist/package/*.dmg
           if-no-files-found: error
           retention-days: 7
+
+  gate:
+    # Require "validate" on main. A draft never supplies that check.
+    name: ${{ github.event.pull_request.draft && 'draft summary' || 'validate' }}
+    needs: [scope, focused, comprehensive, platform-package]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require all selected jobs
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+          DOCS: ${{ needs.scope.outputs.docs_only }}
+          SCOPE: ${{ needs.scope.result }}
+          FOCUSED: ${{ needs.focused.result }}
+          LINUX: ${{ needs.comprehensive.result }}
+          PLATFORMS: ${{ needs.platform-package.result }}
+        run: |
+          test "$SCOPE" = success || exit 1
+          results="$FOCUSED/$LINUX/$PLATFORMS"
+          case "$EVENT/$DRAFT/$DOCS" in
+            workflow_dispatch/*|pull_request/false/false) expected=skipped/success/success ;;
+            pull_request/true/false) expected=success/skipped/skipped ;;
+            pull_request/true/true|pull_request/false/true) expected=skipped/skipped/skipped ;;
+            *) exit 1 ;;
+          esac
+          echo "Focused/Linux/platforms: $results (expected $expected)"
+          test "$results" = "$expected"

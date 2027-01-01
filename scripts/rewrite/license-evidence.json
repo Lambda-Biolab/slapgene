@@ -600,7 +600,7 @@
       ],
       "evidence": [
         "Transitive dependency of the root devDependency eslint-plugin-sonarjs; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "licenseFiles": [
@@ -624,7 +624,7 @@
       "evidence": [
         "Declared under @slapgene/desktop devDependencies; no exported app source import/require",
         "Read only by Playwright E2E accessibility harnesses from node_modules/axe-core/axe.min.js; not imported by app source or bundled",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "licenseFiles": [
@@ -651,7 +651,7 @@
       ],
       "evidence": [
         "Transitive build dependency of browserslist used for Vite/CSS target resolution; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license CC-BY-4.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "licenseFiles": [
@@ -674,7 +674,7 @@
       ],
       "evidence": [
         "Declared in root devDependencies and imported only by eslint.config.mjs for linting; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "licenseFiles": [
@@ -696,7 +696,7 @@
       ],
       "evidence": [
         "Vite CSS build/minification dependency; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "licenseFiles": [
@@ -718,7 +718,7 @@
       ],
       "evidence": [
         "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "publishedTarball": {
@@ -744,7 +744,7 @@
       ],
       "evidence": [
         "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "publishedTarball": {
@@ -770,7 +770,7 @@
       ],
       "evidence": [
         "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "publishedTarball": {
@@ -796,7 +796,7 @@
       ],
       "evidence": [
         "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "publishedTarball": {
@@ -822,7 +822,7 @@
       ],
       "evidence": [
         "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "publishedTarball": {
@@ -848,7 +848,7 @@
       ],
       "evidence": [
         "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "publishedTarball": {
@@ -874,7 +874,7 @@
       ],
       "evidence": [
         "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "publishedTarball": {
@@ -900,7 +900,7 @@
       ],
       "evidence": [
         "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "publishedTarball": {
@@ -926,7 +926,7 @@
       ],
       "evidence": [
         "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "publishedTarball": {
@@ -952,7 +952,7 @@
       ],
       "evidence": [
         "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "publishedTarball": {
@@ -978,7 +978,7 @@
       ],
       "evidence": [
         "Optional platform binary dependency of lightningcss used only by the Vite CSS build; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all four packaged artifact app payloads",
+        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
         "Exact license MPL-2.0 is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
       ],
       "publishedTarball": {

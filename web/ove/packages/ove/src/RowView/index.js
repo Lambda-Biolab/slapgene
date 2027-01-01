@@ -31,6 +31,37 @@ const rowJumpButtonStyle = {
 };
 
 const bounds = { top: 0, left: 0, right: 0, bottom: 0 };
+/**
+ * Reason: ReactList's componentDidUpdate caches freshly mounted row heights
+ * after each render, but only re-renders when its visible range changes. In
+ * an auto-height row view the wrapper therefore keeps the pre-measurement
+ * min-height and row offset, and the mounted rows overflow their view. Mark a
+ * measurement change and render once more until the measurements settle.
+ */
+class MeasuredReactList extends ReactList {
+  measuredChanged = false;
+  cacheSizes() {
+    if (!this.items) return;
+    const itemEls = this.items.children;
+    const cache = this.cache;
+    const from = this.state.from;
+    for (let i = 0; i < itemEls.length; i++) {
+      const height = itemEls[i].offsetHeight;
+      if (cache[from + i] !== height) {
+        cache[from + i] = height;
+        this.measuredChanged = true;
+      }
+    }
+  }
+  componentDidUpdate(prevProps, prevState) {
+    this.measuredChanged = false;
+    super.componentDidUpdate(prevProps, prevState);
+    if (this.measuredChanged && !this.unstable) {
+      this.measuredChanged = false;
+      this.forceUpdate();
+    }
+  }
+}
 class _RowView extends React.Component {
   static defaultProps = {
     sequenceData: { sequence: "" },
@@ -237,12 +268,27 @@ class _RowView extends React.Component {
       this.calledUpdateScrollOnce = true;
       const rowToScrollTo = Math.floor(scrollToBp / bpsPerRow);
       const [start, end] = this.InfiniteScroller.getVisibleRange();
+      // Reason: ReactList returns undefined bounds while its scroll parent is
+      // outside the range it currently has mounted (for example a compact body
+      // scrolled to the Focus button below an auto-height row view). Comparing
+      // against undefined is always false, so an absent bound must read as "not
+      // mounted" and run the jump instead of leaving the selected row off-DOM.
+      const rowIsMounted =
+        start !== undefined &&
+        end !== undefined &&
+        rowToScrollTo >= start &&
+        rowToScrollTo <= end;
       // const jumpToBottomOfRow = scrollToBp > previousBp;
-      if (rowToScrollTo < start || rowToScrollTo > end) {
+      if (!rowIsMounted) {
         //wrap this in a set timeout to give onDoubleClick enough time to fire before jumping the rowview around
         setTimeout(() => {
-          this.InfiniteScroller &&
-            this.InfiniteScroller.scrollTo(rowToScrollTo);
+          if (!this.InfiniteScroller) return;
+          this.InfiniteScroller.scrollTo(rowToScrollTo);
+          // Reason: scrollTo only writes scrollTop. When the new value equals
+          // the current position (or the scroll event is coalesced), react-list
+          // never recomputes its visible range and the selected row stays
+          // unmounted; recompute the frame explicitly after the jump.
+          this.InfiniteScroller.updateFrame();
         }, 0);
         clearInterval(this.jumpIntervalId); //tnr this was triggering a nasty error in cypress related to sinon -
         //this will try to run the following logic at most 10 times with a 100ms pause between each
@@ -254,8 +300,8 @@ class _RowView extends React.Component {
             );
             if (!el) {
               //sometimes the el isn't on the page even after the jump because of drawing issues, so we'll try the scroll one more time
-              this.InfiniteScroller &&
-                this.InfiniteScroller.scrollTo(rowToScrollTo);
+              this.InfiniteScroller.scrollTo(rowToScrollTo);
+              this.InfiniteScroller.updateFrame();
               return;
             } else {
               el.scrollIntoView &&
@@ -490,7 +536,7 @@ class _RowView extends React.Component {
           onScroll={onScroll}
           onClick={this.onClick}
         >
-          <ReactList
+          <MeasuredReactList
             clearCache
             ref={this.getReactListRef}
             itemRenderer={this.renderItem}
