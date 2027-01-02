@@ -704,7 +704,7 @@ function validateObserved(
   }
 }
 
-// eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one explicit validator reports every sidecar provenance failure
+// eslint-disable-next-line complexity, project/cognitive-complexity -- one explicit validator reports every sidecar provenance failure
 function validateEntry(
   entry: Vf06CaptureEntry,
   runtime: Vf06RuntimeProvenance,

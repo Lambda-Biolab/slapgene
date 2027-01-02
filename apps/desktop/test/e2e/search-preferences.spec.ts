@@ -8,6 +8,7 @@ import {
   type ElectronApplication,
   type Page,
 } from "@playwright/test";
+import type { SettingsValues } from "../../src/shared/ipc";
 import { forceExit } from "./force-exit";
 
 /**
@@ -156,27 +157,7 @@ function settingsPath(workspace: Workspace): string {
 
 interface SettingsFile {
   readonly schemaVersion: number;
-  readonly settings: {
-    readonly general: { readonly openFilesFullScreen: boolean };
-    readonly display: {
-      readonly showInfoPanel: boolean;
-      readonly showFeatureLabels: boolean;
-      readonly showCutsiteLabels: boolean;
-      readonly showReverseStrand: boolean;
-    };
-    readonly assembly: {
-      readonly targetTmCelsius: number;
-      readonly overlapTmTarget: number;
-      readonly overlapMode: string;
-      readonly phosphorylate5Prime: boolean;
-      readonly keepOpenAfterAssemble: boolean;
-    };
-    readonly goldenGate: {
-      readonly enabledEnzymes: readonly string[];
-      readonly defaultEnzyme: string;
-      readonly chooseSetWhenSimulating: boolean;
-    };
-  };
+  readonly settings: SettingsValues;
 }
 
 function readSettings(workspace: Workspace): SettingsFile {

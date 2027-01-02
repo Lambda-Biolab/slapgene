@@ -9,6 +9,7 @@ import {
   type ElectronApplication,
   type Page,
 } from "@playwright/test";
+import type { BrowserWindow, WebPreferences } from "electron";
 
 import { writeMultiParentHistoryFixture } from "../fixtures/history-prototype";
 import { forceExit } from "./force-exit";
@@ -686,7 +687,9 @@ test("History Actions hide/show is memory-only and History print exports a PDF f
         }
       ).__slapgenePrintWindows = records;
       app.on("web-contents-created", (_event, contents) => {
-        const preferences = contents.getLastWebPreferences();
+        const preferences = (
+          contents as unknown as { getLastWebPreferences(): WebPreferences }
+        ).getLastWebPreferences();
         const record: Record<string, unknown> = {
           type: contents.getType(),
           url: "",
@@ -704,7 +707,14 @@ test("History Actions hide/show is memory-only and History print exports a PDF f
         records.push(record);
         contents.once("did-finish-load", () => {
           record["url"] = contents.getURL();
-          record["visible"] = contents.getOwnerBrowserWindow()?.isVisible() ?? null;
+          record["visible"] =
+            (
+              contents as unknown as {
+                getOwnerBrowserWindow(): BrowserWindow | null;
+              }
+            )
+              .getOwnerBrowserWindow()
+              ?.isVisible() ?? null;
         });
       });
     });

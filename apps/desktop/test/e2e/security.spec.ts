@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
+import type { WebPreferences } from "electron";
 import { TEST_BUILD_ID, expect, test } from "./fixtures";
 import { BRIDGE_KEYS } from "./bridge-keys-fixture";
 
@@ -12,7 +13,10 @@ test.describe("renderer security boundary", () => {
       const windowContents = webContents.getAllWebContents().find((contents) => {
         return contents.getType() === "window";
       });
-      const preferences = windowContents?.getLastWebPreferences() ?? null;
+      const preferences =
+        (
+          windowContents as unknown as { getLastWebPreferences(): WebPreferences } | undefined
+        )?.getLastWebPreferences() ?? null;
       return {
         noSandboxSwitch: app.commandLine.hasSwitch("no-sandbox"),
         disableWebSecuritySwitch: app.commandLine.hasSwitch("disable-web-security"),

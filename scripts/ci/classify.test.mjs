@@ -542,15 +542,18 @@ test("CLI sees deletions and writes GitHub outputs", () => {
 
 test("CLI classifies an unusable base as broad", () => {
   const { directory } = miniRepo();
-  const result = runClassifier(directory, [
-    "--base",
+  for (const base of [
     "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
-    "--json",
-  ]);
-  assert.equal(result.status, 0, result.stderr);
-  const parsed = JSON.parse(result.stdout);
-  assert.equal(parsed.broad, true);
-  assert.match(parsed.reasons.join(" "), /base ref/i);
+    "",
+    "0000000000000000000000000000000000000000",
+  ]) {
+    const result = runClassifier(directory, ["--base", base, "--json"]);
+    assert.equal(result.status, 0, result.stderr);
+    const parsed = JSON.parse(result.stdout);
+    assert.equal(parsed.broad, true);
+    assert.equal(parsed.docsOnly, false);
+    assert.match(parsed.reasons.join(" "), /base ref/i);
+  }
 });
 
 test("committed workflow references the classifier's exact output keys", () => {
