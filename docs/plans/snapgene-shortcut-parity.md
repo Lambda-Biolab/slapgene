@@ -11,6 +11,23 @@ implementation until this plan is accepted.
 Modifier mapping: macOS Command (⌘) maps to Ctrl; Option (⌥) maps to Alt;
 Shift (⇧) maps to Shift.
 
+## Scope refinement
+
+Implement shortcut parity only when the corresponding SlapGene operation or
+safe existing workflow already exists. Do not create a new capability solely to
+match a screenshot. New protein-document creation, printing, and Page Setup are
+deferred. Any other gap whose command is still unavailable or lacks a supported
+document-model operation remains unavailable and is recorded as deferred. Do
+not assign its shortcut to a different command.
+
+Source verification identified existing model/workflow support for Save All's
+per-document save primitive, safe window-close handling, selection/range updates,
+feature creation, and residue paste planning. These are eligible for this
+deliverable. Keep new protein creation/conversion, generic printing/Page Setup,
+case-preserving edits, residue coloring, origin rotation, and alignment/focus
+view APIs deferred because the required behavior or persisted representation is
+not present. The remaining capability decisions are recorded below.
+
 ## Scope and findings
 
 The screenshots show 45 shortcuts. Source inspection found 28 existing SlapGene
@@ -37,6 +54,24 @@ bindings, 17 gaps, and one collision. Existing bindings need runtime verificatio
 | View | ⌥⌘0 / Ctrl+Alt+0 | Set Origin | Missing |
 | Features | ⇧⌘T / Ctrl+Shift+T | Duplicate Feature | Conflicts with Open Sanger Trace |
 | Actions | ⌘K / Ctrl+K | Make Protein | Unavailable menu placeholder |
+
+### Disposition from source verification
+
+| Gap | Disposition |
+|---|---|
+| Save All | Implement using the existing per-document save path, without closing tabs |
+| Close All Windows | Implement through safe close handling; ensure dirty gel tabs are protected |
+| Go To / Select Range | Implement through the existing selection and reveal APIs |
+| Duplicate Feature | Implement as one add-feature operation with a fresh feature ID |
+| Paste Reverse Complement | Implement through the existing paste planner and reverse-complement operation; define annotation behavior in tests |
+| Invert Selection | Implement as a non-document selection update over the supported ranges |
+| New Protein File / Make Protein | Deferred: protein document creation/conversion path is unavailable |
+| Print / Page Setup | Deferred: only History-specific printing exists |
+| Make Uppercase / Make Lowercase | Deferred: core validation and formats do not preserve lowercase |
+| Set DNA Color | Deferred: no residue-color document field exists |
+| Hide Alignments | Deferred: current adapter exposes destructive removal, not non-destructive hiding |
+| Focus on Region | Deferred: no map focus/zoom API exists |
+| Set Origin | Deferred: non-zero origin rotation is refused by the document authority |
 
 Already-bound shortcuts to retain and verify:
 
@@ -128,10 +163,11 @@ Acceptance:
 - Unsupported document types refuse incompatible operations.
 - No shortcut edits a background molecule when a gel tab owns interaction.
 
-### Slice 3: Protein, print, and full parity
+### Slice 3: Existing operations and final parity audit
 
-**Goal:** New Protein File, Make Protein, Page Setup, Print, and final audit of
-all 45 reference shortcuts.
+**Goal:** Bind any remaining screenshot shortcuts whose operations already
+exist, and audit all 45 reference shortcuts. New capabilities are excluded by
+the scope refinement above.
 
 Likely files:
 
@@ -146,13 +182,13 @@ Likely files:
 
 Acceptance:
 
-- New Protein File creates a valid editable protein document.
-- Make Protein performs the appropriate supported conversion, not an unrelated
-  protein-properties or reverse-translation action.
-- Print and Page Setup use supported platform workflows and do not change a
-  document's dirty state when cancelled.
-- All 45 screenshot-derived commands have a tested disposition, with platform
-  limitations documented and no collisions remaining.
+- Existing menu commands are bound only when they can run through the existing
+  command path with their documented behavior.
+- New Protein File, Print, and Page Setup remain unavailable and are recorded as
+  deferred rather than approximated.
+- All 45 screenshot-derived commands have a tested disposition: implemented
+  through an existing operation, or explicitly deferred because the operation
+  does not exist. No shortcut is reassigned to an unrelated command.
 
 ## Testing and validation
 
@@ -210,8 +246,8 @@ also verify the Windows/Linux Ctrl mappings.
 
 ## Definition of done
 
-- All 45 reference shortcuts are accounted for; all gaps are implemented or
-  their platform limitations are explicitly documented.
+- All 45 reference shortcuts are accounted for; supported gaps are implemented
+  and unsupported capabilities are explicitly deferred.
 - Menu and keyboard actions have equivalent behavior, with no collisions.
 - Editing safeguards, undo/redo, serialization, and dirty-document protection
   remain intact.
