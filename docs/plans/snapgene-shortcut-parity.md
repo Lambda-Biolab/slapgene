@@ -244,11 +244,10 @@ Implemented in the shortcut parity lane on 2027-01-02:
   refused, and every modifier action routes through the renderer's menu command
   path. Native command menu items remain accelerator-free.
 - Save All saves dirty molecule and gel documents without closing tabs; Close
-  All Tabs (the screenshot's Ctrl+Shift+W item) refuses before closing anything
-  when a dirty gel exists, closes clean gel tabs, and sends dirty molecules
-  through the existing safe close prompts with continuation only after durable
-  success. Close All Windows remains unavailable and the accelerator stays on
-  Close All Tabs, matching the screenshot.
+  All Windows (the screenshot's Ctrl+Shift+W item) refuses before closing
+  anything when a dirty gel exists, closes clean gel tabs, and sends dirty
+  molecules through the existing safe close prompts with continuation only
+  after durable success.
 - Go To and Select Range share a 1-based coordinate dialog, validate bounds and
   circular wraps, and apply selection-only caret/range updates with reveal.
 - Duplicate Feature submits one `add-feature` copy with a fresh id and drops

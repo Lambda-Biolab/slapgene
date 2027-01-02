@@ -6,7 +6,7 @@
 
 - Explore circular and linear DNA maps, edit sequences and annotate features.
 - Added supported SnapGene menu shortcut parity: exact modifier matching, Save
-  All, safe Close All Tabs, Go To, Select Range, Duplicate Feature, Paste
+  All, safe Close All Windows, Go To, Select Range, Duplicate Feature, Paste
   Reverse Complement and Invert Selection, with unsupported reference commands
   left explicitly unavailable.
 - About SlapGene now shows the Lambda Biolab and Lamb Consulting marks, links to

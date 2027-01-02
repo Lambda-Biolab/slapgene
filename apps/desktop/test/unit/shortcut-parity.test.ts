@@ -240,7 +240,7 @@ const SUPPORTED: readonly SupportedRow[] = [
   // Gap dispositions implemented in this slice.
   {
     menu: "file",
-    item: "close-all-tabs",
+    item: "close-all-windows",
     shortcut: "Ctrl+Shift+W",
     key: "w",
     shift: true,

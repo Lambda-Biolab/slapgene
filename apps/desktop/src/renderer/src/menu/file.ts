@@ -61,17 +61,12 @@ export function fileMenu(capabilities: MenuCapabilities): MenuDefinition {
         "Ctrl+W",
       ),
       command(
-        "close-all-tabs",
-        "Close All Tabs",
+        "close-all-windows",
+        "Close All Windows",
         "file:close-all",
         capabilities.canClose,
         REQUIRES_DOCUMENT,
         "Ctrl+Shift+W",
-      ),
-      unavailable(
-        "close-all-windows",
-        "Close All Windows",
-        "The window close path is owned by the operating system",
       ),
       command(
         "save",
