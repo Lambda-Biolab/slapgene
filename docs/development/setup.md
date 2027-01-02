@@ -71,6 +71,40 @@ Linux host, `make e2e` wraps the Electron suite with `xvfb-run` when available.
 A successful build or test run is not platform qualification or installer
 evidence.
 
+### Opt-in private format checks
+
+Private SnapGene fixture validation is opt-in: `make check` and ordinary
+`npm test` do not require these variables. The existing private test cases are
+selector-gated and still run whenever their variables are set, including during
+an ordinary test run. For the dedicated check, set each manifest variable to an
+absolute path outside the checkout, because the workspace command runs with
+`packages/formats` as its working directory, then run:
+
+```sh
+npm run check:private --workspace @slapgene/formats
+```
+
+The command first runs `packages/formats/scripts/private-manifest-preflight.mjs`,
+then runs the existing private History tests through the normal workspace Vitest
+configuration. Required manifest variables are
+`SLAPGENE_NATIVE_HISTORY_WAVE_MANIFEST`, `SLAPGENE_NATIVE_IMPORT_MANIFEST`,
+`SLAPGENE_NATIVE_HISTORY_D_REFERENCE_MANIFEST`,
+`SLAPGENE_D_POSITIVE_REFERENCE_MANIFEST`,
+`SLAPGENE_D4_REFERENCE_RUN_MANIFEST`, `SLAPGENE_D5A_REFERENCE_RUN_MANIFEST`,
+`SLAPGENE_D5B_REFERENCE_ACCEPTANCE_RUN_MANIFEST` and
+`SLAPGENE_NATIVE_PRESERVATION_ACCEPTANCE_MANIFEST`, plus the drive manifest from
+`SLAPGENE_NATIVE_DRIVE_HISTORY_MANIFEST` (the legacy alias
+`SLAPGENE_DRIVE_NATIVE_FIXTURE_MANIFEST` is used only when the canonical
+variable is unset or blank).
+
+The preflight rejects missing, blank, unreadable, empty or non-file inputs
+before Vitest starts, lists every unusable variable name, and never prints
+configured path values. The command then runs the four existing files
+`history-snapgene-native-fixtures.test.ts`,
+`history-snapgene-exchange.test.ts`,
+`history-snapgene-positive-emitter.test.ts` and
+`history-native-preservation-candidate.test.ts`, and propagates their failures.
+
 ## Packaging and qualification
 
 `make package` (or `npm run package`) creates and verifies the five directory artifacts:
