@@ -167,6 +167,7 @@ import {
 import {
   buildAddFeatureOperation,
   buildAddedFeature,
+  buildDuplicatedFeature,
   buildRemoveFeatureOperation,
   buildUpdateFeatureOperation,
   buildUpdatedFeature,
@@ -646,6 +647,8 @@ export class DocumentStore {
   private refreshing = false;
   /** The dirty document awaiting Save, Don't Save, Close with Recovery, or Cancel. */
   private closeRequest: PendingCloseDocument | null = null;
+  /** Remaining open document ids while a safe Close All is running. */
+  private closeAllRemaining: string[] | null = null;
   /** Per-document debounce timers for automatic recovery journals. */
   private readonly autosaveTimers = new Map<string, number>();
   private readonly autosaveScheduled = new Map<string, string>();
@@ -1925,10 +1928,25 @@ export class DocumentStore {
     if (active !== null) await this.closeDocument(active);
   }
 
+  /**
+   * Close every open molecule document through the safe close path. Clean
+   * documents close immediately; the first dirty one opens the existing close
+   * prompt and the sequence resumes only after it closes successfully. A
+   * cancelled or failed close leaves that document and the remaining tabs open.
+   */
+  async closeAllDocuments(): Promise<void> {
+    if (this.closeRequest !== null) return;
+    const ids = this.snapshot.documents.map((document) => document.documentId);
+    if (ids.length === 0) return;
+    this.closeAllRemaining = ids;
+    await this.advanceCloseAll();
+  }
+
   /** Dismiss the dirty close prompt without closing or saving anything. */
   cancelPendingClose(): void {
     if (this.closeRequest === null) return;
     this.closeRequest = null;
+    this.closeAllRemaining = null;
     this.publish({ ...this.snapshot });
   }
 
@@ -1955,7 +1973,9 @@ export class DocumentStore {
         documentId,
         closed.message ?? "The document could not be closed; it remains open.",
       );
+      return;
     }
+    await this.continueCloseAllAfterClose(documentId);
   }
 
   /** Save the prompted document, then close only after durable save success. */
@@ -1986,7 +2006,9 @@ export class DocumentStore {
         documentId,
         closed.message ?? "The saved document could not be closed; it remains open.",
       );
+      return;
     }
+    await this.continueCloseAllAfterClose(documentId);
   }
 
   /**
@@ -2042,7 +2064,9 @@ export class DocumentStore {
           closed.message ??
             "The document could not be closed after writing its recovery journal; it remains open.",
         );
+        return;
       }
+      await this.continueCloseAllAfterClose(documentId);
     } catch (error) {
       this.failCloseRequest(documentId, errorMessage(error));
     }
@@ -2149,6 +2173,42 @@ export class DocumentStore {
       this.publish({ ...this.snapshot, message });
       return { closed: false, message };
     }
+  }
+
+  /** Advance a Close All sequence until it finishes or a dirty prompt is open. */
+  private async advanceCloseAll(): Promise<void> {
+    while (this.closeAllRemaining !== null) {
+      const documentId = this.closeAllRemaining[0];
+      if (documentId === undefined) {
+        this.closeAllRemaining = null;
+        return;
+      }
+      const context = this.documentContext(documentId);
+      if (context === null) {
+        this.closeAllRemaining.shift();
+        continue;
+      }
+      if (context.dirty) {
+        this.openCloseRequest(context);
+        return;
+      }
+      const closed = await this.closeDocumentNow(documentId);
+      if (!closed.closed) {
+        this.closeAllRemaining = null;
+        return;
+      }
+      this.closeAllRemaining.shift();
+    }
+  }
+
+  /** Resume a pending Close All after the prompted document closed successfully. */
+  private async continueCloseAllAfterClose(documentId: string): Promise<void> {
+    if (this.closeAllRemaining === null) return;
+    this.closeAllRemaining =
+      this.closeAllRemaining[0] === documentId
+        ? this.closeAllRemaining.slice(1)
+        : this.closeAllRemaining.filter((candidate) => candidate !== documentId);
+    await this.advanceCloseAll();
   }
 
   activate(documentId: string): void {
@@ -2411,10 +2471,79 @@ export class DocumentStore {
    */
   selectSpans(spans: readonly Span[], panel: DocumentPanel = this.snapshot.activePanel): boolean {
     const target = this.addressed();
+    if (target === null) return false;
+    const surfaceId = this.resolveSurface(target.documentId, panel);
+    return this.writeSelectionOnSurface({ documentId: target.documentId, surfaceId }, spans);
+  }
+
+  /** Apply validated selection spans and reveal the selection in the active view. */
+  selectRangeSpans(spans: readonly Span[]): boolean {
+    const target = this.addressed();
+    if (target === null) return false;
+    const applied = this.writeSelectionOnSurface(target, spans);
+    if (!applied) return false;
+    this.reveal(target.documentId, this.snapshot.activePanel);
+    return true;
+  }
+
+  /**
+   * Move the addressed document's caret to a 0-based residue offset and reveal
+   * it. A selection-only write: no document revision, History node or undo step
+   * is created.
+   */
+  goToPosition(position: number): boolean {
+    const target = this.addressed();
     const workspace = this.workspace;
     if (target === null || workspace === null) return false;
-    const surfaceId = this.resolveSurface(target.documentId, panel);
-    const surface = { documentId: target.documentId, surfaceId };
+    const length = workspace.document(target.documentId).residues.length;
+    if (!Number.isSafeInteger(position) || position < 0 || position > length) return false;
+    this.applyViewSelection(target, null);
+    if (!this.applyViewSelection(target, { kind: "caret", position })) {
+      workspace.setCaret(target.documentId, target.surfaceId, position);
+    }
+    this.refresh(true);
+    this.reveal(target.documentId, this.snapshot.activePanel);
+    return true;
+  }
+
+  /**
+   * Replace the current selection with the residues its range spans do not
+   * cover. This is a selection-only update over half-open core spans: the
+   * document revision, History and saved bytes are untouched.
+   */
+  invertSelection(): boolean {
+    const target = this.addressed();
+    const workspace = this.workspace;
+    if (target === null || workspace === null) return false;
+    const length = workspace.document(target.documentId).residues.length;
+    const selection = workspace.selection(target.documentId, target.surfaceId);
+    const ranges = selection.spans
+      .filter(
+        (span): span is { readonly kind: "range"; readonly start: number; readonly end: number } =>
+          span.kind === "range" && span.end > span.start,
+      )
+      .sort((left, right) => left.start - right.start);
+    if (ranges.length === 0) return false;
+    const complement: Span[] = [];
+    let cursor = 0;
+    for (const range of ranges) {
+      if (range.start > cursor) {
+        complement.push({ kind: "range", start: cursor, end: range.start });
+      }
+      cursor = Math.max(cursor, range.end);
+    }
+    if (cursor < length) {
+      complement.push({ kind: "range", start: cursor, end: length });
+    }
+    return this.writeSelectionOnSurface(target, complement);
+  }
+
+  private writeSelectionOnSurface(
+    surface: { readonly documentId: string; readonly surfaceId: string },
+    spans: readonly Span[],
+  ): boolean {
+    const workspace = this.workspace;
+    if (workspace === null) return false;
     const ranges = spans.filter(
       (span): span is { readonly kind: "range"; readonly start: number; readonly end: number } =>
         span.kind === "range" && span.end > span.start,
@@ -2425,8 +2554,8 @@ export class DocumentStore {
     this.applyViewSelection(surface, null);
     const result =
       ranges.length === 0
-        ? workspace.clearSelection(target.documentId, surfaceId)
-        : workspace.selectRange(target.documentId, surfaceId, ranges);
+        ? workspace.clearSelection(surface.documentId, surface.surfaceId)
+        : workspace.selectRange(surface.documentId, surface.surfaceId, ranges);
     if (result.status === "accepted" && ranges.length > 0) {
       this.applyViewSelection(surface, { kind: "ranges", spans: ranges });
     }
@@ -2681,6 +2810,36 @@ export class DocumentStore {
     const id = workspace.session(target.documentId).nextAnnotationId("feature");
     const feature = buildAddedFeature(draft, id);
     const submitted = this.submitFeatureOperation(buildAddFeatureOperation(feature));
+    return submitted.ok ? { ok: true, featureId: id } : submitted;
+  }
+
+  /**
+   * Duplicate one feature as a single `add-feature` command. The copy carries
+   * the same authored fields and gets a fresh session-minted id; the original
+   * remains untouched and one undo removes the copy.
+   */
+  duplicateFeature(featureId: string): FeatureWriteResult {
+    const target = this.addressed();
+    const workspace = this.workspace;
+    if (target === null || workspace === null) {
+      return {
+        ok: false,
+        code: "no-document",
+        message: "Open a document before duplicating a feature",
+      };
+    }
+    const document = workspace.document(target.documentId);
+    const existing = document.features.find((feature) => feature.id === featureId);
+    if (existing === undefined) {
+      return {
+        ok: false,
+        code: "missing",
+        message: "The selected feature is no longer in the document",
+      };
+    }
+    const id = workspace.session(target.documentId).nextAnnotationId("feature");
+    const copy = buildDuplicatedFeature(existing, id);
+    const submitted = this.submitFeatureOperation(buildAddFeatureOperation(copy));
     return submitted.ok ? { ok: true, featureId: id } : submitted;
   }
 

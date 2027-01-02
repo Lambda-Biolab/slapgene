@@ -105,6 +105,7 @@ const OPENED: OpenDialogs = {
   digest: true,
   deleteFragment: true,
   insertLigation: "insert-fragment",
+  coordinateDialog: "go-to",
   methylation: true,
   dnaEnds: true,
   rnaFold: true,

@@ -7,12 +7,11 @@
  * imports the dispatcher. `MODIFIER_SHORTCUTS` is data and `ShellShortcutHost`
  * is the contract that data is written against, so both live together.
  */
-import type { MoleculeDocument, Span } from "@slapgene/core";
+import type { MoleculeDocument } from "@slapgene/core";
 import type { ShortcutCommand, ShortcutPlatform } from "@slapgene/ove-adapter";
 
 import type { DocumentStore } from "./document-store";
-import type { FileDialogState } from "./dialog-state";
-import type { SearchMode } from "./search-model";
+import type { MenuActionId } from "./menu/shared";
 import type { ViewId } from "./shell-state";
 import type { useShellInfo } from "./use-shell-info";
 
@@ -22,18 +21,37 @@ function platformOf(platform: string | undefined): ShortcutPlatform {
   return "linux";
 }
 
-/** The shell key the gel tab refuses by name; the label names the command. */
-export const GEL_REFUSED_SHORTCUTS: Readonly<Record<string, string>> = {
-  z: "Undo",
-  y: "Redo",
-  a: "Select All",
-  r: "Add Primer",
-  t: "Add Feature",
-  j: "Mutagenesis",
-  d: "PCR",
-  e: "Enzyme commands",
-  m: "DNA Calculations",
-};
+/** One exact modifier combination a gel tab refuses by name. */
+interface GelRefusedShortcut {
+  readonly key: string;
+  readonly shift: boolean;
+  readonly command: string;
+}
+
+/**
+ * The shell key combinations a gel tab refuses by name. The table is exact:
+ * Shift distinguishes Add Feature from Duplicate Feature and Go To from the
+ * gel dialog, and Alt combinations such as Save All stay available.
+ */
+export const GEL_REFUSED_SHORTCUTS: readonly GelRefusedShortcut[] = [
+  { key: "z", shift: false, command: "Undo" },
+  { key: "z", shift: true, command: "Redo" },
+  { key: "y", shift: false, command: "Redo" },
+  { key: "a", shift: false, command: "Select All" },
+  { key: "r", shift: false, command: "Add Primer" },
+  { key: "t", shift: false, command: "Add Feature" },
+  { key: "t", shift: true, command: "Duplicate Feature" },
+  { key: "j", shift: false, command: "Mutagenesis" },
+  { key: "d", shift: false, command: "PCR" },
+  { key: "e", shift: false, command: "Enzyme commands" },
+  { key: "e", shift: true, command: "Restriction Enzymes" },
+  { key: "m", shift: true, command: "DNA Calculations" },
+  { key: "i", shift: true, command: "Invert Selection" },
+  { key: "g", shift: false, command: "Go To" },
+  { key: "v", shift: true, command: "Paste Reverse Complement" },
+  { key: ">", shift: true, command: "Select Range" },
+  { key: ">", shift: false, command: "Select Range" },
+];
 
 /** Keys the editor would otherwise consume while a menu or dialog is open. */
 export const DOCUMENT_KEY_NAMES: readonly string[] = [
@@ -70,25 +88,16 @@ export interface ShellShortcutHost {
   readonly toggleInfoPanel: () => void;
   readonly refuseForGel: (command: string) => void;
   readonly executeShortcut: (command: ShortcutCommand) => void;
-  readonly saveActiveGel: (mode: "save" | "save-as") => void;
-  readonly closeActiveGel: () => void;
-  readonly beginAddPrimer: (spans: readonly Span[]) => void;
+  /** Run the same command/menu handler a menu activation uses. */
+  readonly executeMenuAction: (action: MenuActionId) => void;
   readonly setInsertLigationMode: (mode: "insert-fragment") => void;
-  readonly openFileDialog: (value: FileDialogState) => void;
-  readonly openSearch: (mode: SearchMode) => void;
-  readonly openPreferences: () => void;
-  readonly openGel: () => void;
-  readonly openDnaCalculations: () => void;
-  readonly openPcr: () => void;
-  readonly openMutagenesis: () => void;
-  readonly openFeatureEditor: () => void;
-  readonly openEnzymePicker: () => void;
-  readonly openTrace: () => void;
 }
 
 /** The platform modifier this shell binds shortcuts to. */
 export function platformModifierHeld(platform: ShortcutPlatform, event: KeyboardEvent): boolean {
-  return platform === "mac" ? event.metaKey : event.ctrlKey;
+  const primary = platform === "mac" ? event.metaKey : event.ctrlKey;
+  const foreign = platform === "mac" ? event.ctrlKey : event.metaKey;
+  return primary && !foreign;
 }
 
 /** Consume the event, then run the bound action. */
@@ -101,143 +110,135 @@ export function claimKey(event: KeyboardEvent, run: () => void): true {
 
 export interface ModifierShortcut {
   readonly key: string;
-  /** The shift state the binding requires; undefined accepts either. */
-  readonly shift: boolean | undefined;
+  /** Exact Shift state required: an unmodified shortcut never matches Shift. */
+  readonly shift: boolean;
+  /** Exact Alt state required; omitted means Alt must not be held. */
+  readonly alt?: boolean;
   readonly allowed?: (host: ShellShortcutHost) => boolean;
   /** A dialog-local binding that may still run while a dialog is open. */
   readonly allowInDialog?: (host: ShellShortcutHost) => boolean;
   readonly run: (host: ShellShortcutHost, event: KeyboardEvent) => void;
 }
 
-function saveShortcut(host: ShellShortcutHost, event: KeyboardEvent): void {
-  if (host.gelActive) {
-    host.saveActiveGel(event.shiftKey ? "save-as" : "save");
-    return;
-  }
-  if (event.shiftKey) {
-    void host.store.saveAs();
-    return;
-  }
-  void host.store.save();
-}
-
-function newDocumentShortcut(host: ShellShortcutHost, event: KeyboardEvent): void {
-  host.openFileDialog(event.shiftKey ? "new-from-selection" : "new-document");
-}
-
-function closeShortcut(host: ShellShortcutHost): void {
-  if (host.gelActive) {
-    host.closeActiveGel();
-    return;
-  }
-  void host.store.closeActive();
-}
-
-function addPrimerShortcut(host: ShellShortcutHost): void {
-  host.beginAddPrimer(host.store.selectionForActive()?.spans ?? []);
-}
-
 function needsDnaDocument(host: ShellShortcutHost): boolean {
-  return !host.dialogOpen && host.dnaDocumentOpen;
+  return !host.dialogOpen && !host.gelActive && host.dnaDocumentOpen;
+}
+
+function canEditActiveMolecule(host: ShellShortcutHost): boolean {
+  return !host.dialogOpen && !host.gelActive && host.activeDocumentModel !== null;
+}
+
+function hasRangeSelection(host: ShellShortcutHost): boolean {
+  return (host.store.selectionForActive()?.spans.length ?? 0) > 0;
+}
+
+function runMenuAction(action: MenuActionId): (host: ShellShortcutHost) => void {
+  return (host) => {
+    host.executeMenuAction(action);
+  };
 }
 
 /**
- * The platform-modifier bindings, in the order they were bound. A key that
- * names a guarded command is offered only when its guard holds, and the entry
- * runs the same shell path the menu bar uses.
+ * The platform-modifier bindings. Every entry names an exact Shift and Alt
+ * state, so an unmodified binding never consumes a Shift/Alt variant and no
+ * two entries share one combination. Each action routes through the same menu
+ * command handler menu activation uses rather than duplicating its logic.
  */
 export const MODIFIER_SHORTCUTS: readonly ModifierShortcut[] = [
-  { key: "s", shift: undefined, run: saveShortcut },
-  { key: "n", shift: undefined, run: newDocumentShortcut },
-  {
-    key: "o",
-    shift: undefined,
-    run: (host) => {
-      void host.store.openDocument();
-    },
-  },
-  { key: "w", shift: undefined, run: closeShortcut },
+  { key: "s", shift: false, run: runMenuAction("file:save") },
+  { key: "s", shift: true, run: runMenuAction("file:save-as") },
+  { key: "s", shift: false, alt: true, run: runMenuAction("file:save-all") },
+  { key: "n", shift: false, run: runMenuAction("file:new-dna") },
+  { key: "n", shift: true, run: runMenuAction("file:new-from-selection") },
+  { key: "o", shift: false, run: runMenuAction("file:open") },
+  { key: "w", shift: false, run: runMenuAction("file:close") },
+  { key: "w", shift: true, run: runMenuAction("file:close-all") },
   {
     key: "f",
-    shift: undefined,
-    run: (host) => {
-      host.openSearch("any");
-    },
-  },
-  {
-    key: "d",
     shift: false,
-    allowed: needsDnaDocument,
     run: (host) => {
-      host.openPcr();
+      host.executeMenuAction("edit:find");
     },
   },
+  { key: "d", shift: false, allowed: needsDnaDocument, run: runMenuAction("actions:pcr") },
   {
     key: "j",
     shift: false,
     allowed: needsDnaDocument,
-    run: (host) => {
-      host.openMutagenesis();
-    },
+    run: runMenuAction("actions:mutagenesis"),
   },
-  { key: "r", shift: false, allowed: needsDnaDocument, run: addPrimerShortcut },
+  { key: "r", shift: false, allowed: needsDnaDocument, run: runMenuAction("primers:add") },
   {
     key: "t",
     shift: false,
-    allowed: (host) => !host.dialogOpen && host.activeDocumentModel !== null,
-    run: (host) => {
-      host.openFeatureEditor();
-    },
+    allowed: canEditActiveMolecule,
+    run: runMenuAction("features:add"),
   },
   {
-    key: ",",
-    shift: undefined,
-    run: (host) => {
-      host.openPreferences();
-    },
+    key: "t",
+    shift: true,
+    allowed: canEditActiveMolecule,
+    run: runMenuAction("features:duplicate"),
   },
+  {
+    key: "v",
+    shift: true,
+    allowed: needsDnaDocument,
+    run: runMenuAction("edit:paste-reverse-complement"),
+  },
+  {
+    key: "i",
+    shift: true,
+    allowed: (host) => canEditActiveMolecule(host) && hasRangeSelection(host),
+    run: runMenuAction("edit:invert-selection"),
+  },
+  {
+    key: "g",
+    shift: false,
+    allowed: canEditActiveMolecule,
+    run: runMenuAction("edit:go-to"),
+  },
+  {
+    key: ">",
+    shift: true,
+    allowed: canEditActiveMolecule,
+    run: runMenuAction("edit:select-range"),
+  },
+  {
+    key: ">",
+    shift: false,
+    allowed: canEditActiveMolecule,
+    run: runMenuAction("edit:select-range"),
+  },
+  { key: ",", shift: false, run: runMenuAction("edit:preferences") },
   {
     key: "g",
     shift: true,
     allowed: (host) => host.activeDocumentId !== null,
-    run: (host) => {
-      host.openGel();
-    },
+    run: runMenuAction("tools:gel"),
   },
   {
     key: "m",
     shift: true,
     allowed: (host) => !host.dialogOpen && host.activeDocumentId !== null,
-    run: (host) => {
-      host.openDnaCalculations();
-    },
+    run: runMenuAction("tools:dna-calculations"),
   },
   {
     key: "e",
     shift: false,
     allowInDialog: (host) => host.cloningDialogOpen,
-    run: (host) => {
-      host.openEnzymePicker();
-    },
+    run: runMenuAction("enzymes:choose"),
   },
-  {
-    key: "e",
-    shift: true,
-    run: (host) => {
-      host.changeView("enzymes");
-    },
-  },
-  {
-    key: "t",
-    shift: true,
-    run: (host) => {
-      host.openTrace();
-    },
-  },
+  { key: "e", shift: true, run: runMenuAction("view:enzymes") },
 ];
 
-export function shiftMatches(shortcut: ModifierShortcut, event: KeyboardEvent): boolean {
-  return shortcut.shift === undefined || shortcut.shift === event.shiftKey;
+/** Whether an event has this binding's exact key, Shift and Alt state. */
+export function shortcutMatches(shortcut: ModifierShortcut, event: KeyboardEvent): boolean {
+  return (
+    shortcut.key === event.key.toLowerCase() &&
+    shortcut.shift === event.shiftKey &&
+    (shortcut.alt ?? false) === event.altKey
+  );
 }
 
 export function platformForShell(shellInfo: ReturnType<typeof useShellInfo>): ShortcutPlatform {

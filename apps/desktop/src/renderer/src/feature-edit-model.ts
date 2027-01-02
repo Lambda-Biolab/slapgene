@@ -28,6 +28,7 @@
 import type {
   Feature,
   FeatureLocation,
+  JsonValue,
   MutationOperation,
   Qualifier,
   Span,
@@ -1067,6 +1068,36 @@ export function buildUpdatedFeature(existing: Feature, draft: FeatureEditDraft):
     location: draft.location,
     color: draft.color,
     qualifiers: draft.qualifiers,
+  };
+}
+
+/**
+ * A fresh copy of an existing feature for Duplicate Feature.
+ *
+ * The new record keeps the authored fields, location, colour, qualifiers and
+ * metadata, but gets the caller's fresh id, no origin History node and no
+ * copied SnapGene `recentId`, so saving cannot emit two identities for one
+ * copied feature.
+ */
+function duplicatedMetadata(metadata: Feature["metadata"]): Feature["metadata"] {
+  const clone = structuredClone(metadata);
+  const snapgene = clone["snapgene"];
+  if (typeof snapgene !== "object" || snapgene === null || Array.isArray(snapgene)) return clone;
+  const next: Record<string, JsonValue> = {
+    ...(snapgene as Record<string, JsonValue>),
+  };
+  delete next["recentId"];
+  return { ...clone, snapgene: next };
+}
+
+export function buildDuplicatedFeature(existing: Feature, id: string): Feature {
+  return {
+    ...existing,
+    id,
+    location: structuredClone(existing.location),
+    qualifiers: structuredClone(existing.qualifiers),
+    originNodeId: null,
+    metadata: duplicatedMetadata(existing.metadata),
   };
 }
 

@@ -105,11 +105,10 @@ function inFamily(
 }
 
 describe("menu action table", () => {
-  it("merges every family into one table of 109 entries", () => {
-    // The original 100 entries plus the nine Gateway commands; the three
-    // appearance commands are the View menu's submenu, one entry per stored
-    // preference.
-    expect(menuActionHandlers(DEPS).size).toBe(109);
+  it("merges every family into one table of 116 entries", () => {
+    // The original 100 entries plus Gateway, appearance and the shortcut parity
+    // commands; every declared action has exactly one table row.
+    expect(menuActionHandlers(DEPS).size).toBe(116);
   });
 
   it("holds each entry exactly once across the three families", () => {

@@ -235,6 +235,44 @@ Before feature completion, run `make check` and `make build`. Manually verify
 macOS Option and punctuation behavior, native menu presentation, and printing;
 also verify the Windows/Linux Ctrl mappings.
 
+## Implementation status
+
+Implemented in the shortcut parity lane on 2027-01-02:
+
+- Exact platform, Shift and Alt matching with one keydown owner; unmodified
+  bindings no longer consume Shift or Alt variants, repeated modifier keys are
+  refused, and every modifier action routes through the renderer's menu command
+  path. Native command menu items remain accelerator-free.
+- Save All saves dirty molecule and gel documents without closing tabs; Close
+  All Tabs (the screenshot's Ctrl+Shift+W item) refuses before closing anything
+  when a dirty gel exists, closes clean gel tabs, and sends dirty molecules
+  through the existing safe close prompts with continuation only after durable
+  success. Close All Windows remains unavailable and the accelerator stays on
+  Close All Tabs, matching the screenshot.
+- Go To and Select Range share a 1-based coordinate dialog, validate bounds and
+  circular wraps, and apply selection-only caret/range updates with reveal.
+- Duplicate Feature submits one `add-feature` copy with a fresh id and drops
+  copied SnapGene `recentId`; Ctrl+Shift+T now belongs to it while Open Sanger
+  Trace stays available in Tools without a shortcut.
+- Paste Reverse Complement reuses the paste planner with reverse-complemented
+  residues as one transaction; it explicitly never transfers captured
+  forward-orientation annotations and the dialog says so.
+- Invert Selection selects the complement of the current supported range spans
+  without changing document revision, History or dirty state.
+- The deferred screenshot commands (New Protein, Page Setup, Print, Make
+  Uppercase/Lowercase, Set DNA Color, Hide Alignments, Focus on Region, Set
+  Origin, Make Protein) stay unavailable with their reference accelerator hints
+  and no reassigned command.
+
+Platform-only verification gaps:
+
+- macOS Option-modified keys (`Ctrl+Alt+...` mappings), quotation and
+  greater-than punctuation events, macOS native menu presentation and real
+  macOS key repeat have not been exercised on a macOS host.
+- Windows/Linux native Ctrl mappings and native shell menu presentation have
+  not been exercised on Windows or a packaged Linux build in this lane; the
+  unit and Electron checks run only in this Linux development environment.
+
 ## Risks
 
 - Save All and Close All must preserve dirty-document close semantics.

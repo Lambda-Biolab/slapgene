@@ -30,7 +30,7 @@ import {
   type ModifierShortcut,
   claimKey,
   platformModifierHeld,
-  shiftMatches,
+  shortcutMatches,
   type ShellShortcutHost,
 } from "./shortcut-bindings";
 
@@ -56,7 +56,9 @@ function editableDescriptor(target: Element | null): EditableTargetLike | null {
 
 function gelRefusalCommand(platform: ShortcutPlatform, event: KeyboardEvent): string | undefined {
   if (!platformModifierHeld(platform, event) || event.altKey) return undefined;
-  return GEL_REFUSED_SHORTCUTS[event.key.toLowerCase()];
+  const key = event.key.toLowerCase();
+  return GEL_REFUSED_SHORTCUTS.find((entry) => entry.key === key && entry.shift === event.shiftKey)
+    ?.command;
 }
 
 /**
@@ -75,7 +77,10 @@ function claimGelRefusal(
       host.refuseForGel(command);
     });
   }
-  if (isFlipShortcut(event.key, event.ctrlKey, event.metaKey, event.altKey)) {
+  if (
+    platformModifierHeld(host.platform, event) &&
+    isFlipShortcut(event.key, event.ctrlKey, event.metaKey, event.altKey, event.shiftKey)
+  ) {
     return claimKey(event, () => {
       host.refuseForGel("Reverse Complement");
     });
@@ -98,16 +103,23 @@ function claimNavigationShortcut(
   editable: boolean,
 ): boolean {
   if (editable || host.menuOpen || host.dialogOpen) return false;
-  if (isSplitShortcut(event.key, event.ctrlKey, event.metaKey, event.altKey)) {
+  if (!platformModifierHeld(host.platform, event)) return false;
+  if (isSplitShortcut(event.key, event.ctrlKey, event.metaKey, event.altKey, event.shiftKey)) {
     return claimKey(event, host.toggleSplit);
   }
-  const view = viewForShortcut(event.key, event.ctrlKey, event.metaKey, event.altKey);
+  const view = viewForShortcut(
+    event.key,
+    event.ctrlKey,
+    event.metaKey,
+    event.altKey,
+    event.shiftKey,
+  );
   if (view !== null) {
     return claimKey(event, () => {
       host.changeView(view);
     });
   }
-  if (isInfoShortcut(event.key, event.ctrlKey, event.metaKey, event.altKey)) {
+  if (isInfoShortcut(event.key, event.ctrlKey, event.metaKey, event.altKey, event.shiftKey)) {
     return claimKey(event, host.toggleInfoPanel);
   }
   return false;
@@ -121,15 +133,16 @@ function claimDocumentGesture(
 ): boolean {
   if (editable || host.menuOpen) return false;
   if (host.gelActive || host.dialogOpen) return false;
+  if (!platformModifierHeld(host.platform, event)) return false;
   if (
     host.dnaDocumentOpen &&
-    isInsertFragmentShortcut(event.key, event.ctrlKey, event.metaKey, event.altKey)
+    isInsertFragmentShortcut(event.key, event.ctrlKey, event.metaKey, event.altKey, event.shiftKey)
   ) {
     return claimKey(event, () => {
       host.setInsertLigationMode("insert-fragment");
     });
   }
-  if (isFlipShortcut(event.key, event.ctrlKey, event.metaKey, event.altKey)) {
+  if (isFlipShortcut(event.key, event.ctrlKey, event.metaKey, event.altKey, event.shiftKey)) {
     return claimKey(event, () => {
       host.store.reverseComplement();
     });
@@ -225,14 +238,16 @@ function claimModifierShortcut(
   // may act on the document or shell behind the dialog. A dialog-local binding
   // (the cloning dialog's Ctrl+E enzyme picker) declares its exception.
   if (editable || host.menuOpen) return false;
-  if (!platformModifierHeld(host.platform, event) || event.altKey) return false;
-  const key = event.key.toLowerCase();
-  const shortcut = MODIFIER_SHORTCUTS.find(
-    (entry) => entry.key === key && shiftMatches(entry, event),
-  );
+  if (!platformModifierHeld(host.platform, event)) return false;
+  const shortcut = MODIFIER_SHORTCUTS.find((entry) => shortcutMatches(entry, event));
   if (shortcut === undefined) return false;
   if (!dialogAllowsShortcut(host, shortcut)) return false;
   if (shortcut.allowed !== undefined && !shortcut.allowed(host)) return false;
+  if (event.repeat) {
+    event.preventDefault();
+    event.stopPropagation();
+    return true;
+  }
   return claimKey(event, () => {
     shortcut.run(host, event);
   });

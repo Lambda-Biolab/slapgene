@@ -45,6 +45,9 @@ interface MenuActionInputs {
   readonly cutSelection: () => Promise<void>;
   readonly copySelection: () => Promise<void>;
   readonly pasteFromClipboard: () => Promise<void>;
+  readonly pasteReverseComplement: () => Promise<void>;
+  readonly saveAll: () => Promise<void>;
+  readonly closeAll: () => Promise<void>;
   readonly beginAddPrimer: (spans: readonly Span[]) => void;
   readonly refuseForGel: (command: string) => void;
   readonly saveActiveGel: (mode: "save" | "save-as") => Promise<void>;
@@ -83,6 +86,9 @@ export function useMenuActions(inputs: MenuActionInputs): (action: MenuActionId)
     cutSelection,
     copySelection,
     pasteFromClipboard,
+    pasteReverseComplement,
+    saveAll,
+    closeAll,
     beginAddPrimer,
     refuseForGel,
     saveActiveGel,
@@ -121,6 +127,9 @@ export function useMenuActions(inputs: MenuActionInputs): (action: MenuActionId)
         cutSelection,
         copySelection,
         pasteFromClipboard,
+        pasteReverseComplement,
+        saveAll,
+        closeAll,
         beginAddPrimer,
         refuseForGel,
         saveActiveGel,

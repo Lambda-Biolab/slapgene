@@ -19,6 +19,7 @@ import { AnnotationGestureRefusalDialog } from "../components/AnnotationGestureR
 import { AssemblyDialog } from "../components/assembly/AssemblyDialog";
 import { BatchDialog } from "../components/BatchDialog";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { CoordinateDialog } from "../components/CoordinateDialog";
 import { CodonOptimisationDialog } from "../components/CodonOptimisationDialog";
 import { CloseDocumentDialog } from "../components/CloseDocumentDialog";
 import { CodonUsageDialog } from "../components/CodonUsageDialog";
@@ -121,6 +122,8 @@ export interface OpenDialogs {
   readonly deleteFragment?: boolean;
   /** Insert Fragment or Linear Ligation; null/absent when closed. */
   readonly insertLigation?: "insert-fragment" | "linear-ligation" | null;
+  /** The shared Go To / Select Range prompt; null when closed. */
+  readonly coordinateDialog?: "go-to" | "select-range" | null;
   readonly methylation: boolean;
   readonly dnaEnds: boolean;
   readonly rnaFold: boolean;
@@ -186,6 +189,8 @@ export interface CloseDialogs {
   readonly deleteFragment?: () => void;
   /** Present once the shell owns the Insert Fragment / Linear Ligation state. */
   readonly insertLigation?: () => void;
+  /** Present once the shell owns the Go To / Select Range state. */
+  readonly coordinateDialog?: () => void;
   readonly methylation: () => void;
   readonly dnaEnds: () => void;
   readonly rnaFold: () => void;
@@ -562,6 +567,30 @@ export function buildDialogEntries(context: DialogContext): readonly DialogEntry
         ),
       });
     }
+  };
+  const pushCoordinateEntries = (): void => {
+    if (
+      open.coordinateDialog === undefined ||
+      open.coordinateDialog === null ||
+      close.coordinateDialog === undefined
+    ) {
+      return;
+    }
+    const coordinateDialog = open.coordinateDialog;
+    const closeCoordinateDialog = close.coordinateDialog;
+    entries.push({
+      id: "coordinate",
+      onClose: closeCoordinateDialog,
+      element: (
+        <CoordinateDialog
+          mode={coordinateDialog}
+          document={activeDocumentModel}
+          onGoTo={(position) => store.goToPosition(position)}
+          onSelectRange={(spans) => store.selectRangeSpans(spans)}
+          onClose={closeCoordinateDialog}
+        />
+      ),
+    });
   };
   const pushDigestEntries = (): void => {
     if (open.digest) {
@@ -1226,6 +1255,7 @@ export function buildDialogEntries(context: DialogContext): readonly DialogEntry
   pushFileEntries();
   pushLibraryEntries();
   pushCloningEntries();
+  pushCoordinateEntries();
   pushDigestEntries();
   pushAnalysisEntries();
   pushCodonEntries();

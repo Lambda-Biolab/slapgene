@@ -47,7 +47,10 @@ export function InsertBasesDialog({
         data-testid="insert-bases-dialog"
       >
         <header className="modal__header">
-          <h2 id="insert-bases-title">Insert Bases into {draft.documentName}</h2>
+          <h2 id="insert-bases-title">
+            {draft.reverseComplement ? "Paste Reverse Complement into" : "Insert Bases into"}{" "}
+            {draft.documentName}
+          </h2>
           <button type="button" className="link-button" onClick={onClose}>
             Close
           </button>
@@ -61,8 +64,14 @@ export function InsertBasesDialog({
           </code>
           <p className="modal__hint" data-testid="insert-bases-summary">
             {residues.length.toLocaleString("en-US")} bp will be{" "}
-            {draft.target.kind === "insert" ? "inserted" : "inserted over the selection"}.
+            {draft.target.kind === "insert" ? "inserted" : "inserted over the selection"}
+            {draft.reverseComplement ? " as the reverse complement" : ""}.
           </p>
+          {draft.reverseComplement && (
+            <p className="modal__hint" data-testid="insert-bases-reverse-complement">
+              Reverse-complement paste does not transfer copied features or primers.
+            </p>
+          )}
           <label className="insert-bases__transfer">
             <input
               type="checkbox"

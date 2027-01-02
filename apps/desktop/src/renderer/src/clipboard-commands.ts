@@ -194,6 +194,8 @@ export interface ClipboardPasteDraft {
   readonly surfaceId: string;
   readonly plan: PastePlan;
   readonly target: PasteTarget;
+  /** True when the clipboard residues are inserted as their reverse complement. */
+  readonly reverseComplement: boolean;
   /** The annotations captured by the matching copy, or null. */
   readonly annotations: PasteAnnotations | null;
   /** Recipient features detached from the pasted block. */
@@ -207,9 +209,23 @@ export interface ClipboardPasteDraft {
  * for the draft and the dialog submits it; a refusal (bad residue, no anchor)
  * is published here and no dialog opens.
  */
+function pasteTargetFor(
+  operation: PastePlan["operation"],
+  selection: { readonly caret: number | null },
+): PasteTarget {
+  return operation.kind === "replace"
+    ? { kind: "replace", start: operation.span.start, end: operation.span.end }
+    : { kind: "insert", at: selection.caret ?? 0 };
+}
+
+function pasteAnnotationsFor(plan: PastePlan, reverseComplement: boolean): PasteAnnotations | null {
+  return reverseComplement ? null : copiedAnnotationsFor(plan.residues);
+}
+
 export async function planClipboardPaste(
   store: DocumentStore,
   document: MoleculeDocument | null,
+  options?: { readonly reverseComplement?: boolean },
 ): Promise<ClipboardPasteDraft | null> {
   const workspace = store.currentWorkspace();
   const surfaceId = store.addressedSurfaceId();
@@ -226,17 +242,17 @@ export async function planClipboardPaste(
   }
   const raw = await readClipboardText(store);
   if (raw === null) return null;
-  const plan = planPaste(document, selection, raw);
+  const reverseComplement = options?.reverseComplement === true;
+  const plan = planPaste(document, selection, raw, { reverseComplement });
   if (!plan.ok) {
     store.publishStatus(plan.message);
     return null;
   }
-  const operation = plan.operation;
-  const target: PasteTarget =
-    operation.kind === "replace"
-      ? { kind: "replace", start: operation.span.start, end: operation.span.end }
-      : { kind: "insert", at: selection.caret ?? 0 };
-  const annotations = copiedAnnotationsFor(plan.residues);
+  const target = pasteTargetFor(plan.operation, selection);
+  // Captured annotations describe the forward-orientation copy, not the
+  // reverse-complement residues being inserted. Reverse-complement paste never
+  // transfers them; the dialog states that explicitly.
+  const annotations = pasteAnnotationsFor(plan, reverseComplement);
   const splitFeatures = splitRecipientFeatures(document, target, annotations);
   return {
     documentId: document.documentId,
@@ -244,6 +260,7 @@ export async function planClipboardPaste(
     surfaceId,
     plan,
     target,
+    reverseComplement,
     annotations,
     splitFeatures,
   };
@@ -306,7 +323,11 @@ export function submitClipboardPaste(
       : ` with ${String(annotations.features.length)} feature(s) and ${String(
           annotations.primers.length,
         )} primer(s)`;
-  store.publishStatus(`Pasted ${String(draft.plan.insertedLength)} residues${transferred}`);
+  store.publishStatus(
+    draft.reverseComplement
+      ? `Pasted the reverse complement of ${String(draft.plan.insertedLength)} residues without annotations`
+      : `Pasted ${String(draft.plan.insertedLength)} residues${transferred}`,
+  );
 }
 
 /** The clipboard text, or null after publishing the reason it was not read. */

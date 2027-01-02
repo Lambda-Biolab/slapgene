@@ -38,6 +38,14 @@ export function featuresMenu(capabilities: MenuCapabilities): MenuDefinition {
         featureTargetReason(capabilities),
       ),
       command(
+        "duplicate-feature",
+        "Duplicate Feature…",
+        "features:duplicate",
+        capabilities.documentOpen && capabilities.featureSelected,
+        featureTargetReason(capabilities),
+        "Ctrl+Shift+T",
+      ),
+      command(
         "remove-feature",
         "Remove Feature",
         "features:remove",

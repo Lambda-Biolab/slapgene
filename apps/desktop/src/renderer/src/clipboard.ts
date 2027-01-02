@@ -1,4 +1,5 @@
 import {
+  reverseComplementResidues,
   type Feature,
   type FeatureSegment,
   type JsonObject,
@@ -46,6 +47,11 @@ export interface PastePlan {
   readonly insertedLength: number;
   /** The normalised residues the paste inserts. */
   readonly residues: string;
+}
+
+interface PasteOptions {
+  /** Insert the reverse complement of the normalised clipboard residues. */
+  readonly reverseComplement?: boolean;
 }
 
 export interface ClipboardSelection {
@@ -164,6 +170,7 @@ export function planPaste(
   document: MoleculeDocument,
   selection: ClipboardSelection,
   raw: string,
+  options: PasteOptions = {},
 ): PastePlan | PasteRefusal {
   if (document.molecule !== "dna") {
     return {
@@ -176,6 +183,9 @@ export function planPaste(
   if (!normalised.ok) {
     return normalised;
   }
+  const residues = options.reverseComplement
+    ? reverseComplementResidues(normalised.text, document.molecule)
+    : normalised.text;
   const ranges = rangeSpans(selection.spans);
   if (ranges.length > 1) {
     return {
@@ -191,10 +201,10 @@ export function planPaste(
       operation: {
         kind: "replace",
         span: { kind: "range", start: range.start, end: range.end },
-        residues: normalised.text,
+        residues,
       },
-      insertedLength: normalised.text.length,
-      residues: normalised.text,
+      insertedLength: residues.length,
+      residues,
     };
   }
   if (selection.caret === null) {
@@ -209,10 +219,10 @@ export function planPaste(
     operation: {
       kind: "insert",
       at: { kind: "caret", start: selection.caret, end: selection.caret },
-      residues: normalised.text,
+      residues,
     },
-    insertedLength: normalised.text.length,
-    residues: normalised.text,
+    insertedLength: residues.length,
+    residues,
   };
 }
 

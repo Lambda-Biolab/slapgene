@@ -50,6 +50,7 @@ export function dialogsOpen(
     open.digest,
     open.deleteFragment === true,
     (open.insertLigation ?? null) !== null,
+    (open.coordinateDialog ?? null) !== null,
     open.methylation,
     open.dnaEnds,
     open.rnaFold,

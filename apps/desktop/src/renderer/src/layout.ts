@@ -354,6 +354,7 @@ export function isSplitShortcut(
   ctrlKey: boolean,
   metaKey: boolean,
   altKey: boolean,
+  shiftKey = false,
 ): boolean {
-  return !altKey && (ctrlKey || metaKey) && key === "/";
+  return !altKey && !shiftKey && (ctrlKey || metaKey) && key === "/";
 }

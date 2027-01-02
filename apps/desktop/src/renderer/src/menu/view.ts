@@ -91,6 +91,12 @@ export function viewMenu(
         "Region focus is later map work",
         "Ctrl+Alt+Z",
       ),
+      unavailable(
+        "hide-alignments",
+        "Hide Alignments",
+        "The current adapter exposes destructive alignment removal, not non-destructive hiding",
+        "Ctrl+|",
+      ),
       command(
         "reverse-complement",
         "Flip / Reverse Complement",
@@ -98,6 +104,12 @@ export function viewMenu(
         capabilities.dnaDocumentOpen,
         REQUIRES_DNA,
         "Ctrl+Alt+Left",
+      ),
+      unavailable(
+        "set-origin",
+        "Set Origin…",
+        "Non-zero origin rotation is refused by the document authority",
+        "Ctrl+Alt+0",
       ),
     ],
   };

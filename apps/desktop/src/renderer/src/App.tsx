@@ -99,6 +99,13 @@ function inertWhenOpen(dialogOpen: boolean): { readonly inert?: string } {
   return dialogOpen ? { inert: "" } : {};
 }
 
+function hasUnsavedDocuments(
+  documents: readonly DocumentSummary[],
+  gelTabs: readonly GelTab[],
+): boolean {
+  return documents.some((document) => document.dirty) || gelTabs.some((tab) => gelTabDirty(tab));
+}
+
 function SaveRefusalLayer({
   snapshot,
   activeDocument,
@@ -484,7 +491,9 @@ export function App(): JSX.Element {
     create: createGel,
     select: selectGel,
     save: saveActiveGel,
+    saveDirty: saveDirtyGelsHook,
     closeActive: closeActiveGel,
+    closeAll: closeAllGels,
   } = gel;
   const onClearGel = useCallback((): void => {
     selectGel(null);
@@ -621,17 +630,9 @@ export function App(): JSX.Element {
   }, [store]);
   const licenceInventory = useLicenceInventory(open.aboutTab !== null);
   const {
-    setFileDialog,
-    setPreferencesOpen,
     setGoldenGateSettingsOpen,
     setGelOpen,
-    setEnzymePickerOpen,
-    setDnaCalculationsOpen,
-    setPcrMode,
     setInsertLigationMode,
-    setMutagenesisOpen,
-    setFeatureEditor,
-    setTraceOpen,
     setPrimerEditor,
     setPrimerSelectionOpen,
   } = setters;
@@ -784,6 +785,7 @@ export function App(): JSX.Element {
     requestRemovePrimer,
   });
 
+  const hasUnsavedChanges = hasUnsavedDocuments(snapshot.documents, gel.tabs);
   const menus = useMemo(
     () =>
       menusForShell({
@@ -791,6 +793,7 @@ export function App(): JSX.Element {
         activeGelTab,
         gelActive,
         busy: snapshot.busy,
+        hasUnsavedChanges,
         hasSelection: snapshot.selection.spans.length > 0,
         hasPrimerSelection: store.selectedPrimerForActive() !== null,
         split: layout.panes.length > 1,
@@ -810,6 +813,7 @@ export function App(): JSX.Element {
       activeDocument,
       activeGelTab,
       gelActive,
+      hasUnsavedChanges,
       dnaDocumentOpen,
       proteinDocumentOpen,
       layout.panes.length,
@@ -831,6 +835,7 @@ export function App(): JSX.Element {
     copySelection,
     cutSelection,
     pasteFromClipboard,
+    pasteReverseComplement,
     insertBases,
     confirmInsertBases,
     cancelInsertBases,
@@ -852,37 +857,6 @@ export function App(): JSX.Element {
     source: searchSource,
     store,
     setSelectedEntity,
-  });
-
-  useShellShortcuts({
-    store,
-    platform,
-    gelActive,
-    menuOpen,
-    dialogOpen: anyDialogOpen,
-    cloningDialogOpen: cloningDialogOpen(open),
-    dnaDocumentOpen,
-    activeDocumentId: snapshot.activeDocumentId,
-    activeDocumentModel,
-    toggleSplit,
-    changeView,
-    toggleInfoPanel,
-    refuseForGel,
-    executeShortcut,
-    saveActiveGel,
-    closeActiveGel,
-    beginAddPrimer,
-    setInsertLigationMode,
-    setFileDialog,
-    openFind: find.openFind,
-    setPreferencesOpen,
-    setGelOpen,
-    setDnaCalculationsOpen,
-    setPcrMode,
-    setMutagenesisOpen,
-    setFeatureEditor,
-    setEnzymePickerOpen,
-    setTraceOpen,
   });
 
   // Chrome layout state only. Writing a custom property through CSSOM keeps the
@@ -931,6 +905,44 @@ export function App(): JSX.Element {
     [settings, savePreferences],
   );
 
+  /**
+   * Save All sends every dirty molecule through the close path's own save and
+   * every dirty gel through its save channel. Nothing closes; a refusal keeps
+   * the unsaved data and reports the reason.
+   */
+  const saveAll = useCallback(async (): Promise<void> => {
+    const dirtyMolecules = snapshot.documents.some((document) => document.dirty);
+    const dirtyGels = gel.tabs.some((tab) => gelTabDirty(tab));
+    if (!dirtyMolecules && !dirtyGels) {
+      store.publishStatus("No unsaved changes");
+      return;
+    }
+    const molecules = await store.saveAllForWindowClose();
+    if (!molecules.ok) {
+      store.publishStatus(molecules.message);
+      return;
+    }
+    const gels = await saveDirtyGelsHook();
+    if (!gels.ok) {
+      store.publishStatus(gels.message);
+      return;
+    }
+    store.publishStatus("Saved all documents");
+  }, [gel.tabs, saveDirtyGelsHook, snapshot.documents, store]);
+
+  /**
+   * Safe Close All: a dirty gel tab refuses before anything closes; clean gel
+   * tabs close first, then molecule documents close through their prompts.
+   */
+  const closeAll = useCallback(async (): Promise<void> => {
+    const gels = await closeAllGels();
+    if (!gels.ok) {
+      store.publishStatus(gels.message);
+      return;
+    }
+    await store.closeAllDocuments();
+  }, [closeAllGels, store]);
+
   const handleMenuAction = useMenuActions({
     gelActive,
     layout,
@@ -951,6 +963,9 @@ export function App(): JSX.Element {
     cutSelection,
     copySelection,
     pasteFromClipboard,
+    pasteReverseComplement,
+    saveAll,
+    closeAll,
     beginAddPrimer,
     refuseForGel,
     saveActiveGel,
@@ -965,6 +980,25 @@ export function App(): JSX.Element {
     setHiddenEnzymes,
     toggleInfoPanel,
     openFind: find.openFind,
+  });
+
+  useShellShortcuts({
+    store,
+    platform,
+    gelActive,
+    menuOpen,
+    dialogOpen: anyDialogOpen,
+    cloningDialogOpen: cloningDialogOpen(open),
+    dnaDocumentOpen,
+    activeDocumentId: snapshot.activeDocumentId,
+    activeDocumentModel,
+    toggleSplit,
+    changeView,
+    toggleInfoPanel,
+    refuseForGel,
+    executeShortcut,
+    executeMenuAction: handleMenuAction,
+    setInsertLigationMode,
   });
 
   const isMacOS = useNativeMacMenu(menus, handleMenuAction);

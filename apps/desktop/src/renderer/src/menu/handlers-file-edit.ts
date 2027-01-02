@@ -102,6 +102,18 @@ export function fileEditHandlers(
       },
     ],
     [
+      "file:save-all",
+      () => {
+        void commands.saveAll();
+      },
+    ],
+    [
+      "file:close-all",
+      () => {
+        void commands.closeAll();
+      },
+    ],
+    [
       "edit:undo",
       () => {
         commands.store.undo();
@@ -135,6 +147,30 @@ export function fileEditHandlers(
       "edit:paste",
       () => {
         void commands.pasteFromClipboard();
+      },
+    ],
+    [
+      "edit:paste-reverse-complement",
+      () => {
+        void commands.pasteReverseComplement();
+      },
+    ],
+    [
+      "edit:select-range",
+      () => {
+        ui.setCoordinateDialog("select-range");
+      },
+    ],
+    [
+      "edit:invert-selection",
+      () => {
+        commands.store.invertSelection();
+      },
+    ],
+    [
+      "edit:go-to",
+      () => {
+        ui.setCoordinateDialog("go-to");
       },
     ],
     [

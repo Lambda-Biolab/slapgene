@@ -22,6 +22,9 @@
   },
   "include": [
     "test/unit/document-snapshot.test.ts",
+    "test/unit/shortcut-parity.test.ts",
+    "test/unit/document-store-shortcut-actions.test.ts",
+    "test/unit/clipboard-reverse-complement.test.ts",
     "test/unit/gibson-gp6-creation.test.ts",
     "test/unit/gibson-gp11-vector-free.test.ts",
     "test/unit/gibson-gp12-pcr-documents.test.ts",
