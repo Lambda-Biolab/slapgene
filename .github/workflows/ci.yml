@@ -298,6 +298,10 @@ jobs:
         shell: bash
         run: make check
 
+      - name: Enforce workspace coverage thresholds
+        shell: bash
+        run: npm run test:coverage
+
       - name: Audit dependencies and production runtime
         shell: bash
         run: |
