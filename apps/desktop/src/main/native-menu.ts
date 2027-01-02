@@ -15,6 +15,7 @@
  */
 import type { MenuItemConstructorOptions } from "electron";
 import type { NativeMenuDefinition, NativeMenuItem } from "../shared/ipc";
+import { isNativeMenuAction } from "../shared/native-menu-action";
 
 /** The single top-level native menu; matches the application name. */
 const NATIVE_SHELL_MENU_LABEL = "SlapGene";
@@ -24,9 +25,7 @@ const MAX_NATIVE_MENU_ITEMS = 1000;
 const MAX_NATIVE_MENU_DEPTH = 4;
 const NATIVE_ID_LIMIT = 80;
 const NATIVE_LABEL_LIMIT = 200;
-const NATIVE_ACTION_LIMIT = 160;
 const NATIVE_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]*$/u;
-const NATIVE_ACTION_PATTERN = /^[a-z][a-z0-9-]*:[A-Za-z0-9_.:-]+$/u;
 
 interface NativeIdentity {
   readonly id: string;
@@ -71,9 +70,7 @@ function parseCommandItem(
 ): NativeMenuItem | null {
   if (!hasOnlyKeys(record, ["kind", "id", "label", "action", "enabled"])) return null;
   const { action, enabled } = record;
-  if (!isBoundedText(action, NATIVE_ACTION_LIMIT) || !NATIVE_ACTION_PATTERN.test(action)) {
-    return null;
-  }
+  if (!isNativeMenuAction(action)) return null;
   if (typeof enabled !== "boolean") return null;
   return { kind: "command", ...identity, action, enabled };
 }
