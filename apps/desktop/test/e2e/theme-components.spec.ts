@@ -440,7 +440,7 @@ async function audit(
   );
 }
 
-async function capture(page: Page, target: Locator, name: string): Promise<void> {
+async function capture(_page: Page, target: Locator, name: string): Promise<void> {
   await target.screenshot({ path: path.join(EVIDENCE_DIR, `${name}.png`) });
 }
 

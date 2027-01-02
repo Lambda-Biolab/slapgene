@@ -656,7 +656,7 @@ async function expectSequenceLabelsContained(
   // a purely programmatic focus after pointer-only interaction is exempt from
   // the shell's pointer-focus ring suppression.
   await page.keyboard.press("Tab");
-  await longLabel.focus({ preventScroll: true });
+  await longLabel.focus();
   await expect(longLabel).toBeFocused();
   const focused = await longLabel.evaluate((node) => {
     const style = getComputedStyle(node);

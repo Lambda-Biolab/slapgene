@@ -170,7 +170,11 @@ interface AxeViolation {
   readonly id: string;
   readonly impact: string | null;
   readonly help: string;
-  readonly nodes: ReadonlyArray<{ readonly target: readonly string[] }>;
+  readonly nodes: ReadonlyArray<{
+    readonly target: readonly string[];
+    readonly failureSummary?: string;
+    readonly any: ReadonlyArray<{ readonly data?: unknown }>;
+  }>;
 }
 
 interface SurfaceRecord {

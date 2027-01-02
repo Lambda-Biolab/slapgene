@@ -13,6 +13,7 @@ import {
   expect,
   test,
   type ElectronApplication,
+  type Locator,
   type Page,
 } from "@playwright/test";
 import { assertTabCloseGeometry } from "./fixtures";
@@ -115,7 +116,7 @@ async function launchGelApp(
   return { app, page };
 }
 
-async function setNextOpenPath(app: ElectronApplication, next: string): Promise<void> {
+async function setNextOpenPath(app: ElectronApplication, next: string | null): Promise<void> {
   await app.evaluate((_electron, openPath) => {
     const seam = (
       globalThis as typeof globalThis & {
