@@ -346,7 +346,10 @@ async function expectPrimerAnnotation(
   const facts = await annotation.evaluate((node) => {
     // The primer <g> also nests a <pattern> whose first <path> is the hatch
     // stroke pattern, not the drawn primer arrow: read the <g>'s direct path.
-    const path = [...node.children].find((child) => child.tagName.toLowerCase() === "path") ?? null;
+    const path =
+      [...node.children].find(
+        (child): child is SVGPathElement => child.tagName.toLowerCase() === "path",
+      ) ?? null;
     if (path === null) throw new Error("primer annotation has no path");
     // OVE's StackedAnnotations renders the primer base text as a sibling of the
     // annotation <g> inside the same positioning <svg>, not inside the <g>.

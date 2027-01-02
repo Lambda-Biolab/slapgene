@@ -103,8 +103,11 @@ async function readSequenceFacts(surface: Locator): Promise<SequenceFacts | null
     const view = element.querySelector(".veRowView");
     if (!(view instanceof HTMLElement)) return null;
     const bounds = view.getBoundingClientRect();
-    const value = (rect: DOMRect | undefined, key: keyof DOMRect, fallback: number): number =>
-      rect === undefined ? fallback : rect[key];
+    const value = (
+      rect: DOMRect | undefined,
+      key: "left" | "right" | "top" | "bottom" | "width" | "height",
+      fallback: number,
+    ): number => (rect === undefined ? fallback : rect[key]);
     const rowFacts = (row: Element): RowFacts => {
       const wrapper = row.querySelector(".ve-row-item-sequence")?.getBoundingClientRect();
       const textRect = row.querySelector(".rowViewTextContainer")?.getBoundingClientRect();

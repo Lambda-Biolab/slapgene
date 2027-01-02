@@ -14,7 +14,7 @@
  * expected-to-flip red; the observed refusal is recorded as an annotation and
  * carried into the failure message, never asserted as the desired result.
  */
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 

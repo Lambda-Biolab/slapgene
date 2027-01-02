@@ -348,7 +348,7 @@ export async function clickWorkspaceLinear(
   // the one actually hit-tested.
   await page.waitForTimeout(200);
   await rowView.evaluate((element) => {
-    let node: HTMLElement | null = element;
+    let node: HTMLElement | null = element as HTMLElement;
     while (node !== null && node !== document.documentElement) {
       if (node.scrollTop !== 0) node.scrollTop = 0;
       if (node.scrollLeft !== 0) node.scrollLeft = 0;
