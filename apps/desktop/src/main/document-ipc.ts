@@ -31,7 +31,7 @@ import {
   type PayloadResult,
 } from "./document-payload";
 
-export interface DocumentIpcRegistrar {
+interface DocumentIpcRegistrar {
   handle(channel: string, listener: (event: unknown, payload: unknown) => unknown): void;
 }
 
