@@ -222,7 +222,7 @@ export const MENU_CHANNELS = Object.freeze({
   action: "slapgene:menu-action",
 } as const);
 
-export interface NativeMenuCommandItem {
+interface NativeMenuCommandItem {
   readonly kind: "command";
   readonly id: string;
   readonly label: string;
@@ -230,13 +230,13 @@ export interface NativeMenuCommandItem {
   readonly enabled: boolean;
 }
 
-export interface NativeMenuUnavailableItem {
+interface NativeMenuUnavailableItem {
   readonly kind: "unavailable";
   readonly id: string;
   readonly label: string;
 }
 
-export interface NativeMenuSubmenuItem {
+interface NativeMenuSubmenuItem {
   readonly kind: "submenu";
   readonly id: string;
   readonly label: string;

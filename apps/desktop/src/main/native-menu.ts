@@ -17,7 +17,7 @@ import type { MenuItemConstructorOptions } from "electron";
 import type { NativeMenuDefinition, NativeMenuItem } from "../shared/ipc";
 
 /** The single top-level native menu; matches the application name. */
-export const NATIVE_SHELL_MENU_LABEL = "SlapGene";
+const NATIVE_SHELL_MENU_LABEL = "SlapGene";
 
 const MAX_NATIVE_MENUS = 16;
 const MAX_NATIVE_MENU_ITEMS = 1000;
@@ -205,7 +205,7 @@ export function buildNativeMenuTemplate(
  * item that routes to the renderer's About dialog; Windows and Linux get the
  * shell menu with full-screen, window and quit roles.
  */
-export function buildNativeShellMenuTemplate(
+function buildNativeShellMenuTemplate(
   platform: NodeJS.Platform,
   onAction?: (action: string) => void,
 ): MenuItemConstructorOptions[] {
