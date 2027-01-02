@@ -59,6 +59,11 @@ EVENT=merge_group DOCS=true DRAFT=
 plan true
 check pass env FOCUSED=skipped LINUX=success PLATFORMS=success bash -e "$temp/gate"
 check fail env FOCUSED=success LINUX=success PLATFORMS=success bash -e "$temp/gate"
+for bad in skipped failure cancelled; do
+  for key in SCOPE LINUX PLATFORMS; do
+    check fail env "$key=$bad" bash -e "$temp/gate"
+  done
+done
 DOCS=false
 plan true
 check pass env FOCUSED=skipped LINUX=success PLATFORMS=success bash -e "$temp/gate"

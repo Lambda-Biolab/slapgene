@@ -418,11 +418,12 @@ jobs:
     strategy:
       fail-fast: false
       # Runner targets stay fixed in the workflow. The classifier only selects
-      # the baseline or full list, so repository changes cannot choose runners
-      # or drop the baseline matrix from the required validate job.
+      # the baseline or full list, and merge queue groups always validate the
+      # full list, so repository changes cannot choose runners or drop the
+      # baseline matrix from the required validate job.
       matrix:
         include: ${{ fromJSON(
-            needs.scope.outputs.include_macos_x64 == 'true'
+            (github.event_name == 'merge_group' || needs.scope.outputs.include_macos_x64 == 'true')
               && '[{"os":"ubuntu-24.04","platform":"linux","arch":"x64"},{"os":"ubuntu-24.04-arm","platform":"linux","arch":"arm64"},{"os":"windows-latest","platform":"win32","arch":"x64"},{"os":"macos-latest","platform":"darwin","arch":"x64"},{"os":"macos-latest","platform":"darwin","arch":"arm64"}]'
               || '[{"os":"ubuntu-24.04","platform":"linux","arch":"x64"},{"os":"ubuntu-24.04-arm","platform":"linux","arch":"arm64"},{"os":"windows-latest","platform":"win32","arch":"x64"},{"os":"macos-latest","platform":"darwin","arch":"arm64"}]'
           ) }}

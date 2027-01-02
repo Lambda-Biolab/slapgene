@@ -101,10 +101,7 @@ test("CI merge queue validates the combined merge group and reports validate", (
     /BASE_SHA: \$\{\{ github\.event\.pull_request\.base\.sha \}\}/,
     "merge_group has no pull_request base SHA",
   );
-  const plan = text.slice(
-    text.indexOf("      - name: Select checks"),
-    text.indexOf("  focused:"),
-  );
+  const plan = text.slice(text.indexOf("      - name: Select checks"), text.indexOf("  focused:"));
   assert.match(plan, /merge_group\/\*\/\*\) echo "full=true"/);
   assert.match(plan, /DOCS: \$\{\{ steps\.scope\.outputs\.docs_only \}\}/);
   assert.equal(
@@ -129,6 +126,11 @@ test("CI merge queue validates the combined merge group and reports validate", (
   const platform = text.slice(text.indexOf("  platform-package:"), text.indexOf("  gate:"));
   assert.doesNotMatch(comprehensive, /github\.event\.pull_request/);
   assert.doesNotMatch(platform, /github\.event\.pull_request/);
+  assert.match(
+    platform,
+    /\(github\.event_name == 'merge_group' \|\| needs\.scope\.outputs\.include_macos_x64 == 'true'\)/,
+    "merge group always validates all five platform entries",
+  );
   const gate = text.slice(text.indexOf("  gate:"));
   assert.match(
     gate,

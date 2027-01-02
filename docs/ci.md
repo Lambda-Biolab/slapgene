@@ -30,22 +30,23 @@ against `github.event.merge_group.base_sha`, always runs the comprehensive gate
 and all five platform entries, and reports `validate` on the temporary merge
 group ref. Strict up-to-date stays enabled: a pull request must still be
 current with `main` before it is queued. Draft checks, docs-only steps and
-manual dispatch are unchanged. Add a ready pull request to the queue with
-`gh pr merge <number>` (no merge strategy is needed when a queue is required) or
-the GitHub UI. The queue merges the pull request onto the current base itself,
-so a queued branch does not need a manual update first. Pass `--admin` only to
-bypass a queue, which policy forbids.
+manual dispatch are unchanged. Once required checks pass, add a ready pull
+request to the queue with `gh pr merge <number>` (no merge strategy is needed
+when a queue is required) or the GitHub UI. Auto-merge is disabled in this
+repository, so enqueue only after required checks pass. The queue merges the
+pull request onto the current base itself. Using `--admin` to bypass a queue is
+forbidden by policy.
 
 Ready code PRs always validate Linux x64 and arm64, Windows x64 and macOS
 ARM64. The macOS x64 entry is included only when changed paths are packaging
 inputs: desktop packaging scripts and resources, dependency manifests,
 lockfiles or build configuration, shipped assets or licence, notice and SBOM
 inventory, or the CI workflow and classifier. Ordinary source and test changes
-do not trigger macOS x64. Manual dispatch and uncertain classification default
-to all five entries. The workflow owns the fixed platform target list and the
-classifier only selects the four-entry baseline or five-entry matrix, so
-unselected entries create no jobs and repository changes cannot choose runner
-labels.
+do not trigger macOS x64. Merge queue groups and manual dispatch always run all
+five entries; uncertain classification also defaults to all five. The workflow
+owns the fixed platform target list and the classifier only selects the
+four-entry baseline or five-entry matrix for pull requests, so unselected
+entries create no jobs and repository changes cannot choose runner labels.
 
 Resolve review threads, update the branch against current `main` and wait
 for the latest `validate` check. Never merge a superseded candidate.
@@ -87,10 +88,11 @@ packages are built again from the selected commit. The Linux arm64 matrix entry
 uses the standard public `ubuntu-24.04-arm` runner. Require its packaged smoke
 to pass before claiming native ARM64 qualification.
 
-If the PR ran only documentation checks, selected only the four baseline
-platform entries (ordinary source or test changes), the tree differs, the
-synthetic merge commit expired or a partial retry lacks evidence, run
-**CI → Run workflow** on `main`. The manual run includes all five platform
-entries. Wait for the full run to succeed and retry **Release** on the same
-commit. If the branch advanced, recheck the new commit. Draft creation still
-requires the matching tag and release environment approval.
+If no accepted evidence covers the commit (for example the PR ran only
+documentation checks or only the four baseline platform entries with no
+matching merge queue run, the tree differs, the synthetic merge commit expired
+or a partial retry lacks evidence), run **CI → Run workflow** on `main`. The
+manual run includes all five platform entries. Wait for the full run to succeed
+and retry **Release** on the same commit. If the branch advanced, recheck the
+new commit. Draft creation still requires the matching tag and release
+environment approval.
