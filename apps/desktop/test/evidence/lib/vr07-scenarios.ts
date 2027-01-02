@@ -1769,7 +1769,7 @@ async function readSequenceFacts(surface: Locator): Promise<SequenceFacts | null
     const bounds = view.getBoundingClientRect();
     const boxValue = (rect: DOMRect | undefined, key: keyof DOMRect, fallback: number): number =>
       rect === undefined ? fallback : Number(rect[key]);
-    // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one row walk measures wrapper, text and final character cell
+    // eslint-disable-next-line complexity, project/cognitive-complexity -- one row walk measures wrapper, text and final character cell
     const rowFacts = (row: Element): SequenceRowFacts => {
       const wrapper = row.querySelector(".ve-row-item-sequence")?.getBoundingClientRect();
       const textRect = row.querySelector(".rowViewTextContainer")?.getBoundingClientRect();
@@ -2188,7 +2188,7 @@ async function captureOverview(
         visibleFeatureLanes: "viewport-budgeted (6/8/10/11)",
         compactMainBodyMinHeightPx: 64,
       };
-  // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one overview capture checks collapsed/expanded disclosure, main rows, labels and selection pill
+  // eslint-disable-next-line complexity, project/cognitive-complexity -- one overview capture checks collapsed/expanded disclosure, main rows, labels and selection pill
   await captureVr07Viewports(context, stateId, "default", async (viewport) => {
     const map = context.page.getByTestId("sequence-minimap-map");
     const disclosure = context.page.getByTestId("sequence-minimap-disclosure");

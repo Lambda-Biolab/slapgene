@@ -77,10 +77,9 @@ function thirdPartyKeys(sbom: SbomInput): string[] {
   );
 }
 
-function verdictOf(sbom: SbomInput, name: string, version: string): string | undefined {
-  return parsedComponents(sbom)
-    .find((component) => component.name === name && component.version === version)
-    ?.properties?.find((property) => property.name === "slapgene:license-verdict")?.value;
+function verdictOf(component: SbomComponentLike): string | undefined {
+  return component.properties?.find((property) => property.name === "slapgene:license-verdict")
+    ?.value;
 }
 
 function noticeLineFor(
@@ -121,7 +120,7 @@ function thirdPartyVerdictCounts(): {
       if (component.name === undefined || component.version === undefined) {
         throw new Error(`SBOM component without name or version in ${sbom.source}`);
       }
-      const verdict = verdictOf(sbom, component.name, component.version);
+      const verdict = verdictOf(component);
       counts.packages += 1;
       if (verdict === "allowed") counts.allowed += 1;
       else if (verdict === "allowed-with-attribution") counts.allowedWithAttribution += 1;
@@ -294,7 +293,7 @@ describe("about and third-party licence data", () => {
             (component) =>
               component.name !== undefined &&
               component.version !== undefined &&
-              verdictOf(sbom, component.name, component.version) === "needs-owner-decision",
+              verdictOf(component) === "needs-owner-decision",
           )
           .map((component) => `${sbom.source}::${component.name}@${component.version}`),
       ),
@@ -322,8 +321,17 @@ describe("about and third-party licence data", () => {
     );
     expect(licences.get(`${SBOM_SOURCES.npm}::axe-core@4.14.0`)).toBe("MPL-2.0");
     expect(licences.get(`${SBOM_SOURCES.npm}::caniuse-lite@1.0.30001826`)).toBe("CC-BY-4.0");
-    expect(licences.get(`${SBOM_SOURCES.npm}::eslint-plugin-sonarjs@4.2.2`)).toBe("LGPL-3.0-only");
     expect(licences.get(`${SBOM_SOURCES.npm}::lightningcss@1.33.0`)).toBe("MPL-2.0");
+
+    const cogplexity = NOTICES.components.find(
+      (component) =>
+        component.source === SBOM_SOURCES.npm &&
+        component.name === "cogplexity" &&
+        component.version === "0.1.0",
+    );
+    expect(cogplexity?.licence).toBe("MIT");
+    expect(cogplexity?.verdict).toBe("allowed-with-attribution");
+    expect(cogplexity?.group).toBe("build-time");
 
     const attributedJszip = NOTICES.components.find(
       (component) => component.name === "jszip" && component.source === SBOM_SOURCES.ove,
@@ -362,7 +370,7 @@ describe("about and third-party licence data", () => {
           throw new Error(`SBOM component without name or version in ${sbom.source}`);
         }
         const key = `${sbom.source}::${component.name}@${component.version}`;
-        const verdict = verdictOf(sbom, component.name, component.version);
+        const verdict = verdictOf(component);
         expect(rendered.get(key)?.verdict, key).toBe(verdict);
       }
     }

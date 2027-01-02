@@ -549,7 +549,7 @@ async function primerWorkbenchFit(
           ["copy-status-1", '[data-testid="assembly-primer-copy-status-0-1"]'],
         ]
       : [];
-    // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one browser-side walker measures every target and clipping ancestor together
+    // eslint-disable-next-line complexity, project/cognitive-complexity -- one browser-side walker measures every target and clipping ancestor together
     const targets = [...selectors, ...copyStatusSelectors].map(([key, selector]) => {
       const element = root.querySelector<HTMLElement>(selector);
       if (element === null) {

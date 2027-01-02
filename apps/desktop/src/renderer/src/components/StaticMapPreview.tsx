@@ -1024,7 +1024,7 @@ function applyLinearAxisDeclutter(canvas: HTMLElement): void {
   });
 }
 
-// eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one preview composes measured sizing, orientation, marker activation, refusals, site legend and the identity header
+// eslint-disable-next-line complexity, project/cognitive-complexity -- one preview composes measured sizing, orientation, marker activation, refusals, site legend and the identity header
 export function StaticMapPreview({
   document,
   preparedProjection = null,
