@@ -316,6 +316,40 @@ describe("handleShellKeyDown command bindings", () => {
     expectOnly(insert, ["setInsertLigationMode"]);
   });
 
+  it("refuses every held-key repeat binding instead of running it twice", () => {
+    const split = fakeHost();
+    handleShellKeyDown(split, keydown({ key: "/", ctrlKey: true, repeat: true }));
+    expect(split.toggleSplit).not.toHaveBeenCalled();
+    expectOnly(split, []);
+
+    const view = fakeHost();
+    handleShellKeyDown(view, keydown({ key: "1", ctrlKey: true, repeat: true }));
+    expect(view.changeView).not.toHaveBeenCalled();
+    expectOnly(view, []);
+
+    const flipStore = storeDouble();
+    const flip = fakeHost({
+      store: flipStore as unknown as DocumentStore,
+      dnaDocumentOpen: true,
+    });
+    handleShellKeyDown(
+      flip,
+      keydown({ key: "ArrowLeft", ctrlKey: true, altKey: true, repeat: true }),
+    );
+    expect(flipStore.reverseComplement).not.toHaveBeenCalled();
+    expectOnly(flip, []);
+
+    const gel = fakeHost({ gelActive: true });
+    handleShellKeyDown(gel, keydown({ key: "z", ctrlKey: true, repeat: true }));
+    expect(gel.refuseForGel).not.toHaveBeenCalled();
+    expectOnly(gel, []);
+
+    const undo = fakeHost({ dnaDocumentOpen: true });
+    handleShellKeyDown(undo, keydown({ key: "z", ctrlKey: true, repeat: true }));
+    expect(undo.executeShortcut).not.toHaveBeenCalled();
+    expectOnly(undo, []);
+  });
+
   it("refuses a repeated modifier key instead of running it twice", () => {
     const host = fakeHost({ activeDocumentModel: {} as never });
     const preventDefault = vi.fn();

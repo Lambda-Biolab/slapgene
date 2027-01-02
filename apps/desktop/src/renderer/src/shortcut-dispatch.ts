@@ -243,11 +243,6 @@ function claimModifierShortcut(
   if (shortcut === undefined) return false;
   if (!dialogAllowsShortcut(host, shortcut)) return false;
   if (shortcut.allowed !== undefined && !shortcut.allowed(host)) return false;
-  if (event.repeat) {
-    event.preventDefault();
-    event.stopPropagation();
-    return true;
-  }
   return claimKey(event, () => {
     shortcut.run(host, event);
   });

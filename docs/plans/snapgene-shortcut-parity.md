@@ -240,9 +240,10 @@ also verify the Windows/Linux Ctrl mappings.
 Implemented in the shortcut parity lane on 2027-01-02:
 
 - Exact platform, Shift and Alt matching with one keydown owner; unmodified
-  bindings no longer consume Shift or Alt variants, repeated modifier keys are
-  refused, and every modifier action routes through the renderer's menu command
-  path. Native command menu items remain accelerator-free.
+  bindings no longer consume Shift or Alt variants, held-key repeats consume
+  without rerunning a binding, and every modifier action routes through the
+  renderer's menu command path. Native command menu items remain
+  accelerator-free.
 - Save All saves dirty molecule and gel documents without closing tabs; Close
   All Windows (the screenshot's Ctrl+Shift+W item) refuses before closing
   anything when a dirty gel exists, resolves every dirty molecule through the

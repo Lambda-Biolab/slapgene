@@ -100,10 +100,11 @@ export function platformModifierHeld(platform: ShortcutPlatform, event: Keyboard
   return primary && !foreign;
 }
 
-/** Consume the event, then run the bound action. */
+/** Consume the event, then run the bound action once; repeats only consume. */
 export function claimKey(event: KeyboardEvent, run: () => void): true {
   event.preventDefault();
   event.stopPropagation();
+  if (event.repeat) return true;
   run();
   return true;
 }
