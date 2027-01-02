@@ -28,6 +28,12 @@ A supported export can preserve the sequence, features, primers and some
 unrecognized metadata. Primer preparation details, translation IDs,
 provenance and edit markers do not transfer.
 
+**Check primers after a round trip.** In one compatibility test, the original
+`.dna` file contained one primer. The copy saved by SnapGene contained none,
+and reopening it did not restore the primer. The cause is unknown. A file
+that opens successfully may still have lost annotations. Keep the original
+and compare the primer list before replacing it with a resaved copy.
+
 ## GenBank and EMBL
 
 Use these formats when a collaborator needs features and qualifiers. SlapGene primer
