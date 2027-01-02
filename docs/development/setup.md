@@ -114,7 +114,7 @@ content check or Xvfb run is not a blanket native-platform qualification.
 ## Release-candidate workflow
 
 The `Release` workflow is started manually from a commit on `main`. Its
-preflight requires a successful comprehensive CI gate and all five native
+preflight requires a successful comprehensive CI gate and all five
 platform package entries for that exact commit (Linux x64 and arm64, Windows x64,
 macOS x64 and arm64). Ubuntu x64/arm64, Windows and macOS build jobs then build
 and verify the portable Linux archives, `.deb`, RPM and AppImage packages,
