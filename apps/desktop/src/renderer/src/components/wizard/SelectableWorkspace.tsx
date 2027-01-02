@@ -633,7 +633,7 @@ function useWorkspaceFit({
   return effective;
 }
 
-// eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one canvas mounts the read-only surface with measured fit, selection layers and site markers
+// eslint-disable-next-line complexity, project/cognitive-complexity -- one canvas mounts the read-only surface with measured fit, selection layers and site markers
 function SelectableCanvas({
   sequenceData,
   view,

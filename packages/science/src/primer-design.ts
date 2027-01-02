@@ -1395,7 +1395,7 @@ function sharedJunctions(fragments: readonly string[], circular: boolean): Share
  * from an invalid request. Achieved is `max(native, requested)` at every
  * junction of a feasible request.
  */
-// eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- R1: one target is checked across every physical junction with two allocation capacities per junction; splitting would duplicate the allocation
+// eslint-disable-next-line complexity, project/cognitive-complexity -- R1: one target is checked across every physical junction with two allocation capacities per junction; splitting would duplicate the allocation
 export function planSharedOverlapArms(
   request: SharedOverlapRequest,
 ): readonly SharedOverlapAllocation[] {

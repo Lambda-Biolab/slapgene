@@ -6,6 +6,13 @@ Push related changes to one working branch. Use a draft for early feedback.
 Run affected tests locally and check links for Markdown changes. Broad or
 sensitive changes can trigger additional checks.
 
+`npm run check:cycles` (also run by `npm run check`) verifies that the
+maintained `apps/*/src` and `packages/*/src` runtime import graph has no static
+module cycles and runs the cycle-check tests. It follows relative imports,
+package exports and subpaths, and reexports, while ignoring `import type`,
+`export type` and dynamic edges; brace-enclosed type specifiers still emit
+runtime module statements and count as edges.
+
 Follow the [merge checklist](../../CONTRIBUTING.md#before-merge). Confirm
 the exact revision and inspect the job list in [CI](../../.github/workflows/ci.yml).
 A focused test result cannot qualify a feature for merge. Review
@@ -33,7 +40,10 @@ specific packages.
 
 1. Choose a commit on `main`. Confirm the [release workflow](../../.github/workflows/release.yml)
    can verify the complete Linux test suite and all five platform builds
-   for the exact contents you plan to release. Investigate missing evidence
+   for the exact contents you plan to release. Release evidence accepts a
+   successful manual CI dispatch on `main`, a matching pull-request validation,
+   or a successful `merge_group` run whose head SHA is that exact commit
+   (normally the queue merge commit on `main`). Investigate missing evidence
    before proceeding.
 2. Start **Release** for that commit with `create_draft` set to `false`.
    This stages a checksum-verified candidate artifact without creating a tag

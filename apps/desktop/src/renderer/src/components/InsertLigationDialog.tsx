@@ -1561,7 +1561,7 @@ function StepQuadrants({
  * the header Close both invoke the dialog's one close handler and create
  * nothing.
  */
-// eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one dialog owns the two modes, source selection, row list, create payload and junction inspection
+// eslint-disable-next-line complexity, project/cognitive-complexity -- one dialog owns the two modes, source selection, row list, create payload and junction inspection
 export function InsertLigationDialog({
   mode,
   document,

@@ -18,6 +18,7 @@
     "test": "vitest run",
     "build": "vite build",
     "check": "npm run typecheck && npm test",
+    "check:private": "node scripts/private-manifest-preflight.mjs && vitest run test/history-snapgene-native-fixtures.test.ts test/history-snapgene-exchange.test.ts test/history-snapgene-positive-emitter.test.ts test/history-native-preservation-candidate.test.ts",
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
