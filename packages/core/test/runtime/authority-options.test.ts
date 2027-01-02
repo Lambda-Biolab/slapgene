@@ -300,6 +300,27 @@ describe("authority: command envelope refusals", () => {
 });
 
 describe("authority: undo and redo refusals", () => {
+  it.each(["undo", "redo"] as const)(
+    "keeps both stacks intact when %s cannot advance the revision",
+    (action) => {
+      const document = makeDocument({
+        revision: Number.MAX_SAFE_INTEGER - (action === "undo" ? 1 : 2),
+      });
+      const authority = createAuthority([seed(document)]);
+      const id = document.documentId;
+      const edited = expectAccepted(
+        authority.execute(command(document, { kind: "insert", at: caret(4), residues: "A" })),
+      );
+      const before = action === "redo" ? expectAccepted(authority.undo(id)) : edited;
+      expect(before.document.revision).toBe(Number.MAX_SAFE_INTEGER);
+
+      expectRejected(authority[action](id), "forbidden", "authority.revision-exhausted");
+      expect(authority.getDocument(id)).toEqual(before.document);
+      expect(authority.canUndo(id)).toBe(action === "undo");
+      expect(authority.canRedo(id)).toBe(action === "redo");
+    },
+  );
+
   it("rejects unusable and unknown document IDs", () => {
     const authority = createAuthority([seed(makeDocument())]);
 
