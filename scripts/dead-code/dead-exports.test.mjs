@@ -183,7 +183,7 @@ after(() => {
 
 test("an export nothing imports is dead", () => {
   assert.equal(symbol.get("orphan").tier, "dead");
-  assert.equal(symbol.get("orphan").file, path.join("packages/alpha/src/dead.ts"));
+  assert.equal(symbol.get("orphan").file, "packages/alpha/src/dead.ts");
   assert.equal(symbol.get("orphan").line, 1);
 });
 
@@ -315,6 +315,27 @@ test("newFindings keeps only failing tiers whose declaration line is in the diff
   assert.deepEqual(
     fresh.map((finding) => finding.tier),
     ["test-only", "dead"],
+  );
+});
+
+test("analyzed finding paths use Git separators and match diff scope everywhere", () => {
+  const scope = parseAddedLines(
+    [
+      "diff --git a/packages/alpha/src/dead.ts b/packages/alpha/src/dead.ts",
+      "--- a/packages/alpha/src/dead.ts",
+      "+++ b/packages/alpha/src/dead.ts",
+      "@@ -1,0 +1,1 @@",
+      "+export const orphan = 3;",
+    ].join("\n"),
+  );
+  const orphan = result.findings.find((finding) => finding.symbol === "orphan");
+
+  assert.ok(orphan);
+  assert.equal(orphan.file, "packages/alpha/src/dead.ts");
+  assert.equal(isAdded(scope, orphan.file, 1), true);
+  assert.deepEqual(
+    newFindings([orphan], scope).map((finding) => finding.symbol),
+    ["orphan"],
   );
 });
 

@@ -502,7 +502,8 @@ function collectFindings({ root, infos, tree, usage }) {
   const findings = [];
   for (const file of tree.sources) {
     const info = infos.get(file);
-    const relative = path.relative(root, file);
+    // Git pathspecs always use "/", so findings must not carry platform separators.
+    const relative = path.relative(root, file).split(path.sep).join("/");
     for (const exported of info.exports) {
       if (usage.usedBySource.get(file)?.has(exported.name) === true) continue;
       findings.push({
