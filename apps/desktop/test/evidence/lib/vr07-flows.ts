@@ -447,7 +447,7 @@ export async function bringIntoView(page: Page, locator: Locator): Promise<void>
       }
       node = node.parentElement;
     }
-    // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one scroller clamp handles sticky modal tabs/footer and both axes
+    // eslint-disable-next-line complexity, project/cognitive-complexity -- one scroller clamp handles sticky modal tabs/footer and both axes
     const scrollWithin = (scroller: HTMLElement): void => {
       const rect = element.getBoundingClientRect();
       const scrollerRect = scroller.getBoundingClientRect();
@@ -494,7 +494,7 @@ export async function bringIntoView(page: Page, locator: Locator): Promise<void>
 
 async function rawElementGeometry(locator: Locator, label: string): Promise<RawElementGeometry> {
   await expect(locator, label).toBeVisible();
-  // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one measured ancestor walk mirrors the clipping rules
+  // eslint-disable-next-line complexity, project/cognitive-complexity -- one measured ancestor walk mirrors the clipping rules
   const raw = await locator.evaluate((element) => {
     const rect = element.getBoundingClientRect();
     const viewport = {
@@ -715,7 +715,7 @@ export async function measureRenderedLabels(
   const raw = await root.evaluate(
     (scope, args) => {
       const { query, onlyVisible } = args;
-      // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one label visibility calculation mirrors clipping rules
+      // eslint-disable-next-line complexity, project/cognitive-complexity -- one label visibility calculation mirrors clipping rules
       const visibility = (element: Element) => {
         const rect = element.getBoundingClientRect();
         const viewport = {
@@ -769,7 +769,7 @@ export async function measureRenderedLabels(
           visibleRatio: Math.round(ratio * 10_000) / 10_000,
         };
       };
-      // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- samples painted backdrop layers under the glyph
+      // eslint-disable-next-line complexity, project/cognitive-complexity -- samples painted backdrop layers under the glyph
       const backdropFor = (node: Element, rect: DOMRect): string[] => {
         const layers: string[] = [];
         const own = new Set<Element>();

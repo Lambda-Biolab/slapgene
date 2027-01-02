@@ -348,7 +348,7 @@ export async function clickWorkspaceLinear(
   // the one actually hit-tested.
   await page.waitForTimeout(200);
   await rowView.evaluate((element) => {
-    let node: HTMLElement | null = element;
+    let node: HTMLElement | null = element as HTMLElement;
     while (node !== null && node !== document.documentElement) {
       if (node.scrollTop !== 0) node.scrollTop = 0;
       if (node.scrollLeft !== 0) node.scrollLeft = 0;
@@ -361,7 +361,7 @@ export async function clickWorkspaceLinear(
   // the wrap means the requested base is not on a rendered row, and a lane's
   // own click handler stops the event without moving the selection. Require
   // the row to lie inside its clipping ancestors and be the hit target.
-  // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one hit test checks row bounds, clipping ancestors and element hit
+  // eslint-disable-next-line complexity, project/cognitive-complexity -- one hit test checks row bounds, clipping ancestors and element hit
   const point = await rowView.evaluate((element, f) => {
     const scope = element.getBoundingClientRect();
     const svgFor = (row: HTMLElement): SVGSVGElement | null =>

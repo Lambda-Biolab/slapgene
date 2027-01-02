@@ -7,6 +7,21 @@
  * the fixed rules in styles.css remain only as the historical fallback.
  */
 
+/* Keep the mounted overview out of the active view's layout without using
+ * display: none, which would collapse its measured width and make
+ * StaticMapPreview tear down the read-only surface. Collapsing only the height
+ * clips the hidden strip while its children keep their full layout width. */
+.sequence-minimap--hidden {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* OVE's SimpleCircularOrLinearView always renders an empty controls header
  * above its LinearView (`display: flex; margin-bottom: 5px`) even when no
  * download, preview-type, visibility or fullscreen control is requested. In

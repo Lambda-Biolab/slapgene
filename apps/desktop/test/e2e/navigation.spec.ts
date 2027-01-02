@@ -10,11 +10,11 @@ test("denies new windows and external navigation", async () => {
   const originalUrl = window.url();
 
   try {
-    const opened = await window.evaluate(() => window.open("https://example.com", "_blank"));
+    const opened = await window.evaluate(() => globalThis.open("https://example.com", "_blank"));
     expect(opened).toBeNull();
 
     await window.evaluate(() => {
-      window.location.href = "https://example.com/blocked-navigation";
+      globalThis.location.href = "https://example.com/blocked-navigation";
     });
     await window.waitForTimeout(500);
     expect(window.url()).toBe(originalUrl);
@@ -27,7 +27,7 @@ test("denies new windows and external navigation", async () => {
       document.body.append(link);
       link.click();
       link.remove();
-      return window.open("app://bundle/index.html");
+      return globalThis.open("app://bundle/index.html");
     });
     expect(targetBlank).toBeNull();
     await window.waitForTimeout(300);

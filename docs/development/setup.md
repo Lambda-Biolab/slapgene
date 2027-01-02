@@ -63,7 +63,7 @@ commands, so the same checks run from the repository root or through `make`:
 | `make test`      | `npm test`                                          | Run workspace unit tests                                              |
 | `make build`     | `npm run build`                                     | Build the Electron main, preload and renderer bundles                 |
 | `make e2e`       | `npm run test:e2e --workspace @slapgene/desktop`    | Build and run the full Electron acceptance suite                      |
-| `make package`   | `npm run package`                                   | Package and verify all five platform/architecture directory artifacts |
+| `make package`   | `npm run desktop:package`                           | Build the five directory artifacts and check each packaged executable |
 
 `make vendor-check` verifies the vendored OVE source manifest and file hashes,
 and `make assets-check` verifies the supplied artwork checksums. On a headless
@@ -71,10 +71,47 @@ Linux host, `make e2e` wraps the Electron suite with `xvfb-run` when available.
 A successful build or test run is not platform qualification or installer
 evidence.
 
+### Opt-in private format checks
+
+Private SnapGene fixture validation is opt-in: `make check` and ordinary
+`npm test` do not require these variables. The existing private test cases are
+selector-gated and still run whenever their variables are set, including during
+an ordinary test run. For the dedicated check, set each manifest variable to an
+absolute path outside the checkout, because the workspace command runs with
+`packages/formats` as its working directory, then run:
+
+```sh
+npm run check:private --workspace @slapgene/formats
+```
+
+The command first runs `packages/formats/scripts/private-manifest-preflight.mjs`,
+then runs the existing private History tests through the normal workspace Vitest
+configuration. Required manifest variables are
+`SLAPGENE_NATIVE_HISTORY_WAVE_MANIFEST`, `SLAPGENE_NATIVE_IMPORT_MANIFEST`,
+`SLAPGENE_NATIVE_HISTORY_D_REFERENCE_MANIFEST`,
+`SLAPGENE_D_POSITIVE_REFERENCE_MANIFEST`,
+`SLAPGENE_D4_REFERENCE_RUN_MANIFEST`, `SLAPGENE_D5A_REFERENCE_RUN_MANIFEST`,
+`SLAPGENE_D5B_REFERENCE_ACCEPTANCE_RUN_MANIFEST` and
+`SLAPGENE_NATIVE_PRESERVATION_ACCEPTANCE_MANIFEST`, plus the drive manifest from
+`SLAPGENE_NATIVE_DRIVE_HISTORY_MANIFEST` (the legacy alias
+`SLAPGENE_DRIVE_NATIVE_FIXTURE_MANIFEST` is used only when the canonical
+variable is unset or blank).
+
+The preflight rejects missing, blank, unreadable, empty or non-file inputs
+before Vitest starts, lists every unusable variable name, and never prints
+configured path values. The command then runs the four existing files
+`history-snapgene-native-fixtures.test.ts`,
+`history-snapgene-exchange.test.ts`,
+`history-snapgene-positive-emitter.test.ts` and
+`history-native-preservation-candidate.test.ts`, and propagates their failures.
+
 ## Packaging and qualification
 
-`make package` (or `npm run package`) creates and verifies the five directory artifacts:
-`linux/x64`, `linux/arm64`, `win32/x64`, `darwin/x64` and `darwin/arm64`.
+`make package` (equivalent to `npm run desktop:package`) builds the five
+directory artifacts: `linux/x64`, `linux/arm64`, `win32/x64`, `darwin/x64` and
+`darwin/arm64`, and checks that each packaged executable exists. The root
+`npm run package` runs the same build with `--all` and then the full package
+verifier, which also checks artifact contents.
 Additional platform targets are exposed as workspace scripts:
 
 ```sh
@@ -111,12 +148,13 @@ content check or Xvfb run is not a blanket native-platform qualification.
 ## Release-candidate workflow
 
 The `Release` workflow is started manually from a commit on `main`. Its
-preflight requires a successful comprehensive CI gate and all five native
+preflight requires a successful comprehensive CI gate and all five
 platform package entries for that exact commit (Linux x64 and arm64, Windows x64,
 macOS x64 and arm64). Ubuntu x64/arm64, Windows and macOS build jobs then build
 and verify the portable Linux archives, `.deb`, RPM and AppImage packages,
-Windows portable ZIP and NSIS installer, and macOS x64 and arm64 DMGs on their
-native runners. The Ubuntu jobs install `rpmbuild` tooling and download the
+Windows portable ZIP and NSIS installer, and macOS x64 and arm64 DMGs. Both
+macOS matrix entries use `macos-latest`, so the x64 job does not imply native
+Intel execution. The Ubuntu jobs install `rpmbuild` tooling and download the
 official AppImage project x86_64 or aarch64 tool and matching AppImage Type 2
 runtime only after checking both pinned SHA-256 digests, then set
 `APPIMAGE_TOOL` and `APPIMAGETOOL_RUNTIME_FILE` so the tool does not fetch an
@@ -131,6 +169,6 @@ release only. Hosted build, content and checksum checks are not native install o
 launch qualification, and none of this authorizes a public release or signing
 credentials.
 
-For CI workflow details and release checks, see
-[`docs/ci.md`](../ci.md) and
+For CI workflow details, including the full manual run, and release checks,
+see [`docs/ci.md`](../ci.md) and
 [`docs/development/checks-and-releases.md`](checks-and-releases.md).

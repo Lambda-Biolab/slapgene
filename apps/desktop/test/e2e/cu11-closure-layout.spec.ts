@@ -848,7 +848,7 @@ async function sharedCellFit(
   targets: readonly string[],
 ): Promise<SharedCellFit> {
   return dialog.getByTestId(cellTestId).evaluate(
-    // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one renderer-side cell and ancestor-clipping audit
+    // eslint-disable-next-line complexity, project/cognitive-complexity -- one renderer-side cell and ancestor-clipping audit
     (cell, selectors) => {
       const cellRect = cell.getBoundingClientRect();
       const left = cellRect.left + cell.clientLeft;
@@ -1167,7 +1167,7 @@ async function configPickerFacts(
         right: cellRect.right,
       },
       select:
-        select === undefined || selectRect === undefined
+        select === null || selectRect === undefined
           ? null
           : {
               width: selectRect.width,
@@ -1504,7 +1504,7 @@ test("1280x800 light: a long open document name keeps the assembly source picker
     await page.keyboard.press("Escape");
     await expect(cloning).toHaveCount(0);
     // A short-named Gibson source shares the same open-document set.
-    await openThroughSeam(page, app, fixtures.inserts[0], 3);
+    await openThroughSeam(page, app, fixtures.inserts[0]!, 3);
     await page.getByTestId("document-tab").nth(0).click();
 
     const dialog = await openGibsonAssembly(page);
@@ -3137,7 +3137,7 @@ const MAP_LABELS = [
   "INS_REGION",
   "fragment_2_forward",
   "fragment_2_reverse",
-] as const;
+];
 
 interface ProductLinearMapFit {
   readonly measuredContentHeight: number;
@@ -3380,7 +3380,7 @@ interface ReachGeometry {
 
 /** Whether the target is in the viewport, clipped by hidden overflow, and its nearest actual vertical scroller. */
 async function reachGeometry(target: Locator): Promise<ReachGeometry> {
-  // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one renderer-side ancestor geometry audit
+  // eslint-disable-next-line complexity, project/cognitive-complexity -- one renderer-side ancestor geometry audit
   return target.evaluate((element) => {
     const rect = element.getBoundingClientRect();
     const hiddenClips: string[] = [];

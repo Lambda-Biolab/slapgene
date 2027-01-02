@@ -712,7 +712,7 @@ async function samplePixels(
   // never outside the produced image.
   const buffer = await page.screenshot({ animations: "disabled" });
   const result = await page.evaluate(
-    // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one histogram pass over the crop
+    // eslint-disable-next-line complexity, project/cognitive-complexity -- one histogram pass over the crop
     async ({ base64, red, green, blue, box }) => {
       const image = new Image();
       image.src = `data:image/png;base64,${base64}`;

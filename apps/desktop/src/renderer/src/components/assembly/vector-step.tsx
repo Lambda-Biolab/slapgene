@@ -1632,7 +1632,7 @@ function VectorSourceControls({ props }: { readonly props: VectorStepProps }): J
  * pair, and a declared linear source reports that PCR is not required. It never
  * draws a second copy of the source workspace.
  */
-// eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- GX wave: Each supported preparation owns a distinct control set; the branch count is the contract, not incidental nesting.
+// eslint-disable-next-line complexity, project/cognitive-complexity -- GX wave: Each supported preparation owns a distinct control set; the branch count is the contract, not incidental nesting.
 export function VectorPreparationPanel({
   facts,
   requiresPcr,
