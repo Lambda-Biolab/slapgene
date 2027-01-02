@@ -10,10 +10,11 @@ documentation and review corrections on that branch.
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Working branch without a PR | Local checks only.                                                                                                                 |
 | Draft PR                    | Change-based checks, including focused smoke tests where relevant.                                                                 |
-| Ready code PR               | Full Electron tests, audits, workspace checks and five platform matrix entries.                                                    |
+| Ready code PR               | Full Electron tests, audits, workspace checks and four platform matrix entries: Linux x64 and arm64, Windows x64 and macOS ARM64.  |
+| Packaging input change      | Adds the macOS x64 platform entry to a ready code PR, for five entries in total.                                                   |
 | Ordinary Markdown only      | Whitespace and link checks, including when ready. Security policy, packaging and other sensitive paths can require broader checks. |
 | Merge to main               | No automatic second run.                                                                                                           |
-| Manual CI dispatch          | Full suite and platform matrix.                                                                                                    |
+| Manual CI dispatch          | Full suite and all five platform matrix entries, including macOS x64.                                                              |
 | Weekly maintenance          | Dependency audit, adapter tests, performance, mutation and platform checks.                                                        |
 
 Opening a non-draft PR signals that the change is ready. For several rounds
@@ -21,6 +22,17 @@ of edits, convert it to a draft first. Each push to a ready PR tests a new
 candidate. Superseded runs are canceled. A draft has no passing `validate`
 gate of its own. **Ready for review** runs validation even without a new
 commit. No label is required.
+
+Ready code PRs always validate Linux x64 and arm64, Windows x64 and macOS
+ARM64. The macOS x64 entry is included only when changed paths are packaging
+inputs: desktop packaging scripts and resources, dependency manifests,
+lockfiles or build configuration, shipped assets or licence, notice and SBOM
+inventory, or the CI workflow and classifier. Ordinary source and test changes
+do not trigger macOS x64. Manual dispatch and uncertain classification default
+to all five entries. The workflow owns the fixed platform target list and the
+classifier only selects the four-entry baseline or five-entry matrix, so
+unselected entries create no jobs and repository changes cannot choose runner
+labels.
 
 Resolve review threads, update the branch against current `main` and wait
 for the latest `validate` check. Never merge a superseded candidate.
@@ -58,8 +70,10 @@ packages are built again from the selected commit. The Linux arm64 matrix entry
 uses the standard public `ubuntu-24.04-arm` runner. Require its packaged smoke
 to pass before claiming native ARM64 qualification.
 
-If the PR ran only documentation checks, the tree differs, the synthetic
-merge commit expired or a partial retry lacks evidence, run **CI → Run
-workflow** on `main`. Wait for the full run to succeed and retry **Release**
-on the same commit. If the branch advanced, recheck the new commit. Draft
-creation still requires the matching tag and release environment approval.
+If the PR ran only documentation checks, selected only the four baseline
+platform entries (ordinary source or test changes), the tree differs, the
+synthetic merge commit expired or a partial retry lacks evidence, run
+**CI → Run workflow** on `main`. The manual run includes all five platform
+entries. Wait for the full run to succeed and retry **Release** on the same
+commit. If the branch advanced, recheck the new commit. Draft creation still
+requires the matching tag and release environment approval.
