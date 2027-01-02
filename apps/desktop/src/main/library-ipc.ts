@@ -24,7 +24,7 @@ import {
   type PayloadResult,
 } from "./document-payload";
 
-export interface LibraryIpcRegistrar {
+interface LibraryIpcRegistrar {
   handle(channel: string, listener: (event: unknown, payload: unknown) => unknown): void;
 }
 

@@ -13,7 +13,7 @@ import {
   type OperationResponse,
 } from "../shared/ipc";
 
-export interface OsOpenIpcRegistrar {
+interface OsOpenIpcRegistrar {
   handle(channel: string, listener: (event: unknown, payload: unknown) => unknown): void;
 }
 

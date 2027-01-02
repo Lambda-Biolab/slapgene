@@ -13,7 +13,7 @@ import {
   parsePrimerLibraryUpdatePayload,
 } from "./primer-payload";
 
-export interface PrimerLibraryIpcRegistrar {
+interface PrimerLibraryIpcRegistrar {
   handle(channel: string, listener: (event: unknown, payload: unknown) => unknown): void;
 }
 
