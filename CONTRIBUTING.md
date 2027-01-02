@@ -67,7 +67,13 @@ gate when the change is broad, plus mapped Electron smoke and Linux package
 verification when packaging inputs change. A ready code pull request or a manual
 dispatch runs the explicit comprehensive gate and the native OS package matrix;
 a draft does not supply a passing `validate` check, and ready-for-review or
-draft conversions retrigger validation. No label is required. The matrix
+draft conversions retrigger validation. No label is required. Ready code pull
+requests validate and build on four entries: Ubuntu x64 and arm64, Windows x64
+and macOS ARM64. A macOS x64 entry is included only when the change touches
+packaging inputs (desktop packaging scripts or resources, dependency manifests,
+lockfiles or build configuration, shipped assets or licence, notice and SBOM
+inventory, or the CI workflow and classifier); ordinary source and test changes
+do not trigger it. Manual dispatch always runs all five entries. The matrix
 validates and builds installables on Ubuntu x64 and arm64 (portable archive,
 `.deb`, RPM and AppImage), Windows
 (portable ZIP and NSIS installer) and macOS (DMG) and uploads short-lived
@@ -96,7 +102,10 @@ manual and nonpublishing by default: its preflight requires the comprehensive
 gate and all five platform package entries from `main` CI (Linux x64 and arm64,
 Windows x64, macOS x64 and arm64), then native Ubuntu x64/arm64, Windows and
 macOS jobs build and verify installables, including Debian `.deb`, RPM and
-AppImage packages from the Ubuntu jobs. A workflow candidate artifact carries
+AppImage packages from the Ubuntu jobs. A PR selecting only the four baseline
+platform entries cannot satisfy that five-entry requirement; run **CI → Run
+workflow** on `main` for the release commit before starting **Release** so the
+manual run supplies all five entries. A workflow candidate artifact carries
 the twelve packaged artifacts plus licence and notice files, SBOMs and a
 checksum-verified `SHA256SUMS`; it is not a release. Draft creation is a separate
 opt-in that requires an existing tag at the validated commit and the configured
