@@ -51,7 +51,13 @@ limits.
 ### Before merge
 
 Keep `main` working. Resolve review findings, update the branch against the
-latest base and confirm required checks passed on the final candidate. See
+latest base and confirm required checks passed on the final candidate. Once
+required checks pass, a ready pull request can be added to the merge queue with
+`gh pr merge <number>` (no merge strategy needed when a queue is required) or
+the GitHub UI. Auto-merge is disabled in this repository, so enqueue only after
+required checks pass. The queue merges the pull request onto the current base
+itself, validates the combined merge group and requires the same `validate`
+check on `merge_group`. See
 [CI details](./docs/ci.md) and
 [checks and releases](./docs/development/checks-and-releases.md).
 
@@ -64,10 +70,17 @@ Pull request checks gate on one required `validate` check: a docs-only change
 runs whitespace and local Markdown link checks without installing dependencies;
 a draft code change runs affected workspace checks, or the full `make check`
 gate when the change is broad, plus mapped Electron smoke and Linux package
-verification when packaging inputs change. A ready code pull request or a manual
-dispatch runs the explicit comprehensive gate and the native OS package matrix;
-a draft does not supply a passing `validate` check, and ready-for-review or
-draft conversions retrigger validation. No label is required. The matrix
+verification when packaging inputs change. A ready code pull request, a merge
+queue group or a manual dispatch runs the explicit comprehensive gate and the
+native OS package matrix; a draft does not supply a passing `validate` check,
+and ready-for-review or draft conversions retrigger validation. No label is
+required. Ready code pull requests validate and build on four entries: Ubuntu
+x64 and arm64, Windows x64 and macOS ARM64. A macOS x64 entry is included only
+when the change touches packaging inputs (desktop packaging scripts or
+resources, dependency manifests, lockfiles or build configuration, shipped
+assets or licence, notice and SBOM inventory, or the CI workflow and
+classifier); ordinary source and test changes do not trigger it. Merge queue
+groups and manual dispatch always run all five entries. The matrix
 validates and builds installables on Ubuntu x64 and arm64 (portable archive,
 `.deb`, RPM and AppImage), Windows
 (portable ZIP and NSIS installer) and macOS (DMG) and uploads short-lived
@@ -96,7 +109,11 @@ manual and nonpublishing by default: its preflight requires the comprehensive
 gate and all five platform package entries from `main` CI (Linux x64 and arm64,
 Windows x64, macOS x64 and arm64), then native Ubuntu x64/arm64, Windows and
 macOS jobs build and verify installables, including Debian `.deb`, RPM and
-AppImage packages from the Ubuntu jobs. A workflow candidate artifact carries
+AppImage packages from the Ubuntu jobs. A PR run selecting only the four
+baseline platform entries cannot satisfy that five-entry requirement; if no
+matching `merge_group` run covers the release commit, run **CI → Run workflow**
+on `main` for the release commit before starting **Release** so the manual run
+supplies all five entries. A workflow candidate artifact carries
 the twelve packaged artifacts plus licence and notice files, SBOMs and a
 checksum-verified `SHA256SUMS`; it is not a release. Draft creation is a separate
 opt-in that requires an existing tag at the validated commit and the configured

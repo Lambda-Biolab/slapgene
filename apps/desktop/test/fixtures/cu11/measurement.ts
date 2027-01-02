@@ -90,7 +90,7 @@ export interface PreservedScrollResult<T> {
   readonly restoration: ScrollRestorationSummary;
 }
 
-/* eslint-disable complexity, sonarjs/cognitive-complexity -- one self-contained browser helper */
+/* eslint-disable complexity, project/cognitive-complexity -- one self-contained browser helper */
 function installMeasurementInPage(): void {
   const host = window as unknown as { __cu11Measure?: unknown };
   if (host.__cu11Measure !== undefined) return;
@@ -704,7 +704,7 @@ function installMeasurementInPage(): void {
     collectOutline,
   };
 }
-/* eslint-enable complexity, sonarjs/cognitive-complexity */
+/* eslint-enable complexity, project/cognitive-complexity */
 
 interface MeasurementApi {
   measureControl(node: Element, label: string): ControlFitFacts;

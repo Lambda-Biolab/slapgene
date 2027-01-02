@@ -14,7 +14,7 @@ verify_runs() {
     # Never mix jobs from different runs or partial reruns.
     candidate=$(gh api "$repo/actions/runs/$id/attempts/$attempt/jobs?per_page=100" |
       jq -er -f scripts/ci/complete-run.jq) || continue
-    if [[ $event == workflow_dispatch ]]; then
+    if [[ $event == workflow_dispatch || $event == merge_group ]]; then
       [[ $candidate == "candidate 0 $sha" ]] || continue
     else
       [[ $candidate =~ ^candidate\ $number\ ([a-f0-9]{40})$ ]] || continue
@@ -37,8 +37,10 @@ verify_runs() {
   return 1
 }
 
-# Explicit recovery for expired evidence, docs-only merges and changed trees.
+# Explicit recovery for expired evidence, docs-only merges, merge queue groups and changed trees.
 if verify_runs workflow_dispatch "$sha" 0; then exit 0; fi
+# A merge group that passed CI and landed on main validates this exact commit.
+if verify_runs merge_group "$sha" 0; then exit 0; fi
 
 pulls=$(gh api "$repo/commits/$sha/pulls?per_page=100")
 while read -r number head; do

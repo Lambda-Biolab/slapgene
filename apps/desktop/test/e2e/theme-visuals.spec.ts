@@ -820,7 +820,7 @@ for (const theme of ["light", "dark"] as const) {
           };
           return helpers.ratioOf(text, blend);
         },
-        { source: MEASURE_SOURCE, sample: measured },
+        { source: MEASURE_SOURCE, sample: measured! },
       );
       if (process.env.SLAPGENE_VISUAL_RATIOS === "1") {
         console.log(`primer bases: ${(ratios ?? -1).toFixed(2)}:1`);

@@ -850,7 +850,7 @@ export function primerEditorSource(
   return { origin: part.origin, length: document.residues.length };
 }
 
-// eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- GX wave: The lower panel is a single preparation-driven switch; splitting it would duplicate the primer workbench.
+// eslint-disable-next-line complexity, project/cognitive-complexity -- GX wave: The lower panel is a single preparation-driven switch; splitting it would duplicate the primer workbench.
 export function FragmentPrimerQuadrant({
   row,
   part,

@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+  merge_group:
   workflow_dispatch:
 
 permissions:
@@ -28,6 +29,7 @@ jobs:
       electron_smoke: ${{ steps.scope.outputs.electron_smoke }}
       electron_specs: ${{ steps.scope.outputs.electron_specs }}
       package_verify: ${{ steps.scope.outputs.package_verify }}
+      include_macos_x64: ${{ steps.scope.outputs.include_macos_x64 }}
       full: ${{ steps.plan.outputs.full }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,11 +42,17 @@ jobs:
 
       - name: Classify changed paths
         id: scope
-        if: github.event_name == 'pull_request'
         shell: bash
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: node scripts/ci/classify.mjs --base "$BASE_SHA" --head HEAD --github-output
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event_name == 'merge_group' && github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            node scripts/ci/classify.mjs --all-platforms --github-output
+          else
+            node scripts/ci/classify.mjs --base "$BASE_SHA" --head HEAD --github-output
+          fi
 
       - name: Run documentation checks
         if: github.event_name == 'pull_request' && steps.scope.outputs.docs_only == 'true'
@@ -74,6 +82,7 @@ jobs:
         run: |
           case "$EVENT/$DRAFT/$DOCS" in
             workflow_dispatch/*|pull_request/false/false) echo "full=true" ;;
+            merge_group/*/*) echo "full=true" ;;
             pull_request/true/false|pull_request/*/true) echo "full=false" ;;
             *) exit 1 ;;
           esac >> "$GITHUB_OUTPUT"
@@ -408,23 +417,16 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
+      # Runner targets stay fixed in the workflow. The classifier only selects
+      # the baseline or full list, and merge queue groups always validate the
+      # full list, so repository changes cannot choose runners or drop the
+      # baseline matrix from the required validate job.
       matrix:
-        include:
-          - os: ubuntu-24.04
-            platform: linux
-            arch: x64
-          - os: ubuntu-24.04-arm
-            platform: linux
-            arch: arm64
-          - os: windows-latest
-            platform: win32
-            arch: x64
-          - os: macos-latest
-            platform: darwin
-            arch: x64
-          - os: macos-latest
-            platform: darwin
-            arch: arm64
+        include: ${{ fromJSON(
+            (github.event_name == 'merge_group' || needs.scope.outputs.include_macos_x64 == 'true')
+              && '[{"os":"ubuntu-24.04","platform":"linux","arch":"x64"},{"os":"ubuntu-24.04-arm","platform":"linux","arch":"arm64"},{"os":"windows-latest","platform":"win32","arch":"x64"},{"os":"macos-latest","platform":"darwin","arch":"x64"},{"os":"macos-latest","platform":"darwin","arch":"arm64"}]'
+              || '[{"os":"ubuntu-24.04","platform":"linux","arch":"x64"},{"os":"ubuntu-24.04-arm","platform":"linux","arch":"arm64"},{"os":"windows-latest","platform":"win32","arch":"x64"},{"os":"macos-latest","platform":"darwin","arch":"arm64"}]'
+          ) }}
     steps:
       - name: Use LF line endings for Windows checkouts
         if: runner.os == 'Windows'
@@ -684,7 +686,7 @@ jobs:
           test "$SCOPE" = success || exit 1
           results="$FOCUSED/$LINUX/$PLATFORMS"
           case "$EVENT/$DRAFT/$DOCS" in
-            workflow_dispatch/*|pull_request/false/false) expected=skipped/success/success ;;
+            workflow_dispatch/*|pull_request/false/false|merge_group/*/*) expected=skipped/success/success ;;
             pull_request/true/false) expected=success/skipped/skipped ;;
             pull_request/true/true|pull_request/false/true) expected=skipped/skipped/skipped ;;
             *) exit 1 ;;
