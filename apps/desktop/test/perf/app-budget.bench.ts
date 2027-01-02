@@ -13,6 +13,14 @@ import {
 } from "@playwright/test";
 
 import { forceExit } from "../e2e/force-exit";
+import {
+  parseRepeats,
+  recordedMedianBudget,
+  round,
+  summarize,
+  type MetricSummary,
+  type RecordedMedianEntry,
+} from "./measurements";
 
 /**
  * R8h application performance benchmark.
@@ -48,7 +56,7 @@ const BASELINE_FILE = path.join(__dirname, "app-budget.baseline.json");
 const ARTIFACT =
   process.env.SLAPGENE_PERF_ARTIFACT ?? path.join(tmpdir(), "opengene-r8h-app-budget.json");
 
-const REPEATS = Number.parseInt(process.env.SLAPGENE_PERF_REPEATS ?? "5", 10);
+const REPEATS = parseRepeats(process.env.SLAPGENE_PERF_REPEATS);
 /**
  * Verification-only hook: Chromium CPU throttling applied to the app renderer
  * through CDP. It is how the red run proves the budgets fail under a slow
@@ -84,14 +92,6 @@ const TIERS: readonly Tier[] = [
   },
 ];
 
-interface MetricSummary {
-  readonly samples: number[];
-  readonly median: number;
-  readonly p95: number;
-  readonly min: number;
-  readonly max: number;
-}
-
 interface MachineInfo {
   readonly key: string;
   readonly cpu: string;
@@ -116,30 +116,6 @@ function machineInfo(): MachineInfo {
     arch: process.arch,
     kernel: release(),
     node: process.version,
-  };
-}
-
-function round(value: number): number {
-  return Math.round(value * 10) / 10;
-}
-
-function summarize(samples: readonly number[]): MetricSummary {
-  const sorted = [...samples].sort((left, right) => left - right);
-  if (sorted.length === 0) throw new Error("no samples for a metric");
-  const middle = Math.floor(sorted.length / 2);
-  const median =
-    sorted.length % 2 === 0
-      ? ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2
-      : (sorted[middle] ?? 0);
-  // Nearest-rank p95: with five samples this is the maximum, which is stated
-  // in the docs rather than hidden.
-  const rank = Math.min(sorted.length, Math.ceil(0.95 * sorted.length));
-  return {
-    samples: samples.map(round),
-    median: round(median),
-    p95: round(sorted[rank - 1] ?? 0),
-    min: round(sorted[0] ?? 0),
-    max: round(sorted[sorted.length - 1] ?? 0),
   };
 }
 
@@ -439,7 +415,10 @@ const METRIC_LABELS: Readonly<Record<(typeof METRIC_KEYS)[number], string>> = {
 
 type BudgetBaseline = Readonly<{
   readonly measurements: Readonly<
-    Record<string, Readonly<Record<(typeof METRIC_KEYS)[number], { readonly median: number }>>>
+    Record<
+      string,
+      Readonly<Partial<Record<(typeof METRIC_KEYS)[number], RecordedMedianEntry>>> | undefined
+    >
   >;
 }>;
 
@@ -450,7 +429,12 @@ function budgetFailures(runs: readonly ScenarioReport[], baseline: BudgetBaselin
     const recorded = baseline.measurements[run.tier];
     if (recorded === undefined) throw new Error(`baseline has no tier ${run.tier}`);
     for (const key of METRIC_KEYS) {
-      const budget = round(recorded[key].median * BUDGET_MULTIPLIER);
+      const entry = recorded[key];
+      const budget = recordedMedianBudget(
+        entry,
+        BUDGET_MULTIPLIER,
+        `baseline tier ${run.tier} metric ${key}`,
+      );
       const summary = run.metrics[key];
       process.stdout.write(
         `R8H_BUDGET ${run.tier} ${key} median=${String(summary.median)} p95=${String(summary.p95)} budget=${String(budget)}\n`,
@@ -459,7 +443,7 @@ function budgetFailures(runs: readonly ScenarioReport[], baseline: BudgetBaselin
         failures.push(
           `${run.tier} ${METRIC_LABELS[key]}: median ${String(summary.median)} ms, ` +
             `p95 ${String(summary.p95)} ms, budget ${String(budget)} ms ` +
-            `(baseline median ${String(recorded[key].median)} ms x ${String(BUDGET_MULTIPLIER)}); ` +
+            `(baseline median ${String(entry?.median)} ms x ${String(BUDGET_MULTIPLIER)}); ` +
             `samples ${summary.samples.join(", ")}`,
         );
       }

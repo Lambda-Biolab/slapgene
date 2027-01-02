@@ -18,6 +18,7 @@ import {
   PROTOTYPE_PRODUCT_NAME,
   writeMultiParentHistoryFixture,
 } from "../fixtures/history-prototype";
+import { parseRepeats, round, summarize, type MetricSummary } from "./measurements";
 
 /**
  * Opt-in History application performance benchmark.
@@ -89,14 +90,6 @@ const METRIC_KEYS = [
 ] as const;
 type MetricKey = (typeof METRIC_KEYS)[number];
 
-interface MetricSummary {
-  readonly samples: number[];
-  readonly median: number;
-  readonly p95: number;
-  readonly min: number;
-  readonly max: number;
-}
-
 interface MachineInfo {
   readonly key: string;
   readonly cpu: string;
@@ -151,28 +144,6 @@ type WatchSpec =
       readonly expectedDirty: "saved" | "unsaved changes";
     };
 
-function round(value: number): number {
-  return Math.round(value * 10) / 10;
-}
-
-function summarize(samples: readonly number[]): MetricSummary {
-  const sorted = [...samples].sort((left, right) => left - right);
-  if (sorted.length === 0) throw new Error("no samples for a metric");
-  const middle = Math.floor(sorted.length / 2);
-  const median =
-    sorted.length % 2 === 0
-      ? ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2
-      : (sorted[middle] ?? 0);
-  const rank = Math.min(sorted.length, Math.ceil(0.95 * sorted.length));
-  return {
-    samples: samples.map(round),
-    median: round(median),
-    p95: round(sorted[rank - 1] ?? 0),
-    min: round(sorted[0] ?? 0),
-    max: round(sorted[sorted.length - 1] ?? 0),
-  };
-}
-
 function sha256File(target: string): string {
   return createHash("sha256").update(readFileSync(target)).digest("hex");
 }
@@ -191,14 +162,6 @@ function machineInfo(): MachineInfo {
     kernel: release(),
     node: process.version,
   };
-}
-
-function parseRepeats(): number {
-  const parsed = Number.parseInt(process.env.SLAPGENE_PERF_REPEATS ?? "5", 10);
-  if (!Number.isSafeInteger(parsed) || parsed < 1) {
-    throw new Error("SLAPGENE_PERF_REPEATS must be a positive integer");
-  }
-  return parsed;
 }
 
 function launchEnvironment(userDataDir: string): Record<string, string> {
@@ -736,7 +699,7 @@ async function runScenario(): Promise<Sample> {
 test("History open, selection, graph/text, recovery and management timings are measured without budgets", async () => {
   test.skip(!OPT_IN_ENABLED, `opt in with ${OPT_IN_ENV}=1`);
   test.setTimeout(600_000);
-  const repeats = parseRepeats();
+  const repeats = parseRepeats(process.env.SLAPGENE_PERF_REPEATS);
   const samples: Sample[] = [];
   for (let index = 0; index < repeats; index += 1) {
     samples.push(await runScenario());
