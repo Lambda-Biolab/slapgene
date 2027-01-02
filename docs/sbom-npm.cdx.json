@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:c8326b79-167e-55cb-a613-5cf42584fc35",
+  "serialNumber": "urn:uuid:3800f9be-e6ae-5acd-a3c5-226afb1360b7",
   "version": 1,
   "metadata": {
     "lifecycles": [
@@ -73,12 +73,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/code-frame@8.0.6",
+      "bom-ref": "@babel/code-frame@8.1.8",
       "type": "library",
       "name": "@babel/code-frame",
-      "version": "8.0.6",
+      "version": "8.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/code-frame@8.0.6",
+      "purl": "pkg:npm/%40babel/code-frame@8.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -92,7 +92,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-8.0.6.tgz"
+          "url": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-8.1.8.tgz"
         }
       ],
       "licenses": [
@@ -135,12 +135,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/compat-data@8.1.2",
+      "bom-ref": "@babel/compat-data@8.1.7",
       "type": "library",
       "name": "@babel/compat-data",
-      "version": "8.1.2",
+      "version": "8.1.7",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/compat-data@8.1.2",
+      "purl": "pkg:npm/%40babel/compat-data@8.1.7",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -154,7 +154,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/compat-data/-/compat-data-8.1.2.tgz"
+          "url": "https://registry.npmjs.org/@babel/compat-data/-/compat-data-8.1.7.tgz"
         }
       ],
       "licenses": [
@@ -290,12 +290,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/generator@8.1.2",
+      "bom-ref": "@babel/generator@8.1.9",
       "type": "library",
       "name": "@babel/generator",
-      "version": "8.1.2",
+      "version": "8.1.9",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/generator@8.1.2",
+      "purl": "pkg:npm/%40babel/generator@8.1.9",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -309,7 +309,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/generator/-/generator-8.1.2.tgz"
+          "url": "https://registry.npmjs.org/@babel/generator/-/generator-8.1.9.tgz"
         }
       ],
       "licenses": [
@@ -321,12 +321,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-annotate-as-pure@8.0.0",
+      "bom-ref": "@babel/helper-annotate-as-pure@8.1.5",
       "type": "library",
       "name": "@babel/helper-annotate-as-pure",
-      "version": "8.0.0",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-annotate-as-pure@8.0.0",
+      "purl": "pkg:npm/%40babel/helper-annotate-as-pure@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -340,7 +340,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-annotate-as-pure/-/helper-annotate-as-pure-8.0.0.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-annotate-as-pure/-/helper-annotate-as-pure-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -383,12 +383,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-compilation-targets@8.0.7",
+      "bom-ref": "@babel/helper-compilation-targets@8.1.5",
       "type": "library",
       "name": "@babel/helper-compilation-targets",
-      "version": "8.0.7",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-compilation-targets@8.0.7",
+      "purl": "pkg:npm/%40babel/helper-compilation-targets@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -402,7 +402,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-compilation-targets/-/helper-compilation-targets-8.0.7.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-compilation-targets/-/helper-compilation-targets-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -414,12 +414,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-create-class-features-plugin@8.0.10",
+      "bom-ref": "@babel/helper-create-class-features-plugin@8.1.8",
       "type": "library",
       "name": "@babel/helper-create-class-features-plugin",
-      "version": "8.0.10",
+      "version": "8.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-create-class-features-plugin@8.0.10",
+      "purl": "pkg:npm/%40babel/helper-create-class-features-plugin@8.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -433,7 +433,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-create-class-features-plugin/-/helper-create-class-features-plugin-8.0.10.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-create-class-features-plugin/-/helper-create-class-features-plugin-8.1.8.tgz"
         }
       ],
       "licenses": [
@@ -476,12 +476,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-globals@8.0.6",
+      "bom-ref": "@babel/helper-globals@8.1.7",
       "type": "library",
       "name": "@babel/helper-globals",
-      "version": "8.0.6",
+      "version": "8.1.7",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-globals@8.0.6",
+      "purl": "pkg:npm/%40babel/helper-globals@8.1.7",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -495,7 +495,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-globals/-/helper-globals-8.0.6.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-globals/-/helper-globals-8.1.7.tgz"
         }
       ],
       "licenses": [
@@ -507,12 +507,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-member-expression-to-functions@8.1.2",
+      "bom-ref": "@babel/helper-member-expression-to-functions@8.1.8",
       "type": "library",
       "name": "@babel/helper-member-expression-to-functions",
-      "version": "8.1.2",
+      "version": "8.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-member-expression-to-functions@8.1.2",
+      "purl": "pkg:npm/%40babel/helper-member-expression-to-functions@8.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -526,7 +526,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-member-expression-to-functions/-/helper-member-expression-to-functions-8.1.2.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-member-expression-to-functions/-/helper-member-expression-to-functions-8.1.8.tgz"
         }
       ],
       "licenses": [
@@ -569,12 +569,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-module-imports@8.0.0",
+      "bom-ref": "@babel/helper-module-imports@8.1.5",
       "type": "library",
       "name": "@babel/helper-module-imports",
-      "version": "8.0.0",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-module-imports@8.0.0",
+      "purl": "pkg:npm/%40babel/helper-module-imports@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -588,7 +588,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-module-imports/-/helper-module-imports-8.0.0.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-module-imports/-/helper-module-imports-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -631,12 +631,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-module-transforms@8.1.2",
+      "bom-ref": "@babel/helper-module-transforms@8.1.8",
       "type": "library",
       "name": "@babel/helper-module-transforms",
-      "version": "8.1.2",
+      "version": "8.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-module-transforms@8.1.2",
+      "purl": "pkg:npm/%40babel/helper-module-transforms@8.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -650,7 +650,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-module-transforms/-/helper-module-transforms-8.1.2.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-module-transforms/-/helper-module-transforms-8.1.8.tgz"
         }
       ],
       "licenses": [
@@ -662,12 +662,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-optimise-call-expression@8.0.0",
+      "bom-ref": "@babel/helper-optimise-call-expression@8.1.5",
       "type": "library",
       "name": "@babel/helper-optimise-call-expression",
-      "version": "8.0.0",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-optimise-call-expression@8.0.0",
+      "purl": "pkg:npm/%40babel/helper-optimise-call-expression@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -681,7 +681,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-optimise-call-expression/-/helper-optimise-call-expression-8.0.0.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-optimise-call-expression/-/helper-optimise-call-expression-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -693,12 +693,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-plugin-utils@8.0.1",
+      "bom-ref": "@babel/helper-plugin-utils@8.1.5",
       "type": "library",
       "name": "@babel/helper-plugin-utils",
-      "version": "8.0.1",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-plugin-utils@8.0.1",
+      "purl": "pkg:npm/%40babel/helper-plugin-utils@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -712,7 +712,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-plugin-utils/-/helper-plugin-utils-8.0.1.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-plugin-utils/-/helper-plugin-utils-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -724,12 +724,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-replace-supers@8.0.1",
+      "bom-ref": "@babel/helper-replace-supers@8.1.5",
       "type": "library",
       "name": "@babel/helper-replace-supers",
-      "version": "8.0.1",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-replace-supers@8.0.1",
+      "purl": "pkg:npm/%40babel/helper-replace-supers@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -743,7 +743,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-replace-supers/-/helper-replace-supers-8.0.1.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-replace-supers/-/helper-replace-supers-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -755,12 +755,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-skip-transparent-expression-wrappers@8.1.0",
+      "bom-ref": "@babel/helper-skip-transparent-expression-wrappers@8.1.8",
       "type": "library",
       "name": "@babel/helper-skip-transparent-expression-wrappers",
-      "version": "8.1.0",
+      "version": "8.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-skip-transparent-expression-wrappers@8.1.0",
+      "purl": "pkg:npm/%40babel/helper-skip-transparent-expression-wrappers@8.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -774,7 +774,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-skip-transparent-expression-wrappers/-/helper-skip-transparent-expression-wrappers-8.1.0.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-skip-transparent-expression-wrappers/-/helper-skip-transparent-expression-wrappers-8.1.8.tgz"
         }
       ],
       "licenses": [
@@ -817,12 +817,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-string-parser@8.1.2",
+      "bom-ref": "@babel/helper-string-parser@8.1.8",
       "type": "library",
       "name": "@babel/helper-string-parser",
-      "version": "8.1.2",
+      "version": "8.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-string-parser@8.1.2",
+      "purl": "pkg:npm/%40babel/helper-string-parser@8.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -836,7 +836,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.1.2.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.1.8.tgz"
         }
       ],
       "licenses": [
@@ -879,12 +879,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-validator-identifier@8.0.6",
+      "bom-ref": "@babel/helper-validator-identifier@8.1.8",
       "type": "library",
       "name": "@babel/helper-validator-identifier",
-      "version": "8.0.6",
+      "version": "8.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-validator-identifier@8.0.6",
+      "purl": "pkg:npm/%40babel/helper-validator-identifier@8.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -898,7 +898,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-8.0.6.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-8.1.8.tgz"
         }
       ],
       "licenses": [
@@ -941,12 +941,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helper-validator-option@8.0.0",
+      "bom-ref": "@babel/helper-validator-option@8.1.5",
       "type": "library",
       "name": "@babel/helper-validator-option",
-      "version": "8.0.0",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-validator-option@8.0.0",
+      "purl": "pkg:npm/%40babel/helper-validator-option@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -960,7 +960,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helper-validator-option/-/helper-validator-option-8.0.0.tgz"
+          "url": "https://registry.npmjs.org/@babel/helper-validator-option/-/helper-validator-option-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -1003,12 +1003,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/helpers@8.1.2",
+      "bom-ref": "@babel/helpers@8.1.8",
       "type": "library",
       "name": "@babel/helpers",
-      "version": "8.1.2",
+      "version": "8.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/helpers@8.1.2",
+      "purl": "pkg:npm/%40babel/helpers@8.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1022,7 +1022,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/helpers/-/helpers-8.1.2.tgz"
+          "url": "https://registry.npmjs.org/@babel/helpers/-/helpers-8.1.8.tgz"
         }
       ],
       "licenses": [
@@ -1096,12 +1096,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/parser@8.1.2",
+      "bom-ref": "@babel/parser@8.1.9",
       "type": "library",
       "name": "@babel/parser",
-      "version": "8.1.2",
+      "version": "8.1.9",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/parser@8.1.2",
+      "purl": "pkg:npm/%40babel/parser@8.1.9",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1115,7 +1115,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/parser/-/parser-8.1.2.tgz"
+          "url": "https://registry.npmjs.org/@babel/parser/-/parser-8.1.9.tgz"
         }
       ],
       "licenses": [
@@ -1158,12 +1158,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/plugin-syntax-decorators@8.0.1",
+      "bom-ref": "@babel/plugin-syntax-decorators@8.1.5",
       "type": "library",
       "name": "@babel/plugin-syntax-decorators",
-      "version": "8.0.1",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-syntax-decorators@8.0.1",
+      "purl": "pkg:npm/%40babel/plugin-syntax-decorators@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1177,7 +1177,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/plugin-syntax-decorators/-/plugin-syntax-decorators-8.0.1.tgz"
+          "url": "https://registry.npmjs.org/@babel/plugin-syntax-decorators/-/plugin-syntax-decorators-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -1189,12 +1189,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/plugin-syntax-jsx@8.0.1",
+      "bom-ref": "@babel/plugin-syntax-jsx@8.1.5",
       "type": "library",
       "name": "@babel/plugin-syntax-jsx",
-      "version": "8.0.1",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-syntax-jsx@8.0.1",
+      "purl": "pkg:npm/%40babel/plugin-syntax-jsx@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1208,7 +1208,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/plugin-syntax-jsx/-/plugin-syntax-jsx-8.0.1.tgz"
+          "url": "https://registry.npmjs.org/@babel/plugin-syntax-jsx/-/plugin-syntax-jsx-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -1220,12 +1220,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/plugin-syntax-typescript@8.0.3",
+      "bom-ref": "@babel/plugin-syntax-typescript@8.1.5",
       "type": "library",
       "name": "@babel/plugin-syntax-typescript",
-      "version": "8.0.3",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-syntax-typescript@8.0.3",
+      "purl": "pkg:npm/%40babel/plugin-syntax-typescript@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1239,7 +1239,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/plugin-syntax-typescript/-/plugin-syntax-typescript-8.0.3.tgz"
+          "url": "https://registry.npmjs.org/@babel/plugin-syntax-typescript/-/plugin-syntax-typescript-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -1251,12 +1251,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/plugin-transform-destructuring@8.0.5",
+      "bom-ref": "@babel/plugin-transform-destructuring@8.1.5",
       "type": "library",
       "name": "@babel/plugin-transform-destructuring",
-      "version": "8.0.5",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-transform-destructuring@8.0.5",
+      "purl": "pkg:npm/%40babel/plugin-transform-destructuring@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1270,7 +1270,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/plugin-transform-destructuring/-/plugin-transform-destructuring-8.0.5.tgz"
+          "url": "https://registry.npmjs.org/@babel/plugin-transform-destructuring/-/plugin-transform-destructuring-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -1282,12 +1282,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/plugin-transform-explicit-resource-management@8.0.5",
+      "bom-ref": "@babel/plugin-transform-explicit-resource-management@8.1.5",
       "type": "library",
       "name": "@babel/plugin-transform-explicit-resource-management",
-      "version": "8.0.5",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-transform-explicit-resource-management@8.0.5",
+      "purl": "pkg:npm/%40babel/plugin-transform-explicit-resource-management@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1301,7 +1301,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/plugin-transform-explicit-resource-management/-/plugin-transform-explicit-resource-management-8.0.5.tgz"
+          "url": "https://registry.npmjs.org/@babel/plugin-transform-explicit-resource-management/-/plugin-transform-explicit-resource-management-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -1313,12 +1313,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/plugin-transform-modules-commonjs@8.1.2",
+      "bom-ref": "@babel/plugin-transform-modules-commonjs@8.1.5",
       "type": "library",
       "name": "@babel/plugin-transform-modules-commonjs",
-      "version": "8.1.2",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-transform-modules-commonjs@8.1.2",
+      "purl": "pkg:npm/%40babel/plugin-transform-modules-commonjs@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1332,7 +1332,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/plugin-transform-modules-commonjs/-/plugin-transform-modules-commonjs-8.1.2.tgz"
+          "url": "https://registry.npmjs.org/@babel/plugin-transform-modules-commonjs/-/plugin-transform-modules-commonjs-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -1344,12 +1344,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/plugin-transform-react-display-name@8.0.1",
+      "bom-ref": "@babel/plugin-transform-react-display-name@8.1.5",
       "type": "library",
       "name": "@babel/plugin-transform-react-display-name",
-      "version": "8.0.1",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-transform-react-display-name@8.0.1",
+      "purl": "pkg:npm/%40babel/plugin-transform-react-display-name@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1363,7 +1363,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/plugin-transform-react-display-name/-/plugin-transform-react-display-name-8.0.1.tgz"
+          "url": "https://registry.npmjs.org/@babel/plugin-transform-react-display-name/-/plugin-transform-react-display-name-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -1375,12 +1375,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/plugin-transform-react-jsx@8.0.1",
+      "bom-ref": "@babel/plugin-transform-react-jsx@8.1.5",
       "type": "library",
       "name": "@babel/plugin-transform-react-jsx",
-      "version": "8.0.1",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-transform-react-jsx@8.0.1",
+      "purl": "pkg:npm/%40babel/plugin-transform-react-jsx@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1394,7 +1394,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/plugin-transform-react-jsx/-/plugin-transform-react-jsx-8.0.1.tgz"
+          "url": "https://registry.npmjs.org/@babel/plugin-transform-react-jsx/-/plugin-transform-react-jsx-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -1406,12 +1406,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/plugin-transform-react-jsx-development@8.0.1",
+      "bom-ref": "@babel/plugin-transform-react-jsx-development@8.1.5",
       "type": "library",
       "name": "@babel/plugin-transform-react-jsx-development",
-      "version": "8.0.1",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-transform-react-jsx-development@8.0.1",
+      "purl": "pkg:npm/%40babel/plugin-transform-react-jsx-development@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1425,7 +1425,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/plugin-transform-react-jsx-development/-/plugin-transform-react-jsx-development-8.0.1.tgz"
+          "url": "https://registry.npmjs.org/@babel/plugin-transform-react-jsx-development/-/plugin-transform-react-jsx-development-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -1437,12 +1437,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/plugin-transform-react-pure-annotations@8.0.1",
+      "bom-ref": "@babel/plugin-transform-react-pure-annotations@8.1.5",
       "type": "library",
       "name": "@babel/plugin-transform-react-pure-annotations",
-      "version": "8.0.1",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-transform-react-pure-annotations@8.0.1",
+      "purl": "pkg:npm/%40babel/plugin-transform-react-pure-annotations@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1456,7 +1456,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/plugin-transform-react-pure-annotations/-/plugin-transform-react-pure-annotations-8.0.1.tgz"
+          "url": "https://registry.npmjs.org/@babel/plugin-transform-react-pure-annotations/-/plugin-transform-react-pure-annotations-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -1468,12 +1468,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/plugin-transform-typescript@8.0.6",
+      "bom-ref": "@babel/plugin-transform-typescript@8.1.8",
       "type": "library",
       "name": "@babel/plugin-transform-typescript",
-      "version": "8.0.6",
+      "version": "8.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-transform-typescript@8.0.6",
+      "purl": "pkg:npm/%40babel/plugin-transform-typescript@8.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1487,7 +1487,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/plugin-transform-typescript/-/plugin-transform-typescript-8.0.6.tgz"
+          "url": "https://registry.npmjs.org/@babel/plugin-transform-typescript/-/plugin-transform-typescript-8.1.8.tgz"
         }
       ],
       "licenses": [
@@ -1619,12 +1619,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/template@8.1.2",
+      "bom-ref": "@babel/template@8.1.5",
       "type": "library",
       "name": "@babel/template",
-      "version": "8.1.2",
+      "version": "8.1.5",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/template@8.1.2",
+      "purl": "pkg:npm/%40babel/template@8.1.5",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1638,7 +1638,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/template/-/template-8.1.2.tgz"
+          "url": "https://registry.npmjs.org/@babel/template/-/template-8.1.5.tgz"
         }
       ],
       "licenses": [
@@ -1712,12 +1712,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/traverse@8.1.2",
+      "bom-ref": "@babel/traverse@8.1.8",
       "type": "library",
       "name": "@babel/traverse",
-      "version": "8.1.2",
+      "version": "8.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/traverse@8.1.2",
+      "purl": "pkg:npm/%40babel/traverse@8.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1731,7 +1731,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/traverse/-/traverse-8.1.2.tgz"
+          "url": "https://registry.npmjs.org/@babel/traverse/-/traverse-8.1.8.tgz"
         }
       ],
       "licenses": [
@@ -1774,12 +1774,12 @@
       ]
     },
     {
-      "bom-ref": "@babel/types@8.1.2",
+      "bom-ref": "@babel/types@8.1.8",
       "type": "library",
       "name": "@babel/types",
-      "version": "8.1.2",
+      "version": "8.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/%40babel/types@8.1.2",
+      "purl": "pkg:npm/%40babel/types@8.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1793,7 +1793,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@babel/types/-/types-8.1.2.tgz"
+          "url": "https://registry.npmjs.org/@babel/types/-/types-8.1.8.tgz"
         }
       ],
       "licenses": [
@@ -2354,12 +2354,12 @@
       ]
     },
     {
-      "bom-ref": "@electron/packager@20.3.0",
+      "bom-ref": "@electron/packager@20.3.1",
       "type": "library",
       "name": "@electron/packager",
-      "version": "20.3.0",
+      "version": "20.3.1",
       "scope": "optional",
-      "purl": "pkg:npm/%40electron/packager@20.3.0",
+      "purl": "pkg:npm/%40electron/packager@20.3.1",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -2373,7 +2373,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@electron/packager/-/packager-20.3.0.tgz"
+          "url": "https://registry.npmjs.org/@electron/packager/-/packager-20.3.1.tgz"
         }
       ],
       "licenses": [
@@ -5127,12 +5127,12 @@
       ]
     },
     {
-      "bom-ref": "@isaacs/nonrecursive-glob-match@1.1.13",
+      "bom-ref": "@isaacs/nonrecursive-glob-match@1.1.15",
       "type": "library",
       "name": "@isaacs/nonrecursive-glob-match",
-      "version": "1.1.13",
+      "version": "1.1.15",
       "scope": "required",
-      "purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.13",
+      "purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.15",
       "properties": [
         {
           "name": "slapgene:license-verdict",
@@ -5142,7 +5142,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz"
+          "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz"
         }
       ],
       "licenses": [
@@ -6467,12 +6467,12 @@
       ]
     },
     {
-      "bom-ref": "@stryker-mutator/api@10.1.1",
+      "bom-ref": "@stryker-mutator/api@10.3.0",
       "type": "library",
       "name": "@stryker-mutator/api",
-      "version": "10.1.1",
+      "version": "10.3.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40stryker-mutator/api@10.1.1",
+      "purl": "pkg:npm/%40stryker-mutator/api@10.3.0",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -6486,7 +6486,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@stryker-mutator/api/-/api-10.1.1.tgz"
+          "url": "https://registry.npmjs.org/@stryker-mutator/api/-/api-10.3.0.tgz"
         }
       ],
       "licenses": [
@@ -6498,12 +6498,12 @@
       ]
     },
     {
-      "bom-ref": "@stryker-mutator/core@10.1.1",
+      "bom-ref": "@stryker-mutator/core@10.3.0",
       "type": "library",
       "name": "@stryker-mutator/core",
-      "version": "10.1.1",
+      "version": "10.3.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40stryker-mutator/core@10.1.1",
+      "purl": "pkg:npm/%40stryker-mutator/core@10.3.0",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -6517,7 +6517,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@stryker-mutator/core/-/core-10.1.1.tgz"
+          "url": "https://registry.npmjs.org/@stryker-mutator/core/-/core-10.3.0.tgz"
         }
       ],
       "licenses": [
@@ -6529,12 +6529,12 @@
       ]
     },
     {
-      "bom-ref": "@stryker-mutator/instrumenter@10.1.1",
+      "bom-ref": "@stryker-mutator/instrumenter@10.3.0",
       "type": "library",
       "name": "@stryker-mutator/instrumenter",
-      "version": "10.1.1",
+      "version": "10.3.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40stryker-mutator/instrumenter@10.1.1",
+      "purl": "pkg:npm/%40stryker-mutator/instrumenter@10.3.0",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -6548,7 +6548,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@stryker-mutator/instrumenter/-/instrumenter-10.1.1.tgz"
+          "url": "https://registry.npmjs.org/@stryker-mutator/instrumenter/-/instrumenter-10.3.0.tgz"
         }
       ],
       "licenses": [
@@ -6560,12 +6560,12 @@
       ]
     },
     {
-      "bom-ref": "@stryker-mutator/typescript-checker@10.1.1",
+      "bom-ref": "@stryker-mutator/typescript-checker@10.3.0",
       "type": "library",
       "name": "@stryker-mutator/typescript-checker",
-      "version": "10.1.1",
+      "version": "10.3.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40stryker-mutator/typescript-checker@10.1.1",
+      "purl": "pkg:npm/%40stryker-mutator/typescript-checker@10.3.0",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -6579,7 +6579,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@stryker-mutator/typescript-checker/-/typescript-checker-10.1.1.tgz"
+          "url": "https://registry.npmjs.org/@stryker-mutator/typescript-checker/-/typescript-checker-10.3.0.tgz"
         }
       ],
       "licenses": [
@@ -6591,12 +6591,12 @@
       ]
     },
     {
-      "bom-ref": "@stryker-mutator/util@10.1.1",
+      "bom-ref": "@stryker-mutator/util@10.3.0",
       "type": "library",
       "name": "@stryker-mutator/util",
-      "version": "10.1.1",
+      "version": "10.3.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40stryker-mutator/util@10.1.1",
+      "purl": "pkg:npm/%40stryker-mutator/util@10.3.0",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -6610,7 +6610,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@stryker-mutator/util/-/util-10.1.1.tgz"
+          "url": "https://registry.npmjs.org/@stryker-mutator/util/-/util-10.3.0.tgz"
         }
       ],
       "licenses": [
@@ -6622,12 +6622,12 @@
       ]
     },
     {
-      "bom-ref": "@stryker-mutator/vitest-runner@10.1.1",
+      "bom-ref": "@stryker-mutator/vitest-runner@10.3.0",
       "type": "library",
       "name": "@stryker-mutator/vitest-runner",
-      "version": "10.1.1",
+      "version": "10.3.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40stryker-mutator/vitest-runner@10.1.1",
+      "purl": "pkg:npm/%40stryker-mutator/vitest-runner@10.3.0",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -6641,7 +6641,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@stryker-mutator/vitest-runner/-/vitest-runner-10.1.1.tgz"
+          "url": "https://registry.npmjs.org/@stryker-mutator/vitest-runner/-/vitest-runner-10.3.0.tgz"
         }
       ],
       "licenses": [
@@ -7161,6 +7161,37 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/@types/jsesc/-/jsesc-2.5.1.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@types/jsesc@3.0.3",
+      "type": "library",
+      "name": "@types/jsesc",
+      "version": "3.0.3",
+      "scope": "optional",
+      "purl": "pkg:npm/%40types/jsesc@3.0.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/jsesc/-/jsesc-3.0.3.tgz"
         }
       ],
       "licenses": [
@@ -12826,12 +12857,12 @@
       ]
     },
     {
-      "bom-ref": "glob@14.0.9",
+      "bom-ref": "glob@15.0.21",
       "type": "library",
       "name": "glob",
-      "version": "14.0.9",
+      "version": "15.0.21",
       "scope": "optional",
-      "purl": "pkg:npm/glob@14.0.9",
+      "purl": "pkg:npm/glob@15.0.21",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -12845,7 +12876,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/glob/-/glob-14.0.9.tgz"
+          "url": "https://registry.npmjs.org/glob/-/glob-15.0.21.tgz"
         }
       ],
       "licenses": [
@@ -14659,6 +14690,37 @@
       ]
     },
     {
+      "bom-ref": "js-tokens@10.0.3",
+      "type": "library",
+      "name": "js-tokens",
+      "version": "10.0.3",
+      "scope": "optional",
+      "purl": "pkg:npm/js-tokens@10.0.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/js-tokens/-/js-tokens-10.0.3.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "js-tokens@4.0.0",
       "type": "library",
       "name": "js-tokens",
@@ -14856,6 +14918,37 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/json5/-/json5-2.2.3.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "jsonc-parser@3.3.1",
+      "type": "library",
+      "name": "jsonc-parser",
+      "version": "3.3.1",
+      "scope": "optional",
+      "purl": "pkg:npm/jsonc-parser@3.3.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/jsonc-parser/-/jsonc-parser-3.3.1.tgz"
         }
       ],
       "licenses": [
@@ -15614,37 +15707,6 @@
         {
           "license": {
             "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "lru-cache@11.6.8",
-      "type": "library",
-      "name": "lru-cache",
-      "version": "11.6.8",
-      "scope": "optional",
-      "purl": "pkg:npm/lru-cache@11.6.8",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.6.8.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BlueOak-1.0.0"
           }
         }
       ]
@@ -17148,43 +17210,12 @@
       ]
     },
     {
-      "bom-ref": "minimatch@10.2.6",
+      "bom-ref": "minimatch@11.0.33",
       "type": "library",
       "name": "minimatch",
-      "version": "10.2.6",
-      "scope": "optional",
-      "purl": "pkg:npm/minimatch@10.2.6",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BlueOak-1.0.0"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "minimatch@11.0.27",
-      "type": "library",
-      "name": "minimatch",
-      "version": "11.0.27",
+      "version": "11.0.33",
       "scope": "required",
-      "purl": "pkg:npm/minimatch@11.0.27",
+      "purl": "pkg:npm/minimatch@11.0.33",
       "properties": [
         {
           "name": "slapgene:license-verdict",
@@ -17194,38 +17225,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.27.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BlueOak-1.0.0"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "minipass@7.1.3",
-      "type": "library",
-      "name": "minipass",
-      "version": "7.1.3",
-      "scope": "optional",
-      "purl": "pkg:npm/minipass@7.1.3",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz"
+          "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.33.tgz"
         }
       ],
       "licenses": [
@@ -18157,12 +18157,12 @@
       ]
     },
     {
-      "bom-ref": "path-scurry@3.0.3",
+      "bom-ref": "path-scurry@4.1.8",
       "type": "library",
       "name": "path-scurry",
-      "version": "3.0.3",
+      "version": "4.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/path-scurry@3.0.3",
+      "purl": "pkg:npm/path-scurry@4.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -18176,7 +18176,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.3.tgz"
+          "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-4.1.8.tgz"
         }
       ],
       "licenses": [
@@ -18966,37 +18966,6 @@
         {
           "license": {
             "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "qs@6.15.1",
-      "type": "library",
-      "name": "qs",
-      "version": "6.15.1",
-      "scope": "optional",
-      "purl": "pkg:npm/qs@6.15.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/qs/-/qs-6.15.1.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
           }
         }
       ]
@@ -23505,10 +23474,10 @@
       ]
     },
     {
-      "ref": "@babel/code-frame@8.0.6",
+      "ref": "@babel/code-frame@8.1.8",
       "dependsOn": [
-        "@babel/helper-validator-identifier@8.0.6",
-        "js-tokens@10.0.0"
+        "@babel/helper-validator-identifier@8.1.8",
+        "js-tokens@10.0.3"
       ]
     },
     {
@@ -23516,7 +23485,7 @@
       "dependsOn": []
     },
     {
-      "ref": "@babel/compat-data@8.1.2",
+      "ref": "@babel/compat-data@8.1.7",
       "dependsOn": []
     },
     {
@@ -23542,14 +23511,14 @@
     {
       "ref": "@babel/core@8.0.10",
       "dependsOn": [
-        "@babel/code-frame@8.0.6",
+        "@babel/code-frame@8.1.8",
         "@babel/generator@8.0.10",
-        "@babel/helper-compilation-targets@8.0.7",
-        "@babel/helpers@8.1.2",
+        "@babel/helper-compilation-targets@8.1.5",
+        "@babel/helpers@8.1.8",
         "@babel/parser@8.0.10",
-        "@babel/template@8.1.2",
+        "@babel/template@8.1.5",
         "@babel/traverse@8.0.10",
-        "@babel/types@8.1.2",
+        "@babel/types@8.1.8",
         "@types/gensync@1.0.5",
         "convert-source-map@2.0.0",
         "empathic@2.1.0",
@@ -23574,7 +23543,7 @@
       "ref": "@babel/generator@8.0.10",
       "dependsOn": [
         "@babel/parser@8.0.10",
-        "@babel/types@8.1.2",
+        "@babel/types@8.1.8",
         "@jridgewell/gen-mapping@0.4.0-beta.0",
         "@jridgewell/trace-mapping@0.3.31",
         "@types/jsesc@2.5.1",
@@ -23582,20 +23551,20 @@
       ]
     },
     {
-      "ref": "@babel/generator@8.1.2",
+      "ref": "@babel/generator@8.1.9",
       "dependsOn": [
-        "@babel/parser@8.1.2",
-        "@babel/types@8.1.2",
+        "@babel/parser@8.1.9",
+        "@babel/types@8.1.8",
         "@jridgewell/gen-mapping@0.4.0-beta.0",
         "@jridgewell/trace-mapping@0.3.31",
-        "@types/jsesc@2.5.1",
+        "@types/jsesc@3.0.3",
         "jsesc@3.1.0"
       ]
     },
     {
-      "ref": "@babel/helper-annotate-as-pure@8.0.0",
+      "ref": "@babel/helper-annotate-as-pure@8.1.5",
       "dependsOn": [
-        "@babel/types@8.1.2"
+        "@babel/types@8.1.8"
       ]
     },
     {
@@ -23609,24 +23578,24 @@
       ]
     },
     {
-      "ref": "@babel/helper-compilation-targets@8.0.7",
+      "ref": "@babel/helper-compilation-targets@8.1.5",
       "dependsOn": [
-        "@babel/compat-data@8.1.2",
-        "@babel/helper-validator-option@8.0.0",
+        "@babel/compat-data@8.1.7",
+        "@babel/helper-validator-option@8.1.5",
         "browserslist@4.29.5",
         "flru@1.0.2",
         "verkit@0.5.0"
       ]
     },
     {
-      "ref": "@babel/helper-create-class-features-plugin@8.0.10",
+      "ref": "@babel/helper-create-class-features-plugin@8.1.8",
       "dependsOn": [
-        "@babel/helper-annotate-as-pure@8.0.0",
-        "@babel/helper-member-expression-to-functions@8.1.2",
-        "@babel/helper-optimise-call-expression@8.0.0",
-        "@babel/helper-replace-supers@8.0.1",
-        "@babel/helper-skip-transparent-expression-wrappers@8.1.0",
-        "@babel/traverse@8.0.10",
+        "@babel/helper-annotate-as-pure@8.1.5",
+        "@babel/helper-member-expression-to-functions@8.1.8",
+        "@babel/helper-optimise-call-expression@8.1.5",
+        "@babel/helper-replace-supers@8.1.5",
+        "@babel/helper-skip-transparent-expression-wrappers@8.1.8",
+        "@babel/traverse@8.1.8",
         "verkit@0.5.0"
       ]
     },
@@ -23635,15 +23604,15 @@
       "dependsOn": []
     },
     {
-      "ref": "@babel/helper-globals@8.0.6",
+      "ref": "@babel/helper-globals@8.1.7",
       "dependsOn": []
     },
     {
-      "ref": "@babel/helper-member-expression-to-functions@8.1.2",
+      "ref": "@babel/helper-member-expression-to-functions@8.1.8",
       "dependsOn": [
-        "@babel/helper-skip-transparent-expression-wrappers@8.1.0",
-        "@babel/traverse@8.1.2",
-        "@babel/types@8.1.2"
+        "@babel/helper-skip-transparent-expression-wrappers@8.1.8",
+        "@babel/traverse@8.1.8",
+        "@babel/types@8.1.8"
       ]
     },
     {
@@ -23654,10 +23623,10 @@
       ]
     },
     {
-      "ref": "@babel/helper-module-imports@8.0.0",
+      "ref": "@babel/helper-module-imports@8.1.5",
       "dependsOn": [
-        "@babel/traverse@8.0.10",
-        "@babel/types@8.1.2"
+        "@babel/traverse@8.1.8",
+        "@babel/types@8.1.8"
       ]
     },
     {
@@ -23669,36 +23638,37 @@
       ]
     },
     {
-      "ref": "@babel/helper-module-transforms@8.1.2",
+      "ref": "@babel/helper-module-transforms@8.1.8",
       "dependsOn": [
-        "@babel/helper-module-imports@8.0.0",
-        "@babel/helper-validator-identifier@8.0.6",
-        "@babel/traverse@8.1.2"
+        "@babel/helper-module-imports@8.1.5",
+        "@babel/helper-skip-transparent-expression-wrappers@8.1.8",
+        "@babel/helper-validator-identifier@8.1.8",
+        "@babel/traverse@8.1.8"
       ]
     },
     {
-      "ref": "@babel/helper-optimise-call-expression@8.0.0",
+      "ref": "@babel/helper-optimise-call-expression@8.1.5",
       "dependsOn": [
-        "@babel/types@8.1.2"
+        "@babel/types@8.1.8"
       ]
     },
     {
-      "ref": "@babel/helper-plugin-utils@8.0.1",
+      "ref": "@babel/helper-plugin-utils@8.1.5",
       "dependsOn": []
     },
     {
-      "ref": "@babel/helper-replace-supers@8.0.1",
+      "ref": "@babel/helper-replace-supers@8.1.5",
       "dependsOn": [
-        "@babel/helper-member-expression-to-functions@8.1.2",
-        "@babel/helper-optimise-call-expression@8.0.0",
-        "@babel/traverse@8.0.10"
+        "@babel/helper-member-expression-to-functions@8.1.8",
+        "@babel/helper-optimise-call-expression@8.1.5",
+        "@babel/traverse@8.1.8"
       ]
     },
     {
-      "ref": "@babel/helper-skip-transparent-expression-wrappers@8.1.0",
+      "ref": "@babel/helper-skip-transparent-expression-wrappers@8.1.8",
       "dependsOn": [
-        "@babel/traverse@8.1.2",
-        "@babel/types@8.1.2"
+        "@babel/traverse@8.1.8",
+        "@babel/types@8.1.8"
       ]
     },
     {
@@ -23706,7 +23676,7 @@
       "dependsOn": []
     },
     {
-      "ref": "@babel/helper-string-parser@8.1.2",
+      "ref": "@babel/helper-string-parser@8.1.8",
       "dependsOn": []
     },
     {
@@ -23714,7 +23684,7 @@
       "dependsOn": []
     },
     {
-      "ref": "@babel/helper-validator-identifier@8.0.6",
+      "ref": "@babel/helper-validator-identifier@8.1.8",
       "dependsOn": []
     },
     {
@@ -23722,7 +23692,7 @@
       "dependsOn": []
     },
     {
-      "ref": "@babel/helper-validator-option@8.0.0",
+      "ref": "@babel/helper-validator-option@8.1.5",
       "dependsOn": []
     },
     {
@@ -23733,10 +23703,10 @@
       ]
     },
     {
-      "ref": "@babel/helpers@8.1.2",
+      "ref": "@babel/helpers@8.1.8",
       "dependsOn": [
-        "@babel/template@8.1.2",
-        "@babel/types@8.1.2"
+        "@babel/template@8.1.5",
+        "@babel/types@8.1.8"
       ]
     },
     {
@@ -23748,118 +23718,118 @@
     {
       "ref": "@babel/parser@8.0.10",
       "dependsOn": [
-        "@babel/types@8.1.2"
+        "@babel/types@8.1.8"
       ]
     },
     {
-      "ref": "@babel/parser@8.1.2",
+      "ref": "@babel/parser@8.1.9",
       "dependsOn": [
-        "@babel/types@8.1.2"
+        "@babel/types@8.1.8"
       ]
     },
     {
       "ref": "@babel/plugin-proposal-decorators@8.0.2",
       "dependsOn": [
-        "@babel/helper-create-class-features-plugin@8.0.10",
-        "@babel/helper-plugin-utils@8.0.1",
-        "@babel/plugin-syntax-decorators@8.0.1"
+        "@babel/helper-create-class-features-plugin@8.1.8",
+        "@babel/helper-plugin-utils@8.1.5",
+        "@babel/plugin-syntax-decorators@8.1.5"
       ]
     },
     {
-      "ref": "@babel/plugin-syntax-decorators@8.0.1",
+      "ref": "@babel/plugin-syntax-decorators@8.1.5",
       "dependsOn": [
-        "@babel/helper-plugin-utils@8.0.1"
+        "@babel/helper-plugin-utils@8.1.5"
       ]
     },
     {
-      "ref": "@babel/plugin-syntax-jsx@8.0.1",
+      "ref": "@babel/plugin-syntax-jsx@8.1.5",
       "dependsOn": [
-        "@babel/helper-plugin-utils@8.0.1"
+        "@babel/helper-plugin-utils@8.1.5"
       ]
     },
     {
-      "ref": "@babel/plugin-syntax-typescript@8.0.3",
+      "ref": "@babel/plugin-syntax-typescript@8.1.5",
       "dependsOn": [
-        "@babel/helper-plugin-utils@8.0.1"
+        "@babel/helper-plugin-utils@8.1.5"
       ]
     },
     {
-      "ref": "@babel/plugin-transform-destructuring@8.0.5",
+      "ref": "@babel/plugin-transform-destructuring@8.1.5",
       "dependsOn": [
-        "@babel/helper-plugin-utils@8.0.1"
+        "@babel/helper-plugin-utils@8.1.5"
       ]
     },
     {
-      "ref": "@babel/plugin-transform-explicit-resource-management@8.0.5",
+      "ref": "@babel/plugin-transform-explicit-resource-management@8.1.5",
       "dependsOn": [
-        "@babel/helper-plugin-utils@8.0.1",
-        "@babel/plugin-transform-destructuring@8.0.5"
+        "@babel/helper-plugin-utils@8.1.5",
+        "@babel/plugin-transform-destructuring@8.1.5"
       ]
     },
     {
-      "ref": "@babel/plugin-transform-modules-commonjs@8.1.2",
+      "ref": "@babel/plugin-transform-modules-commonjs@8.1.5",
       "dependsOn": [
-        "@babel/helper-module-transforms@8.1.2",
-        "@babel/helper-plugin-utils@8.0.1"
+        "@babel/helper-module-transforms@8.1.8",
+        "@babel/helper-plugin-utils@8.1.5"
       ]
     },
     {
-      "ref": "@babel/plugin-transform-react-display-name@8.0.1",
+      "ref": "@babel/plugin-transform-react-display-name@8.1.5",
       "dependsOn": [
-        "@babel/helper-plugin-utils@8.0.1"
+        "@babel/helper-plugin-utils@8.1.5"
       ]
     },
     {
-      "ref": "@babel/plugin-transform-react-jsx-development@8.0.1",
+      "ref": "@babel/plugin-transform-react-jsx-development@8.1.5",
       "dependsOn": [
-        "@babel/plugin-transform-react-jsx@8.0.1"
+        "@babel/plugin-transform-react-jsx@8.1.5"
       ]
     },
     {
-      "ref": "@babel/plugin-transform-react-jsx@8.0.1",
+      "ref": "@babel/plugin-transform-react-jsx@8.1.5",
       "dependsOn": [
-        "@babel/helper-annotate-as-pure@8.0.0",
-        "@babel/helper-module-imports@8.0.0",
-        "@babel/helper-plugin-utils@8.0.1",
-        "@babel/plugin-syntax-jsx@8.0.1",
-        "@babel/types@8.1.2"
+        "@babel/helper-annotate-as-pure@8.1.5",
+        "@babel/helper-module-imports@8.1.5",
+        "@babel/helper-plugin-utils@8.1.5",
+        "@babel/plugin-syntax-jsx@8.1.5",
+        "@babel/types@8.1.8"
       ]
     },
     {
-      "ref": "@babel/plugin-transform-react-pure-annotations@8.0.1",
+      "ref": "@babel/plugin-transform-react-pure-annotations@8.1.5",
       "dependsOn": [
-        "@babel/helper-annotate-as-pure@8.0.0",
-        "@babel/helper-plugin-utils@8.0.1"
+        "@babel/helper-annotate-as-pure@8.1.5",
+        "@babel/helper-plugin-utils@8.1.5"
       ]
     },
     {
-      "ref": "@babel/plugin-transform-typescript@8.0.6",
+      "ref": "@babel/plugin-transform-typescript@8.1.8",
       "dependsOn": [
-        "@babel/helper-annotate-as-pure@8.0.0",
-        "@babel/helper-create-class-features-plugin@8.0.10",
-        "@babel/helper-plugin-utils@8.0.1",
-        "@babel/helper-skip-transparent-expression-wrappers@8.1.0",
-        "@babel/plugin-syntax-typescript@8.0.3"
+        "@babel/helper-annotate-as-pure@8.1.5",
+        "@babel/helper-create-class-features-plugin@8.1.8",
+        "@babel/helper-plugin-utils@8.1.5",
+        "@babel/helper-skip-transparent-expression-wrappers@8.1.8",
+        "@babel/plugin-syntax-typescript@8.1.5"
       ]
     },
     {
       "ref": "@babel/preset-react@8.0.1",
       "dependsOn": [
-        "@babel/helper-plugin-utils@8.0.1",
-        "@babel/helper-validator-option@8.0.0",
-        "@babel/plugin-transform-react-display-name@8.0.1",
-        "@babel/plugin-transform-react-jsx-development@8.0.1",
-        "@babel/plugin-transform-react-jsx@8.0.1",
-        "@babel/plugin-transform-react-pure-annotations@8.0.1"
+        "@babel/helper-plugin-utils@8.1.5",
+        "@babel/helper-validator-option@8.1.5",
+        "@babel/plugin-transform-react-display-name@8.1.5",
+        "@babel/plugin-transform-react-jsx-development@8.1.5",
+        "@babel/plugin-transform-react-jsx@8.1.5",
+        "@babel/plugin-transform-react-pure-annotations@8.1.5"
       ]
     },
     {
       "ref": "@babel/preset-typescript@8.0.7",
       "dependsOn": [
-        "@babel/helper-plugin-utils@8.0.1",
-        "@babel/helper-validator-option@8.0.0",
-        "@babel/plugin-transform-modules-commonjs@8.1.2",
-        "@babel/plugin-transform-typescript@8.0.6"
+        "@babel/helper-plugin-utils@8.1.5",
+        "@babel/helper-validator-option@8.1.5",
+        "@babel/plugin-transform-modules-commonjs@8.1.5",
+        "@babel/plugin-transform-typescript@8.1.8"
       ]
     },
     {
@@ -23875,11 +23845,11 @@
       ]
     },
     {
-      "ref": "@babel/template@8.1.2",
+      "ref": "@babel/template@8.1.5",
       "dependsOn": [
-        "@babel/code-frame@8.0.6",
-        "@babel/parser@8.1.2",
-        "@babel/types@8.1.2"
+        "@babel/code-frame@8.1.8",
+        "@babel/parser@8.1.9",
+        "@babel/types@8.1.8"
       ]
     },
     {
@@ -23897,24 +23867,24 @@
     {
       "ref": "@babel/traverse@8.0.10",
       "dependsOn": [
-        "@babel/code-frame@8.0.6",
+        "@babel/code-frame@8.1.8",
         "@babel/generator@8.0.10",
-        "@babel/helper-globals@8.0.6",
+        "@babel/helper-globals@8.1.7",
         "@babel/parser@8.0.10",
-        "@babel/template@8.1.2",
-        "@babel/types@8.1.2",
+        "@babel/template@8.1.5",
+        "@babel/types@8.1.8",
         "obug@3.0.0"
       ]
     },
     {
-      "ref": "@babel/traverse@8.1.2",
+      "ref": "@babel/traverse@8.1.8",
       "dependsOn": [
-        "@babel/code-frame@8.0.6",
-        "@babel/generator@8.1.2",
-        "@babel/helper-globals@8.0.6",
-        "@babel/parser@8.1.2",
-        "@babel/template@8.1.2",
-        "@babel/types@8.1.2",
+        "@babel/code-frame@8.1.8",
+        "@babel/generator@8.1.9",
+        "@babel/helper-globals@8.1.7",
+        "@babel/parser@8.1.9",
+        "@babel/template@8.1.5",
+        "@babel/types@8.1.8",
         "obug@3.0.0"
       ]
     },
@@ -23926,10 +23896,10 @@
       ]
     },
     {
-      "ref": "@babel/types@8.1.2",
+      "ref": "@babel/types@8.1.8",
       "dependsOn": [
-        "@babel/helper-string-parser@8.1.2",
-        "@babel/helper-validator-identifier@8.0.6"
+        "@babel/helper-string-parser@8.1.8",
+        "@babel/helper-validator-identifier@8.1.8"
       ]
     },
     {
@@ -24045,8 +24015,8 @@
     {
       "ref": "@electron/asar@4.3.4",
       "dependsOn": [
-        "glob@14.0.9",
-        "minimatch@11.0.27"
+        "glob@15.0.21",
+        "minimatch@11.0.33"
       ]
     },
     {
@@ -24078,7 +24048,7 @@
       ]
     },
     {
-      "ref": "@electron/packager@20.3.0",
+      "ref": "@electron/packager@20.3.1",
       "dependsOn": [
         "@electron-internal/extract-zip@1.0.8",
         "@electron/asar@4.3.4",
@@ -24353,7 +24323,7 @@
       "dependsOn": [
         "@eslint/object-schema@3.0.5",
         "debug@4.4.3",
-        "minimatch@11.0.27"
+        "minimatch@11.0.33"
       ]
     },
     {
@@ -24562,7 +24532,7 @@
       "dependsOn": []
     },
     {
-      "ref": "@isaacs/nonrecursive-glob-match@1.1.13",
+      "ref": "@isaacs/nonrecursive-glob-match@1.1.15",
       "dependsOn": []
     },
     {
@@ -24751,7 +24721,6 @@
     {
       "ref": "@slapgene/desktop@0.1.0",
       "dependsOn": [
-        "@electron/packager@20.3.0",
         "@playwright/test@1.65.0",
         "@slapgene/core@0.1.0",
         "@slapgene/formats@0.1.0",
@@ -24823,7 +24792,7 @@
       "dependsOn": []
     },
     {
-      "ref": "@stryker-mutator/api@10.1.1",
+      "ref": "@stryker-mutator/api@10.3.0",
       "dependsOn": [
         "mutation-testing-metrics@3.8.4",
         "mutation-testing-report-schema@3.8.4",
@@ -24832,12 +24801,12 @@
       ]
     },
     {
-      "ref": "@stryker-mutator/core@10.1.1",
+      "ref": "@stryker-mutator/core@10.3.0",
       "dependsOn": [
         "@inquirer/prompts@8.7.5",
-        "@stryker-mutator/api@10.1.1",
-        "@stryker-mutator/instrumenter@10.1.1",
-        "@stryker-mutator/util@10.1.1",
+        "@stryker-mutator/api@10.3.0",
+        "@stryker-mutator/instrumenter@10.3.0",
+        "@stryker-mutator/util@10.3.0",
         "ajv@8.20.0",
         "chalk@5.6.2",
         "commander@14.0.3",
@@ -24845,8 +24814,9 @@
         "emoji-regex@10.6.0",
         "execa@9.6.1",
         "json-rpc-2.0@1.8.1",
+        "jsonc-parser@3.3.1",
         "lodash.groupby@4.6.0",
-        "minimatch@10.2.6",
+        "minimatch@11.0.33",
         "mutation-server-protocol@0.4.1",
         "mutation-testing-elements@3.8.4",
         "mutation-testing-metrics@3.8.4",
@@ -24863,18 +24833,18 @@
       ]
     },
     {
-      "ref": "@stryker-mutator/instrumenter@10.1.1",
+      "ref": "@stryker-mutator/instrumenter@10.3.0",
       "dependsOn": [
         "@babel/core@8.0.10",
         "@babel/generator@8.0.10",
         "@babel/parser@8.0.10",
         "@babel/plugin-proposal-decorators@8.0.2",
-        "@babel/plugin-transform-explicit-resource-management@8.0.5",
+        "@babel/plugin-transform-explicit-resource-management@8.1.5",
         "@babel/preset-react@8.0.1",
         "@babel/preset-typescript@8.0.7",
         "@babel/traverse@8.0.10",
-        "@stryker-mutator/api@10.1.1",
-        "@stryker-mutator/util@10.1.1",
+        "@stryker-mutator/api@10.3.0",
+        "@stryker-mutator/util@10.3.0",
         "angular-html-parser@10.11.0",
         "semver@7.8.6",
         "tslib@2.8.1",
@@ -24882,22 +24852,22 @@
       ]
     },
     {
-      "ref": "@stryker-mutator/typescript-checker@10.1.1",
+      "ref": "@stryker-mutator/typescript-checker@10.3.0",
       "dependsOn": [
-        "@stryker-mutator/api@10.1.1",
-        "@stryker-mutator/util@10.1.1",
+        "@stryker-mutator/api@10.3.0",
+        "@stryker-mutator/util@10.3.0",
         "semver@7.8.6"
       ]
     },
     {
-      "ref": "@stryker-mutator/util@10.1.1",
+      "ref": "@stryker-mutator/util@10.3.0",
       "dependsOn": []
     },
     {
-      "ref": "@stryker-mutator/vitest-runner@10.1.1",
+      "ref": "@stryker-mutator/vitest-runner@10.3.0",
       "dependsOn": [
-        "@stryker-mutator/api@10.1.1",
-        "@stryker-mutator/util@10.1.1",
+        "@stryker-mutator/api@10.3.0",
+        "@stryker-mutator/util@10.3.0",
         "semver@7.8.6",
         "tslib@2.8.1"
       ]
@@ -25123,6 +25093,10 @@
       "dependsOn": []
     },
     {
+      "ref": "@types/jsesc@3.0.3",
+      "dependsOn": []
+    },
+    {
       "ref": "@types/json-schema@7.0.15",
       "dependsOn": []
     },
@@ -25246,7 +25220,7 @@
         "@typescript-eslint/types@8.73.0",
         "@typescript-eslint/visitor-keys@8.73.0",
         "debug@4.4.3",
-        "minimatch@11.0.27",
+        "minimatch@11.0.33",
         "semver@7.8.6",
         "tinyglobby@0.2.17",
         "ts-api-utils@2.5.0"
@@ -26035,7 +26009,7 @@
         "imurmurhash@0.1.4",
         "is-glob@4.0.3",
         "json-stable-stringify-without-jsonify@1.0.1",
-        "minimatch@11.0.27",
+        "minimatch@11.0.33",
         "natural-compare@1.4.0",
         "optionator@0.9.4"
       ]
@@ -26325,11 +26299,10 @@
       ]
     },
     {
-      "ref": "glob@14.0.9",
+      "ref": "glob@15.0.21",
       "dependsOn": [
-        "minimatch@11.0.27",
-        "minipass@7.1.3",
-        "path-scurry@3.0.3"
+        "minimatch@11.0.33",
+        "path-scurry@4.1.8"
       ]
     },
     {
@@ -26646,6 +26619,10 @@
       "dependsOn": []
     },
     {
+      "ref": "js-tokens@10.0.3",
+      "dependsOn": []
+    },
+    {
       "ref": "js-tokens@4.0.0",
       "dependsOn": []
     },
@@ -26671,6 +26648,10 @@
     },
     {
       "ref": "json5@2.2.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "jsonc-parser@3.3.1",
       "dependsOn": []
     },
     {
@@ -26799,10 +26780,6 @@
       "dependsOn": [
         "js-tokens@4.0.0"
       ]
-    },
-    {
-      "ref": "lru-cache@11.6.8",
-      "dependsOn": []
     },
     {
       "ref": "lru-cache@5.1.1",
@@ -27281,21 +27258,11 @@
       "dependsOn": []
     },
     {
-      "ref": "minimatch@10.2.6",
+      "ref": "minimatch@11.0.33",
       "dependsOn": [
+        "@isaacs/nonrecursive-glob-match@1.1.15",
         "brace-expansion@5.1.6"
       ]
-    },
-    {
-      "ref": "minimatch@11.0.27",
-      "dependsOn": [
-        "@isaacs/nonrecursive-glob-match@1.1.13",
-        "brace-expansion@5.1.6"
-      ]
-    },
-    {
-      "ref": "minipass@7.1.3",
-      "dependsOn": []
     },
     {
       "ref": "mobx@6.16.1",
@@ -27457,11 +27424,8 @@
       "dependsOn": []
     },
     {
-      "ref": "path-scurry@3.0.3",
-      "dependsOn": [
-        "lru-cache@11.6.8",
-        "minipass@7.1.3"
-      ]
+      "ref": "path-scurry@4.1.8",
+      "dependsOn": []
     },
     {
       "ref": "path-to-regexp@1.9.0",
@@ -27597,12 +27561,6 @@
       "ref": "qified@0.10.1",
       "dependsOn": [
         "hookified@2.2.0"
-      ]
-    },
-    {
-      "ref": "qs@6.15.1",
-      "dependsOn": [
-        "side-channel@1.1.1"
       ]
     },
     {
@@ -27826,7 +27784,7 @@
     {
       "ref": "readdir-glob@4.0.1",
       "dependsOn": [
-        "minimatch@11.0.27"
+        "minimatch@11.0.33"
       ]
     },
     {
@@ -28087,6 +28045,7 @@
     {
       "ref": "slapgene@0.0.0",
       "dependsOn": [
+        "@electron/packager@20.3.1",
         "@eslint/js@10.0.1",
         "@slapgene/core@0.1.0",
         "@slapgene/desktop@0.1.0",
@@ -28094,9 +28053,9 @@
         "@slapgene/ove-adapter@0.1.0",
         "@slapgene/science@0.1.0",
         "@slapgene/ui@0.1.0",
-        "@stryker-mutator/core@10.1.1",
-        "@stryker-mutator/typescript-checker@10.1.1",
-        "@stryker-mutator/vitest-runner@10.1.1",
+        "@stryker-mutator/core@10.3.0",
+        "@stryker-mutator/typescript-checker@10.3.0",
+        "@stryker-mutator/vitest-runner@10.3.0",
         "@teselagen/bio-parsers@0.4.38",
         "@teselagen/file-utils@0.3.23",
         "@teselagen/ove@0.8.42",
@@ -28347,7 +28306,7 @@
       "dependsOn": [
         "des.js@1.1.0",
         "js-md4@0.3.2",
-        "qs@6.15.1",
+        "qs@6.16.1",
         "tunnel@0.0.6",
         "underscore@1.13.8"
       ]

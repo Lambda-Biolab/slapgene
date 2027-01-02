@@ -27,7 +27,8 @@
     "re-render the row-view list when measured row heights update its wrapper geometry",
     "jump the row view to its selected row when the virtualized list has no computed visible bounds",
     "modernize the example XLSX export for write-excel-file 4 and add regression coverage",
-    "make circular annotation label text a bounding-box pointer target so letter gaps select the annotation"
+    "make circular annotation label text a bounding-box pointer target so letter gaps select the annotation",
+    "bump vendored nx dev tooling to 24.2.1 for npm advisory remediation"
   ],
   "excludedPatterns": [
     "example-demos/**",
@@ -67,7 +68,7 @@
     "helperUtils/renderDemo.jsx": "dad687ce922209c89d5574cb8ecf9a4d57301788d5ab841342dcb82078bb3728",
     "nx.json": "38cf114db249b8a24793c58e3427dde5e06513a91d15ed3b31fabe3b8377f878",
     "old_patches/nx+16.9.0.patch": "cb8ec658d72d87864f1ae46a0f86687d692f647c03ef68f80943077ca23bec1c",
-    "package.json": "60d36863970499591b15190d84657f66cc2b005ed80a79c2206beb9bd2e6703d",
+    "package.json": "ae0bcd4ffbaa42150ffefa3e2d353ab2b4a62c431a06886cc92a789fe40e5533",
     "packages/bio-parsers/CHANGELOG.md": "7eb56dea23af935894c6bc759f85d14d9f581fb05825cc82b298e6fd93b6f12c",
     "packages/bio-parsers/README.md": "353ce86133aa3c01beb741a64dc69013f15584d9d272b5565b52e3d0ff69ec1f",
     "packages/bio-parsers/package.json": "5163499cf9c196f0de9e703df60288c222e62188dbf0878da2c8b502162211a7",

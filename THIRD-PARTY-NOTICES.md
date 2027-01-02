@@ -23,10 +23,10 @@ groups.
 
 | Inventory | SBOM | Components | Third-party | First-party | SHA-256 of the SBOM |
 |---|---|---:|---:|---:|---|
-| npm workspaces | `docs/sbom-npm.cdx.json` | 809 | 803 | 6 | `b52938d0dbb011bd3db68b2fe5afcb8f5e3a6a515574ce6a92442e6329659e18` |
-| vendored OVE workspaces | `docs/sbom-ove.cdx.json` | 355 | 349 | 6 | `c9f97abc5858a1f7f88eea08b27fcac1a1d40f33edd0e952a7a0a103795ebafb` |
+| npm workspaces | `docs/sbom-npm.cdx.json` | 808 | 802 | 6 | `c5736c00f25724451e035e067c622d415851e875f480347e23ee54927705a103` |
+| vendored OVE workspaces | `docs/sbom-ove.cdx.json` | 355 | 349 | 6 | `3c2750a8c894d5aea4a614aa40f84f9a0d1c0b3399573f24748b7177da95dce3` |
 
-Totals: **1152** third-party packages; 9 allowed, 1129 allowed-with-attribution, 14 build-time-only/not redistributed, 0 needs-owner-decision, 0 blocked.
+Totals: **1151** third-party packages; 9 allowed, 1128 allowed-with-attribution, 14 build-time-only/not redistributed, 0 needs-owner-decision, 0 blocked.
 
 ## 2. Obligations at a glance
 
@@ -34,7 +34,7 @@ Totals: **1152** third-party packages; 9 allowed, 1129 allowed-with-attribution,
 |---|---:|---|
 | Attribution required | 364 | Shipped permissive licences. Retain the copyright and permission text in the artifact's notices surface. |
 | Notice required | 23 | Shipped Apache-2.0 or open verdicts. Retain a `NOTICE` file where upstream ships one, or record the owner decision before release. |
-| Build-time only | 765 | Development, build and test dependencies declared in the public manifest and lockfile; their package code is not compiled into or shipped by SlapGene. No artifact obligation today; exact licenses remain in the SBOM and notice rows. |
+| Build-time only | 764 | Development, build and test dependencies declared in the public manifest and lockfile; their package code is not compiled into or shipped by SlapGene. No artifact obligation today; exact licenses remain in the SBOM and notice rows. |
 | Reference only | 0 | Legacy environment inventory, not part of the Electron artifact; no reference rows are present in the current npm and OVE inventories. |
 | First-party | 12 | `@slapgene/*` workspaces and the vendored OVE packages, covered by their recorded license terms. |
 
@@ -88,7 +88,7 @@ retain each package's copyright line and permission text.
 | `@gmod/gff` | 1.3.0 | MIT | both bundles | package-lock.json (OVE workspaces) |
 | `@hypnosphi/create-react-context` | 0.3.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `@icons/material` | 0.2.4 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `@isaacs/nonrecursive-glob-match` | 1.1.13 | BlueOak-1.0.0 | renderer bundle | package-lock.json (OVE workspaces) |
+| `@isaacs/nonrecursive-glob-match` | 1.1.15 | BlueOak-1.0.0 | renderer bundle | package-lock.json (OVE workspaces) |
 | `@nodable/entities` | 3.1.0 | MIT | bundled (npm tree) | package-lock.json |
 | `@nodable/entities` | 3.1.0 | MIT | both bundles | package-lock.json (OVE workspaces) |
 | `@nx-js/observer-util` | 4.2.2 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
@@ -296,7 +296,7 @@ retain each package's copyright line and permission text.
 | `micromark-util-subtokenize` | 2.1.0 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `micromark-util-symbol` | 2.0.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `micromark-util-types` | 2.0.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
-| `minimatch` | 11.0.27 | BlueOak-1.0.0 | renderer bundle | package-lock.json (OVE workspaces) |
+| `minimatch` | 11.0.33 | BlueOak-1.0.0 | renderer bundle | package-lock.json (OVE workspaces) |
 | `mobx` | 6.16.1 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `ms` | 2.1.3 | MIT | renderer bundle | package-lock.json (OVE workspaces) |
 | `nanoid` | 3.3.20 | MIT | both bundles | package-lock.json (OVE workspaces) |
@@ -484,61 +484,61 @@ is also the vulnerability-response inventory.
 | Package | Version | Licence | Ships in | Source |
 |---|---|---|---|---|
 | `@babel/code-frame` | 7.29.7 | MIT | not shipped | package-lock.json |
-| `@babel/code-frame` | 8.0.6 | MIT | not shipped | package-lock.json |
+| `@babel/code-frame` | 8.1.8 | MIT | not shipped | package-lock.json |
 | `@babel/compat-data` | 7.29.7 | MIT | not shipped | package-lock.json |
-| `@babel/compat-data` | 8.1.2 | MIT | not shipped | package-lock.json |
+| `@babel/compat-data` | 8.1.7 | MIT | not shipped | package-lock.json |
 | `@babel/core` | 7.29.13 | MIT | not shipped | package-lock.json |
 | `@babel/core` | 8.0.10 | MIT | not shipped | package-lock.json |
 | `@babel/generator` | 7.29.14 | MIT | not shipped | package-lock.json |
 | `@babel/generator` | 8.0.10 | MIT | not shipped | package-lock.json |
-| `@babel/generator` | 8.1.2 | MIT | not shipped | package-lock.json |
-| `@babel/helper-annotate-as-pure` | 8.0.0 | MIT | not shipped | package-lock.json |
+| `@babel/generator` | 8.1.9 | MIT | not shipped | package-lock.json |
+| `@babel/helper-annotate-as-pure` | 8.1.5 | MIT | not shipped | package-lock.json |
 | `@babel/helper-compilation-targets` | 7.29.13 | MIT | not shipped | package-lock.json |
-| `@babel/helper-compilation-targets` | 8.0.7 | MIT | not shipped | package-lock.json |
-| `@babel/helper-create-class-features-plugin` | 8.0.10 | MIT | not shipped | package-lock.json |
+| `@babel/helper-compilation-targets` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/helper-create-class-features-plugin` | 8.1.8 | MIT | not shipped | package-lock.json |
 | `@babel/helper-globals` | 7.29.7 | MIT | not shipped | package-lock.json |
-| `@babel/helper-globals` | 8.0.6 | MIT | not shipped | package-lock.json |
-| `@babel/helper-member-expression-to-functions` | 8.1.2 | MIT | not shipped | package-lock.json |
+| `@babel/helper-globals` | 8.1.7 | MIT | not shipped | package-lock.json |
+| `@babel/helper-member-expression-to-functions` | 8.1.8 | MIT | not shipped | package-lock.json |
 | `@babel/helper-module-imports` | 7.29.7 | MIT | not shipped | package-lock.json |
-| `@babel/helper-module-imports` | 8.0.0 | MIT | not shipped | package-lock.json |
+| `@babel/helper-module-imports` | 8.1.5 | MIT | not shipped | package-lock.json |
 | `@babel/helper-module-transforms` | 7.29.14 | MIT | not shipped | package-lock.json |
-| `@babel/helper-module-transforms` | 8.1.2 | MIT | not shipped | package-lock.json |
-| `@babel/helper-optimise-call-expression` | 8.0.0 | MIT | not shipped | package-lock.json |
-| `@babel/helper-plugin-utils` | 8.0.1 | MIT | not shipped | package-lock.json |
-| `@babel/helper-replace-supers` | 8.0.1 | MIT | not shipped | package-lock.json |
-| `@babel/helper-skip-transparent-expression-wrappers` | 8.1.0 | MIT | not shipped | package-lock.json |
+| `@babel/helper-module-transforms` | 8.1.8 | MIT | not shipped | package-lock.json |
+| `@babel/helper-optimise-call-expression` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/helper-plugin-utils` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/helper-replace-supers` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/helper-skip-transparent-expression-wrappers` | 8.1.8 | MIT | not shipped | package-lock.json |
 | `@babel/helper-string-parser` | 7.29.14 | MIT | not shipped | package-lock.json |
-| `@babel/helper-string-parser` | 8.1.2 | MIT | not shipped | package-lock.json |
+| `@babel/helper-string-parser` | 8.1.8 | MIT | not shipped | package-lock.json |
 | `@babel/helper-validator-identifier` | 7.29.7 | MIT | not shipped | package-lock.json |
-| `@babel/helper-validator-identifier` | 8.0.6 | MIT | not shipped | package-lock.json |
+| `@babel/helper-validator-identifier` | 8.1.8 | MIT | not shipped | package-lock.json |
 | `@babel/helper-validator-option` | 7.29.7 | MIT | not shipped | package-lock.json |
-| `@babel/helper-validator-option` | 8.0.0 | MIT | not shipped | package-lock.json |
+| `@babel/helper-validator-option` | 8.1.5 | MIT | not shipped | package-lock.json |
 | `@babel/helpers` | 7.29.14 | MIT | not shipped | package-lock.json |
-| `@babel/helpers` | 8.1.2 | MIT | not shipped | package-lock.json |
+| `@babel/helpers` | 8.1.8 | MIT | not shipped | package-lock.json |
 | `@babel/parser` | 7.29.14 | MIT | not shipped | package-lock.json |
 | `@babel/parser` | 8.0.10 | MIT | not shipped | package-lock.json |
-| `@babel/parser` | 8.1.2 | MIT | not shipped | package-lock.json |
+| `@babel/parser` | 8.1.9 | MIT | not shipped | package-lock.json |
 | `@babel/plugin-proposal-decorators` | 8.0.2 | MIT | not shipped | package-lock.json |
-| `@babel/plugin-syntax-decorators` | 8.0.1 | MIT | not shipped | package-lock.json |
-| `@babel/plugin-syntax-jsx` | 8.0.1 | MIT | not shipped | package-lock.json |
-| `@babel/plugin-syntax-typescript` | 8.0.3 | MIT | not shipped | package-lock.json |
-| `@babel/plugin-transform-destructuring` | 8.0.5 | MIT | not shipped | package-lock.json |
-| `@babel/plugin-transform-explicit-resource-management` | 8.0.5 | MIT | not shipped | package-lock.json |
-| `@babel/plugin-transform-modules-commonjs` | 8.1.2 | MIT | not shipped | package-lock.json |
-| `@babel/plugin-transform-react-display-name` | 8.0.1 | MIT | not shipped | package-lock.json |
-| `@babel/plugin-transform-react-jsx` | 8.0.1 | MIT | not shipped | package-lock.json |
-| `@babel/plugin-transform-react-jsx-development` | 8.0.1 | MIT | not shipped | package-lock.json |
-| `@babel/plugin-transform-react-pure-annotations` | 8.0.1 | MIT | not shipped | package-lock.json |
-| `@babel/plugin-transform-typescript` | 8.0.6 | MIT | not shipped | package-lock.json |
+| `@babel/plugin-syntax-decorators` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/plugin-syntax-jsx` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/plugin-syntax-typescript` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/plugin-transform-destructuring` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/plugin-transform-explicit-resource-management` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/plugin-transform-modules-commonjs` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/plugin-transform-react-display-name` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/plugin-transform-react-jsx` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/plugin-transform-react-jsx-development` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/plugin-transform-react-pure-annotations` | 8.1.5 | MIT | not shipped | package-lock.json |
+| `@babel/plugin-transform-typescript` | 8.1.8 | MIT | not shipped | package-lock.json |
 | `@babel/preset-react` | 8.0.1 | MIT | not shipped | package-lock.json |
 | `@babel/preset-typescript` | 8.0.7 | MIT | not shipped | package-lock.json |
 | `@babel/template` | 7.29.7 | MIT | not shipped | package-lock.json |
-| `@babel/template` | 8.1.2 | MIT | not shipped | package-lock.json |
+| `@babel/template` | 8.1.5 | MIT | not shipped | package-lock.json |
 | `@babel/traverse` | 7.29.14 | MIT | not shipped | package-lock.json |
 | `@babel/traverse` | 8.0.10 | MIT | not shipped | package-lock.json |
-| `@babel/traverse` | 8.1.2 | MIT | not shipped | package-lock.json |
+| `@babel/traverse` | 8.1.8 | MIT | not shipped | package-lock.json |
 | `@babel/types` | 7.29.14 | MIT | not shipped | package-lock.json |
-| `@babel/types` | 8.1.2 | MIT | not shipped | package-lock.json |
+| `@babel/types` | 8.1.8 | MIT | not shipped | package-lock.json |
 | `@bcoe/v8-coverage` | 1.0.2 | MIT | not shipped | package-lock.json |
 | `@blueprintjs/colors` | 4.2.1 | Apache-2.0 | not shipped | package-lock.json |
 | `@blueprintjs/core` | 3.54.0 | Apache-2.0 | not shipped | package-lock.json |
@@ -558,7 +558,7 @@ is also the vulnerability-response inventory.
 | `@electron/get` | 5.1.0 | MIT | not shipped | package-lock.json |
 | `@electron/notarize` | 3.1.2 | MIT | not shipped | package-lock.json |
 | `@electron/osx-sign` | 2.7.2 | BSD-2-Clause | not shipped | package-lock.json |
-| `@electron/packager` | 20.3.0 | BSD-2-Clause | not shipped | package-lock.json |
+| `@electron/packager` | 20.3.1 | BSD-2-Clause | not shipped | package-lock.json |
 | `@electron/universal` | 3.0.6 | MIT | not shipped | package-lock.json |
 | `@electron/windows-sign` | 2.1.0 | BSD-2-Clause | not shipped | package-lock.json |
 | `@emnapi/core` | 2.0.0-beta.2 | MIT | not shipped | package-lock.json |
@@ -648,7 +648,7 @@ is also the vulnerability-response inventory.
 | `@inquirer/search` | 4.3.6 | MIT | not shipped | package-lock.json |
 | `@inquirer/select` | 5.2.8 | MIT | not shipped | package-lock.json |
 | `@inquirer/type` | 4.2.1 | MIT | not shipped | package-lock.json |
-| `@isaacs/nonrecursive-glob-match` | 1.1.13 | BlueOak-1.0.0 | not shipped | package-lock.json |
+| `@isaacs/nonrecursive-glob-match` | 1.1.15 | BlueOak-1.0.0 | not shipped | package-lock.json |
 | `@jridgewell/gen-mapping` | 0.3.13 | MIT | not shipped | package-lock.json |
 | `@jridgewell/gen-mapping` | 0.4.0-beta.0 | MIT | not shipped | package-lock.json |
 | `@jridgewell/remapping` | 2.3.5 | MIT | not shipped | package-lock.json |
@@ -686,12 +686,12 @@ is also the vulnerability-response inventory.
 | `@sec-ant/readable-stream` | 0.4.1 | MIT | not shipped | package-lock.json |
 | `@sindresorhus/merge-streams` | 4.0.0 | MIT | not shipped | package-lock.json |
 | `@standard-schema/spec` | 1.1.0 | MIT | not shipped | package-lock.json |
-| `@stryker-mutator/api` | 10.1.1 | Apache-2.0 | not shipped | package-lock.json |
-| `@stryker-mutator/core` | 10.1.1 | Apache-2.0 | not shipped | package-lock.json |
-| `@stryker-mutator/instrumenter` | 10.1.1 | Apache-2.0 | not shipped | package-lock.json |
-| `@stryker-mutator/typescript-checker` | 10.1.1 | Apache-2.0 | not shipped | package-lock.json |
-| `@stryker-mutator/util` | 10.1.1 | Apache-2.0 | not shipped | package-lock.json |
-| `@stryker-mutator/vitest-runner` | 10.1.1 | Apache-2.0 | not shipped | package-lock.json |
+| `@stryker-mutator/api` | 10.3.0 | Apache-2.0 | not shipped | package-lock.json |
+| `@stryker-mutator/core` | 10.3.0 | Apache-2.0 | not shipped | package-lock.json |
+| `@stryker-mutator/instrumenter` | 10.3.0 | Apache-2.0 | not shipped | package-lock.json |
+| `@stryker-mutator/typescript-checker` | 10.3.0 | Apache-2.0 | not shipped | package-lock.json |
+| `@stryker-mutator/util` | 10.3.0 | Apache-2.0 | not shipped | package-lock.json |
+| `@stryker-mutator/vitest-runner` | 10.3.0 | Apache-2.0 | not shipped | package-lock.json |
 | `@teselagen/bio-parsers` | 0.4.38 | MIT | not shipped | package-lock.json |
 | `@teselagen/file-utils` | 0.3.23 | MIT | not shipped | package-lock.json |
 | `@teselagen/ove` | 0.8.42 | MIT | not shipped | package-lock.json |
@@ -711,6 +711,7 @@ is also the vulnerability-response inventory.
 | `@types/gensync` | 1.0.5 | MIT | not shipped | package-lock.json |
 | `@types/hast` | 3.0.5 | MIT | not shipped | package-lock.json |
 | `@types/jsesc` | 2.5.1 | MIT | not shipped | package-lock.json |
+| `@types/jsesc` | 3.0.3 | MIT | not shipped | package-lock.json |
 | `@types/json-schema` | 7.0.15 | MIT | not shipped | package-lock.json |
 | `@types/mdast` | 4.0.4 | MIT | not shipped | package-lock.json |
 | `@types/ms` | 2.1.0 | MIT | not shipped | package-lock.json |
@@ -898,7 +899,7 @@ is also the vulnerability-response inventory.
 | `get-node-dimensions` | 1.2.1 | MIT | not shipped | package-lock.json |
 | `get-proto` | 1.0.1 | MIT | not shipped | package-lock.json |
 | `get-stream` | 9.0.1 | MIT | not shipped | package-lock.json |
-| `glob` | 14.0.9 | BlueOak-1.0.0 | not shipped | package-lock.json |
+| `glob` | 15.0.21 | BlueOak-1.0.0 | not shipped | package-lock.json |
 | `glob-parent` | 6.0.2 | ISC | not shipped | package-lock.json |
 | `globals` | 17.14.0 | MIT | not shipped | package-lock.json |
 | `good-listener` | 1.2.2 | MIT | not shipped | package-lock.json |
@@ -958,12 +959,14 @@ is also the vulnerability-response inventory.
 | `istanbul-reports` | 3.2.0 | BSD-3-Clause | not shipped | package-lock.json |
 | `js-md4` | 0.3.2 | MIT | not shipped | package-lock.json |
 | `js-tokens` | 10.0.0 | MIT | not shipped | package-lock.json |
+| `js-tokens` | 10.0.3 | MIT | not shipped | package-lock.json |
 | `jsesc` | 3.1.0 | MIT | not shipped | package-lock.json |
 | `json-rpc-2.0` | 1.8.1 | MIT | not shipped | package-lock.json |
 | `json-schema-traverse` | 0.4.1 | MIT | not shipped | package-lock.json |
 | `json-schema-traverse` | 1.0.0 | MIT | not shipped | package-lock.json |
 | `json-stable-stringify-without-jsonify` | 1.0.1 | MIT | not shipped | package-lock.json |
 | `json5` | 2.2.3 | MIT | not shipped | package-lock.json |
+| `jsonc-parser` | 3.3.1 | MIT | not shipped | package-lock.json |
 | `jsondiffpatch` | 0.7.7 | MIT | not shipped | package-lock.json |
 | `jszip` | 3.10.2 | MIT | not shipped | package-lock.json |
 | `junk` | 4.0.1 | MIT | not shipped | package-lock.json |
@@ -986,7 +989,6 @@ is also the vulnerability-response inventory.
 | `lodash` | 4.18.1 | MIT | not shipped | package-lock.json |
 | `lodash.groupby` | 4.6.0 | MIT | not shipped | package-lock.json |
 | `longest-streak` | 3.1.0 | MIT | not shipped | package-lock.json |
-| `lru-cache` | 11.6.8 | BlueOak-1.0.0 | not shipped | package-lock.json |
 | `lru-cache` | 5.1.1 | ISC | not shipped | package-lock.json |
 | `magic-string` | 0.30.21 | MIT | not shipped | package-lock.json |
 | `magicast` | 0.5.5 | MIT | not shipped | package-lock.json |
@@ -1041,9 +1043,7 @@ is also the vulnerability-response inventory.
 | `micromark-util-symbol` | 2.0.1 | MIT | not shipped | package-lock.json |
 | `micromark-util-types` | 2.0.3 | MIT | not shipped | package-lock.json |
 | `minimalistic-assert` | 1.0.1 | ISC | not shipped | package-lock.json |
-| `minimatch` | 10.2.6 | BlueOak-1.0.0 | not shipped | package-lock.json |
-| `minimatch` | 11.0.27 | BlueOak-1.0.0 | not shipped | package-lock.json |
-| `minipass` | 7.1.3 | BlueOak-1.0.0 | not shipped | package-lock.json |
+| `minimatch` | 11.0.33 | BlueOak-1.0.0 | not shipped | package-lock.json |
 | `mobx` | 6.16.1 | MIT | not shipped | package-lock.json |
 | `ms` | 2.1.3 | MIT | not shipped | package-lock.json |
 | `mutation-server-protocol` | 0.4.1 | Apache-2.0 | not shipped | package-lock.json |
@@ -1075,7 +1075,7 @@ is also the vulnerability-response inventory.
 | `path-exists` | 4.0.0 | MIT | not shipped | package-lock.json |
 | `path-key` | 3.1.1 | MIT | not shipped | package-lock.json |
 | `path-key` | 4.0.0 | MIT | not shipped | package-lock.json |
-| `path-scurry` | 3.0.3 | BlueOak-1.0.0 | not shipped | package-lock.json |
+| `path-scurry` | 4.1.8 | BlueOak-1.0.0 | not shipped | package-lock.json |
 | `path-to-regexp` | 1.9.0 | MIT | not shipped | package-lock.json |
 | `pathe` | 2.0.3 | MIT | not shipped | package-lock.json |
 | `paths-js` | 0.4.11 | Apache-2.0 | not shipped | package-lock.json |
@@ -1103,7 +1103,6 @@ is also the vulnerability-response inventory.
 | `punycode` | 2.3.1 | MIT | not shipped | package-lock.json |
 | `pure-rand` | 8.4.2 | MIT | not shipped | package-lock.json |
 | `qified` | 0.10.1 | MIT | not shipped | package-lock.json |
-| `qs` | 6.15.1 | BSD-3-Clause | not shipped | package-lock.json |
 | `qs` | 6.16.1 | BSD-3-Clause | not shipped | package-lock.json |
 | `raf-schd` | 4.0.3 | MIT | not shipped | package-lock.json |
 | `re-resizable` | 6.11.3 | MIT | not shipped | package-lock.json |

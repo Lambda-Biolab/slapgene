@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:0ff86808-03aa-5f30-a25e-8ab219ba9f99",
+  "serialNumber": "urn:uuid:7a10fa78-4cdc-5d8f-8f9c-47fdaf030f5d",
   "version": 1,
   "metadata": {
     "lifecycles": [
@@ -42,7 +42,7 @@
         },
         {
           "name": "slapgene:patch-inventory",
-          "value": "22"
+          "value": "23"
         }
       ],
       "externalReferences": [
@@ -623,12 +623,12 @@
       ]
     },
     {
-      "bom-ref": "@isaacs/nonrecursive-glob-match@1.1.13",
+      "bom-ref": "@isaacs/nonrecursive-glob-match@1.1.15",
       "type": "library",
       "name": "@isaacs/nonrecursive-glob-match",
-      "version": "1.1.13",
+      "version": "1.1.15",
       "scope": "required",
-      "purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.13",
+      "purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.15",
       "properties": [
         {
           "name": "slapgene:bundles",
@@ -646,7 +646,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz"
+          "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz"
         }
       ],
       "licenses": [
@@ -7927,12 +7927,12 @@
       ]
     },
     {
-      "bom-ref": "minimatch@11.0.27",
+      "bom-ref": "minimatch@11.0.33",
       "type": "library",
       "name": "minimatch",
-      "version": "11.0.27",
+      "version": "11.0.33",
       "scope": "required",
-      "purl": "pkg:npm/minimatch@11.0.27",
+      "purl": "pkg:npm/minimatch@11.0.33",
       "properties": [
         {
           "name": "slapgene:bundles",
@@ -7950,7 +7950,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.27.tgz"
+          "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.33.tgz"
         }
       ],
       "licenses": [
@@ -12693,7 +12693,7 @@
       "dependsOn": []
     },
     {
-      "ref": "@isaacs/nonrecursive-glob-match@1.1.13",
+      "ref": "@isaacs/nonrecursive-glob-match@1.1.15",
       "dependsOn": []
     },
     {
@@ -14095,9 +14095,9 @@
       ]
     },
     {
-      "ref": "minimatch@11.0.27",
+      "ref": "minimatch@11.0.33",
       "dependsOn": [
-        "@isaacs/nonrecursive-glob-match@1.1.13",
+        "@isaacs/nonrecursive-glob-match@1.1.15",
         "brace-expansion@5.1.6"
       ]
     },
@@ -14433,7 +14433,7 @@
     {
       "ref": "readdir-glob@4.0.1",
       "dependsOn": [
-        "minimatch@11.0.27"
+        "minimatch@11.0.33"
       ]
     },
     {
