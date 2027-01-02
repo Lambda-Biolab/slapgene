@@ -21,6 +21,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { validatePayloadArch } from "./payload-validation.mjs";
 import { allExtensions, linuxMimeTypes } from "./platform-associations.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -168,6 +169,7 @@ export function validateMetadata(desktopText, mimeText) {
 }
 
 export function stageFlatpakSource({ payload, source }) {
+  validatePayloadArch(payload, "x64");
   const executable = path.join(payload, "slapgene");
   if (!existsSync(executable)) {
     throw new Error(

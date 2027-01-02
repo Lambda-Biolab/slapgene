@@ -20,6 +20,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { validatePayloadArch } from "./payload-validation.mjs";
 import { allExtensions, linuxMimeTypes } from "./platform-associations.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -156,16 +157,6 @@ function installAppDirIcons(target) {
   const scalable = path.join(target, "usr", "share", "icons", "hicolor", "scalable", "apps");
   mkdirSync(scalable, { recursive: true });
   cpSync(path.join(assetsRoot, "icon.svg"), path.join(scalable, `${APP_ID}.svg`));
-}
-
-function validatePayloadArch(payload, arch) {
-  const base = path.basename(payload);
-  const expected = `SlapGene-linux-${arch}`;
-  if (/^SlapGene-linux-(?:x64|arm64)$/.test(base) && base !== expected) {
-    throw new Error(
-      `payload directory ${base} does not match --arch ${arch} (expected ${expected})`,
-    );
-  }
 }
 
 export function buildAppDir({ payload, appDir, version, arch = "x64" }) {

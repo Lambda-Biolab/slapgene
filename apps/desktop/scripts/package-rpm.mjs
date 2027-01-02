@@ -25,6 +25,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { validatePayloadArch } from "./payload-validation.mjs";
 import { allExtensions, linuxMimeTypes } from "./platform-associations.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -180,16 +181,6 @@ export function validateMetadata(desktopText, mimeText) {
   }
   if (desktopText.includes(".opengene") || mimeText.includes(".opengene")) {
     throw new Error("association metadata must not register .opengene");
-  }
-}
-
-function validatePayloadArch(payload, arch) {
-  const base = path.basename(payload);
-  const expected = `SlapGene-linux-${arch}`;
-  if (/^SlapGene-linux-(?:x64|arm64)$/.test(base) && base !== expected) {
-    throw new Error(
-      `payload directory ${base} does not match --arch ${arch} (expected ${expected})`,
-    );
   }
 }
 

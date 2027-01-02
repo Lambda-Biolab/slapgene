@@ -17,6 +17,8 @@
 
 ### Fixed
 
+- Linux package builders reject a payload directory named for the wrong
+  architecture, including Flatpak staging, before writing staging output.
 - The macOS application menu About item now opens SlapGene's About dialog
   instead of Electron's default panel, and the About tab is laid out in
   compact two-column sections with shorter text and collapsed licence text.

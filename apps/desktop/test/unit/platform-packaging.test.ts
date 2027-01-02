@@ -584,6 +584,90 @@ describe("platform package builders", () => {
     }
   });
 
+  linuxIt("stages custom-named Linux payload directories across all Linux builders", () => {
+    const payload = path.join(tempDir(), "custom-linux-payload");
+    writeExecutable(path.join(payload, "slapgene"));
+    writeText(path.join(payload, "resources", "app", "package.json"), "{}\n");
+
+    for (const [script, args] of [
+      [
+        "package-deb.mjs",
+        [
+          "--stage-only",
+          "--payload",
+          payload,
+          "--root",
+          path.join(tempDir(), "deb-custom"),
+          "--version",
+          "9.9.9",
+        ],
+      ],
+      [
+        "package-rpm.mjs",
+        [
+          "--stage-only",
+          "--payload",
+          payload,
+          "--root",
+          path.join(tempDir(), "rpm-custom"),
+          "--version",
+          "9.9.9",
+        ],
+      ],
+      [
+        "package-appimage.mjs",
+        [
+          "--skip-image",
+          "--payload",
+          payload,
+          "--appdir",
+          path.join(tempDir(), "appimage-custom"),
+          "--version",
+          "9.9.9",
+        ],
+      ],
+      [
+        "package-flatpak.mjs",
+        [
+          "--stage-only",
+          "--payload",
+          payload,
+          "--source",
+          path.join(tempDir(), "flatpak-custom"),
+          "--version",
+          "9.9.9",
+        ],
+      ],
+    ] as const) {
+      const result = runScript(script, [...args]);
+      expect(result.status, `${script}: ${result.stderr}`).toBe(0);
+    }
+  });
+
+  linuxIt("rejects a named arm64 payload for the x64 Flatpak target without staging", () => {
+    const payload = linuxFixture("arm64");
+    const source = path.join(tempDir(), "flatpak-source");
+    writeText(path.join(source, "sentinel"), "untouched\n");
+
+    const result = runScript("package-flatpak.mjs", [
+      "--stage-only",
+      "--payload",
+      payload,
+      "--source",
+      source,
+      "--version",
+      "9.9.9",
+    ]);
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(
+      "payload directory SlapGene-linux-arm64 does not match --arch x64",
+    );
+    expect(readFileSync(path.join(source, "sentinel"), "utf8")).toBe("untouched\n");
+    expect(existsSync(path.join(source, "payload"))).toBe(false);
+    expect(existsSync(path.join(source, "desktop"))).toBe(false);
+  });
+
   linuxIt(
     "stages a Flatpak source tree with desktop metadata and visible manifest contract",
     () => {
