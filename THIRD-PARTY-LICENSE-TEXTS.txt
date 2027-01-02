@@ -597,7 +597,7 @@ SOFTWARE.
 ================================================================================
 License text 9 of 212
 Applies to:
-  - @isaacs/nonrecursive-glob-match@1.1.13 (node_modules/@isaacs/nonrecursive-glob-match/LICENSE.md)
+  - @isaacs/nonrecursive-glob-match@1.1.15 (node_modules/@isaacs/nonrecursive-glob-match/LICENSE.md)
 ================================================================================
 
 # Blue Oak Model License
@@ -5903,7 +5903,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
 License text 128 of 212
 Applies to:
-  - minimatch@11.0.27 (node_modules/minimatch/LICENSE.md)
+  - minimatch@11.0.33 (node_modules/minimatch/LICENSE.md)
 ================================================================================
 
 # Blue Oak Model License
@@ -6703,7 +6703,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
 License text 149 of 212
 Applies to:
-  - qs@6.16.1 (web/ove/packages/ui/node_modules/qs/LICENSE.md)
+  - qs@6.16.1 (node_modules/qs/LICENSE.md)
 ================================================================================
 
 BSD 3-Clause License

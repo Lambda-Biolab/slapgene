@@ -17,6 +17,8 @@
 
 ### Fixed
 
+- Development tooling updates resolve npm audit advisories in Electron
+  packaging, mutation testing and vendored Nx dependencies.
 - Linux package builders reject a payload directory named for the wrong
   architecture, including Flatpak staging, before writing staging output.
 - The macOS application menu About item now opens SlapGene's About dialog
