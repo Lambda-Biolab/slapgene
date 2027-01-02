@@ -47,11 +47,14 @@ import type {
   WindowCloseConfirmationResponse,
   WindowCloseRequest,
 } from "../shared/ipc";
+import { isNativeMenuAction } from "../shared/native-menu-action";
 
 // Sandboxed preload scripts may not use ESM imports or require local modules.
 // The channel names are therefore repeated as literals; the annotations make
 // the compiler reject a mismatch with the shared contract. Every other shared
-// import is type-only and erased, so the built preload requires only `electron`.
+// import is type-only and erased, and the Electron-free native-menu-action
+// helper is inlined by the bundler, so the built preload requires only
+// `electron`.
 const SHELL_INFO_CHANNEL: (typeof import("../shared/ipc"))["SHELL_INFO_CHANNEL"] =
   "slapgene:shell-info";
 
@@ -156,18 +159,6 @@ const MENU_CHANNELS: (typeof import("../shared/ipc"))["MENU_CHANNELS"] = Object.
   update: "slapgene:menu-update",
   action: "slapgene:menu-action",
 });
-
-const MENU_ACTION_LIMIT = 160;
-const MENU_ACTION_PATTERN = /^[a-z][a-z0-9-]*:[A-Za-z0-9_.:-]+$/u;
-
-function isNativeMenuAction(value: unknown): value is string {
-  return (
-    typeof value === "string" &&
-    value.length > 0 &&
-    value.length <= MENU_ACTION_LIMIT &&
-    MENU_ACTION_PATTERN.test(value)
-  );
-}
 
 function isWindowCloseRequestId(value: unknown): value is string {
   return (

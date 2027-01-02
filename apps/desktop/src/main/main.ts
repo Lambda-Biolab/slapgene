@@ -27,7 +27,6 @@ import {
   type ClipboardReadResponse,
   type ClipboardWriteResponse,
   type NativeMenuDefinition,
-  type OperationResponse,
   type ResolvedTheme,
   type SettingsValues,
   type ShellInfo,
@@ -53,7 +52,8 @@ import type { HistoryPrintOptions } from "./history-print";
 import { registerLibraryIpc } from "./library-ipc";
 import { createLicenceInventory, type LicenceInventoryPaths } from "./licence-inventory";
 import { registerLicenceIpc } from "./licence-ipc";
-import { buildNativeMenuTemplate, parseNativeMenus } from "./native-menu";
+import { buildNativeMenuTemplate } from "./native-menu";
+import { registerNativeMenuIpc } from "./native-menu-ipc";
 import { registerOsOpenIpc } from "./os-open-ipc";
 import {
   OsOpenQueue,
@@ -514,20 +514,13 @@ function applyNativeMenu(menus: readonly NativeMenuDefinition[]): void {
  * trusted, path-free channels.
  */
 function registerNativeMenuHandlers(): void {
-  ipcMain.handle(MENU_CHANNELS.update, (event, payload: unknown): OperationResponse => {
-    if (!isTrustedSender(event)) {
-      return documentRefusal(
-        "untrusted-sender",
-        "The native menu did not come from the application window",
-      );
-    }
-    if (process.platform !== "darwin") return { ok: true };
-    const menus = parseNativeMenus(payload);
-    if (menus === null) {
-      return documentRefusal("invalid-payload", "The native menu payload is invalid");
-    }
-    applyNativeMenu(menus);
-    return { ok: true };
+  registerNativeMenuIpc({
+    handle: (channel, listener) => {
+      ipcMain.handle(channel, (event, ...args) => listener(event, args[0]));
+    },
+    isTrustedSender: (event) => isTrustedSender(event as Electron.IpcMainInvokeEvent),
+    platform: process.platform,
+    apply: applyNativeMenu,
   });
 }
 
