@@ -1,12 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { MenuItemConstructorOptions } from "electron";
 
-import {
-  NATIVE_SHELL_MENU_LABEL,
-  buildNativeMenuTemplate,
-  buildNativeShellMenuTemplate,
-  parseNativeMenus,
-} from "../../src/main/native-menu";
+import { buildNativeMenuTemplate, parseNativeMenus } from "../../src/main/native-menu";
 import type { NativeMenuDefinition } from "../../src/shared/ipc";
 
 /** The renderer's custom menu headings the native shell menu must not repeat. */
@@ -23,9 +18,9 @@ function rolesOf(items: readonly MenuItemConstructorOptions[]): readonly string[
 describe("native shell menu template", () => {
   for (const platform of ["darwin", "win32", "linux"] as const) {
     it(`exposes one SlapGene shell menu with full-screen and quit on ${platform}`, () => {
-      const template = buildNativeShellMenuTemplate(platform);
+      const template = buildNativeMenuTemplate(platform, []);
 
-      expect(template.map((menu) => menu.label)).toEqual([NATIVE_SHELL_MENU_LABEL]);
+      expect(template.map((menu) => menu.label)).toEqual(["SlapGene"]);
       for (const heading of RENDERER_HEADINGS) {
         expect(template.map((menu) => menu.label)).not.toContain(heading);
       }
@@ -37,7 +32,7 @@ describe("native shell menu template", () => {
   }
 
   it("uses the standard macOS application-menu roles", () => {
-    const roles = rolesOf(submenuItems(buildNativeShellMenuTemplate("darwin")[0] ?? {}));
+    const roles = rolesOf(submenuItems(buildNativeMenuTemplate("darwin", [])[0] ?? {}));
 
     for (const role of ["togglefullscreen", "services", "hide", "hideOthers", "unhide", "quit"]) {
       expect(roles, role).toContain(role);
@@ -50,7 +45,7 @@ describe("native shell menu template", () => {
   it("routes the macOS About item to the renderer About dialog", () => {
     const actions: string[] = [];
     const items = submenuItems(
-      buildNativeShellMenuTemplate("darwin", (a) => actions.push(a))[0] ?? {},
+      buildNativeMenuTemplate("darwin", [], (a) => actions.push(a))[0] ?? {},
     );
     const about = items.find((item) => item.label === "About SlapGene");
 
@@ -62,7 +57,7 @@ describe("native shell menu template", () => {
 
   it("uses native window and quit roles on Windows and Linux without stealing Ctrl+W", () => {
     for (const platform of ["win32", "linux"] as const) {
-      const items = submenuItems(buildNativeShellMenuTemplate(platform)[0] ?? {});
+      const items = submenuItems(buildNativeMenuTemplate(platform, [])[0] ?? {});
       const roles = rolesOf(items);
 
       expect(roles, platform).toEqual(
@@ -118,7 +113,7 @@ describe("native macOS command menu template", () => {
       clicked.push(action);
     });
 
-    expect(template.map((menu) => menu.label)).toEqual([NATIVE_SHELL_MENU_LABEL, "File"]);
+    expect(template.map((menu) => menu.label)).toEqual(["SlapGene", "File"]);
     const fileItems = submenuItems(template[1] ?? {});
     expect(fileItems.map((item) => item.label)).toEqual(["Open Files…", "Print…", "Appearance"]);
 
@@ -143,7 +138,7 @@ describe("native macOS command menu template", () => {
       expect(
         template.map((menu) => menu.label),
         platform,
-      ).toEqual([NATIVE_SHELL_MENU_LABEL]);
+      ).toEqual(["SlapGene"]);
     }
   });
 

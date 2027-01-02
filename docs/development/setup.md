@@ -57,7 +57,7 @@ commands, so the same checks run from the repository root or through `make`:
 | `make dev`       | `npm run dev`                                       | Build the desktop bundles and launch the local Electron app           |
 | `make launch`    | `npm run launch`                                    | Launch the already-built desktop app (run `make build` first)         |
 | `make check`     | `npm run check`                                     | Lint, format check, typecheck and all workspace unit tests            |
-| `make lint`      | `npm run lint`                                      | Run the partitioned ESLint check                                      |
+| `make lint`      | `npm run lint`                                      | Run the partitioned ESLint check and the dead-export ratchet          |
 | `make format`    | `npm run format:check`                              | Check the maintained TypeScript formatting                            |
 | `make typecheck` | `npm run typecheck`                                 | Typecheck the maintained workspaces                                   |
 | `make test`      | `npm test`                                          | Run workspace unit tests                                              |
@@ -66,7 +66,9 @@ commands, so the same checks run from the repository root or through `make`:
 | `make package`   | `npm run desktop:package`                           | Build the five directory artifacts and check each packaged executable |
 
 `make vendor-check` verifies the vendored OVE source manifest and file hashes,
-and `make assets-check` verifies the supplied artwork checksums. On a headless
+and `make assets-check` verifies the supplied artwork checksums. `npm run
+check:exports` runs the dead-export gate's Node tests and the whole-tree export
+ratchet; `npm run lint` runs it after ESLint. On a headless
 Linux host, `make e2e` wraps the Electron suite with `xvfb-run` when available.
 A successful build or test run is not platform qualification or installer
 evidence.

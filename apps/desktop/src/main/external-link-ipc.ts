@@ -10,7 +10,7 @@
 import { documentRefusal, type OperationResponse } from "../shared/ipc";
 import { EXTERNAL_LINK_CHANNEL, isAllowedExternalUrl } from "../shared/external-links";
 
-export interface ExternalLinkIpcOptions {
+interface ExternalLinkIpcOptions {
   readonly handle: (
     channel: string,
     listener: (event: unknown, payload: unknown) => unknown,
