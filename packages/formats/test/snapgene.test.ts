@@ -519,6 +519,23 @@ describe("SnapGene .dna diagnostics", () => {
     expect(result.diagnostics.map((entry) => entry.code)).toContain("codec.dna.truncated-block");
   });
 
+  it.each([1, 2, 3, 4])(
+    "rejects a trailing %i-byte partial packet header without throwing",
+    (headerBytes) => {
+      const trailingHeader = tlv(0x77, new Uint8Array()).subarray(0, headerBytes);
+      const result = parse(buildDnaFile([cookieBlock(), dnaBlock(0x02, "ATGC"), trailingHeader]));
+      expect(result.ok).toBe(false);
+      expect(result.diagnostics.map((entry) => entry.code)).toContain("codec.dna.truncated-block");
+    },
+  );
+
+  it("accepts a final five-byte packet header with zero-length payload", () => {
+    const result = parse(
+      buildDnaFile([cookieBlock(), dnaBlock(0x02, "ATGC"), tlv(0x77, new Uint8Array())]),
+    );
+    expect(result.ok).toBe(true);
+  });
+
   it("rejects wrong magic", () => {
     const result = parse(buildDnaFile([cookieBlock("NotSnap!"), dnaBlock(0x02, "ATGC")]));
     expect(result.ok).toBe(false);
