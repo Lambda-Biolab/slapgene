@@ -33,6 +33,6 @@ export default defineConfig({
       thresholds: { lines: 85, branches: 76 },
     },
     environment: "node",
-    include: ["test/**/*.test.ts"],
+    include: ["test/**/*.test.ts", "../../tests/rewrite/malformed/malformed.test.ts"],
   },
 });
