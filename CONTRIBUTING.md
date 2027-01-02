@@ -52,9 +52,10 @@ limits.
 
 Keep `main` working. Resolve review findings, update the branch against the
 latest base and confirm required checks passed on the final candidate. A
-ready, up-to-date pull request can be enqueued with `gh pr merge --auto` or the
-GitHub UI; the merge queue validates the combined merge group and requires the
-same `validate` check on `merge_group`. See
+ready pull request can be added to the merge queue with `gh pr merge <number>`
+(no merge strategy needed when a queue is required) or the GitHub UI; the queue
+merges it onto the current base itself, validates the combined merge group and
+requires the same `validate` check on `merge_group`. See
 [CI details](./docs/ci.md) and
 [checks and releases](./docs/development/checks-and-releases.md).
 

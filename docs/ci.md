@@ -30,8 +30,11 @@ against `github.event.merge_group.base_sha`, always runs the comprehensive gate
 and all five platform entries, and reports `validate` on the temporary merge
 group ref. Strict up-to-date stays enabled: a pull request must still be
 current with `main` before it is queued. Draft checks, docs-only steps and
-manual dispatch are unchanged. Enqueue a ready pull request with
-`gh pr merge --auto` or the GitHub UI.
+manual dispatch are unchanged. Add a ready pull request to the queue with
+`gh pr merge <number>` (no merge strategy is needed when a queue is required) or
+the GitHub UI. The queue merges the pull request onto the current base itself,
+so a queued branch does not need a manual update first. Pass `--admin` only to
+bypass a queue, which policy forbids.
 
 Ready code PRs always validate Linux x64 and arm64, Windows x64 and macOS
 ARM64. The macOS x64 entry is included only when changed paths are packaging
