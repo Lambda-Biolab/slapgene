@@ -2073,21 +2073,25 @@ export class DocumentStore {
         );
         return;
       }
-      if (this.closeAllSequence !== null) {
-        await this.resolveCloseAllPrompt(documentId);
-        return;
-      }
-      const closed = await this.closeDocumentNow(documentId);
-      if (!closed.closed) {
-        this.failCloseRequest(
-          documentId,
-          closed.message ??
-            "The document could not be closed after writing its recovery journal; it remains open.",
-        );
-        return;
-      }
+      await this.closeAfterRecoveryJournal(documentId);
     } catch (error) {
       this.failCloseRequest(documentId, errorMessage(error));
+    }
+  }
+
+  /** Close or resolve a journaled recovery prompt, keeping it open on refusal. */
+  private async closeAfterRecoveryJournal(documentId: string): Promise<void> {
+    if (this.closeAllSequence !== null) {
+      await this.resolveCloseAllPrompt(documentId);
+      return;
+    }
+    const closed = await this.closeDocumentNow(documentId);
+    if (!closed.closed) {
+      this.failCloseRequest(
+        documentId,
+        closed.message ??
+          "The document could not be closed after writing its recovery journal; it remains open.",
+      );
     }
   }
 
