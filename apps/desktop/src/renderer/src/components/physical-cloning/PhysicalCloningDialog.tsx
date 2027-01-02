@@ -649,7 +649,7 @@ function productJunctionDocument(
   });
 }
 
-// eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one dialog owns two source declarations, one science call, candidate selection, remap and one create
+// eslint-disable-next-line complexity, project/cognitive-complexity -- one dialog owns two source declarations, one science call, candidate selection, remap and one create
 export function PhysicalCloningDialog({
   mode,
   documents,

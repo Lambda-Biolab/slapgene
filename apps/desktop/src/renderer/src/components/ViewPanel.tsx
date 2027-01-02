@@ -880,9 +880,38 @@ function viewportFor(
   return state.range;
 }
 
-/** The circular overview under the Sequence body, when a document is open. */
-function sequenceMiniMapContent(
+/**
+ * Mount the Sequence overview on the first Sequence visit for the active
+ * document, then keep it mounted (hidden) while another view is active, so Map
+ * and Sequence switches reuse the same read-only OVE surface.
+ */
+function useSequenceOverviewMount(
   activeView: ViewId,
+  activeDocumentId: string | null,
+  activeDocumentModel: MoleculeDocument | null,
+): { readonly mounted: boolean; readonly hidden: boolean } {
+  const [overviewDocumentId, setOverviewDocumentId] = useState<string | null>(null);
+  useEffect(() => {
+    setOverviewDocumentId((current) => {
+      if (activeView === "sequence" && activeDocumentId !== null) return activeDocumentId;
+      return current === activeDocumentId ? current : null;
+    });
+  }, [activeView, activeDocumentId]);
+  const hidden = activeView !== "sequence";
+  const mounted =
+    activeDocumentModel !== null &&
+    (!hidden || (overviewDocumentId !== null && overviewDocumentId === activeDocumentId));
+  return { mounted, hidden };
+}
+
+/**
+ * The circular overview under the Sequence body, when a document is open.
+ * Once mounted for this document it stays mounted (hidden) across view
+ * switches so the read-only OVE surface is not rebuilt on every Sequence entry.
+ */
+function sequenceMiniMapContent(
+  mounted: boolean,
+  hidden: boolean,
   document: MoleculeDocument | null,
   preparedProjection: DocumentProjectionSnapshot | null,
   viewport: VisibleResidueRange | null,
@@ -890,7 +919,7 @@ function sequenceMiniMapContent(
   selectedEntity: EntityRef | null,
   onSeek: (selection: OverviewSeek) => void,
 ): JSX.Element | null {
-  if (activeView !== "sequence" || document === null) return null;
+  if (!mounted || document === null) return null;
   return (
     <SequenceMiniMap
       document={document}
@@ -899,6 +928,7 @@ function sequenceMiniMapContent(
       selectionSpans={selectionSpans}
       selectedFeatureId={selectedEntity?.kind === "feature" ? selectedEntity.id : null}
       onSeek={onSeek}
+      hidden={hidden}
     />
   );
 }
@@ -1554,6 +1584,7 @@ export function ViewPanel({
     onHistoryManagementAction,
     onPrintHistory,
   });
+  const overview = useSequenceOverviewMount(activeView, activeDocumentId, activeDocumentModel);
   const view = resolveView(activeView);
   const document = resolveDocument(documents, activeDocumentId);
   const showSurface = surfaceVisible(document, activeView);
@@ -1656,7 +1687,8 @@ export function ViewPanel({
         })}
       </div>
       {sequenceMiniMapContent(
-        activeView,
+        overview.mounted,
+        overview.hidden,
         activeDocumentModel,
         preparedProjection,
         viewport,

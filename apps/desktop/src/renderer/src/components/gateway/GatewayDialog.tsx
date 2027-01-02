@@ -269,7 +269,7 @@ function roleCanMove(role: GatewayRoleSpec, direction: -1 | 1, arity: number): R
   return null;
 }
 
-// eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one dialog owns source collection, site declarations, plan invalidation, creation and preview selection
+// eslint-disable-next-line complexity, project/cognitive-complexity -- one dialog owns source collection, site declarations, plan invalidation, creation and preview selection
 export function GatewayDialog({
   command,
   documents,

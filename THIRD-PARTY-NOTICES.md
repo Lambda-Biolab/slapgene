@@ -23,10 +23,10 @@ groups.
 
 | Inventory | SBOM | Components | Third-party | First-party | SHA-256 of the SBOM |
 |---|---|---:|---:|---:|---|
-| npm workspaces | `docs/sbom-npm.cdx.json` | 819 | 813 | 6 | `d25c832fc1c9fe633a0c52e1e5ac78e00f0234788ca60183c19c853417817055` |
-| vendored OVE workspaces | `docs/sbom-ove.cdx.json` | 355 | 349 | 6 | `f753a74cfdfef14e6981e52ada3cd4fd0e7aa5af4c602dc75c47a7319f6c21f0` |
+| npm workspaces | `docs/sbom-npm.cdx.json` | 809 | 803 | 6 | `b52938d0dbb011bd3db68b2fe5afcb8f5e3a6a515574ce6a92442e6329659e18` |
+| vendored OVE workspaces | `docs/sbom-ove.cdx.json` | 355 | 349 | 6 | `c9f97abc5858a1f7f88eea08b27fcac1a1d40f33edd0e952a7a0a103795ebafb` |
 
-Totals: **1162** third-party packages; 9 allowed, 1137 allowed-with-attribution, 16 build-time-only/not redistributed, 0 needs-owner-decision, 0 blocked.
+Totals: **1152** third-party packages; 9 allowed, 1129 allowed-with-attribution, 14 build-time-only/not redistributed, 0 needs-owner-decision, 0 blocked.
 
 ## 2. Obligations at a glance
 
@@ -34,7 +34,7 @@ Totals: **1162** third-party packages; 9 allowed, 1137 allowed-with-attribution,
 |---|---:|---|
 | Attribution required | 364 | Shipped permissive licences. Retain the copyright and permission text in the artifact's notices surface. |
 | Notice required | 23 | Shipped Apache-2.0 or open verdicts. Retain a `NOTICE` file where upstream ships one, or record the owner decision before release. |
-| Build-time only | 775 | Development, build and test dependencies declared in the public manifest and lockfile; their package code is not compiled into or shipped by SlapGene. No artifact obligation today; exact licenses remain in the SBOM and notice rows. |
+| Build-time only | 765 | Development, build and test dependencies declared in the public manifest and lockfile; their package code is not compiled into or shipped by SlapGene. No artifact obligation today; exact licenses remain in the SBOM and notice rows. |
 | Reference only | 0 | Legacy environment inventory, not part of the Electron artifact; no reference rows are present in the current npm and OVE inventories. |
 | First-party | 12 | `@slapgene/*` workspaces and the vendored OVE packages, covered by their recorded license terms. |
 
@@ -685,7 +685,6 @@ is also the vulnerability-response inventory.
 | `@rolldown/pluginutils` | 1.1.0 | MIT | not shipped | package-lock.json |
 | `@sec-ant/readable-stream` | 0.4.1 | MIT | not shipped | package-lock.json |
 | `@sindresorhus/merge-streams` | 4.0.0 | MIT | not shipped | package-lock.json |
-| `@sonarsource/analyzer-commons-configurations` | 2.31.0-5284 | LGPL-3.0-only | not shipped | package-lock.json |
 | `@standard-schema/spec` | 1.1.0 | MIT | not shipped | package-lock.json |
 | `@stryker-mutator/api` | 10.1.1 | Apache-2.0 | not shipped | package-lock.json |
 | `@stryker-mutator/core` | 10.1.1 | Apache-2.0 | not shipped | package-lock.json |
@@ -778,8 +777,6 @@ is also the vulnerability-response inventory.
 | `buffer` | 6.0.3 | MIT | not shipped | package-lock.json |
 | `buffer-crc32` | 1.0.0 | MIT | not shipped | package-lock.json |
 | `bufferpack` | 0.0.6 | BSD-3-Clause | not shipped | package-lock.json |
-| `builtin-modules` | 3.3.0 | MIT | not shipped | package-lock.json |
-| `bytes` | 3.1.2 | MIT | not shipped | package-lock.json |
 | `cacheable` | 2.5.0 | MIT | not shipped | package-lock.json |
 | `call-bind` | 1.0.9 | MIT | not shipped | package-lock.json |
 | `call-bind-apply-helpers` | 1.0.2 | MIT | not shipped | package-lock.json |
@@ -799,6 +796,7 @@ is also the vulnerability-response inventory.
 | `cli-width` | 4.1.0 | ISC | not shipped | package-lock.json |
 | `clipboard` | 2.0.11 | MIT | not shipped | package-lock.json |
 | `clsx` | 1.2.1 | MIT | not shipped | package-lock.json |
+| `cogplexity` | 0.1.0 | MIT | not shipped | package-lock.json |
 | `combokeys` | 3.0.1 | Apache-2.0 | not shipped | package-lock.json |
 | `comma-separated-tokens` | 2.0.3 | MIT | not shipped | package-lock.json |
 | `commander` | 14.0.3 | MIT | not shipped | package-lock.json |
@@ -851,7 +849,6 @@ is also the vulnerability-response inventory.
 | `escape-string-regexp` | 5.0.0 | MIT | not shipped | package-lock.json |
 | `eslint` | 10.15.0 | MIT | not shipped | package-lock.json |
 | `eslint-plugin-react-hooks` | 7.1.1 | MIT | not shipped | package-lock.json |
-| `eslint-plugin-sonarjs` | 4.2.2 | LGPL-3.0-only | not shipped | package-lock.json |
 | `eslint-scope` | 9.1.2 | BSD-2-Clause | not shipped | package-lock.json |
 | `eslint-visitor-keys` | 3.4.3 | Apache-2.0 | not shipped | package-lock.json |
 | `eslint-visitor-keys` | 5.0.1 | Apache-2.0 | not shipped | package-lock.json |
@@ -892,7 +889,6 @@ is also the vulnerability-response inventory.
 | `fsevents` | 2.3.2 | MIT | not shipped | package-lock.json |
 | `fsevents` | 2.3.3 | MIT | not shipped | package-lock.json |
 | `function-bind` | 1.1.2 | MIT | not shipped | package-lock.json |
-| `functional-red-black-tree` | 1.0.1 | MIT | not shipped | package-lock.json |
 | `functions-have-names` | 1.2.3 | MIT | not shipped | package-lock.json |
 | `fuse.js` | 6.6.2 | Apache-2.0 | not shipped | package-lock.json |
 | `fuzzysearch` | 1.0.3 | MIT | not shipped | package-lock.json |
@@ -969,7 +965,6 @@ is also the vulnerability-response inventory.
 | `json-stable-stringify-without-jsonify` | 1.0.1 | MIT | not shipped | package-lock.json |
 | `json5` | 2.2.3 | MIT | not shipped | package-lock.json |
 | `jsondiffpatch` | 0.7.7 | MIT | not shipped | package-lock.json |
-| `jsx-ast-utils-x` | 0.1.0 | MIT | not shipped | package-lock.json |
 | `jszip` | 3.10.2 | MIT | not shipped | package-lock.json |
 | `junk` | 4.0.1 | MIT | not shipped | package-lock.json |
 | `keyv` | 5.6.0 | MIT | not shipped | package-lock.json |
@@ -990,7 +985,6 @@ is also the vulnerability-response inventory.
 | `locate-path` | 6.0.0 | MIT | not shipped | package-lock.json |
 | `lodash` | 4.18.1 | MIT | not shipped | package-lock.json |
 | `lodash.groupby` | 4.6.0 | MIT | not shipped | package-lock.json |
-| `lodash.merge` | 4.6.2 | MIT | not shipped | package-lock.json |
 | `longest-streak` | 3.1.0 | MIT | not shipped | package-lock.json |
 | `lru-cache` | 11.6.8 | BlueOak-1.0.0 | not shipped | package-lock.json |
 | `lru-cache` | 5.1.1 | ISC | not shipped | package-lock.json |
@@ -1135,8 +1129,6 @@ is also the vulnerability-response inventory.
 | `redux-act` | 1.8.0 | Apache-2.0 | not shipped | package-lock.json |
 | `redux-form` | 8.3.10 | MIT | not shipped | package-lock.json |
 | `redux-thunk` | 2.4.1 | MIT | not shipped | package-lock.json |
-| `refa` | 0.12.1 | MIT | not shipped | package-lock.json |
-| `regexp-ast-analysis` | 0.7.1 | MIT | not shipped | package-lock.json |
 | `regexp.prototype.flags` | 1.5.4 | MIT | not shipped | package-lock.json |
 | `remark-gfm` | 4.0.1 | MIT | not shipped | package-lock.json |
 | `remark-parse` | 11.0.0 | MIT | not shipped | package-lock.json |
@@ -1153,7 +1145,6 @@ is also the vulnerability-response inventory.
 | `safe-buffer` | 5.1.2 | MIT | not shipped | package-lock.json |
 | `safe-buffer` | 5.2.1 | MIT | not shipped | package-lock.json |
 | `safer-buffer` | 2.1.2 | MIT | not shipped | package-lock.json |
-| `scslre` | 0.3.0 | MIT | not shipped | package-lock.json |
 | `select` | 1.1.2 | MIT | not shipped | package-lock.json |
 | `semver` | 6.3.2 | ISC | not shipped | package-lock.json |
 | `semver` | 7.8.6 | ISC | not shipped | package-lock.json |
@@ -1251,7 +1242,6 @@ is also the vulnerability-response inventory.
 | `write-excel-file` | 4.1.24 | MIT | not shipped | package-lock.json |
 | `xmlbuilder` | 15.1.1 | MIT | not shipped | package-lock.json |
 | `yallist` | 3.1.1 | ISC | not shipped | package-lock.json |
-| `yaml` | 2.9.1 | ISC | not shipped | package-lock.json |
 | `yargs-parser` | 22.0.0 | ISC | not shipped | package-lock.json |
 | `yocto-queue` | 0.1.0 | MIT | not shipped | package-lock.json |
 | `yoctocolors` | 2.2.0 | MIT | not shipped | package-lock.json |
