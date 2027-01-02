@@ -22,7 +22,8 @@ Opening a non-draft PR signals that the change is ready. For several rounds
 of edits, convert it to a draft first. Each push to a ready PR tests a new
 candidate. Superseded runs are canceled. A draft has no passing `validate`
 gate of its own. **Ready for review** runs validation even without a new
-commit. No label is required.
+commit. No label is required. The comprehensive gate also runs the workspace
+coverage suites and enforces their configured line and branch floors.
 
 The merge queue validates the combined merge group once. CI runs for
 `merge_group` with the default `checks_requested` activity, classifies the group

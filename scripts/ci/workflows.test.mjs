@@ -206,6 +206,8 @@ test("CI comprehensive gate runs full Linux validation and packaged smoke", () =
     "Run CI workflow and classifier tests",
     "Validate full product (comprehensive gate)",
     "make check",
+    "Enforce workspace coverage thresholds",
+    "npm run test:coverage",
     "Audit dependencies and production runtime",
     "Verify generated SBOMs, licence texts and notices",
     "Install Electron runtime libraries and Xvfb",
@@ -393,6 +395,7 @@ test("maintenance uses one bounded Linux job plus one setup per OS matrix runner
 const REQUIRED_COMPREHENSIVE_STEPS = [
   "Run CI workflow and classifier tests",
   "Validate full product (comprehensive gate)",
+  "Enforce workspace coverage thresholds",
   "Audit dependencies and production runtime",
   "Verify generated SBOMs, licence texts and notices",
   "Install Electron runtime libraries and Xvfb",

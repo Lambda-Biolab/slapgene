@@ -573,10 +573,10 @@ function registerShellIpc(): void {
 
 /**
  * The licence inventory ships beside the application payload, not inside it:
- * the generated notices document names the legacy Qt/Python packages, and
- * `verify-package.mjs` rejects those tokens in `resources/app`. Packaged builds
- * read the copies `package.mjs` stages under `resources/licences`; a checkout
- * reads the same committed files. Only text crosses IPC.
+ * the generated notices and SBOMs are standalone read-only resources validated
+ * by `verify-package.mjs` separately from `resources/app`. Packaged builds read
+ * the copies `package.mjs` stages under `resources/licences`; a checkout reads
+ * the same committed files. Only text crosses IPC.
  */
 function licenceInventoryPaths(): LicenceInventoryPaths {
   if (app.isPackaged) {

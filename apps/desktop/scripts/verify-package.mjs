@@ -103,9 +103,9 @@ const ELECTRON_LICENCE_FILES = [
 ];
 
 // The licence inventory ships from the app's resources directory, beside (not
-// inside) `resources/app`, because the generated notices document names the
-// legacy Qt/Python packages that the payload content scan forbids. These copies
-// are release obligations too, including the full third-party license texts.
+// inside) `resources/app`, so the payload scan covers application code only and
+// the generated inventory is validated as complete files. These copies are
+// release obligations too, including the full third-party license texts.
 const LICENCE_INVENTORY_FILES = [
   {
     name: "third-party-notices.md",
