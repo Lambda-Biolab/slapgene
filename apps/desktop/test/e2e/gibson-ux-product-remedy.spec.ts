@@ -281,7 +281,7 @@ interface PendingOverviewGeometry {
 
 async function pendingOverviewGeometry(dialog: Locator): Promise<PendingOverviewGeometry> {
   // Reason: one browser-context measurement collects every geometry assertion for the pending overview; splitting would lose the shared rect scope.
-  // eslint-disable-next-line complexity, sonarjs/cognitive-complexity
+  // eslint-disable-next-line complexity, project/cognitive-complexity
   return dialog.evaluate((root) => {
     const rectOf = (element: Element): DOMRect => element.getBoundingClientRect();
     const inside = (inner: DOMRect, outer: DOMRect): boolean =>

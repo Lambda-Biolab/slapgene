@@ -1483,7 +1483,7 @@ async function compactProductScrollState(
   }, reset);
 }
 
-// eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one flow records the existing editor state, then extends it to the Product state
+// eslint-disable-next-line complexity, project/cognitive-complexity -- one flow records the existing editor state, then extends it to the Product state
 async function multiFlow(
   page: Page,
   app: ElectronApplication,

@@ -1856,20 +1856,6 @@ export class DocumentStore {
     return { ok: true };
   }
 
-  private recoveryJournalResponseFailure(
-    entry: { readonly revision: number; readonly baseRevision: number },
-    response: DocumentAutosaveResponse,
-  ): string | null {
-    if (!response.ok) return response.message;
-    if (!response.journaled || response.reason !== "journal-written") {
-      return "No recovery journal was written because a document matches its saved file; the window remains open.";
-    }
-    if (response.revision !== entry.revision || response.baseRevision !== entry.baseRevision) {
-      return "The recovery journal did not confirm the current document revision; the window remains open.";
-    }
-    return null;
-  }
-
   private recoveryContextUnchanged(
     entry: {
       readonly documentId: string;
@@ -1897,7 +1883,7 @@ export class DocumentStore {
     },
     response: DocumentAutosaveResponse,
   ): string | null {
-    const responseFailure = this.recoveryJournalResponseFailure(entry, response);
+    const responseFailure = this.recoveryJournalFailure(response, entry, "window");
     if (responseFailure !== null) return responseFailure;
     const current = this.documentContext(entry.documentId);
     if (this.recoveryContextUnchanged(entry, current)) return null;
@@ -2034,7 +2020,7 @@ export class DocumentStore {
         );
         return;
       }
-      const failure = this.recoveryJournalFailure(response, revision, baseRevision);
+      const failure = this.recoveryJournalFailure(response, { revision, baseRevision }, "document");
       if (failure !== null) {
         this.failCloseRequest(documentId, failure);
         return;
@@ -2093,15 +2079,19 @@ export class DocumentStore {
   /** The refusal or mismatch that keeps a recovery close open, or null when confirmed. */
   private recoveryJournalFailure(
     response: DocumentAutosaveResponse,
-    revision: number,
-    baseRevision: number,
+    entry: { readonly revision: number; readonly baseRevision: number },
+    scope: "document" | "window",
   ): string | null {
     if (!response.ok) return response.message;
     if (!response.journaled || response.reason !== "journal-written") {
-      return "No recovery journal was written because the document matches its saved file; it remains open.";
+      return scope === "window"
+        ? "No recovery journal was written because a document matches its saved file; the window remains open."
+        : "No recovery journal was written because the document matches its saved file; it remains open.";
     }
-    if (response.revision !== revision || response.baseRevision !== baseRevision) {
-      return "The recovery journal did not confirm the current document revision; it remains open.";
+    if (response.revision !== entry.revision || response.baseRevision !== entry.baseRevision) {
+      return scope === "window"
+        ? "The recovery journal did not confirm the current document revision; the window remains open."
+        : "The recovery journal did not confirm the current document revision; it remains open.";
     }
     return null;
   }

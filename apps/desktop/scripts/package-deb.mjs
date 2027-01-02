@@ -28,6 +28,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { payloadArchMismatch } from "./payload-validation.mjs";
 import { allExtensions, linuxMimeTypes } from "./platform-associations.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -253,11 +254,8 @@ function validateAssociationMetadata(desktopEntry, mimeInfo, desktopText, mimeTe
 }
 
 function validatePayloadArch(payload, arch) {
-  const base = path.basename(payload);
-  const expected = `SlapGene-linux-${arch}`;
-  if (/^SlapGene-linux-(?:x64|arm64)$/.test(base) && base !== expected) {
-    fail(`payload directory ${base} does not match --arch ${arch} (expected ${expected})`);
-  }
+  const mismatch = payloadArchMismatch(payload, arch);
+  if (mismatch !== null) fail(mismatch);
 }
 
 function main() {

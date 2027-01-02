@@ -33,6 +33,21 @@ export const ELECTRON_SMOKE_SPECS = [
   "apps/desktop/test/e2e/about.spec.ts",
 ];
 
+// Fixed native runner targets. Every ready code pull request validates the
+// baseline targets; macOS x64 is added only for packaging inputs, manual
+// dispatch and uncertain classification. The workflow owns the static target
+// lists and uses a boolean output, so classifier output cannot choose runners.
+export const PLATFORM_TARGETS = Object.freeze([
+  { os: "ubuntu-24.04", platform: "linux", arch: "x64" },
+  { os: "ubuntu-24.04-arm", platform: "linux", arch: "arm64" },
+  { os: "windows-latest", platform: "win32", arch: "x64" },
+  { os: "macos-latest", platform: "darwin", arch: "x64" },
+  { os: "macos-latest", platform: "darwin", arch: "arm64" },
+]);
+export const BASELINE_PLATFORM_TARGETS = Object.freeze(
+  PLATFORM_TARGETS.filter((target) => !(target.platform === "darwin" && target.arch === "x64")),
+);
+
 const DEPENDENCY_FIELDS = [
   "dependencies",
   "devDependencies",
@@ -55,6 +70,31 @@ const PACKAGE_VERIFY_PATTERNS = [
   /^scripts\/rewrite\/(?:generate-sbom|generate-ove-sbom|generate-license-texts|generate-notices|license-policy)\.mjs$/,
 ];
 
+// Paths that change the native packaging inputs, even when ordinary package
+// verification is not otherwise required. Ordinary source and test changes
+// remain on the baseline targets. Deliberately narrower than
+// PACKAGE_VERIFY_PATTERNS, which stays unchanged for existing verification.
+const PACKAGING_INPUT_PATTERNS = [
+  /^apps\/desktop\/scripts\//,
+  /^apps\/desktop\/packaging\//,
+  /(?:^|\/)package\.json$/,
+  /(?:^|\/)package-lock\.json$/,
+  /^(?:npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock)$/,
+  /^Makefile$/,
+  /(?:^|\/)tsconfig(?!\.[^/]*(?:test|spec))[^/]*\.json$/,
+  /(?:^|\/)vite(?:\.[^/]+)?\.config\.[cm]?[jt]s$/,
+  /^\.github\//,
+  /^scripts\/ci\//,
+  /^assets\//,
+  /^(?:LICENSE|NOTICE|THIRD-PARTY-LICENSE-TEXTS\.txt|THIRD-PARTY-NOTICES\.md)$/,
+  /(?:^|\/)sbom[^/]*\.json$/i,
+  /(?:^|\/)third-party-notices\.md$/i,
+  /^web\/ove\/LICENSE$/,
+  /^web\/ove\/VENDORED-SOURCE\.json$/,
+  /^scripts\/rewrite\/(?:generate-sbom|generate-ove-sbom|generate-license-texts|generate-notices|license-policy)\.mjs$/,
+  /^scripts\/rewrite\/license-evidence(?:\.json|\.mjs|\/)/,
+];
+
 // Paths that select broad validation even if the path itself looks like a
 // document. Checked before the documentation-only classification.
 const BROAD_PATTERNS = [
@@ -74,7 +114,10 @@ const BROAD_PATTERNS = [
   { pattern: /^tsconfig[^/]*\.json$/, label: "root TypeScript config" },
   { pattern: /^eslint\.config\.[cm]?[jt]s$/, label: "lint config" },
   { pattern: /^\.prettier[^/]*$/, label: "format config" },
-  { pattern: /^(?:vitest|vite|playwright)\.config\.[cm]?[jt]s$/, label: "build/test config" },
+  {
+    pattern: /^(?:vitest|vite|playwright)(?:\.[^/]+)?\.config\.[cm]?[jt]s$/,
+    label: "build/test config",
+  },
   { pattern: /^stryker[^/]*\.json$/, label: "mutation config" },
   { pattern: /^scripts\//, label: "repo/CI tooling" },
   { pattern: /^tests\//, label: "historical/reference tests and fixtures" },
@@ -175,6 +218,18 @@ function pathNeedsPackageVerify(file) {
   return PACKAGE_VERIFY_PATTERNS.some((pattern) => pattern.test(file));
 }
 
+function pathIsPackagingInput(file) {
+  // Test-tree fixtures and configs stay on the baseline matrix even when their
+  // filename matches a packaging pattern such as tsconfig.json or package.json.
+  if (/(?:^|\/)(?:test|tests)\//.test(file)) return false;
+  return PACKAGING_INPUT_PATTERNS.some((pattern) => pattern.test(file));
+}
+
+function platformTargetsFor({ uncertain = false, packagingInput = false } = {}) {
+  const targets = uncertain || packagingInput ? PLATFORM_TARGETS : BASELINE_PLATFORM_TARGETS;
+  return targets.map((target) => ({ ...target }));
+}
+
 export function isDocsPath(file) {
   if (!file.endsWith(".md")) return false;
   if (file.startsWith(".github/") || file.startsWith("assets/")) return false;
@@ -226,6 +281,7 @@ function classifyOnePath(file, graph) {
       kind: "broad",
       reason: `${broadRule.label}: ${file}`,
       packageVerify: pathNeedsPackageVerify(file),
+      packagingInput: pathIsPackagingInput(file),
     };
   }
   if (isDocsPath(file)) return { kind: "docs" };
@@ -235,6 +291,8 @@ function classifyOnePath(file, graph) {
       kind: "broad",
       reason: `unrecognised path: ${file}`,
       packageVerify: true,
+      packagingInput: true,
+      uncertain: true,
     };
   }
   if (graph.maintained.includes(workspace.directory)) {
@@ -243,16 +301,19 @@ function classifyOnePath(file, graph) {
       directory: workspace.directory,
       reason: `workspace affected: ${workspace.directory} (${file})`,
       packageVerify: pathNeedsPackageVerify(file),
+      packagingInput: pathIsPackagingInput(file),
     };
   }
   return {
     kind: "broad",
     reason: `unmaintained workspace input: ${workspace.directory} (${file})`,
     packageVerify: true,
+    packagingInput: true,
+    uncertain: true,
   };
 }
 
-function broadResult(base, head, paths, graph, reasons, packageVerify) {
+function broadResult(base, head, paths, graph, reasons, packageVerify, platformTargets) {
   return {
     scope: "broad",
     base,
@@ -264,6 +325,7 @@ function broadResult(base, head, paths, graph, reasons, packageVerify) {
     electronSmoke: true,
     electronSpecs: [...ELECTRON_SMOKE_SPECS],
     packageVerify,
+    platformTargets,
     reasons: [...new Set(reasons)],
   };
 }
@@ -280,11 +342,12 @@ function docsResult(base, head, paths) {
     electronSmoke: false,
     electronSpecs: [],
     packageVerify: false,
+    platformTargets: platformTargetsFor(),
     reasons: [`documentation-only change (${String(paths.length)} file(s)): ${listPaths(paths)}`],
   };
 }
 
-function affectedResult(base, head, paths, graph, seeds, reasons, packageVerify) {
+function affectedResult(base, head, paths, graph, seeds, reasons, packageVerify, platformTargets) {
   const workspaces = affectedProductWorkspaces(seeds, graph);
   return {
     scope: "affected",
@@ -297,6 +360,7 @@ function affectedResult(base, head, paths, graph, seeds, reasons, packageVerify)
     electronSmoke: workspaces.length > 0,
     electronSpecs: workspaces.length > 0 ? [...ELECTRON_SMOKE_SPECS] : [],
     packageVerify,
+    platformTargets,
     reasons: [...new Set(reasons)],
   };
 }
@@ -313,6 +377,8 @@ function collectClassification(paths, graph) {
     broad: false,
     docsCount: 0,
     packageVerify: false,
+    packagingInput: false,
+    uncertain: false,
     reasons: [],
     seeds: new Set(),
   };
@@ -323,6 +389,8 @@ function collectClassification(paths, graph) {
       continue;
     }
     if (classified.packageVerify) state.packageVerify = true;
+    if (classified.packagingInput) state.packagingInput = true;
+    if (classified.uncertain) state.uncertain = true;
     if (classified.kind === "workspace") {
       state.seeds.add(classified.directory);
       state.reasons.push(classified.reason);
@@ -345,15 +413,44 @@ export function classifyPaths(paths, graph, options = {}) {
       graph,
       ["base ref missing or unusable; unknown changes select broad validation"],
       true,
+      platformTargetsFor({ uncertain: true }),
     );
   }
   if (paths.length === 0) {
-    return broadResult(base, head, [], graph, ["no changed paths visible; failing broad"], true);
+    return broadResult(
+      base,
+      head,
+      [],
+      graph,
+      ["no changed paths visible; failing broad"],
+      true,
+      platformTargetsFor({ uncertain: true }),
+    );
   }
-  const { broad, docsCount, packageVerify, reasons, seeds } = collectClassification(paths, graph);
-  if (broad) return broadResult(base, head, paths, graph, reasons, packageVerify);
+  const { broad, docsCount, packageVerify, packagingInput, uncertain, reasons, seeds } =
+    collectClassification(paths, graph);
+  if (broad) {
+    return broadResult(
+      base,
+      head,
+      paths,
+      graph,
+      reasons,
+      packageVerify,
+      platformTargetsFor({ packagingInput, uncertain }),
+    );
+  }
   if (seeds.size > 0) {
-    return affectedResult(base, head, paths, graph, seeds, reasons, packageVerify);
+    return affectedResult(
+      base,
+      head,
+      paths,
+      graph,
+      seeds,
+      reasons,
+      packageVerify,
+      platformTargetsFor({ packagingInput, uncertain }),
+    );
   }
   if (docsCount === paths.length) return docsResult(base, head, paths);
   return broadResult(
@@ -363,6 +460,7 @@ export function classifyPaths(paths, graph, options = {}) {
     graph,
     ["mixed or unrecognised change set; failing broad"],
     true,
+    platformTargetsFor({ uncertain: true }),
   );
 }
 
@@ -405,6 +503,9 @@ function writeGitHubOutput(result) {
   if (outputPath === undefined || outputPath === "") {
     throw new Error("--github-output requires GITHUB_OUTPUT");
   }
+  const includeMacosX64 = result.platformTargets.some(
+    (target) => target.platform === "darwin" && target.arch === "x64",
+  );
   const lines = [
     `docs_only=${String(result.docsOnly)}`,
     `broad=${String(result.broad)}`,
@@ -413,18 +514,35 @@ function writeGitHubOutput(result) {
     `electron_smoke=${String(result.electronSmoke)}`,
     `electron_specs=${result.electronSpecs.join(" ")}`,
     `package_verify=${String(result.packageVerify)}`,
+    `include_macos_x64=${String(includeMacosX64)}`,
   ];
   appendFileSync(outputPath, `${lines.join("\n")}\n`);
 }
 
+function classifyForCli(root, graph) {
+  const allPlatforms = process.argv.includes("--all-platforms");
+  const base = arg("base", undefined);
+  if (!allPlatforms && base === undefined) throw new Error("--base <ref> is required");
+  const head = arg("head", "HEAD");
+  if (allPlatforms) {
+    return broadResult(
+      "",
+      head,
+      [],
+      graph,
+      ["manual dispatch or explicit full selection; all platform targets selected"],
+      true,
+      platformTargetsFor({ uncertain: true }),
+    );
+  }
+  const { baseUsable, paths } = changedPaths(root, base, head);
+  return classifyPaths(paths, graph, { baseUsable, base, head });
+}
+
 function main() {
   const root = path.resolve(arg("root", process.cwd()));
-  const base = arg("base", undefined);
-  if (base === undefined) throw new Error("--base <ref> is required");
-  const head = arg("head", "HEAD");
   const graph = buildWorkspaceGraph(root);
-  const { baseUsable, paths } = changedPaths(root, base, head);
-  const result = classifyPaths(paths, graph, { baseUsable, base, head });
+  const result = classifyForCli(root, graph);
   if (process.argv.includes("--github-output")) writeGitHubOutput(result);
   if (process.argv.includes("--json")) {
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
@@ -443,6 +561,13 @@ function main() {
       process.stdout.write(`  electron-smoke: ${result.electronSpecs.join(", ")}\n`);
     }
     if (result.packageVerify) process.stdout.write("  package-verify: true\n");
+    if (result.platformTargets.length > 0) {
+      process.stdout.write(
+        `  platform-targets: ${result.platformTargets
+          .map((target) => `${target.platform}/${target.arch}`)
+          .join(", ")}\n`,
+      );
+    }
   }
   return 0;
 }

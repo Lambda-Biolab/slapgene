@@ -346,7 +346,10 @@ async function expectPrimerAnnotation(
   const facts = await annotation.evaluate((node) => {
     // The primer <g> also nests a <pattern> whose first <path> is the hatch
     // stroke pattern, not the drawn primer arrow: read the <g>'s direct path.
-    const path = [...node.children].find((child) => child.tagName.toLowerCase() === "path") ?? null;
+    const path =
+      [...node.children].find(
+        (child): child is SVGPathElement => child.tagName.toLowerCase() === "path",
+      ) ?? null;
     if (path === null) throw new Error("primer annotation has no path");
     // OVE's StackedAnnotations renders the primer base text as a sibling of the
     // annotation <g> inside the same positioning <svg>, not inside the <g>.
@@ -549,7 +552,7 @@ async function primerWorkbenchFit(
           ["copy-status-1", '[data-testid="assembly-primer-copy-status-0-1"]'],
         ]
       : [];
-    // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one browser-side walker measures every target and clipping ancestor together
+    // eslint-disable-next-line complexity, project/cognitive-complexity -- one browser-side walker measures every target and clipping ancestor together
     const targets = [...selectors, ...copyStatusSelectors].map(([key, selector]) => {
       const element = root.querySelector<HTMLElement>(selector);
       if (element === null) {

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:ffa36211-7bd9-5495-acdb-2669ee2c042b",
+  "serialNumber": "urn:uuid:c8326b79-167e-55cb-a613-5cf42584fc35",
   "version": 1,
   "metadata": {
     "lifecycles": [
@@ -6441,41 +6441,6 @@
       ]
     },
     {
-      "bom-ref": "@sonarsource/analyzer-commons-configurations@2.31.0-5284",
-      "type": "library",
-      "name": "@sonarsource/analyzer-commons-configurations",
-      "version": "2.31.0-5284",
-      "scope": "optional",
-      "purl": "pkg:npm/%40sonarsource/analyzer-commons-configurations@2.31.0-5284",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license LGPL-3.0-only preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Transitive dependency of the root devDependency eslint-plugin-sonarjs; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/@sonarsource/analyzer-commons-configurations/package.json. Manifest: scripts/rewrite/license-evidence.json#@sonarsource/analyzer-commons-configurations@2.31.0-5284. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "build-time-only"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/@sonarsource/analyzer-commons-configurations/-/analyzer-commons-configurations-2.31.0-5284.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "LGPL-3.0-only"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "@standard-schema/spec@1.1.0",
       "type": "library",
       "name": "@standard-schema/spec",
@@ -9143,68 +9108,6 @@
       ]
     },
     {
-      "bom-ref": "builtin-modules@3.3.0",
-      "type": "library",
-      "name": "builtin-modules",
-      "version": "3.3.0",
-      "scope": "optional",
-      "purl": "pkg:npm/builtin-modules@3.3.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/builtin-modules/-/builtin-modules-3.3.0.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "bytes@3.1.2",
-      "type": "library",
-      "name": "bytes",
-      "version": "3.1.2",
-      "scope": "optional",
-      "purl": "pkg:npm/bytes@3.1.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/bytes/-/bytes-3.1.2.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "cacheable@2.5.0",
       "type": "library",
       "name": "cacheable",
@@ -9738,6 +9641,37 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/clsx/-/clsx-1.2.1.tgz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "cogplexity@0.1.0",
+      "type": "library",
+      "name": "cogplexity",
+      "version": "0.1.0",
+      "scope": "optional",
+      "purl": "pkg:npm/cogplexity@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "slapgene:license-verdict",
+          "value": "allowed-with-attribution"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/cogplexity/-/cogplexity-0.1.0.tgz"
         }
       ],
       "licenses": [
@@ -11340,41 +11274,6 @@
       ]
     },
     {
-      "bom-ref": "eslint-plugin-sonarjs@4.2.2",
-      "type": "library",
-      "name": "eslint-plugin-sonarjs",
-      "version": "4.2.2",
-      "scope": "optional",
-      "purl": "pkg:npm/eslint-plugin-sonarjs@4.2.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-evidence",
-          "value": "Verified build-time-only/not redistributed; exact license LGPL-3.0-only preserved. Development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. Evidence: Declared in root devDependencies and imported only by eslint.config.mjs for linting; no exported app source import/require; Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads; Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene. License evidence files: node_modules/eslint-plugin-sonarjs/LICENSE. Manifest: scripts/rewrite/license-evidence.json#eslint-plugin-sonarjs@4.2.2. Notice location: THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)."
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "build-time-only"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/eslint-plugin-sonarjs/-/eslint-plugin-sonarjs-4.2.2.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "LGPL-3.0-only"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "eslint-scope@9.1.2",
       "type": "library",
       "name": "eslint-scope",
@@ -12661,37 +12560,6 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "functional-red-black-tree@1.0.1",
-      "type": "library",
-      "name": "functional-red-black-tree",
-      "version": "1.0.1",
-      "scope": "optional",
-      "purl": "pkg:npm/functional-red-black-tree@1.0.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/functional-red-black-tree/-/functional-red-black-tree-1.0.1.tgz"
         }
       ],
       "licenses": [
@@ -15030,37 +14898,6 @@
       ]
     },
     {
-      "bom-ref": "jsx-ast-utils-x@0.1.0",
-      "type": "library",
-      "name": "jsx-ast-utils-x",
-      "version": "0.1.0",
-      "scope": "optional",
-      "purl": "pkg:npm/jsx-ast-utils-x@0.1.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/jsx-ast-utils-x/-/jsx-ast-utils-x-0.1.0.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "jszip@3.10.2",
       "type": "library",
       "name": "jszip",
@@ -15722,37 +15559,6 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/lodash.groupby/-/lodash.groupby-4.6.0.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "lodash.merge@4.6.2",
-      "type": "library",
-      "name": "lodash.merge",
-      "version": "4.6.2",
-      "scope": "optional",
-      "purl": "pkg:npm/lodash.merge@4.6.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/lodash.merge/-/lodash.merge-4.6.2.tgz"
         }
       ],
       "licenses": [
@@ -20023,68 +19829,6 @@
       ]
     },
     {
-      "bom-ref": "refa@0.12.1",
-      "type": "library",
-      "name": "refa",
-      "version": "0.12.1",
-      "scope": "optional",
-      "purl": "pkg:npm/refa@0.12.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/refa/-/refa-0.12.1.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "regexp-ast-analysis@0.7.1",
-      "type": "library",
-      "name": "regexp-ast-analysis",
-      "version": "0.7.1",
-      "scope": "optional",
-      "purl": "pkg:npm/regexp-ast-analysis@0.7.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/regexp-ast-analysis/-/regexp-ast-analysis-0.7.1.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "regexp.prototype.flags@1.5.4",
       "type": "library",
       "name": "regexp.prototype.flags",
@@ -20549,37 +20293,6 @@
         }
       ],
       "externalReferences": [],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "scslre@0.3.0",
-      "type": "library",
-      "name": "scslre",
-      "version": "0.3.0",
-      "scope": "optional",
-      "purl": "pkg:npm/scslre@0.3.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/scslre/-/scslre-0.3.0.tgz"
-        }
-      ],
       "licenses": [
         {
           "license": {
@@ -23582,37 +23295,6 @@
       ]
     },
     {
-      "bom-ref": "yaml@2.9.1",
-      "type": "library",
-      "name": "yaml",
-      "version": "2.9.1",
-      "scope": "optional",
-      "purl": "pkg:npm/yaml@2.9.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "slapgene:license-verdict",
-          "value": "allowed-with-attribution"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "yargs-parser@22.0.0",
       "type": "library",
       "name": "yargs-parser",
@@ -25137,10 +24819,6 @@
       "dependsOn": []
     },
     {
-      "ref": "@sonarsource/analyzer-commons-configurations@2.31.0-5284",
-      "dependsOn": []
-    },
-    {
       "ref": "@standard-schema/spec@1.1.0",
       "dependsOn": []
     },
@@ -25866,14 +25544,6 @@
       "dependsOn": []
     },
     {
-      "ref": "builtin-modules@3.3.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "bytes@3.1.2",
-      "dependsOn": []
-    },
-    {
       "ref": "cacheable@2.5.0",
       "dependsOn": [
         "@cacheable/memory@2.2.0",
@@ -25968,6 +25638,10 @@
     },
     {
       "ref": "clsx@1.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "cogplexity@0.1.0",
       "dependsOn": []
     },
     {
@@ -26315,25 +25989,6 @@
       ]
     },
     {
-      "ref": "eslint-plugin-sonarjs@4.2.2",
-      "dependsOn": [
-        "@eslint-community/regexpp@4.12.3",
-        "@sonarsource/analyzer-commons-configurations@2.31.0-5284",
-        "builtin-modules@3.3.0",
-        "bytes@3.1.2",
-        "functional-red-black-tree@1.0.1",
-        "globals@17.14.0",
-        "jsx-ast-utils-x@0.1.0",
-        "lodash.merge@4.6.2",
-        "minimatch@10.2.6",
-        "scslre@0.3.0",
-        "semver@7.8.6",
-        "ts-api-utils@2.5.0",
-        "typescript@5.9.3",
-        "yaml@2.9.1"
-      ]
-    },
-    {
       "ref": "eslint-scope@9.1.2",
       "dependsOn": [
         "@types/esrecurse@4.3.1",
@@ -26605,10 +26260,6 @@
     },
     {
       "ref": "function-bind@1.1.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "functional-red-black-tree@1.0.1",
       "dependsOn": []
     },
     {
@@ -27029,10 +26680,6 @@
       ]
     },
     {
-      "ref": "jsx-ast-utils-x@0.1.0",
-      "dependsOn": []
-    },
-    {
       "ref": "jszip@3.10.2",
       "dependsOn": [
         "lie@3.3.0",
@@ -27137,10 +26784,6 @@
     },
     {
       "ref": "lodash.groupby@4.6.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "lodash.merge@4.6.2",
       "dependsOn": []
     },
     {
@@ -28214,19 +27857,6 @@
       ]
     },
     {
-      "ref": "refa@0.12.1",
-      "dependsOn": [
-        "@eslint-community/regexpp@4.12.3"
-      ]
-    },
-    {
-      "ref": "regexp-ast-analysis@0.7.1",
-      "dependsOn": [
-        "@eslint-community/regexpp@4.12.3",
-        "refa@0.12.1"
-      ]
-    },
-    {
       "ref": "regexp.prototype.flags@1.5.4",
       "dependsOn": [
         "call-bind@1.0.9",
@@ -28346,14 +27976,6 @@
       "ref": "scheduler@0.23.2",
       "dependsOn": [
         "loose-envify@1.4.0"
-      ]
-    },
-    {
-      "ref": "scslre@0.3.0",
-      "dependsOn": [
-        "@eslint-community/regexpp@4.12.3",
-        "refa@0.12.1",
-        "regexp-ast-analysis@0.7.1"
       ]
     },
     {
@@ -28483,8 +28105,8 @@
         "@teselagen/ui@0.10.24",
         "@types/node@24.10.1",
         "@vitest/coverage-v8@4.1.12",
+        "cogplexity@0.1.0",
         "eslint-plugin-react-hooks@7.1.1",
-        "eslint-plugin-sonarjs@4.2.2",
         "eslint@10.15.0",
         "fast-check@4.10.2",
         "globals@17.14.0",
@@ -28983,10 +28605,6 @@
     },
     {
       "ref": "yallist@3.1.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "yaml@2.9.1",
       "dependsOn": []
     },
     {

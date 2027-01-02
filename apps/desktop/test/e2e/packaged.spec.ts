@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import type { WebPreferences } from "electron";
 import {
   _electron as electron,
   expect,
@@ -10,6 +11,7 @@ import {
 import { isResourcesAppPayloadPath } from "./packaged-app-path";
 import { launchPackagedShellWithRetry } from "./packaged-launch";
 import { forceExit } from "./force-exit";
+import { BRIDGE_KEYS } from "./bridge-keys-fixture";
 import { SBOM_SOURCES, buildLicenceData, type SbomInput } from "../../src/renderer/src/licences";
 
 const REPO_ROOT = path.resolve(__dirname, "../../../..");
@@ -80,7 +82,7 @@ interface WorkerFixtures {
   readonly packagedWindow: Page;
 }
 
-const test = base.extend<Record<string, never>, WorkerFixtures>({
+const test = base.extend<object, WorkerFixtures>({
   packagedApp: [
     // eslint-disable-next-line no-empty-pattern -- Playwright accepts only an object destructuring pattern here: a plain identifier fails with "First argument must use the object destructuring pattern" and a rest property fails with "Rest property is not supported", so `{}` is the only form.
     async ({}, use) => {
@@ -194,7 +196,10 @@ test.describe("packaged desktop artifact", () => {
       const windowContents = webContents.getAllWebContents().find((contents) => {
         return contents.getType() === "window";
       });
-      const preferences = windowContents?.getLastWebPreferences() ?? null;
+      const preferences =
+        (
+          windowContents as unknown as { getLastWebPreferences(): WebPreferences } | undefined
+        )?.getLastWebPreferences() ?? null;
       return {
         noSandboxSwitch: app.commandLine.hasSwitch("no-sandbox"),
         disableWebSecuritySwitch: app.commandLine.hasSwitch("disable-web-security"),
@@ -253,71 +258,7 @@ test.describe("packaged desktop artifact", () => {
       electronType: "undefined",
       bufferType: "undefined",
       globalType: "undefined",
-      bridgeKeys: [
-        "initialTheme",
-        "onThemeChanged",
-        "reportThemeApplied",
-        "onWindowCloseRequested",
-        "confirmWindowClose",
-        "getShellInfo",
-        "copyText",
-        "readClipboardText",
-        "exportHistoryText",
-        "printHistory",
-        "createDocument",
-        "openDocument",
-        "openDroppedFile",
-        "onOsOpenRequested",
-        "reportOsOpenReady",
-        "openOsFile",
-        "inspectRecords",
-        "openRecords",
-        "registerRecoveredAncestor",
-        "importFeatures",
-        "createGelDocument",
-        "saveGelDocument",
-        "saveGelDocumentAs",
-        "exportGelFragments",
-        "saveDocument",
-        "saveDocumentAs",
-        "exportDocument",
-        "writeFeatureExport",
-        "writePrimerExport",
-        "exportCrisprTsv",
-        "autosaveDocument",
-        "listRecoveryEntries",
-        "restoreRecoveryEntry",
-        "discardRecoveryEntry",
-        "closeDocument",
-        "setDocumentHybridization",
-        "planBatchConversion",
-        "runBatchConversion",
-        "planBatchHistoryTrim",
-        "saveSelectedBatchHistoryTrim",
-        "listCollection",
-        "addCurrentToCollection",
-        "removeFromCollection",
-        "openCollectionEntry",
-        "listRecentFiles",
-        "openRecentFile",
-        "listPrimerLibrary",
-        "addLibraryPrimer",
-        "updateLibraryPrimer",
-        "removeLibraryPrimer",
-        "importPrimersFromDocument",
-        "importPrimerLibraryCsv",
-        "exportPrimerLibraryCsv",
-        "importTrace",
-        "exportEnzymeSets",
-        "importEnzymeSets",
-        "readLicenceInventory",
-        "openExternal",
-        "readSettings",
-        "updateSettings",
-        "platform",
-        "updateNativeMenu",
-        "onNativeMenuAction",
-      ],
+      bridgeKeys: BRIDGE_KEYS,
       bridgeFrozen: true,
     });
 

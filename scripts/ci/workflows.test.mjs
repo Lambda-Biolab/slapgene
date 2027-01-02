@@ -13,6 +13,8 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { BASELINE_PLATFORM_TARGETS, PLATFORM_TARGETS } from "./classify.mjs";
+
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const WORKFLOW_DIR = path.join(REPO_ROOT, ".github/workflows");
 const CI = path.join(WORKFLOW_DIR, "ci.yml");
@@ -82,6 +84,63 @@ test("CI keeps one PR validate job, no path filters and an explicit comprehensiv
   assert.match(text, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
 });
 
+test("CI merge queue validates the combined merge group and reports validate", () => {
+  const text = read(CI);
+  const onBlock = text.slice(text.indexOf("\non:"), text.indexOf("\npermissions:"));
+  assert.match(onBlock, /^\s+merge_group:$/m);
+  const classify = text.slice(
+    text.indexOf("      - name: Classify changed paths"),
+    text.indexOf("      - name: Run documentation checks"),
+  );
+  assert.match(
+    classify,
+    /BASE_SHA: \$\{\{ github\.event_name == 'merge_group' && github\.event\.merge_group\.base_sha \|\| github\.event\.pull_request\.base\.sha \}\}/,
+  );
+  assert.doesNotMatch(
+    classify,
+    /BASE_SHA: \$\{\{ github\.event\.pull_request\.base\.sha \}\}/,
+    "merge_group has no pull_request base SHA",
+  );
+  const plan = text.slice(text.indexOf("      - name: Select checks"), text.indexOf("  focused:"));
+  assert.match(plan, /merge_group\/\*\/\*\) echo "full=true"/);
+  assert.match(plan, /DOCS: \$\{\{ steps\.scope\.outputs\.docs_only \}\}/);
+  assert.equal(
+    (
+      text.match(
+        /if: github\.event_name == 'pull_request' && steps\.scope\.outputs\.docs_only == 'true'/g,
+      ) ?? []
+    ).length,
+    2,
+    "docs-only checks stay pull_request-only",
+  );
+  const focused = text.slice(text.indexOf("  focused:"), text.indexOf("  comprehensive:"));
+  assert.match(
+    focused,
+    /name: draft checks\n {4}needs: scope\n {4}if: github\.event\.pull_request\.draft && needs\.scope\.outputs\.docs_only == 'false'/,
+    "focused draft checks are false on merge_group where pull_request is absent",
+  );
+  const comprehensive = text.slice(
+    text.indexOf("  comprehensive:"),
+    text.indexOf("  platform-package:"),
+  );
+  const platform = text.slice(text.indexOf("  platform-package:"), text.indexOf("  gate:"));
+  assert.doesNotMatch(comprehensive, /github\.event\.pull_request/);
+  assert.doesNotMatch(platform, /github\.event\.pull_request/);
+  assert.match(
+    platform,
+    /\(github\.event_name == 'merge_group' \|\| needs\.scope\.outputs\.include_macos_x64 == 'true'\)/,
+    "merge group always validates all five platform entries",
+  );
+  const gate = text.slice(text.indexOf("  gate:"));
+  assert.match(
+    gate,
+    /name: \$\{\{ github\.event\.pull_request\.draft && 'draft summary' \|\| 'validate' \}\}/,
+    "draft is empty on merge_group so the gate name resolves to validate",
+  );
+  assert.match(gate, /merge_group\/\*\/\*\) expected=skipped\/success\/success/);
+  assert.match(text, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
+});
+
 test("CI classifies before setup and docs-only runs explicit docs checks and skips", () => {
   const text = read(CI);
   const classifyIndex = text.indexOf("scripts/ci/classify.mjs");
@@ -102,9 +161,14 @@ test("CI classifies before setup and docs-only runs explicit docs checks and ski
     "electron_smoke",
     "electron_specs",
     "package_verify",
+    "include_macos_x64",
   ]) {
     assert.match(text, new RegExp(`steps\\.scope\\.outputs\\.${key}`), key);
   }
+  assert.match(
+    text,
+    /if \[ "\$EVENT" = "workflow_dispatch" \]; then\n\s+node scripts\/ci\/classify\.mjs --all-platforms --github-output/,
+  );
 });
 
 test("CI gates PR code with affected checks, broad validation and mapped Electron smoke", () => {
@@ -173,20 +237,54 @@ test("CI comprehensive gate runs full Linux validation and packaged smoke", () =
 
 test("CI platform package matrix validates and builds installables for x64 and arm64 runners", () => {
   const text = read(CI);
+  const scope = text.slice(text.indexOf("  scope:"), text.indexOf("  focused:"));
   const platform = text.slice(text.indexOf("  platform-package:"));
   assert.match(platform, /needs: scope\n {4}if: needs\.scope\.outputs\.full == 'true'/);
-  for (const os of ["ubuntu-24.04", "ubuntu-24.04-arm", "windows-latest", "macos-latest"]) {
-    assert.match(platform, new RegExp(`os: ${os.replace(/\./g, "\\.")}`), os);
-  }
-  for (const platformTarget of ["linux", "win32", "darwin"]) {
-    assert.match(platform, new RegExp(`platform: ${platformTarget}`), platformTarget);
-  }
-  assert.match(
-    platform,
-    /- os: ubuntu-24\.04\n\s+platform: linux\n\s+arch: x64\n\s+- os: ubuntu-24\.04-arm\n\s+platform: linux\n\s+arch: arm64/,
+  assert.match(scope, /include_macos_x64: \$\{\{ steps\.scope\.outputs\.include_macos_x64 \}\}/);
+  assert.match(platform, /include: \$\{\{ fromJSON\(/);
+  assert.match(platform, /needs\.scope\.outputs\.include_macos_x64 == 'true'/);
+  assert.doesNotMatch(platform, /needs\.scope\.outputs\.platform_targets/);
+  assert.ok(
+    platform.includes(`'${JSON.stringify(PLATFORM_TARGETS)}'`),
+    "full platform matrix targets are fixed in the workflow",
   );
-  assert.match(platform, /arch: x64/);
-  assert.match(platform, /arch: arm64/);
+  assert.ok(
+    platform.includes(`'${JSON.stringify(BASELINE_PLATFORM_TARGETS)}'`),
+    "baseline platform matrix targets are fixed in the workflow",
+  );
+  assert.doesNotMatch(
+    platform,
+    /include:[ \t]*\n\s+- os:/,
+    "platform matrix targets come from the workflow constants",
+  );
+  assert.match(platform, /runs-on: \$\{\{ matrix\.os \}\}/);
+  assert.deepEqual(
+    PLATFORM_TARGETS.map(({ os: runner, platform: targetPlatform, arch }) => ({
+      os: runner,
+      platform: targetPlatform,
+      arch,
+    })),
+    [
+      { os: "ubuntu-24.04", platform: "linux", arch: "x64" },
+      { os: "ubuntu-24.04-arm", platform: "linux", arch: "arm64" },
+      { os: "windows-latest", platform: "win32", arch: "x64" },
+      { os: "macos-latest", platform: "darwin", arch: "x64" },
+      { os: "macos-latest", platform: "darwin", arch: "arm64" },
+    ],
+  );
+  assert.deepEqual(
+    BASELINE_PLATFORM_TARGETS.map(({ os: runner, platform: targetPlatform, arch }) => ({
+      os: runner,
+      platform: targetPlatform,
+      arch,
+    })),
+    [
+      { os: "ubuntu-24.04", platform: "linux", arch: "x64" },
+      { os: "ubuntu-24.04-arm", platform: "linux", arch: "arm64" },
+      { os: "windows-latest", platform: "win32", arch: "x64" },
+      { os: "macos-latest", platform: "darwin", arch: "arm64" },
+    ],
+  );
   assert.match(platform, /Use LF line endings for Windows checkouts/);
   assert.match(platform, /git config --global core\.autocrlf false/);
   assert.match(platform, /Run workspace checks[\s\S]*?npm run check/);
@@ -325,6 +423,9 @@ test("release preflight proves comprehensive gate and platform packages ran", ()
   assert.match(lookup, /actions\/workflows\/ci\.yml\/runs/);
   assert.match(lookup, /verify_runs workflow_dispatch/);
   assert.match(lookup, /verify_runs pull_request/);
+  assert.match(lookup, /verify_runs merge_group "\$sha" 0/);
+  assert.match(lookup, /candidate 0 \$sha/);
+  assert.match(lookup, /\(\$event != "workflow_dispatch" or \.head_branch == "main"\)/);
   assert.match(lookup, /complete-run\.jq/);
   assert.match(rules, /select\(\.name == "validate"\)/);
   assert.match(rules, /select\(\.name == "comprehensive"\)/);

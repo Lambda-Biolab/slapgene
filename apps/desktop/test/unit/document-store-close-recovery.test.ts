@@ -23,6 +23,7 @@ import {
 } from "../../src/renderer/src/history-display-state";
 import { historyFingerprint } from "../../src/shared/history-fingerprint";
 import type {
+  DocumentAutosaveResponse,
   DocumentAutosaveSuccess,
   DocumentFormatId,
   DocumentOpenSuccess,
@@ -278,6 +279,80 @@ async function openEditedSavedStore(
 
 const SECOND_DOCUMENT_ID = "doc-close-recovery-second";
 const SECOND_TOKEN = "token-close-recovery-second";
+
+type RecoveryClosePath = "tab" | "window";
+
+function autosaveSuccess(
+  overrides: Partial<DocumentAutosaveSuccess> = {},
+): DocumentAutosaveSuccess {
+  return {
+    ok: true,
+    documentId: TOKEN,
+    journaled: true,
+    revision: 1,
+    baseRevision: 0,
+    reason: "journal-written",
+    ...overrides,
+  };
+}
+
+async function attemptRecoveryClose(
+  path: RecoveryClosePath,
+  autosave: () => Promise<DocumentAutosaveResponse>,
+): Promise<{
+  readonly store: DocumentStore;
+  readonly doubles: BridgeDoubles;
+  readonly ok: boolean;
+  readonly message: string | null;
+}> {
+  const { store, doubles } = await openEditedSavedStore({
+    autosaveDocument: vi.fn(autosave),
+  });
+  if (path === "tab") {
+    await store.closeDocument(DOCUMENT_ID);
+    await store.closeWithRecoveryPending();
+    const pending = store.pendingClose();
+    return {
+      store,
+      doubles,
+      ok: pending === null,
+      message: pending?.error ?? null,
+    };
+  }
+  const outcome = await store.closeWithRecoveryForWindow();
+  return {
+    store,
+    doubles,
+    ok: outcome.ok,
+    message: outcome.ok ? null : outcome.message,
+  };
+}
+
+function expectRecoveryJournalFailureRetainsDirtyDocument(
+  path: RecoveryClosePath,
+  result: Awaited<ReturnType<typeof attemptRecoveryClose>>,
+  message: string,
+): void {
+  expect(result.ok).toBe(false);
+  expect(result.message).toBe(message);
+  expect(result.doubles.autosaveDocument).toHaveBeenCalledTimes(1);
+  expect(result.doubles.closeDocument).not.toHaveBeenCalled();
+  expect(result.doubles.saveDocument).not.toHaveBeenCalled();
+  expect(summaryOf(result.store)).toMatchObject({
+    documentId: DOCUMENT_ID,
+    revision: 1,
+    savedRevision: 0,
+    dirty: true,
+  });
+  expect(workspaceOf(result.store).document(DOCUMENT_ID).residues).toBe(`GG${RESIDUES}`);
+  if (path === "tab") {
+    expect(result.store.pendingClose()).toMatchObject({
+      documentId: DOCUMENT_ID,
+      busy: false,
+      error: message,
+    });
+  }
+}
 
 function editDocument(store: DocumentStore, documentId: string, residues = "GG"): void {
   const result = workspaceOf(store).submitOperation(documentId, `${documentId}::sequence`, {
@@ -1136,6 +1211,112 @@ describe("DocumentStore whole-window close decisions", () => {
     if (outcome.ok) return;
     expect(outcome.message).toContain("changed while its recovery journal");
   });
+});
+
+describe("DocumentStore recovery journal confirmation", () => {
+  const expectedMessages = {
+    tab: {
+      missing:
+        "No recovery journal was written because the document matches its saved file; it remains open.",
+      revision:
+        "The recovery journal did not confirm the current document revision; it remains open.",
+    },
+    window: {
+      missing:
+        "No recovery journal was written because a document matches its saved file; the window remains open.",
+      revision:
+        "The recovery journal did not confirm the current document revision; the window remains open.",
+    },
+  } as const;
+
+  it.each(["tab", "window"] as const)(
+    "keeps the %s close path open with the service refusal message when a recovery journal is rejected",
+    async (path) => {
+      const refusalMessage =
+        "The saved target changed before the recovery journal could be written";
+      const result = await attemptRecoveryClose(path, async () => ({
+        ok: false,
+        code: "autosave-failed",
+        message: refusalMessage,
+        diagnostics: [],
+      }));
+
+      expectRecoveryJournalFailureRetainsDirtyDocument(path, result, refusalMessage);
+    },
+  );
+
+  it.each(["tab", "window"] as const)(
+    "keeps the %s close path open when writing the recovery journal throws",
+    async (path) => {
+      const thrownMessage = "The desktop bridge closed before the recovery journal was written";
+      const result = await attemptRecoveryClose(path, async () => {
+        throw new Error(thrownMessage);
+      });
+
+      expectRecoveryJournalFailureRetainsDirtyDocument(path, result, thrownMessage);
+    },
+  );
+
+  it.each(["tab", "window"] as const)(
+    "keeps the %s close path open when the recovery journal does not confirm a write",
+    async (path) => {
+      const responses = [
+        autosaveSuccess({ journaled: false, reason: "no-changes" }),
+        autosaveSuccess({ journaled: false, reason: "journal-written" }),
+        autosaveSuccess({ journaled: true, reason: "no-changes" }),
+      ];
+      for (const response of responses) {
+        const result = await attemptRecoveryClose(path, async () => response);
+        expectRecoveryJournalFailureRetainsDirtyDocument(
+          path,
+          result,
+          expectedMessages[path].missing,
+        );
+      }
+    },
+  );
+
+  it.each(["tab", "window"] as const)(
+    "keeps the %s close path open when the recovery journal confirms the wrong revision or base revision",
+    async (path) => {
+      const responses = [
+        autosaveSuccess({ revision: 2, baseRevision: 0 }),
+        autosaveSuccess({ revision: 1, baseRevision: 1 }),
+      ];
+      for (const response of responses) {
+        const result = await attemptRecoveryClose(path, async () => response);
+        expectRecoveryJournalFailureRetainsDirtyDocument(
+          path,
+          result,
+          expectedMessages[path].revision,
+        );
+      }
+    },
+  );
+
+  it.each(["tab", "window"] as const)(
+    "accepts a journal confirmation for the %s close path only with the exact revision and base revision",
+    async (path) => {
+      const result = await attemptRecoveryClose(path, async () => autosaveSuccess());
+
+      expect(result.ok).toBe(true);
+      expect(result.message).toBeNull();
+      expect(result.doubles.autosaveDocument).toHaveBeenCalledTimes(1);
+      if (path === "tab") {
+        expect(result.doubles.closeDocument).toHaveBeenCalledWith({ documentId: TOKEN });
+        expect(result.store.pendingClose()).toBeNull();
+        expect(result.store.getSnapshot().documents).toEqual([]);
+      } else {
+        expect(result.doubles.closeDocument).not.toHaveBeenCalled();
+        expect(summaryOf(result.store)).toMatchObject({
+          documentId: DOCUMENT_ID,
+          revision: 1,
+          savedRevision: 0,
+          dirty: true,
+        });
+      }
+    },
+  );
 });
 
 describe("DocumentStore recovery entries", () => {
