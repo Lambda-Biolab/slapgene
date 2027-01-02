@@ -84,6 +84,63 @@ test("CI keeps one PR validate job, no path filters and an explicit comprehensiv
   assert.match(text, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
 });
 
+test("CI merge queue validates the combined merge group and reports validate", () => {
+  const text = read(CI);
+  const onBlock = text.slice(text.indexOf("\non:"), text.indexOf("\npermissions:"));
+  assert.match(onBlock, /^\s+merge_group:$/m);
+  const classify = text.slice(
+    text.indexOf("      - name: Classify changed paths"),
+    text.indexOf("      - name: Run documentation checks"),
+  );
+  assert.match(
+    classify,
+    /BASE_SHA: \$\{\{ github\.event_name == 'merge_group' && github\.event\.merge_group\.base_sha \|\| github\.event\.pull_request\.base\.sha \}\}/,
+  );
+  assert.doesNotMatch(
+    classify,
+    /BASE_SHA: \$\{\{ github\.event\.pull_request\.base\.sha \}\}/,
+    "merge_group has no pull_request base SHA",
+  );
+  const plan = text.slice(text.indexOf("      - name: Select checks"), text.indexOf("  focused:"));
+  assert.match(plan, /merge_group\/\*\/\*\) echo "full=true"/);
+  assert.match(plan, /DOCS: \$\{\{ steps\.scope\.outputs\.docs_only \}\}/);
+  assert.equal(
+    (
+      text.match(
+        /if: github\.event_name == 'pull_request' && steps\.scope\.outputs\.docs_only == 'true'/g,
+      ) ?? []
+    ).length,
+    2,
+    "docs-only checks stay pull_request-only",
+  );
+  const focused = text.slice(text.indexOf("  focused:"), text.indexOf("  comprehensive:"));
+  assert.match(
+    focused,
+    /name: draft checks\n {4}needs: scope\n {4}if: github\.event\.pull_request\.draft && needs\.scope\.outputs\.docs_only == 'false'/,
+    "focused draft checks are false on merge_group where pull_request is absent",
+  );
+  const comprehensive = text.slice(
+    text.indexOf("  comprehensive:"),
+    text.indexOf("  platform-package:"),
+  );
+  const platform = text.slice(text.indexOf("  platform-package:"), text.indexOf("  gate:"));
+  assert.doesNotMatch(comprehensive, /github\.event\.pull_request/);
+  assert.doesNotMatch(platform, /github\.event\.pull_request/);
+  assert.match(
+    platform,
+    /\(github\.event_name == 'merge_group' \|\| needs\.scope\.outputs\.include_macos_x64 == 'true'\)/,
+    "merge group always validates all five platform entries",
+  );
+  const gate = text.slice(text.indexOf("  gate:"));
+  assert.match(
+    gate,
+    /name: \$\{\{ github\.event\.pull_request\.draft && 'draft summary' \|\| 'validate' \}\}/,
+    "draft is empty on merge_group so the gate name resolves to validate",
+  );
+  assert.match(gate, /merge_group\/\*\/\*\) expected=skipped\/success\/success/);
+  assert.match(text, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
+});
+
 test("CI classifies before setup and docs-only runs explicit docs checks and skips", () => {
   const text = read(CI);
   const classifyIndex = text.indexOf("scripts/ci/classify.mjs");
@@ -366,6 +423,9 @@ test("release preflight proves comprehensive gate and platform packages ran", ()
   assert.match(lookup, /actions\/workflows\/ci\.yml\/runs/);
   assert.match(lookup, /verify_runs workflow_dispatch/);
   assert.match(lookup, /verify_runs pull_request/);
+  assert.match(lookup, /verify_runs merge_group "\$sha" 0/);
+  assert.match(lookup, /candidate 0 \$sha/);
+  assert.match(lookup, /\(\$event != "workflow_dispatch" or \.head_branch == "main"\)/);
   assert.match(lookup, /complete-run\.jq/);
   assert.match(rules, /select\(\.name == "validate"\)/);
   assert.match(rules, /select\(\.name == "comprehensive"\)/);
