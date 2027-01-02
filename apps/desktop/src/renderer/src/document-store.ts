@@ -647,8 +647,12 @@ export class DocumentStore {
   private refreshing = false;
   /** The dirty document awaiting Save, Don't Save, Close with Recovery, or Cancel. */
   private closeRequest: PendingCloseDocument | null = null;
-  /** Remaining open document ids while a safe Close All is running. */
-  private closeAllRemaining: string[] | null = null;
+  /** The open document ids a safe Close All is resolving; null when idle. */
+  private closeAllSequence: string[] | null = null;
+  /** Ids in the Close All sequence whose prompt decision is resolved. */
+  private closeAllResolved = new Set<string>();
+  /** Resolves the promise returned by Close All once prompts finish or cancel. */
+  private closeAllCompletion: ((completed: boolean) => void) | null = null;
   /** Per-document debounce timers for automatic recovery journals. */
   private readonly autosaveTimers = new Map<string, number>();
   private readonly autosaveScheduled = new Map<string, string>();
@@ -1929,24 +1933,32 @@ export class DocumentStore {
   }
 
   /**
-   * Close every open molecule document through the safe close path. Clean
-   * documents close immediately; the first dirty one opens the existing close
-   * prompt and the sequence resumes only after it closes successfully. A
-   * cancelled or failed close leaves that document and the remaining tabs open.
+   * Close every open molecule document through the safe close path. Dirty
+   * documents are prompted one at a time and no document closes until every
+   * dirty prompt has been resolved; a cancelled or failed prompt leaves every
+   * tab open. The returned promise settles true after the tabs close or false
+   * when the sequence is cancelled or a close fails.
    */
-  async closeAllDocuments(): Promise<void> {
-    if (this.closeRequest !== null) return;
+  async closeAllDocuments(): Promise<boolean> {
+    if (this.closeRequest !== null || this.closeAllSequence !== null) return false;
     const ids = this.snapshot.documents.map((document) => document.documentId);
-    if (ids.length === 0) return;
-    this.closeAllRemaining = ids;
-    await this.advanceCloseAll();
+    if (ids.length === 0) return true;
+    this.closeAllSequence = ids;
+    this.closeAllResolved = new Set();
+    return new Promise<boolean>((resolve) => {
+      this.closeAllCompletion = resolve;
+      void this.advanceCloseAll().catch((error: unknown) => {
+        this.publish({ ...this.snapshot, message: errorMessage(error) });
+        this.finishCloseAll(false);
+      });
+    });
   }
 
   /** Dismiss the dirty close prompt without closing or saving anything. */
   cancelPendingClose(): void {
     if (this.closeRequest === null) return;
     this.closeRequest = null;
-    this.closeAllRemaining = null;
+    this.finishCloseAll(false);
     this.publish({ ...this.snapshot });
   }
 
@@ -1967,15 +1979,17 @@ export class DocumentStore {
     if (request === null || request.busy) return;
     const documentId = request.documentId;
     this.updateCloseRequest({ ...request, busy: true, error: null });
+    if (this.closeAllSequence !== null) {
+      await this.resolveCloseAllPrompt(documentId);
+      return;
+    }
     const closed = await this.closeDocumentNow(documentId);
     if (!closed.closed) {
       this.failCloseRequest(
         documentId,
         closed.message ?? "The document could not be closed; it remains open.",
       );
-      return;
     }
-    await this.continueCloseAllAfterClose(documentId);
   }
 
   /** Save the prompted document, then close only after durable save success. */
@@ -2000,15 +2014,17 @@ export class DocumentStore {
       );
       return;
     }
+    if (this.closeAllSequence !== null) {
+      await this.resolveCloseAllPrompt(documentId);
+      return;
+    }
     const closed = await this.closeDocumentNow(documentId);
     if (!closed.closed) {
       this.failCloseRequest(
         documentId,
         closed.message ?? "The saved document could not be closed; it remains open.",
       );
-      return;
     }
-    await this.continueCloseAllAfterClose(documentId);
   }
 
   /**
@@ -2057,6 +2073,10 @@ export class DocumentStore {
         );
         return;
       }
+      if (this.closeAllSequence !== null) {
+        await this.resolveCloseAllPrompt(documentId);
+        return;
+      }
       const closed = await this.closeDocumentNow(documentId);
       if (!closed.closed) {
         this.failCloseRequest(
@@ -2066,7 +2086,6 @@ export class DocumentStore {
         );
         return;
       }
-      await this.continueCloseAllAfterClose(documentId);
     } catch (error) {
       this.failCloseRequest(documentId, errorMessage(error));
     }
@@ -2175,40 +2194,55 @@ export class DocumentStore {
     }
   }
 
-  /** Advance a Close All sequence until it finishes or a dirty prompt is open. */
+  /**
+   * Advance a Close All sequence: prompt the next unresolved dirty document,
+   * then close every still-open document only after all dirty prompts resolved.
+   */
   private async advanceCloseAll(): Promise<void> {
-    while (this.closeAllRemaining !== null) {
-      const documentId = this.closeAllRemaining[0];
-      if (documentId === undefined) {
-        this.closeAllRemaining = null;
-        return;
-      }
+    const sequence = this.closeAllSequence;
+    if (sequence === null) return;
+    for (const documentId of sequence) {
+      if (this.closeAllResolved.has(documentId)) continue;
       const context = this.documentContext(documentId);
-      if (context === null) {
-        this.closeAllRemaining.shift();
-        continue;
-      }
-      if (context.dirty) {
+      if (context !== null && context.dirty) {
         this.openCloseRequest(context);
         return;
       }
+    }
+    let allClosed = true;
+    for (const documentId of sequence) {
+      if (this.documentContext(documentId) === null) continue;
       const closed = await this.closeDocumentNow(documentId);
       if (!closed.closed) {
-        this.closeAllRemaining = null;
-        return;
+        allClosed = false;
+        if (closed.message === null) {
+          this.publish({
+            ...this.snapshot,
+            message: "A document could not be closed; it remains open.",
+          });
+        }
+        break;
       }
-      this.closeAllRemaining.shift();
     }
+    this.finishCloseAll(allClosed);
   }
 
-  /** Resume a pending Close All after the prompted document closed successfully. */
-  private async continueCloseAllAfterClose(documentId: string): Promise<void> {
-    if (this.closeAllRemaining === null) return;
-    this.closeAllRemaining =
-      this.closeAllRemaining[0] === documentId
-        ? this.closeAllRemaining.slice(1)
-        : this.closeAllRemaining.filter((candidate) => candidate !== documentId);
+  /** Mark one prompted document resolved and resume the Close All sequence. */
+  private async resolveCloseAllPrompt(documentId: string): Promise<void> {
+    if (this.closeAllSequence === null) return;
+    this.closeAllResolved.add(documentId);
+    this.closeRequest = null;
+    this.publish({ ...this.snapshot });
     await this.advanceCloseAll();
+  }
+
+  /** End the active Close All sequence and settle its caller's promise. */
+  private finishCloseAll(completed: boolean): void {
+    this.closeAllSequence = null;
+    this.closeAllResolved = new Set();
+    const settle = this.closeAllCompletion;
+    this.closeAllCompletion = null;
+    settle?.(completed);
   }
 
   activate(documentId: string): void {

@@ -16,7 +16,7 @@ import type { GelDocument } from "@slapgene/core";
 
 import type { CreateGelDocumentPayload } from "../../shared/ipc";
 import type { DocumentStore, WindowCloseBulkOutcome } from "./document-store";
-import { gelTabDirty, gelWorkspace, type GelTab } from "./gel-tab-model";
+import { gelCloseAllRefusal, gelTabDirty, gelWorkspace, type GelTab } from "./gel-tab-model";
 
 /** The active tab needs no document summary to resolve; only its token matters. */
 const NO_DOCUMENTS = [] as const;
@@ -167,12 +167,9 @@ export function useGelTabs(store: DocumentStore): GelTabs {
    * discarding unsaved gel edits.
    */
   const closeAll = useCallback(async (): Promise<WindowCloseBulkOutcome> => {
-    if (tabs.some((tab) => gelTabDirty(tab))) {
-      return {
-        ok: false,
-        message:
-          "Close All stopped because a gel document has unsaved changes; save or close it first.",
-      };
+    const refusal = gelCloseAllRefusal(tabs);
+    if (refusal !== null) {
+      return { ok: false, message: refusal };
     }
     for (const tab of tabs) {
       const closed = await store.closeGelDocument(tab.token);

@@ -246,6 +246,24 @@ test("Close All refuses before discarding a dirty gel tab, while Ctrl+W still cl
     await expect(page.getByTestId("document-tab")).toHaveCount(1);
     await expect(page.getByTestId("gel-tab")).toHaveCount(1);
 
+    // Cancelling a dirty molecule prompt keeps the clean gel tab open too.
+    await page.getByTestId("document-tab").click();
+    await page.getByRole("tab", { name: "Features", exact: true }).click();
+    const rows = page.getByTestId("features-table").getByTestId("features-table-row");
+    await rows.first().click();
+    await page.keyboard.press("Control+Shift+t");
+    await expect(rows).toHaveCount(2);
+    await page.getByTestId("gel-tab").click();
+    await page.keyboard.press("Control+Shift+w");
+    const closeDialog = page.getByTestId("close-document-dialog");
+    await expect(closeDialog).toBeVisible();
+    await expect(page.getByTestId("gel-tab")).toHaveCount(1);
+    await expect(page.getByTestId("document-tab")).toHaveCount(1);
+    await closeDialog.getByTestId("close-document-dialog-cancel").click();
+    await expect(closeDialog).toHaveCount(0);
+    await expect(page.getByTestId("gel-tab")).toHaveCount(1);
+    await expect(page.getByTestId("document-tab")).toHaveCount(1);
+
     // Ctrl+W closes only the active gel tab, leaving the molecule tab open.
     await page.keyboard.press("Control+w");
     await expect(page.getByTestId("gel-tab")).toHaveCount(0);

@@ -245,9 +245,9 @@ Implemented in the shortcut parity lane on 2027-01-02:
   path. Native command menu items remain accelerator-free.
 - Save All saves dirty molecule and gel documents without closing tabs; Close
   All Windows (the screenshot's Ctrl+Shift+W item) refuses before closing
-  anything when a dirty gel exists, closes clean gel tabs, and sends dirty
-  molecules through the existing safe close prompts with continuation only
-  after durable success.
+  anything when a dirty gel exists, resolves every dirty molecule through the
+  existing safe close prompts, and closes tabs only after every prompt succeeds.
+  Cancellation or save failure leaves every tab open.
 - Go To and Select Range share a 1-based coordinate dialog, validate bounds and
   circular wraps, and apply selection-only caret/range updates with reveal.
 - Duplicate Feature submits one `add-feature` copy with a fresh id and drops

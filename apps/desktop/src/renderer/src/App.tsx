@@ -38,6 +38,7 @@ import {
 import { documentMoleculeFlags, resolveFeatureTarget, resolvePrimerTarget } from "./document-reads";
 import {
   activeTabId,
+  gelCloseAllRefusal,
   gelTabDirty,
   gelTabEntries,
   gelWorkspace,
@@ -931,17 +932,23 @@ export function App(): JSX.Element {
   }, [gel.tabs, saveDirtyGelsHook, snapshot.documents, store]);
 
   /**
-   * Safe Close All: a dirty gel tab refuses before anything closes; clean gel
-   * tabs close first, then molecule documents close through their prompts.
+   * Safe Close All: a dirty gel tab refuses before anything changes; dirty
+   * molecule documents resolve through their prompts before any tab closes, and
+   * clean gel tabs close only once every molecule document closed safely.
    */
   const closeAll = useCallback(async (): Promise<void> => {
+    const refusal = gelCloseAllRefusal(gel.tabs);
+    if (refusal !== null) {
+      store.publishStatus(refusal);
+      return;
+    }
+    const closed = await store.closeAllDocuments();
+    if (!closed) return;
     const gels = await closeAllGels();
     if (!gels.ok) {
       store.publishStatus(gels.message);
-      return;
     }
-    await store.closeAllDocuments();
-  }, [closeAllGels, store]);
+  }, [closeAllGels, gel.tabs, store]);
 
   const handleMenuAction = useMenuActions({
     gelActive,

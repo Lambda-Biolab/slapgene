@@ -317,7 +317,7 @@ describe("DocumentStore safe Close All", () => {
       descriptor(second, "token-b"),
     ]);
 
-    await store.closeAllDocuments();
+    await expect(store.closeAllDocuments()).resolves.toBe(true);
 
     expect(store.getSnapshot().documents).toEqual([]);
     expect(doubles.closeDocument).toHaveBeenCalledTimes(2);
@@ -327,7 +327,7 @@ describe("DocumentStore safe Close All", () => {
     ]);
   });
 
-  it("stops at a dirty document prompt, preserves it on cancel, then resumes", async () => {
+  it("prompts without closing clean tabs, preserves every tab on cancel, then resumes", async () => {
     const clean = dnaDocument("doc-clean", "Clean");
     const dirty = dnaDocument("doc-dirty", "Dirty");
     const { store, doubles } = await openStore([
@@ -336,26 +336,37 @@ describe("DocumentStore safe Close All", () => {
     ]);
     editDocument(store, "doc-dirty");
 
-    await store.closeAllDocuments();
-
-    expect(store.getSnapshot().documents.map((entry) => entry.documentId)).toEqual(["doc-dirty"]);
+    const closing = store.closeAllDocuments();
+    await vi.waitFor(() => expect(store.pendingClose()).not.toBeNull());
     expect(store.pendingClose()).toMatchObject({ documentId: "doc-dirty", error: null });
-    expect(doubles.closeDocument).toHaveBeenCalledTimes(1);
-    expect(doubles.closeDocument).toHaveBeenCalledWith({ documentId: "token-clean" });
+    expect(store.getSnapshot().documents.map((entry) => entry.documentId)).toEqual([
+      "doc-clean",
+      "doc-dirty",
+    ]);
+    expect(doubles.closeDocument).not.toHaveBeenCalled();
 
     store.cancelPendingClose();
+    await expect(closing).resolves.toBe(false);
     expect(store.pendingClose()).toBeNull();
-    expect(store.getSnapshot().documents.map((entry) => entry.documentId)).toEqual(["doc-dirty"]);
-    expect(doubles.closeDocument).toHaveBeenCalledTimes(1);
+    expect(store.getSnapshot().documents.map((entry) => entry.documentId)).toEqual([
+      "doc-clean",
+      "doc-dirty",
+    ]);
+    expect(doubles.closeDocument).not.toHaveBeenCalled();
 
-    await store.closeAllDocuments();
-    expect(store.pendingClose()?.documentId).toBe("doc-dirty");
+    const retry = store.closeAllDocuments();
+    await vi.waitFor(() => expect(store.pendingClose()?.documentId).toBe("doc-dirty"));
+    expect(doubles.closeDocument).not.toHaveBeenCalled();
     await store.dontSaveAndClosePending();
 
+    await expect(retry).resolves.toBe(true);
     expect(store.pendingClose()).toBeNull();
     expect(store.getSnapshot().documents).toEqual([]);
     expect(doubles.closeDocument).toHaveBeenCalledTimes(2);
-    expect(doubles.closeDocument).toHaveBeenLastCalledWith({ documentId: "token-dirty" });
+    expect(doubles.closeDocument.mock.calls.map((call) => call[0])).toEqual([
+      { documentId: "token-clean" },
+      { documentId: "token-dirty" },
+    ]);
   });
 
   it("continues closing clean documents after a dirty document is saved", async () => {
@@ -367,12 +378,13 @@ describe("DocumentStore safe Close All", () => {
     ]);
     editDocument(store, "doc-dirty-first");
 
-    await store.closeAllDocuments();
-    expect(store.pendingClose()?.documentId).toBe("doc-dirty-first");
+    const closing = store.closeAllDocuments();
+    await vi.waitFor(() => expect(store.pendingClose()?.documentId).toBe("doc-dirty-first"));
     expect(doubles.closeDocument).not.toHaveBeenCalled();
 
     await store.saveAndClosePending();
 
+    await expect(closing).resolves.toBe(true);
     expect(store.pendingClose()).toBeNull();
     expect(store.getSnapshot().documents).toEqual([]);
     expect(doubles.saveDocument).toHaveBeenCalledTimes(1);
@@ -382,11 +394,11 @@ describe("DocumentStore safe Close All", () => {
     ]);
   });
 
-  it("keeps the document and close-all sequence open on save failure", async () => {
+  it("keeps every tab open when the dirty document's save fails", async () => {
+    const clean = dnaDocument("doc-clean", "Clean before");
     const dirty = dnaDocument("doc-fail", "Save fails");
-    const clean = dnaDocument("doc-after-fail", "Clean after");
     const { store, doubles } = await openStore(
-      [descriptor(dirty, "token-fail"), descriptor(clean, "token-after-fail")],
+      [descriptor(clean, "token-clean"), descriptor(dirty, "token-fail")],
       {
         saveDocument: vi.fn(async () => ({
           ok: false as const,
@@ -397,7 +409,8 @@ describe("DocumentStore safe Close All", () => {
     );
     editDocument(store, "doc-fail");
 
-    await store.closeAllDocuments();
+    const closing = store.closeAllDocuments();
+    await vi.waitFor(() => expect(store.pendingClose()?.documentId).toBe("doc-fail"));
     await store.saveAndClosePending();
 
     expect(store.pendingClose()).toMatchObject({
@@ -405,14 +418,84 @@ describe("DocumentStore safe Close All", () => {
       error: "The document could not be saved",
     });
     expect(store.getSnapshot().documents.map((entry) => entry.documentId)).toEqual([
+      "doc-clean",
       "doc-fail",
-      "doc-after-fail",
     ]);
     expect(doubles.closeDocument).not.toHaveBeenCalled();
 
     store.cancelPendingClose();
+    await expect(closing).resolves.toBe(false);
     expect(store.pendingClose()).toBeNull();
     expect(store.getSnapshot().documents).toHaveLength(2);
     expect(workspaceOf(store).document("doc-fail").residues).toBe("GGACGTACGT");
+  });
+
+  it("keeps an earlier saved tab open when a later dirty save fails and Close All is cancelled", async () => {
+    const first = dnaDocument("doc-first", "First dirty");
+    const second = dnaDocument("doc-second", "Second dirty");
+    let saves = 0;
+    const { store, doubles } = await openStore(
+      [descriptor(first, "token-first"), descriptor(second, "token-second")],
+      {
+        saveDocument: vi.fn(async (payload: DocumentSavePayload) => {
+          saves += 1;
+          if (saves === 1) {
+            return {
+              ok: true as const,
+              documentId: payload.documentId,
+              formatId: "genbank" as const,
+              revision: payload.document.revision,
+              savedRevision: payload.document.revision,
+              savedHistoryFingerprint: historyFingerprint(payload.history),
+              savedAt: TIMESTAMP,
+              diagnostics: [],
+            };
+          }
+          return {
+            ok: false as const,
+            code: "save-failed" as const,
+            message: "The later document could not be saved",
+          };
+        }),
+      },
+    );
+    editDocument(store, "doc-first");
+    editDocument(store, "doc-second");
+
+    const closing = store.closeAllDocuments();
+    await vi.waitFor(() => expect(store.pendingClose()?.documentId).toBe("doc-first"));
+    await store.saveAndClosePending();
+    await vi.waitFor(() => expect(store.pendingClose()?.documentId).toBe("doc-second"));
+    expect(store.getSnapshot().documents.map((entry) => entry.documentId)).toEqual([
+      "doc-first",
+      "doc-second",
+    ]);
+    expect(doubles.closeDocument).not.toHaveBeenCalled();
+
+    await store.saveAndClosePending();
+    expect(store.pendingClose()).toMatchObject({
+      documentId: "doc-second",
+      error: "The later document could not be saved",
+    });
+    expect(store.getSnapshot().documents.map((entry) => entry.documentId)).toEqual([
+      "doc-first",
+      "doc-second",
+    ]);
+    expect(doubles.closeDocument).not.toHaveBeenCalled();
+
+    store.cancelPendingClose();
+    await expect(closing).resolves.toBe(false);
+    expect(store.pendingClose()).toBeNull();
+    expect(store.getSnapshot().documents.map((entry) => entry.documentId)).toEqual([
+      "doc-first",
+      "doc-second",
+    ]);
+    expect(
+      store.getSnapshot().documents.find((entry) => entry.documentId === "doc-first")?.dirty,
+    ).toBe(false);
+    expect(
+      store.getSnapshot().documents.find((entry) => entry.documentId === "doc-second")?.dirty,
+    ).toBe(true);
+    expect(doubles.closeDocument).not.toHaveBeenCalled();
   });
 });
