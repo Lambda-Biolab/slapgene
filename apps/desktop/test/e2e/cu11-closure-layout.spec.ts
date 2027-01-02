@@ -848,7 +848,7 @@ async function sharedCellFit(
   targets: readonly string[],
 ): Promise<SharedCellFit> {
   return dialog.getByTestId(cellTestId).evaluate(
-    // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one renderer-side cell and ancestor-clipping audit
+    // eslint-disable-next-line complexity, project/cognitive-complexity -- one renderer-side cell and ancestor-clipping audit
     (cell, selectors) => {
       const cellRect = cell.getBoundingClientRect();
       const left = cellRect.left + cell.clientLeft;
@@ -3380,7 +3380,7 @@ interface ReachGeometry {
 
 /** Whether the target is in the viewport, clipped by hidden overflow, and its nearest actual vertical scroller. */
 async function reachGeometry(target: Locator): Promise<ReachGeometry> {
-  // eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- one renderer-side ancestor geometry audit
+  // eslint-disable-next-line complexity, project/cognitive-complexity -- one renderer-side ancestor geometry audit
   return target.evaluate((element) => {
     const rect = element.getBoundingClientRect();
     const hiddenClips: string[] = [];

@@ -322,8 +322,17 @@ describe("about and third-party licence data", () => {
     );
     expect(licences.get(`${SBOM_SOURCES.npm}::axe-core@4.14.0`)).toBe("MPL-2.0");
     expect(licences.get(`${SBOM_SOURCES.npm}::caniuse-lite@1.0.30001826`)).toBe("CC-BY-4.0");
-    expect(licences.get(`${SBOM_SOURCES.npm}::eslint-plugin-sonarjs@4.2.2`)).toBe("LGPL-3.0-only");
     expect(licences.get(`${SBOM_SOURCES.npm}::lightningcss@1.33.0`)).toBe("MPL-2.0");
+
+    const cogplexity = NOTICES.components.find(
+      (component) =>
+        component.source === SBOM_SOURCES.npm &&
+        component.name === "cogplexity" &&
+        component.version === "0.1.0",
+    );
+    expect(cogplexity?.licence).toBe("MIT");
+    expect(cogplexity?.verdict).toBe("allowed-with-attribution");
+    expect(cogplexity?.group).toBe("build-time");
 
     const attributedJszip = NOTICES.components.find(
       (component) => component.name === "jszip" && component.source === SBOM_SOURCES.ove,

@@ -591,28 +591,6 @@
   ],
   "buildTimeOnlyPackages": [
     {
-      "ref": "@sonarsource/analyzer-commons-configurations@2.31.0-5284",
-      "license": "LGPL-3.0-only",
-      "status": "build-time-only",
-      "redistributed": false,
-      "declaredIn": [
-        "package-lock.json (transitive dependency of eslint-plugin-sonarjs; development=true)"
-      ],
-      "evidence": [
-        "Transitive dependency of the root devDependency eslint-plugin-sonarjs; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
-        "Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
-      ],
-      "licenseFiles": [
-        {
-          "path": "node_modules/@sonarsource/analyzer-commons-configurations/package.json",
-          "role": "published package manifest (license field; tarball has no LICENSE file)",
-          "sha256": "b9d716db774bacd658facfc75f845d58edf5bd7b46cebcdbff7267f428fda401"
-        }
-      ],
-      "noticeLocation": "THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)"
-    },
-    {
       "ref": "axe-core@4.14.0",
       "license": "MPL-2.0",
       "status": "build-time-only",
@@ -659,29 +637,6 @@
           "path": "node_modules/caniuse-lite/LICENSE",
           "role": "published package license text",
           "sha256": "fd3a263fe19ed8faa9068b43abaebafc02c77897b0c6fc09abc04bb592e5f16e"
-        }
-      ],
-      "noticeLocation": "THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)"
-    },
-    {
-      "ref": "eslint-plugin-sonarjs@4.2.2",
-      "license": "LGPL-3.0-only",
-      "status": "build-time-only",
-      "redistributed": false,
-      "declaredIn": [
-        "package.json (devDependencies)",
-        "package-lock.json (development=true)"
-      ],
-      "evidence": [
-        "Declared in root devDependencies and imported only by eslint.config.mjs for linting; no exported app source import/require",
-        "Absent from apps/desktop/dist main/preload/renderer bundles, Electron default_app.asar, and all five packaged artifact app payloads",
-        "Exact license LGPL-3.0-only is retained; development dependency source remains in the public manifest and lockfile, but its package code is not shipped by SlapGene"
-      ],
-      "licenseFiles": [
-        {
-          "path": "node_modules/eslint-plugin-sonarjs/LICENSE",
-          "role": "published package license text",
-          "sha256": "b93b383060f0b26e95538455d8a92b0c9bc5bf61c3a1fd42583fc3d535330a03"
         }
       ],
       "noticeLocation": "THIRD-PARTY-NOTICES.md section 6 Build-time only (SBOM rows preserve exact licenses; package code is not shipped by SlapGene)"
