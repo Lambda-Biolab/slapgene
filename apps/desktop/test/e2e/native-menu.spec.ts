@@ -142,14 +142,18 @@ test("routes a macOS menu bar command to the renderer", async ({ electronApp, ap
     .poll(() =>
       electronApp.evaluate(({ Menu }) => {
         const view = Menu.getApplicationMenu()?.items.find((item) => item.label === "View");
-        return view?.submenu?.items.some((item) => item.label === "Sequence") ?? false;
+        return (
+          view?.submenu?.items.some(
+            (item) => item.label.startsWith("Sequence") && item.label.endsWith("⌘2"),
+          ) ?? false
+        );
       }),
     )
     .toBe(true);
 
   await electronApp.evaluate(({ Menu }) => {
     const view = Menu.getApplicationMenu()?.items.find((item) => item.label === "View");
-    const sequence = view?.submenu?.items.find((item) => item.label === "Sequence");
+    const sequence = view?.submenu?.items.find((item) => item.label.startsWith("Sequence"));
     if (sequence === undefined) throw new Error("View > Sequence is missing from the native menu");
     sequence.click();
   });

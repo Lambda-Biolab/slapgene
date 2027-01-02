@@ -243,7 +243,8 @@ Implemented in the shortcut parity lane on 2027-01-02:
   bindings no longer consume Shift or Alt variants, held-key repeats consume
   without rerunning a binding, and every modifier action routes through the
   renderer's menu command path. Native command menu items remain
-  accelerator-free.
+  accelerator-free; macOS menu labels show the shortcut glyphs so display does
+  not compete with the renderer's dispatcher.
 - Save All saves dirty molecule and gel documents without closing tabs; Close
   All Windows (the screenshot's Ctrl+Shift+W item) refuses before closing
   anything when a dirty gel exists, resolves every dirty molecule through the

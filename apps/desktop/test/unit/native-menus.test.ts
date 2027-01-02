@@ -13,20 +13,23 @@ describe("renderer native menu conversion", () => {
     expect(file?.items.map((item) => item.id)).toEqual(modelFile?.items.map((item) => item.id));
 
     const open = file?.items.find((item) => item.id === "open-files");
-    expect(open).toEqual({
+    expect(open).toMatchObject({
       kind: "command",
       id: "open-files",
-      label: "Open Files…",
+      label: expect.stringMatching(/^Open Files…/u),
       action: "file:open",
       enabled: true,
     });
+    expect(open?.label.endsWith("⌘O")).toBe(true);
   });
 
   it("marks unavailable rows inert and strips the in-window submenu arrow", () => {
     const native = nativeMenusFromModel(MENUS);
     const file = native.find((menu) => menu.id === "file");
     const print = file?.items.find((item) => item.id === "print");
-    expect(print).toEqual({ kind: "unavailable", id: "print", label: "Print…" });
+    expect(print).toMatchObject({ kind: "unavailable", id: "print" });
+    expect(print?.label.startsWith("Print…")).toBe(true);
+    expect(print?.label.endsWith("⌘P")).toBe(true);
 
     const openRecent = file?.items.find((item) => item.id === "open-recent");
     expect(openRecent).toEqual({
@@ -45,6 +48,31 @@ describe("renderer native menu conversion", () => {
       "Dark",
     ]);
     expect(appearance.items.every((item) => item.kind === "command")).toBe(true);
+  });
+
+  it("shows macOS shortcut glyphs right-aligned in the native menu label", () => {
+    const native = nativeMenusFromModel(MENUS);
+    const itemLabel = (menuId: string, itemId: string): string | undefined =>
+      native.find((menu) => menu.id === menuId)?.items.find((item) => item.id === itemId)?.label;
+
+    expect(itemLabel("file", "save")?.endsWith("⌘S")).toBe(true);
+    expect(itemLabel("file", "save-as")?.endsWith("⇧⌘S")).toBe(true);
+    expect(itemLabel("file", "save-all")?.endsWith("⌥⌘S")).toBe(true);
+    expect(itemLabel("edit", "paste-reverse-complement")?.endsWith("⇧⌘V")).toBe(true);
+    expect(itemLabel("edit", "select-range")?.endsWith("⌘>")).toBe(true);
+    expect(itemLabel("view", "view-sequence")?.endsWith("⌘2")).toBe(true);
+    expect(itemLabel("view", "reverse-complement")?.endsWith("⌥⌘←")).toBe(true);
+
+    const modelFile = MENUS.find((menu) => menu.id === "file");
+    const nativeFile = native.find((menu) => menu.id === "file");
+    const labelled = (modelFile?.items ?? [])
+      .filter((item) => item.shortcut !== undefined)
+      .map(
+        (item) => nativeFile?.items.find((nativeItem) => nativeItem.id === item.id)?.label ?? "",
+      );
+    // Every shortcut-bearing row in one menu ends at the same display column.
+    expect(labelled.length).toBeGreaterThan(3);
+    expect(new Set(labelled.map((label) => Array.from(label).length)).size).toBe(1);
   });
 
   it("never emits an available row without an action", () => {
