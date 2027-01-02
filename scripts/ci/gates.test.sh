@@ -52,7 +52,7 @@ DRAFT=false DOCS=true
 plan false
 check pass env LINUX=skipped PLATFORMS=skipped bash -e "$temp/gate"
 check fail env DOCS= bash -e "$temp/gate"
-EVENT=workflow_dispatch DOCS= DRAFT=
+EVENT=workflow_dispatch DOCS='' DRAFT=''
 plan true
 check pass bash -e "$temp/gate"
 EVENT=merge_group DOCS=true DRAFT=

@@ -13,9 +13,11 @@
 // reported 198 "file was not found by the project service" errors, because
 // apps/desktop has no root tsconfig for discovery to start from.
 //
-// Files that no tsconfig includes (Playwright and Vite configs, the Electron
-// build scripts, the e2e suite) still get the type-free tier. Adding them to a
-// project is a separate decision, not a silent gap.
+// Files without a type-aware ESLint mapping (Playwright and Vite configs, the
+// Electron build scripts) still get the type-free tier. The e2e suite is
+// typechecked by tsconfig.e2e.json but keeps the type-free ESLint tier until
+// its remaining type-aware findings are addressed; adding it to a typed project
+// is a separate decision, not a silent gap.
 import js from "@eslint/js";
 import { builtinModules } from "node:module";
 import reactHooks from "eslint-plugin-react-hooks";

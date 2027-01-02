@@ -167,6 +167,7 @@ import {
 import {
   buildAddFeatureOperation,
   buildAddedFeature,
+  buildDuplicatedFeature,
   buildRemoveFeatureOperation,
   buildUpdateFeatureOperation,
   buildUpdatedFeature,
@@ -646,6 +647,12 @@ export class DocumentStore {
   private refreshing = false;
   /** The dirty document awaiting Save, Don't Save, Close with Recovery, or Cancel. */
   private closeRequest: PendingCloseDocument | null = null;
+  /** The open document ids a safe Close All is resolving; null when idle. */
+  private closeAllSequence: string[] | null = null;
+  /** Ids in the Close All sequence whose prompt decision is resolved. */
+  private closeAllResolved = new Set<string>();
+  /** Resolves the promise returned by Close All once prompts finish or cancel. */
+  private closeAllCompletion: ((completed: boolean) => void) | null = null;
   /** Per-document debounce timers for automatic recovery journals. */
   private readonly autosaveTimers = new Map<string, number>();
   private readonly autosaveScheduled = new Map<string, string>();
@@ -1925,10 +1932,33 @@ export class DocumentStore {
     if (active !== null) await this.closeDocument(active);
   }
 
+  /**
+   * Close every open molecule document through the safe close path. Dirty
+   * documents are prompted one at a time and no document closes until every
+   * dirty prompt has been resolved; a cancelled or failed prompt leaves every
+   * tab open. The returned promise settles true after the tabs close or false
+   * when the sequence is cancelled or a close fails.
+   */
+  async closeAllDocuments(): Promise<boolean> {
+    if (this.closeRequest !== null || this.closeAllSequence !== null) return false;
+    const ids = this.snapshot.documents.map((document) => document.documentId);
+    if (ids.length === 0) return true;
+    this.closeAllSequence = ids;
+    this.closeAllResolved = new Set();
+    return new Promise<boolean>((resolve) => {
+      this.closeAllCompletion = resolve;
+      void this.advanceCloseAll().catch((error: unknown) => {
+        this.publish({ ...this.snapshot, message: errorMessage(error) });
+        this.finishCloseAll(false);
+      });
+    });
+  }
+
   /** Dismiss the dirty close prompt without closing or saving anything. */
   cancelPendingClose(): void {
     if (this.closeRequest === null) return;
     this.closeRequest = null;
+    this.finishCloseAll(false);
     this.publish({ ...this.snapshot });
   }
 
@@ -1949,6 +1979,10 @@ export class DocumentStore {
     if (request === null || request.busy) return;
     const documentId = request.documentId;
     this.updateCloseRequest({ ...request, busy: true, error: null });
+    if (this.closeAllSequence !== null) {
+      await this.resolveCloseAllPrompt(documentId);
+      return;
+    }
     const closed = await this.closeDocumentNow(documentId);
     if (!closed.closed) {
       this.failCloseRequest(
@@ -1978,6 +2012,10 @@ export class DocumentStore {
         documentId,
         "A document changed while it was being saved; it remains open.",
       );
+      return;
+    }
+    if (this.closeAllSequence !== null) {
+      await this.resolveCloseAllPrompt(documentId);
       return;
     }
     const closed = await this.closeDocumentNow(documentId);
@@ -2035,16 +2073,25 @@ export class DocumentStore {
         );
         return;
       }
-      const closed = await this.closeDocumentNow(documentId);
-      if (!closed.closed) {
-        this.failCloseRequest(
-          documentId,
-          closed.message ??
-            "The document could not be closed after writing its recovery journal; it remains open.",
-        );
-      }
+      await this.closeAfterRecoveryJournal(documentId);
     } catch (error) {
       this.failCloseRequest(documentId, errorMessage(error));
+    }
+  }
+
+  /** Close or resolve a journaled recovery prompt, keeping it open on refusal. */
+  private async closeAfterRecoveryJournal(documentId: string): Promise<void> {
+    if (this.closeAllSequence !== null) {
+      await this.resolveCloseAllPrompt(documentId);
+      return;
+    }
+    const closed = await this.closeDocumentNow(documentId);
+    if (!closed.closed) {
+      this.failCloseRequest(
+        documentId,
+        closed.message ??
+          "The document could not be closed after writing its recovery journal; it remains open.",
+      );
     }
   }
 
@@ -2149,6 +2196,57 @@ export class DocumentStore {
       this.publish({ ...this.snapshot, message });
       return { closed: false, message };
     }
+  }
+
+  /**
+   * Advance a Close All sequence: prompt the next unresolved dirty document,
+   * then close every still-open document only after all dirty prompts resolved.
+   */
+  private async advanceCloseAll(): Promise<void> {
+    const sequence = this.closeAllSequence;
+    if (sequence === null) return;
+    for (const documentId of sequence) {
+      if (this.closeAllResolved.has(documentId)) continue;
+      const context = this.documentContext(documentId);
+      if (context !== null && context.dirty) {
+        this.openCloseRequest(context);
+        return;
+      }
+    }
+    let allClosed = true;
+    for (const documentId of sequence) {
+      if (this.documentContext(documentId) === null) continue;
+      const closed = await this.closeDocumentNow(documentId);
+      if (!closed.closed) {
+        allClosed = false;
+        if (closed.message === null) {
+          this.publish({
+            ...this.snapshot,
+            message: "A document could not be closed; it remains open.",
+          });
+        }
+        break;
+      }
+    }
+    this.finishCloseAll(allClosed);
+  }
+
+  /** Mark one prompted document resolved and resume the Close All sequence. */
+  private async resolveCloseAllPrompt(documentId: string): Promise<void> {
+    if (this.closeAllSequence === null) return;
+    this.closeAllResolved.add(documentId);
+    this.closeRequest = null;
+    this.publish({ ...this.snapshot });
+    await this.advanceCloseAll();
+  }
+
+  /** End the active Close All sequence and settle its caller's promise. */
+  private finishCloseAll(completed: boolean): void {
+    this.closeAllSequence = null;
+    this.closeAllResolved = new Set();
+    const settle = this.closeAllCompletion;
+    this.closeAllCompletion = null;
+    settle?.(completed);
   }
 
   activate(documentId: string): void {
@@ -2411,10 +2509,79 @@ export class DocumentStore {
    */
   selectSpans(spans: readonly Span[], panel: DocumentPanel = this.snapshot.activePanel): boolean {
     const target = this.addressed();
+    if (target === null) return false;
+    const surfaceId = this.resolveSurface(target.documentId, panel);
+    return this.writeSelectionOnSurface({ documentId: target.documentId, surfaceId }, spans);
+  }
+
+  /** Apply validated selection spans and reveal the selection in the active view. */
+  selectRangeSpans(spans: readonly Span[]): boolean {
+    const target = this.addressed();
+    if (target === null) return false;
+    const applied = this.writeSelectionOnSurface(target, spans);
+    if (!applied) return false;
+    this.reveal(target.documentId, this.snapshot.activePanel);
+    return true;
+  }
+
+  /**
+   * Move the addressed document's caret to a 0-based residue offset and reveal
+   * it. A selection-only write: no document revision, History node or undo step
+   * is created.
+   */
+  goToPosition(position: number): boolean {
+    const target = this.addressed();
     const workspace = this.workspace;
     if (target === null || workspace === null) return false;
-    const surfaceId = this.resolveSurface(target.documentId, panel);
-    const surface = { documentId: target.documentId, surfaceId };
+    const length = workspace.document(target.documentId).residues.length;
+    if (!Number.isSafeInteger(position) || position < 0 || position > length) return false;
+    this.applyViewSelection(target, null);
+    if (!this.applyViewSelection(target, { kind: "caret", position })) {
+      workspace.setCaret(target.documentId, target.surfaceId, position);
+    }
+    this.refresh(true);
+    this.reveal(target.documentId, this.snapshot.activePanel);
+    return true;
+  }
+
+  /**
+   * Replace the current selection with the residues its range spans do not
+   * cover. This is a selection-only update over half-open core spans: the
+   * document revision, History and saved bytes are untouched.
+   */
+  invertSelection(): boolean {
+    const target = this.addressed();
+    const workspace = this.workspace;
+    if (target === null || workspace === null) return false;
+    const length = workspace.document(target.documentId).residues.length;
+    const selection = workspace.selection(target.documentId, target.surfaceId);
+    const ranges = selection.spans
+      .filter(
+        (span): span is { readonly kind: "range"; readonly start: number; readonly end: number } =>
+          span.kind === "range" && span.end > span.start,
+      )
+      .sort((left, right) => left.start - right.start);
+    if (ranges.length === 0) return false;
+    const complement: Span[] = [];
+    let cursor = 0;
+    for (const range of ranges) {
+      if (range.start > cursor) {
+        complement.push({ kind: "range", start: cursor, end: range.start });
+      }
+      cursor = Math.max(cursor, range.end);
+    }
+    if (cursor < length) {
+      complement.push({ kind: "range", start: cursor, end: length });
+    }
+    return this.writeSelectionOnSurface(target, complement);
+  }
+
+  private writeSelectionOnSurface(
+    surface: { readonly documentId: string; readonly surfaceId: string },
+    spans: readonly Span[],
+  ): boolean {
+    const workspace = this.workspace;
+    if (workspace === null) return false;
     const ranges = spans.filter(
       (span): span is { readonly kind: "range"; readonly start: number; readonly end: number } =>
         span.kind === "range" && span.end > span.start,
@@ -2425,8 +2592,8 @@ export class DocumentStore {
     this.applyViewSelection(surface, null);
     const result =
       ranges.length === 0
-        ? workspace.clearSelection(target.documentId, surfaceId)
-        : workspace.selectRange(target.documentId, surfaceId, ranges);
+        ? workspace.clearSelection(surface.documentId, surface.surfaceId)
+        : workspace.selectRange(surface.documentId, surface.surfaceId, ranges);
     if (result.status === "accepted" && ranges.length > 0) {
       this.applyViewSelection(surface, { kind: "ranges", spans: ranges });
     }
@@ -2681,6 +2848,36 @@ export class DocumentStore {
     const id = workspace.session(target.documentId).nextAnnotationId("feature");
     const feature = buildAddedFeature(draft, id);
     const submitted = this.submitFeatureOperation(buildAddFeatureOperation(feature));
+    return submitted.ok ? { ok: true, featureId: id } : submitted;
+  }
+
+  /**
+   * Duplicate one feature as a single `add-feature` command. The copy carries
+   * the same authored fields and gets a fresh session-minted id; the original
+   * remains untouched and one undo removes the copy.
+   */
+  duplicateFeature(featureId: string): FeatureWriteResult {
+    const target = this.addressed();
+    const workspace = this.workspace;
+    if (target === null || workspace === null) {
+      return {
+        ok: false,
+        code: "no-document",
+        message: "Open a document before duplicating a feature",
+      };
+    }
+    const document = workspace.document(target.documentId);
+    const existing = document.features.find((feature) => feature.id === featureId);
+    if (existing === undefined) {
+      return {
+        ok: false,
+        code: "missing",
+        message: "The selected feature is no longer in the document",
+      };
+    }
+    const id = workspace.session(target.documentId).nextAnnotationId("feature");
+    const copy = buildDuplicatedFeature(existing, id);
+    const submitted = this.submitFeatureOperation(buildAddFeatureOperation(copy));
     return submitted.ok ? { ok: true, featureId: id } : submitted;
   }
 

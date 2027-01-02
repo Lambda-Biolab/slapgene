@@ -15,8 +15,8 @@ import { useCallback, useEffect, useState } from "react";
 import type { GelDocument } from "@slapgene/core";
 
 import type { CreateGelDocumentPayload } from "../../shared/ipc";
-import type { DocumentStore } from "./document-store";
-import { gelWorkspace, type GelTab } from "./gel-tab-model";
+import type { DocumentStore, WindowCloseBulkOutcome } from "./document-store";
+import { gelCloseAllRefusal, gelTabDirty, gelWorkspace, type GelTab } from "./gel-tab-model";
 
 /** The active tab needs no document summary to resolve; only its token matters. */
 const NO_DOCUMENTS = [] as const;
@@ -29,8 +29,10 @@ interface GelTabs {
   readonly create: (payload: CreateGelDocumentPayload) => Promise<string | null>;
   readonly update: (token: string, next: GelDocument) => void;
   readonly save: (mode: "save" | "save-as") => Promise<void>;
+  readonly saveDirty: () => Promise<WindowCloseBulkOutcome>;
   readonly closeTab: (token: string) => Promise<void>;
   readonly closeActive: () => Promise<void>;
+  readonly closeAll: () => Promise<WindowCloseBulkOutcome>;
   readonly select: (token: string | null) => void;
   readonly setMessage: (message: string | null) => void;
 }
@@ -120,6 +122,30 @@ export function useGelTabs(store: DocumentStore): GelTabs {
     [active, store],
   );
 
+  /** Save every dirty gel tab and keep them open. */
+  const saveDirty = useCallback(async (): Promise<WindowCloseBulkOutcome> => {
+    const dirty = tabs.filter((tab) => gelTabDirty(tab));
+    for (const tab of dirty) {
+      const response = await store.saveGelDocument(
+        { documentId: tab.token, document: tab.document },
+        "save",
+      );
+      if (response === null || !response.ok) {
+        return {
+          ok: false,
+          message: response?.message ?? "A gel document could not be saved; it remains open.",
+        };
+      }
+      setTabs((current) =>
+        current.map((entry) =>
+          entry.token === tab.token ? { ...entry, savedRevision: response.savedRevision } : entry,
+        ),
+      );
+    }
+    setMessage(null);
+    return { ok: true };
+  }, [store, tabs]);
+
   const closeTab = useCallback(
     async (token: string): Promise<void> => {
       await store.closeGelDocument(token);
@@ -134,6 +160,31 @@ export function useGelTabs(store: DocumentStore): GelTabs {
     if (active === null) return;
     await closeTab(active.token);
   }, [active, closeTab]);
+
+  /**
+   * Close every clean gel tab. A dirty gel has no recovery journal and no
+   * prompt of its own, so Close All refuses before closing anything instead of
+   * discarding unsaved gel edits.
+   */
+  const closeAll = useCallback(async (): Promise<WindowCloseBulkOutcome> => {
+    const refusal = gelCloseAllRefusal(tabs);
+    if (refusal !== null) {
+      return { ok: false, message: refusal };
+    }
+    for (const tab of tabs) {
+      const closed = await store.closeGelDocument(tab.token);
+      if (!closed) {
+        return {
+          ok: false,
+          message: `Close All stopped because the gel "${tab.document.name}" could not be closed.`,
+        };
+      }
+      setTabs((current) => current.filter((entry) => entry.token !== tab.token));
+      setActiveId((current) => (current === tab.token ? null : current));
+    }
+    setMessage(null);
+    return { ok: true };
+  }, [store, tabs]);
 
   /**
    * Selecting a tab clears the previous save feedback, as the tab strip does.
@@ -153,8 +204,10 @@ export function useGelTabs(store: DocumentStore): GelTabs {
     create,
     update,
     save,
+    saveDirty,
     closeTab,
     closeActive,
+    closeAll,
     select,
     setMessage,
   };

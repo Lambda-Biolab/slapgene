@@ -13,21 +13,20 @@
  *     entry freezes that field at the render that registered the listener, which
  *     only shows when a document is switched while a dialog is open.
  *
- * The inputs are the host's fields one for one, with the dialog-open entries
- * expressed as the setters the host wraps. The host object is built inside the
- * effect, so a caller cannot defeat the dependency list by passing a host literal
- * whose wrappers are recreated on every render. `dialogOpen` arrives as the
- * aggregate `dialogsOpen` computed by `use-dialog-state.ts`; this hook does not
- * recompute it from `open`, because a second computation is a second chance to
- * disagree with the workspace inertness and the gesture guard.
+ * The inputs are the host's fields one for one. The host object is built inside
+ * the effect, so a caller cannot defeat the dependency list by passing a host
+ * literal whose wrappers are recreated on every render. `dialogOpen` arrives as
+ * the aggregate `dialogsOpen` computed by `use-dialog-state.ts`; this hook does
+ * not recompute it from `open`, because a second computation is a second chance
+ * to disagree with the workspace inertness and the gesture guard.
  */
 import { useEffect } from "react";
-import type { MoleculeDocument, Span } from "@slapgene/core";
+import type { MoleculeDocument } from "@slapgene/core";
 import type { ShortcutCommand, ShortcutPlatform } from "@slapgene/ove-adapter";
 
 import type { DialogSetters } from "./dialog-state";
-import type { SearchMode } from "./search-model";
 import type { DocumentStore } from "./document-store";
+import type { MenuActionId } from "./menu/shared";
 import type { ViewId } from "./shell-state";
 import type { ShellShortcutHost } from "./shortcut-bindings";
 import { handleShellKeyDown } from "./shortcut-dispatch";
@@ -47,20 +46,8 @@ interface ShellShortcutInputs {
   readonly toggleInfoPanel: () => void;
   readonly refuseForGel: (command: string) => void;
   readonly executeShortcut: (command: ShortcutCommand) => void;
-  readonly saveActiveGel: (mode: "save" | "save-as") => Promise<void>;
-  readonly closeActiveGel: () => Promise<void>;
-  readonly beginAddPrimer: (spans: readonly Span[]) => void;
+  readonly executeMenuAction: (action: MenuActionId) => void;
   readonly setInsertLigationMode: DialogSetters["setInsertLigationMode"];
-  readonly setFileDialog: DialogSetters["setFileDialog"];
-  readonly openFind: (mode: SearchMode) => void;
-  readonly setPreferencesOpen: DialogSetters["setPreferencesOpen"];
-  readonly setGelOpen: DialogSetters["setGelOpen"];
-  readonly setDnaCalculationsOpen: DialogSetters["setDnaCalculationsOpen"];
-  readonly setPcrMode: DialogSetters["setPcrMode"];
-  readonly setMutagenesisOpen: DialogSetters["setMutagenesisOpen"];
-  readonly setFeatureEditor: DialogSetters["setFeatureEditor"];
-  readonly setEnzymePickerOpen: DialogSetters["setEnzymePickerOpen"];
-  readonly setTraceOpen: DialogSetters["setTraceOpen"];
 }
 
 export function useShellShortcuts(inputs: ShellShortcutInputs): void {
@@ -79,20 +66,8 @@ export function useShellShortcuts(inputs: ShellShortcutInputs): void {
     toggleInfoPanel,
     refuseForGel,
     executeShortcut,
-    saveActiveGel,
-    closeActiveGel,
-    beginAddPrimer,
+    executeMenuAction,
     setInsertLigationMode,
-    setFileDialog,
-    openFind,
-    setPreferencesOpen,
-    setGelOpen,
-    setDnaCalculationsOpen,
-    setPcrMode,
-    setMutagenesisOpen,
-    setFeatureEditor,
-    setEnzymePickerOpen,
-    setTraceOpen,
   } = inputs;
 
   useEffect(() => {
@@ -111,40 +86,8 @@ export function useShellShortcuts(inputs: ShellShortcutInputs): void {
       toggleInfoPanel,
       refuseForGel,
       executeShortcut,
-      saveActiveGel: (mode) => {
-        void saveActiveGel(mode);
-      },
-      closeActiveGel: () => {
-        void closeActiveGel();
-      },
-      beginAddPrimer,
+      executeMenuAction,
       setInsertLigationMode,
-      openFileDialog: setFileDialog,
-      openSearch: openFind,
-      openPreferences: () => {
-        setPreferencesOpen(true);
-      },
-      openGel: () => {
-        setGelOpen(true);
-      },
-      openDnaCalculations: () => {
-        setDnaCalculationsOpen(true);
-      },
-      openPcr: () => {
-        setPcrMode("amplify");
-      },
-      openMutagenesis: () => {
-        setMutagenesisOpen(true);
-      },
-      openFeatureEditor: () => {
-        setFeatureEditor("add");
-      },
-      openEnzymePicker: () => {
-        setEnzymePickerOpen(true);
-      },
-      openTrace: () => {
-        setTraceOpen(true);
-      },
     };
     const onKeyDown = (event: KeyboardEvent): void => {
       handleShellKeyDown(host, event);
@@ -154,31 +97,19 @@ export function useShellShortcuts(inputs: ShellShortcutInputs): void {
       window.removeEventListener("keydown", onKeyDown, true);
     };
   }, [
+    activeDocumentId,
     activeDocumentModel,
-    beginAddPrimer,
     changeView,
     cloningDialogOpen,
-    closeActiveGel,
-    refuseForGel,
     dialogOpen,
     dnaDocumentOpen,
+    executeMenuAction,
     executeShortcut,
     gelActive,
     menuOpen,
     platform,
-    saveActiveGel,
-    setDnaCalculationsOpen,
-    setEnzymePickerOpen,
-    setFeatureEditor,
-    setFileDialog,
-    setGelOpen,
+    refuseForGel,
     setInsertLigationMode,
-    setMutagenesisOpen,
-    setPcrMode,
-    setPreferencesOpen,
-    openFind,
-    setTraceOpen,
-    activeDocumentId,
     store,
     toggleInfoPanel,
     toggleSplit,

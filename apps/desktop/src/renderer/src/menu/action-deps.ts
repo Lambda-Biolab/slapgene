@@ -36,6 +36,9 @@ interface MenuActionCommands {
   readonly cutSelection: () => Promise<void>;
   readonly copySelection: () => Promise<void>;
   readonly pasteFromClipboard: () => Promise<void>;
+  readonly pasteReverseComplement: () => Promise<void>;
+  readonly saveAll: () => Promise<void>;
+  readonly closeAll: () => Promise<void>;
   readonly beginAddPrimer: (spans: readonly Span[]) => void;
   readonly refuseForGel: (command: string) => void;
   readonly saveActiveGel: (mode: "save" | "save-as") => Promise<void>;

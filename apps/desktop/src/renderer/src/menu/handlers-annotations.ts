@@ -76,6 +76,16 @@ export function annotationHandlers(
       },
     ],
     [
+      "features:duplicate",
+      () => {
+        if (deps.selectedFeature === null) return;
+        const result = commands.store.duplicateFeature(deps.selectedFeature.id);
+        commands.store.publishStatus(
+          result.ok ? "Duplicated feature as a new annotation" : result.message,
+        );
+      },
+    ],
+    [
       "features:remove",
       () => {
         if (deps.selectedFeature === null) return;

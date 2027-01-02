@@ -21,6 +21,7 @@ import type { CloseDialogs, OpenDialogs } from "./dialogs/registry";
 import type { PendingCloseDocument } from "./document-store";
 import { dialogsOpen } from "./dialogs/dialogs-open";
 import type {
+  CoordinateDialogMode,
   DialogSetters,
   EditorMode,
   ExportTarget,
@@ -95,6 +96,7 @@ export function useDialogState(args: {
   const [pcrMode, setPcrMode] = useState<PcrMode | null>(null);
   const [deleteFragmentOpen, setDeleteFragmentOpen] = useState(false);
   const [insertLigationMode, setInsertLigationMode] = useState<InsertLigationMode>(null);
+  const [coordinateDialog, setCoordinateDialog] = useState<CoordinateDialogMode>(null);
   const [mutagenesisOpen, setMutagenesisOpen] = useState(false);
   // One assembly dialog: the menu action fixes the mode and, for Golden Gate,
   // which entry (and so which tab) opened it; null closes it.
@@ -147,6 +149,7 @@ export function useDialogState(args: {
     pcr: pcrMode,
     deleteFragment: deleteFragmentOpen,
     insertLigation: insertLigationMode,
+    coordinateDialog,
     mutagenesis: mutagenesisOpen,
     assembly: assemblyMode,
     assemblyEntry,
@@ -202,6 +205,9 @@ export function useDialogState(args: {
     },
     insertLigation: () => {
       setInsertLigationMode(null);
+    },
+    coordinateDialog: () => {
+      setCoordinateDialog(null);
     },
     methylation: () => {
       setMethylationOpen(false);
@@ -326,6 +332,7 @@ export function useDialogState(args: {
     setPcrMode,
     setDeleteFragmentOpen,
     setInsertLigationMode,
+    setCoordinateDialog,
     setMutagenesisOpen,
     setAssemblyMode,
     setAssemblyEntry,

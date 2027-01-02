@@ -52,9 +52,9 @@ const reportRoot = path.join(outRoot, "reports");
 const buildOutputs = ["dist/main", "dist/preload", "dist/renderer"];
 
 // The licence inventory ships beside the application payload, exactly like
-// Electron's own notices: the generated notices document names the legacy
-// Qt/Python packages, which the artifact's payload content scan forbids inside
-// `resources/app`. Main reads these copies through `process.resourcesPath`.
+// Electron's own notices: the generated notices, licence texts and SBOMs are
+// standalone resources validated by `verify-package.mjs` rather than bundled
+// application code. Main reads these copies through `process.resourcesPath`.
 const licenceInventoryFiles = [
   ["third-party-notices.md", "../../THIRD-PARTY-NOTICES.md"],
   ["third-party-license-texts.txt", "../../THIRD-PARTY-LICENSE-TEXTS.txt"],

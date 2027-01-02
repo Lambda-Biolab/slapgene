@@ -62,6 +62,15 @@ opens the table. **Features** in the menu bar contains commands such as
 Shortcuts here use the Ctrl labels in the desktop menus. If a shortcut
 differs on your platform, use the menu entry.
 
+The supported menu shortcut set follows the SnapGene reference: Save All is
+**Ctrl+Alt+S**, Close All Windows is **Ctrl+Shift+W**, Go To is **Ctrl+G**, Select
+Range is **Ctrl+>**, Invert Selection is **Ctrl+Shift+I**, Duplicate Feature is
+**Ctrl+Shift+T**, and Paste Reverse Complement is **Ctrl+Shift+V**. Duplicate
+Feature replaces the old Trace shortcut; **Tools → Open Sanger Trace…** remains
+available from the menu. Reverse-complement paste does not transfer copied
+forward-orientation annotations. Commands whose operation is not implemented
+stay unavailable in their menus with their reference shortcut hint.
+
 ## Control what appears on the map
 
 ![Vertical display strip with scissors, feature, primer, translation, numbering and unavailable alignment controls](media/guide-layers.png)

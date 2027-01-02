@@ -30,6 +30,7 @@ export const GEL_REFUSED_MENU_ACTIONS: Readonly<Record<string, string>> = {
   "primers:export": "Export Primer Data",
   "features:add": "Add Feature",
   "features:edit": "Edit Feature",
+  "features:duplicate": "Duplicate Feature",
   "features:remove": "Remove Feature",
   "features:color": "Feature Color",
   "features:import": "Import Features",
@@ -81,6 +82,10 @@ export const GEL_REFUSED_MENU_ACTIONS: Readonly<Record<string, string>> = {
   "file:export": "Export",
   "file:export-history": "Export History",
   "edit:copy-history": "Copy History",
+  "edit:paste-reverse-complement": "Paste Reverse Complement",
+  "edit:select-range": "Select Range",
+  "edit:invert-selection": "Invert Selection",
+  "edit:go-to": "Go To",
   "file:batch-convert": "Batch Convert",
 };
 

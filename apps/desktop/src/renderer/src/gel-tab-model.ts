@@ -24,6 +24,15 @@ export function gelTabDirty(tab: GelTab | null): boolean {
   );
 }
 
+/** Why Close All refuses a gel tab that has unsaved work. */
+const GEL_CLOSE_ALL_DIRTY_MESSAGE =
+  "Close All stopped because a gel document has unsaved changes; save or close it first.";
+
+/** The refusal Close All shows for a dirty gel tab, or null when every gel is clean. */
+export function gelCloseAllRefusal(tabs: readonly GelTab[]): string | null {
+  return tabs.some((tab) => gelTabDirty(tab)) ? GEL_CLOSE_ALL_DIRTY_MESSAGE : null;
+}
+
 export function gelTabEntries(tabs: readonly GelTab[]): readonly {
   readonly documentId: string;
   readonly label: string;

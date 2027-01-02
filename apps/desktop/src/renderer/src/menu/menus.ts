@@ -23,6 +23,8 @@ interface MenuModelInputs {
   readonly activeGelTab: GelTab | null;
   readonly gelActive: boolean;
   readonly busy: boolean;
+  /** Any open molecule or gel document has unsaved changes. */
+  readonly hasUnsavedChanges: boolean;
   readonly hasSelection: boolean;
   /** A clicked primer is the viewer's selection, with no residue range. */
   readonly hasPrimerSelection: boolean;
@@ -48,6 +50,7 @@ export function menusForShell({
   activeGelTab,
   gelActive,
   busy,
+  hasUnsavedChanges,
   hasSelection,
   hasPrimerSelection,
   split,
@@ -73,6 +76,7 @@ export function menusForShell({
       gelActive,
       gelTab: activeGelTab,
       documentDirty: activeDocument?.dirty === true,
+      hasUnsavedChanges,
       hasSelection,
       hasPrimerSelection,
       split,

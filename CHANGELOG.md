@@ -5,6 +5,11 @@
 ### Added
 
 - Explore circular and linear DNA maps, edit sequences and annotate features.
+- Added supported SnapGene menu shortcut parity: exact modifier matching, menu
+  options that show their macOS shortcut glyphs, Save All, safe Close All
+  Windows, Go To, Select Range, Duplicate Feature, Paste Reverse Complement
+  and Invert Selection, with unsupported reference commands left explicitly
+  unavailable.
 - About SlapGene now shows the Lambda Biolab and Lamb Consulting marks, links to
   the GitHub project, contributors and lambconsulting.bio, and lists copyright,
   licence and TeselaGen acknowledgement text plus contributor credits.

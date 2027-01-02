@@ -14,7 +14,7 @@ export function toolsMenu(capabilities: MenuCapabilities): MenuDefinition {
     label: "Tools",
     items: [
       unavailable("blast-dna", "BLAST Selected DNA ▸", TOOLS_REASON),
-      command("open-trace", "Open Sanger Trace…", "tools:trace", true, "", "Ctrl+Shift+T"),
+      command("open-trace", "Open Sanger Trace…", "tools:trace", true, ""),
       command(
         "contig-view",
         "Contig View…",

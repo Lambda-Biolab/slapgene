@@ -37,6 +37,7 @@ export function useDocumentCommands({
   readonly copySelection: () => Promise<void>;
   readonly cutSelection: () => Promise<void>;
   readonly pasteFromClipboard: () => Promise<void>;
+  readonly pasteReverseComplement: () => Promise<void>;
   /** The paste waiting for the Insert Bases dialog's choice, or null. */
   readonly insertBases: ClipboardPasteDraft | null;
   readonly confirmInsertBases: (transferAnnotations: boolean) => void;
@@ -67,6 +68,12 @@ export function useDocumentCommands({
     setInsertBases(await planClipboardPaste(store, activeDocumentModel));
   }, [activeDocumentModel, store]);
 
+  const pasteReverseComplement = useCallback(async (): Promise<void> => {
+    setInsertBases(
+      await planClipboardPaste(store, activeDocumentModel, { reverseComplement: true }),
+    );
+  }, [activeDocumentModel, store]);
+
   const confirmInsertBases = useCallback(
     (transferAnnotations: boolean): void => {
       if (insertBases === null) return;
@@ -92,6 +99,7 @@ export function useDocumentCommands({
     copySelection,
     cutSelection,
     pasteFromClipboard,
+    pasteReverseComplement,
     insertBases,
     confirmInsertBases,
     cancelInsertBases,

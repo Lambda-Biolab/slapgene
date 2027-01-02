@@ -29,6 +29,7 @@ export function menuCapabilities(args: {
   readonly gelActive: boolean;
   readonly gelTab: GelTab | null;
   readonly documentDirty: boolean;
+  readonly hasUnsavedChanges: boolean;
   readonly hasSelection: boolean;
   /** A clicked primer is the viewer's selection, with no residue range. */
   readonly hasPrimerSelection: boolean;
@@ -49,6 +50,7 @@ export function menuCapabilities(args: {
     canRedo: args.canRedo,
     canSave: canSaveMenuItem(args.busy, args.gelActive, args.gelTab, args.documentDirty),
     canSaveAs: args.activeTabOpen && !args.busy,
+    canSaveAll: args.hasUnsavedChanges && !args.busy,
     canClose: args.activeTabOpen,
     hasSelection: args.hasSelection,
     hasPrimerSelection: args.hasPrimerSelection,

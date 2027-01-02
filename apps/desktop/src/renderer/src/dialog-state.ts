@@ -17,6 +17,7 @@ export type FileDialogState = "export" | "batch" | "new-document" | "new-from-se
 export type ExportTarget = "document" | "selection";
 export type EditorMode = "add" | "edit" | null;
 export type InsertLigationMode = "insert-fragment" | "linear-ligation" | null;
+export type CoordinateDialogMode = "go-to" | "select-range" | null;
 
 /**
  * The dialog setters the menu layer calls: one per `OpenDialogs` field that has
@@ -48,6 +49,7 @@ export interface DialogSetters {
   readonly setPcrMode: (mode: PcrMode | null) => void;
   readonly setDeleteFragmentOpen: (open: boolean) => void;
   readonly setInsertLigationMode: (mode: InsertLigationMode) => void;
+  readonly setCoordinateDialog: (mode: CoordinateDialogMode) => void;
   readonly setMutagenesisOpen: (open: boolean) => void;
   readonly setAssemblyMode: (mode: AssemblyMode | null) => void;
   readonly setAssemblyEntry: (entry: AssemblyEntry) => void;

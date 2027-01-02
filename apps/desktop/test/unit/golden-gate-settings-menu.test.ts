@@ -24,6 +24,7 @@ const WITH_DNA: MenuCapabilities = {
   canRedo: false,
   canSave: false,
   canSaveAs: false,
+  canSaveAll: false,
   canClose: false,
   hasSelection: false,
   hasPrimerSelection: false,

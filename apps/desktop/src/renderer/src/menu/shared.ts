@@ -39,14 +39,20 @@ export type MenuActionId =
   | "file:export-selected-protein"
   | "file:save"
   | "file:save-as"
+  | "file:save-all"
   | "file:close"
+  | "file:close-all"
   | "edit:undo"
   | "edit:redo"
   | "edit:cut"
   | "edit:copy"
   | "edit:copy-history"
   | "edit:paste"
+  | "edit:paste-reverse-complement"
   | "edit:select-all"
+  | "edit:select-range"
+  | "edit:invert-selection"
+  | "edit:go-to"
   | "edit:delete"
   | "edit:dna-ends"
   | "edit:find"
@@ -80,6 +86,7 @@ export type MenuActionId =
   | "enzymes:show-all"
   | "features:add"
   | "features:edit"
+  | "features:duplicate"
   | "features:remove"
   | "features:color"
   | "features:import"
@@ -146,6 +153,8 @@ export interface MenuCapabilities {
   readonly canRedo: boolean;
   readonly canSave: boolean;
   readonly canSaveAs: boolean;
+  /** At least one open molecule or gel document has unsaved changes. */
+  readonly canSaveAll: boolean;
   readonly canClose: boolean;
   readonly hasSelection: boolean;
   /** A clicked primer is the viewer's selection, with no residue range. */
@@ -178,6 +187,7 @@ export const NO_DOCUMENT_CAPABILITIES: MenuCapabilities = Object.freeze({
   canRedo: false,
   canSave: false,
   canSaveAs: false,
+  canSaveAll: false,
   canClose: false,
   hasSelection: false,
   hasPrimerSelection: false,

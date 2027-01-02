@@ -110,8 +110,9 @@ export function viewForShortcut(
   ctrlKey: boolean,
   metaKey: boolean,
   altKey: boolean,
+  shiftKey = false,
 ): ViewId | null {
-  if (altKey) return null;
+  if (altKey || shiftKey) return null;
   if (!ctrlKey && !metaKey) return null;
   return SHORTCUT_TO_VIEW[key] ?? null;
 }
@@ -121,10 +122,14 @@ export function isInfoShortcut(
   ctrlKey: boolean,
   metaKey: boolean,
   altKey: boolean,
+  shiftKey = false,
 ): boolean {
   if (altKey) return false;
   if (!ctrlKey && !metaKey) return false;
-  return key === "`" || key === '"';
+  // The quote glyph is Shift+' on common layouts, so its key name already
+  // carries the layout-specific Shift state instead of requiring one.
+  if (key === '"') return true;
+  return !shiftKey && key === "`";
 }
 
 /**
@@ -138,8 +143,9 @@ export function isFlipShortcut(
   ctrlKey: boolean,
   metaKey: boolean,
   altKey: boolean,
+  shiftKey = false,
 ): boolean {
-  return altKey && (ctrlKey || metaKey) && key === "ArrowLeft";
+  return !shiftKey && altKey && (ctrlKey || metaKey) && key === "ArrowLeft";
 }
 
 /**
@@ -152,6 +158,7 @@ export function isInsertFragmentShortcut(
   ctrlKey: boolean,
   metaKey: boolean,
   altKey: boolean,
+  shiftKey = false,
 ): boolean {
-  return altKey && (ctrlKey || metaKey) && key.toLowerCase() === "i";
+  return !shiftKey && altKey && (ctrlKey || metaKey) && key.toLowerCase() === "i";
 }

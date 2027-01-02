@@ -256,10 +256,14 @@ test("imports ABI and SCF traces, renders peaks and bases, moves the window and 
     await expect(dialog.getByTestId("trace-unavailable")).toContainText("unverified");
     await expect(dialog.getByTestId("trace-unavailable")).toContainText("separate decision");
 
-    // Escape closes it; the Tools shortcut reopens it.
+    // Escape closes it. Ctrl+Shift+T belongs to Duplicate Feature now, so the
+    // Tools menu command is the path that reopens the trace dialog.
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
     await page.keyboard.press("Control+Shift+T");
+    await expect(dialog).toHaveCount(0);
+    await page.getByRole("menuitem", { name: "Tools", exact: true }).click();
+    await traceItem.click();
     await expect(dialog).toBeVisible();
 
     // Import the pinned ABI fixture through the documented dialog seam.
