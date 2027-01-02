@@ -1,12 +1,11 @@
 /**
  * Main-process reader for the committed licence inventory (R8j).
  *
- * The About/licences dialog must not carry the legacy Qt/Python package names
- * in the application payload: `verify-package.mjs` scans `resources/app` for
- * those tokens to prove no Qt/Python runtime ships. The generated notices
- * document legitimately names them, so it ships as a read-only resource beside
- * the payload (like Electron's own `LICENSE`) and main reads it here. The
- * renderer receives text only; no filesystem path crosses the bridge.
+ * The generated notices document and SBOMs ship as read-only resources beside
+ * the application payload rather than being bundled into `resources/app`.
+ * `verify-package.mjs` scans the payload for forbidden runtime tokens and
+ * validates the staged licence inventory separately. Main reads those files
+ * here and returns text only; no filesystem path crosses the bridge.
  */
 import {
   documentRefusal,

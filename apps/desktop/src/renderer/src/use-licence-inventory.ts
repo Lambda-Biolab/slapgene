@@ -5,11 +5,10 @@ import { buildLicenceData, type LicenceData } from "./licences";
 /**
  * Loads the committed licence inventory through the main process (R8j).
  *
- * The inventory ships beside the application payload because the generated
- * notices document names the legacy Qt/Python packages that
- * `verify-package.mjs` refuses inside `resources/app`. Main returns text only;
- * this hook validates the payload again before parsing it, so a malformed reply
- * is an explained error instead of a partial list.
+ * The inventory ships as read-only resources beside the application payload
+ * and the packaged-artifact verifier checks those files separately. Main
+ * returns text only; this hook validates the payload again before parsing it,
+ * so a malformed reply is an explained error instead of a partial list.
  */
 export type LicenceInventoryState =
   | { readonly status: "idle" }
