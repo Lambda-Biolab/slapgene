@@ -18,7 +18,7 @@ import { parseFeatureExportWritePayload } from "./document-payload";
 import type { DocumentDialogPort } from "./document-service";
 import { currentWriteEpoch, writeExportDurably, type ExportFilePort } from "./durable-export";
 
-export interface FeatureExportIpcRegistrar {
+interface FeatureExportIpcRegistrar {
   handle(channel: string, listener: (event: unknown, payload: unknown) => unknown): void;
 }
 

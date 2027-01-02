@@ -1,6 +1,6 @@
 {
-  "dead": 758,
+  "dead": 751,
   "testOnly": 503,
-  "measuredAt": "2643efac",
+  "measuredAt": "d1e17626",
   "note": "shared-name tier merged into dead (no non-test importer = dead); recompute with node scripts/dead-code/dead-exports.mjs --all; lower after a verified removal, never raise without a reviewed reason"
 }

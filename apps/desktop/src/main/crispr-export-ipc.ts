@@ -21,7 +21,7 @@ import {
 import type { DocumentDialogPort } from "./document-service";
 import { currentWriteEpoch, writeExportDurably, type ExportFilePort } from "./durable-export";
 
-export interface CrisprExportIpcRegistrar {
+interface CrisprExportIpcRegistrar {
   handle(channel: string, listener: (event: unknown, payload: unknown) => unknown): void;
 }
 
