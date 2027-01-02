@@ -9,7 +9,7 @@
   "checkers": [
     "typescript"
   ],
-  "tsconfigFile": "packages/science/tsconfig.json",
+  "tsconfigFile": "packages/core/tsconfig.json",
   "typescriptChecker": {
     "prioritizePerformanceOverAccuracy": false
   },
