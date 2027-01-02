@@ -33,7 +33,10 @@ specific packages.
 
 1. Choose a commit on `main`. Confirm the [release workflow](../../.github/workflows/release.yml)
    can verify the complete Linux test suite and all five platform builds
-   for the exact contents you plan to release. Investigate missing evidence
+   for the exact contents you plan to release. Release evidence accepts a
+   successful manual CI dispatch on `main`, a matching pull-request validation,
+   or a successful `merge_group` run whose head SHA is that exact commit
+   (normally the queue merge commit on `main`). Investigate missing evidence
    before proceeding.
 2. Start **Release** for that commit with `create_draft` set to `false`.
    This stages a checksum-verified candidate artifact without creating a tag

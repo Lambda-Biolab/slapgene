@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+  merge_group:
   workflow_dispatch:
 
 permissions:
@@ -44,7 +45,7 @@ jobs:
         shell: bash
         env:
           EVENT: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event_name == 'merge_group' && github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
           if [ "$EVENT" = "workflow_dispatch" ]; then
@@ -81,6 +82,7 @@ jobs:
         run: |
           case "$EVENT/$DRAFT/$DOCS" in
             workflow_dispatch/*|pull_request/false/false) echo "full=true" ;;
+            merge_group/*/*) echo "full=true" ;;
             pull_request/true/false|pull_request/*/true) echo "full=false" ;;
             *) exit 1 ;;
           esac >> "$GITHUB_OUTPUT"
@@ -683,7 +685,7 @@ jobs:
           test "$SCOPE" = success || exit 1
           results="$FOCUSED/$LINUX/$PLATFORMS"
           case "$EVENT/$DRAFT/$DOCS" in
-            workflow_dispatch/*|pull_request/false/false) expected=skipped/success/success ;;
+            workflow_dispatch/*|pull_request/false/false|merge_group/*/*) expected=skipped/success/success ;;
             pull_request/true/false) expected=success/skipped/skipped ;;
             pull_request/true/true|pull_request/false/true) expected=skipped/skipped/skipped ;;
             *) exit 1 ;;

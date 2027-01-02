@@ -6,22 +6,32 @@ documentation and review corrections on that branch.
 
 ## Choose when to run the full suite
 
-| State                       | What runs                                                                                                                          |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Working branch without a PR | Local checks only.                                                                                                                 |
-| Draft PR                    | Change-based checks, including focused smoke tests where relevant.                                                                 |
-| Ready code PR               | Full Electron tests, audits, workspace checks and four platform matrix entries: Linux x64 and arm64, Windows x64 and macOS ARM64.  |
-| Packaging input change      | Adds the macOS x64 platform entry to a ready code PR, for five entries in total.                                                   |
-| Ordinary Markdown only      | Whitespace and link checks, including when ready. Security policy, packaging and other sensitive paths can require broader checks. |
-| Merge to main               | No automatic second run.                                                                                                           |
-| Manual CI dispatch          | Full suite and all five platform matrix entries, including macOS x64.                                                              |
-| Weekly maintenance          | Dependency audit, adapter tests, performance, mutation and platform checks.                                                        |
+| State                       | What runs                                                                                                                               |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Working branch without a PR | Local checks only.                                                                                                                      |
+| Draft PR                    | Change-based checks, including focused smoke tests where relevant.                                                                      |
+| Ready code PR               | Full Electron tests, audits, workspace checks and four platform matrix entries: Linux x64 and arm64, Windows x64 and macOS ARM64.       |
+| Packaging input change      | Adds the macOS x64 platform entry to a ready code PR, for five entries in total.                                                        |
+| Ordinary Markdown only      | Whitespace and link checks, including when ready. Security policy, packaging and other sensitive paths can require broader checks.      |
+| Merge queue group           | Full comprehensive gate and all five platform entries on the combined merge group; reports `validate` on the temporary merge group ref. |
+| Merge to main (not queued)  | No automatic second run.                                                                                                                |
+| Manual CI dispatch          | Full suite and all five platform matrix entries, including macOS x64.                                                                   |
+| Weekly maintenance          | Dependency audit, adapter tests, performance, mutation and platform checks.                                                             |
 
 Opening a non-draft PR signals that the change is ready. For several rounds
 of edits, convert it to a draft first. Each push to a ready PR tests a new
 candidate. Superseded runs are canceled. A draft has no passing `validate`
 gate of its own. **Ready for review** runs validation even without a new
 commit. No label is required.
+
+The merge queue validates the combined merge group once. CI runs for
+`merge_group` with the default `checks_requested` activity, classifies the group
+against `github.event.merge_group.base_sha`, always runs the comprehensive gate
+and all five platform entries, and reports `validate` on the temporary merge
+group ref. Strict up-to-date stays enabled: a pull request must still be
+current with `main` before it is queued. Draft checks, docs-only steps and
+manual dispatch are unchanged. Enqueue a ready pull request with
+`gh pr merge --auto` or the GitHub UI.
 
 Ready code PRs always validate Linux x64 and arm64, Windows x64 and macOS
 ARM64. The macOS x64 entry is included only when changed paths are packaging
@@ -61,7 +71,11 @@ same review policy manually until enforcement is available.
 
 Start **Release** on `main`. The workflow checks the merged PR's final tip
 and compares the tested merge tree to the exact release tree. A squash
-commit can have a new ID while keeping the tested files identical.
+commit can have a new ID while keeping the tested files identical. It also
+accepts a successful `merge_group` CI run for the exact commit on `main`,
+which is the normal evidence when the merge queue landed the group with a
+merge commit; the temporary `gh-readonly-queue/main/...` branch name is not
+restricted to `main` for that check.
 
 The gate requires a successful validation, comprehensive Linux steps and
 all five platform jobs (Linux x64 and arm64, Windows x64, macOS x64 and arm64)
