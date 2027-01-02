@@ -131,6 +131,35 @@ test("the sequence overview follows the row scroll and the core selection", asyn
       )
       .toBeGreaterThan(0);
 
+    // Leaving the Sequence view hides the overview but keeps its read-only
+    // surface mounted, so returning does not rebuild OVE from the snapshot.
+    await page
+      .getByTestId("sequence-minimap-map")
+      .locator(".veLinearView")
+      .evaluate((element) => {
+        (window as unknown as { __minimapLinearView?: Element }).__minimapLinearView = element;
+      });
+    await page
+      .getByRole("tablist", { name: "Document views" })
+      .getByRole("tab", { name: "Map", exact: true })
+      .click();
+    await expect(page.locator('.ove-surface--active[data-panel="map"]')).toBeVisible();
+    await expect(page.getByTestId("sequence-minimap")).toHaveCount(1);
+    await expect(page.getByTestId("sequence-minimap")).toBeHidden();
+    await page
+      .getByRole("tablist", { name: "Document views" })
+      .getByRole("tab", { name: "Sequence", exact: true })
+      .click();
+    await expect(page.getByTestId("sequence-minimap")).toBeVisible();
+    const preserved = await page.evaluate(() => {
+      const retained = (window as unknown as { __minimapLinearView?: Element }).__minimapLinearView;
+      return (
+        retained !== undefined &&
+        retained === document.querySelector('[data-testid="sequence-minimap-map"] .veLinearView')
+      );
+    });
+    expect(preserved, "the overview's read-only OVE view survives Map <-> Sequence").toBe(true);
+
     // Scrolling the real row view moves the viewport block on the ring.
     await page
       .locator('.ove-surface--active[data-panel="sequence"] .veRowView')
@@ -656,7 +685,7 @@ async function expectSequenceLabelsContained(
   // a purely programmatic focus after pointer-only interaction is exempt from
   // the shell's pointer-focus ring suppression.
   await page.keyboard.press("Tab");
-  await longLabel.focus({ preventScroll: true });
+  await longLabel.focus();
   await expect(longLabel).toBeFocused();
   const focused = await longLabel.evaluate((node) => {
     const style = getComputedStyle(node);

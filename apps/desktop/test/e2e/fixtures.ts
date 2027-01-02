@@ -150,7 +150,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
           BrowserWindow.getAllWindows()[0]?.setSize(size.width, size.height);
         }, WINDOW_SIZE_OVERRIDE);
         await expect
-          .poll(async () => window.evaluate(() => window.innerWidth))
+          .poll(async () => window.evaluate(() => globalThis.innerWidth))
           .toBeLessThanOrEqual(WINDOW_SIZE_OVERRIDE.width);
       }
       await use(window);

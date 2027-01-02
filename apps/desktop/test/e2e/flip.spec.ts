@@ -320,7 +320,7 @@ test("flips the annotated fixture with one command and undoes it in one step", a
     const [start, end] = (locationBefore.match(/(\d+)–(\d+)/) ?? []).slice(1, 3).map(Number);
     expect(start).toBeDefined();
     expect(end).toBeDefined();
-    const mirrored = `${String(LENGTH - end)}–${String(LENGTH - start)}`;
+    const mirrored = `${String(LENGTH - end!)}–${String(LENGTH - start!)}`;
     await expect.poll(async () => await featureLocation(page, "color feature")).toBe(mirrored);
 
     // The History holds the Initial root and exactly the one whole-molecule

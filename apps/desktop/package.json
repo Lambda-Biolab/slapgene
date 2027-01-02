@@ -7,7 +7,7 @@
   "main": "dist/main/main.mjs",
   "scripts": {
     "clean": "node scripts/clean.mjs",
-    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.preload.json --noEmit && tsc -p tsconfig.renderer.json --noEmit && tsc -p tsconfig.test.json && tsc -p tsconfig.test.renderer.json",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.preload.json --noEmit && tsc -p tsconfig.renderer.json --noEmit && tsc -p tsconfig.test.json && tsc -p tsconfig.test.renderer.json && tsc -p tsconfig.e2e.json",
     "build:electron": "node scripts/build-electron.mjs",
     "build": "npm run clean && npm run build:electron && vite build",
     "launch": "electron .",

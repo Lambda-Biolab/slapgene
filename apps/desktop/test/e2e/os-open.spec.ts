@@ -140,7 +140,7 @@ async function createProjectFile(workspace: Workspace, targetPath: string): Prom
 
 function launchSecondInstance(workspace: Workspace, filePath: string): Promise<void> {
   return new Promise((resolve, reject) => {
-    const child = spawn(electronPath, [APP_ROOT, filePath], {
+    const child = spawn(electronPath as unknown as string, [APP_ROOT, filePath], {
       cwd: APP_ROOT,
       env: launchEnvironment(workspace),
       stdio: "ignore",

@@ -2017,7 +2017,7 @@ test("builds the SnapGene golden EcoRI-tailed primer, undoes the insertion, and 
     await dialog.screenshot({ path: path.join(evidenceDir, "add-primer-small.png") });
     if (originalSize !== null) {
       await app.evaluate(({ BrowserWindow }, size) => {
-        BrowserWindow.getAllWindows()[0]?.setSize(size[0], size[1]);
+        BrowserWindow.getAllWindows()[0]?.setSize(size[0]!, size[1]!);
       }, originalSize);
     }
 

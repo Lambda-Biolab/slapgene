@@ -233,11 +233,11 @@ function pane(page: Page, id: "primary" | "secondary"): Locator {
   return page.locator(`[data-testid="workspace-pane"][data-pane-id="${id}"]`);
 }
 
-function activeMap(page: Page, scope: Locator = page): Locator {
+function activeMap(page: Page | Locator, scope: Locator | Page = page): Locator {
   return scope.locator('.ove-surface--active[data-panel="map"]');
 }
 
-function mapControls(scope: Locator): Locator {
+function mapControls(scope: Page | Locator): Locator {
   return scope.getByTestId("plasmid-view-controls");
 }
 

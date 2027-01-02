@@ -79,7 +79,11 @@ async function launch(workspace: Workspace): Promise<{
   return { app, page };
 }
 
-async function chooseMenuItem(page: Page, menuName: string, itemName: string): Promise<void> {
+async function chooseMenuItem(
+  page: Page,
+  menuName: string,
+  itemName: string | RegExp,
+): Promise<void> {
   await page.getByRole("menuitem", { name: menuName, exact: true }).click();
   await page
     .getByRole("menu", { name: `${menuName} menu` })
@@ -272,7 +276,7 @@ interface OpenResult {
     readonly features: readonly { readonly name: string; readonly type: string }[];
     readonly primers: readonly { readonly name: string }[];
   };
-  readonly history: unknown;
+  readonly history: { readonly events: readonly unknown[] } | null;
   readonly savedRevision: number | null;
   readonly recovered: boolean;
 }

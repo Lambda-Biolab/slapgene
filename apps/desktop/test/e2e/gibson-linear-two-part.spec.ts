@@ -476,7 +476,7 @@ async function linearMarkerHit(mapCanvas: Locator): Promise<LinearMarkerHit> {
     hit,
     "the linear map draws a token-bearing marker element the pointer hit-tests",
   ).not.toBeNull();
-  return hit;
+  return hit as LinearMarkerHit;
 }
 
 test("a linear product map marker opens the current junction detail and returns focus to its legend", async () => {

@@ -19,7 +19,7 @@
 import js from "@eslint/js";
 import { builtinModules } from "node:module";
 import reactHooks from "eslint-plugin-react-hooks";
-import sonarjs from "eslint-plugin-sonarjs";
+import project from "./scripts/lint/complexity.mjs";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
@@ -250,14 +250,14 @@ export default tseslint.config(
     rules: {
       ...js.configs.recommended.rules,
       complexity: ["error", 10],
-      "sonarjs/cognitive-complexity": ["error", 15],
+      "project/cognitive-complexity": ["error", 15],
     },
-    plugins: { sonarjs },
+    plugins: { project },
   },
   {
     files: ["**/*.ts", "**/*.tsx"],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
-    plugins: { sonarjs },
+    plugins: { project },
     rules: {
       // Reason: the codebase marks intentionally-unused bindings with a leading
       // underscore (destructured IPC payload keys, ignored event arguments).
@@ -266,7 +266,7 @@ export default tseslint.config(
       // Reason: cyclomatic ignores nesting, so ten flat guards and ten nested
       // guards score the same. This is the rule Python enforces through
       // complexipy at 15; the two together are the parity bar.
-      "sonarjs/cognitive-complexity": ["error", 15],
+      "project/cognitive-complexity": ["error", 15],
       "@typescript-eslint/no-unused-vars": [
         "error",
         {

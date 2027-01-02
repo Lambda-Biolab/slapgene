@@ -91,6 +91,8 @@ interface SequenceMiniMapProps {
   readonly selectedFeatureId?: string | null;
   /** What a click on the strip selects: a feature or the one clicked base. */
   readonly onSeek: (selection: OverviewSeek) => void;
+  /** Hide the strip without unmounting its read-only OVE surface. */
+  readonly hidden?: boolean;
 }
 
 /** A click on the overview: the feature it hit, or the bare base. */
@@ -172,9 +174,9 @@ function highlightGroups(
   return groups;
 }
 
-function useSequenceLabelDecoration(): void {
+function useSequenceLabelDecoration(enabled: boolean): void {
   useEffect(() => {
-    if (typeof document === "undefined") return undefined;
+    if (!enabled || typeof document === "undefined") return undefined;
     const root = document.querySelector<HTMLElement>(".workspace") ?? document.body;
     if (root === null) return undefined;
     let scheduled = false;
@@ -204,7 +206,7 @@ function useSequenceLabelDecoration(): void {
       observer.disconnect();
       if (typeof window !== "undefined") window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [enabled]);
 }
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -636,8 +638,9 @@ export function SequenceMiniMap({
   selectionSpans,
   selectedFeatureId = null,
   onSeek,
+  hidden = false,
 }: SequenceMiniMapProps): JSX.Element | null {
-  useSequenceLabelDecoration();
+  useSequenceLabelDecoration(!hidden);
   const budget = useOverviewBudget();
   const layout = useMemo(
     () => overviewLayout(document, budget, preparedProjection),
@@ -649,7 +652,7 @@ export function SequenceMiniMap({
   const selected = layout.features.find((entry) => entry.feature.id === selectedFeatureId) ?? null;
   return (
     <section
-      className="sequence-minimap"
+      className={hidden ? "sequence-minimap sequence-minimap--hidden" : "sequence-minimap"}
       data-testid="sequence-minimap"
       data-feature-count={layout.features.length}
       data-primer-count={layout.primers.length}

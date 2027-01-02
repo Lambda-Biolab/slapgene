@@ -344,7 +344,7 @@ interface ProvenPrimers {
  * the bottom one. Reversing the row swaps which of them leads the prepared
  * product but not which strand each annealer matches.
  */
-// eslint-disable-next-line complexity, sonarjs/cognitive-complexity -- R2: branch count mirrors documented preparation facts, not incidental nesting
+// eslint-disable-next-line complexity, project/cognitive-complexity -- R2: branch count mirrors documented preparation facts, not incidental nesting
 function provePrimers(
   request: PcrMappingRequest,
   footprint: SourceFootprint,
